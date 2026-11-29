@@ -1550,13 +1550,14 @@ const Lab = (function(){
     cotton:() => mat(0xF3EBD7, {roughness:1}),
     bag:   () => new THREE.MeshStandardMaterial({color:0xF6F8FB, transparent:true, opacity:.8, roughness:.5, side:THREE.DoubleSide})
   };
-  function room(){ R.isl.visible = false; R.sky.visible = false; R.scene.background.set(0xEFF3F8); R.scene.fog.color.set(0xEFF3F8); R.renderer.toneMapping = THREE.ACESFilmicToneMapping; R.renderer.toneMappingExposure = 1.05; R.hemi.color.set(0xFFFFFF); R.hemi.groundColor.set(0xC9B79C); R.hemi.intensity = .95; R.sun.intensity = .8; R.sun.color.set(0xFFF6E8); R.scene.fog.near = 12; R.scene.fog.far = 30;
+  function room(){ R.isl.visible = false; R.sky.visible = true; setSky('#8FC3F2', '#CFE6FB', '#EAF4FF', '#EAF4FF'); R.scene.fog.near = 30; R.scene.fog.far = 60;
+    R.renderer.toneMapping = THREE.NoToneMapping; R.renderer.toneMappingExposure = 1; R.hemi.color.set(0xF2F8FF); R.hemi.groundColor.set(0xF6D9B0); R.hemi.intensity = .6; R.sun.intensity = .78; R.sun.color.set(0xFFF6E6);
     if(!R.env){ try{ const pm = new THREE.PMREMGenerator(R.renderer), es = new THREE.Scene(); const gt = canvasTex(8, 256, (x)=>{ const g = x.createLinearGradient(0,0,0,256); g.addColorStop(0,'#FFFFFF'); g.addColorStop(.45,'#DDE6F5'); g.addColorStop(.55,'#9AA3B8'); g.addColorStop(1,'#5B6280'); x.fillStyle = g; x.fillRect(0,0,8,256); }); es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.MeshBasicMaterial({map:gt, side:THREE.BackSide}))); R.env = pm.fromScene(es).texture; }catch(e){ R.env = 1; } }
     const g = new THREE.Group();
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), mat(0xC7CCD6, {roughness:.95})); floor.rotation.x = -Math.PI/2; floor.position.y = -1.3; floor.receiveShadow = true; g.add(floor);
-    const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 10), mat(0xF2EEE6, {roughness:1})); wall.position.set(0, 3, -3.2); g.add(wall);
-    const top = box(6.0, .12, 3.2, mat(0xffffff, {map:deskTex(), roughness:.85}), 0, TABLE_Y - .06, 0); top.receiveShadow = true; g.add(top);
-    [[-2.8,-1.4],[2.8,-1.4],[-2.8,1.4],[2.8,1.4]].forEach(([x,z])=>g.add(at(box(.12, 1.33, .12, mat(0x9A7448)), x, TABLE_Y - .78, z)));
+    const dt = TX.desk2 || (TX.desk2 = canvasTex(512, 512, (x)=>{ x.fillStyle = '#EEB97F'; x.fillRect(0,0,512,512); for(let k=0;k<80;k++){ x.strokeStyle = `rgba(160,95,45,${(.10 + Math.random()*.16).toFixed(2)})`; x.lineWidth = 1 + Math.random()*3; x.beginPath(); const y = Math.random()*512; x.moveTo(0, y); x.bezierCurveTo(160, y + (Math.random() - .5)*30, 340, y + (Math.random() - .5)*30, 512, y); x.stroke(); } }));
+    const top = box(6.0, .12, 3.2, mat(0xffffff, {map:dt, roughness:.75}), 0, TABLE_Y - .06, 0); top.receiveShadow = true; g.add(top);
+    g.add(at(box(6.12, .1, 3.32, mat(0xF2B477, {roughness:.7})), 0, TABLE_Y - .15, 0));
+    [[-2.8,-1.4],[2.8,-1.4],[-2.8,1.4],[2.8,1.4]].forEach(([x,z])=>g.add(at(box(.14, 1.33, .14, mat(0xE5A56A)), x, TABLE_Y - .78, z)));
     shadowAll(g); R.world.add(g); }
 
 
