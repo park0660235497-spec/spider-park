@@ -1691,7 +1691,15 @@ const Lab = (function(){
   .pdbar .pdock details.lvoc summary::-webkit-details-marker{display:none}
   .pdbar .pdock details.lvoc summary::before{content:'▸';transition:transform .2s}
   .pdbar .pdock details.lvoc[open] summary::before{transform:rotate(90deg)}
-  .pdbar .pdock .lvoc{background:rgba(155,110,230,.09);border-left:5px solid #9B6EE6}`; document.head.appendChild(st);
+  .pdbar .pdock .lvoc{background:rgba(155,110,230,.09);border-left:5px solid #9B6EE6}
+  .pdwrap.full .stage{min-height:60vh}
+  .pdwrap.full .pdbar{flex:none;max-height:40vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  @media (min-width:900px) and (min-aspect-ratio:5/4){
+    .pdwrap.full{flex-direction:row!important;align-items:stretch}
+    .pdwrap.full .stage{flex:1 1 auto!important;min-height:0;width:auto!important;height:auto!important}
+    .pdwrap.full .pdbar{width:min(460px,36vw);max-height:none;height:100%;border-top:0!important;border-left:1px solid var(--line2)!important;padding:10px 12px}
+    .pdwrap.full .pdbar .pdock .row{flex-wrap:wrap}
+  }`; document.head.appendChild(st);
     document.addEventListener('toggle', e=>{ if(e.target && e.target.classList && e.target.classList.contains('lvoc')) window.__smVoc = e.target.open; }, true); }
 
   /* ----- common models ----- */
