@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ParK_iLab ลำดับการเกิดประจุ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7FB;--surface:#FFFFFF;--soft:#F1F4FD;--stage:#EAF0FA;--ink:#1E2340;--ink2:#3D4466;--muted:#5B6280;--line:#E1E5F0;--primary:#3B6FD8;--pos:#D64545;--neg:#2F6BD8;--ok:#1F8A63;--warn:#B7791F;--yel:#FFF6D8;--yelB:#F2C94C;--blue:#EAF2FF;--blueB:#9DBBF2;--grey:#F3F4F8;--greyB:#CBD0DE}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Anuphan,system-ui,sans-serif;font-size:16px}
+button{font-family:inherit;font-size:15px;cursor:pointer}
+h1,h2,h3,.mitr{font-family:Mitr,Anuphan,sans-serif;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#FFF3C9}
+.brand b{font-family:Mitr;font-size:17px;font-weight:600;color:var(--ink)}.brand b span{color:var(--primary)}
+.brand small{display:block;font-size:11px;color:var(--muted)}
+.ttl{flex:1;min-width:0;font-family:Mitr;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linebox{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:3px 8px 3px 3px;background:#F4FBF4}
+.linebox img{width:36px;height:36px;border-radius:6px}
+.linebox span{font-size:11px;line-height:1.2}.linebox b{display:block;font-size:12px;color:#118A3E}
+.ibtn{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:18px;flex:none}
+.main{display:flex;flex-direction:column;flex:1}
+.stage{position:relative;height:56vh;min-height:330px;background:var(--stage);overflow:hidden;touch-action:none}
+.stage canvas.gl{display:block;width:100%;height:100%}
+.lab3{position:absolute;inset:0;pointer-events:none}
+.tl{position:absolute;transform:translate(-50%,-100%);font-size:11px;font-weight:600;color:var(--ink2);background:rgba(255,255,255,.82);padding:0 5px;border-radius:6px;white-space:nowrap}
+.tl.sel{background:#FFE9A8;color:var(--ink)}
+.tl .q{font-weight:700}.tl .q.p{color:var(--pos)}.tl .q.n{color:var(--neg)}
+.zoom{position:absolute;right:8px;top:8px;width:min(42%,250px);background:#0F1B33;border-radius:14px;padding:6px;box-shadow:0 6px 18px rgba(20,30,60,.25);pointer-events:none}
+.zoom canvas{width:100%;height:auto;display:block;border-radius:10px}
+.zoom .zt{color:#CFE0FF;font-size:11px;padding:2px 4px 0;font-family:Mitr}
+.hud{position:absolute;left:8px;bottom:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.chip{background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:13px;font-weight:600}
+.chip.p{color:var(--pos)}.chip.n{color:var(--neg)}
+.pop{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:#FFFDF2;border:2px solid var(--yelB);border-radius:12px;padding:6px 12px;font-family:Anuphan,sans-serif;font-weight:500;font-size:15px;max-width:min(92%,460px);text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5}
+.pop.on{opacity:1}
+.fsbtn{position:absolute;left:8px;top:8px;z-index:6}
+.panel{background:var(--surface);padding:10px 12px 28px;display:flex;flex-direction:column;gap:10px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:#FFF3C9;border:2px solid #FFE08A}
+.bub{background:var(--soft);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:15px;line-height:1.45;flex:1}
+.miss{display:flex;flex-wrap:wrap;gap:6px}
+.miss span{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--grey);color:var(--muted);border:1px solid var(--line)}
+.miss span.done{background:#E3F6EC;color:var(--ok);border-color:#9AD8B6}
+.lsec{border-radius:14px;padding:10px 12px;border:2px solid}
+.lsh{font-family:Mitr;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.lact{background:var(--blue);border-color:var(--blueB)}
+.lq{background:var(--yel);border-color:var(--yelB)}
+.lres{background:var(--grey);border-color:var(--greyB)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.slot{background:#fff;border:1.5px dashed var(--blueB);border-radius:12px;padding:6px 10px;min-height:52px}
+.slot small{display:block;font-size:12px;color:var(--muted)}
+.slot b{font-size:15px}.slot .qv{font-size:13px;font-weight:700}
+.mats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.mat{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 2px;font-size:13px;line-height:1.2;position:relative;min-height:44px}
+.mat.s1{border-color:#E0A800;background:#FFF4CC}.mat.s2{border-color:#7FA6EE;background:#E7EFFF}.mat.hg{opacity:.55}
+.mat i{position:absolute;top:-7px;right:-4px;font-style:normal;font-size:11px;background:var(--ink);color:#fff;border-radius:8px;padding:0 5px}
+.mat .d{display:block;font-size:11px;font-weight:700;margin-top:2px}
+.d.p{color:var(--pos)}.d.n{color:var(--neg)}.d.z{color:#9AA0B4}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:none;border-radius:12px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:600;min-height:44px}
+.btn.o{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.btn.g{background:#fff;color:var(--ink2);border:1.5px solid var(--greyB)}
+.btn:disabled{opacity:.45;cursor:default}
+.sub{font-size:13px;color:var(--muted);margin:10px 0 6px;font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--primary);border-radius:12px;overflow:hidden}
+.seg button{border:none;background:#fff;color:var(--primary);padding:9px 12px;font-weight:600;min-height:42px}
+.seg button.on{background:var(--primary);color:#fff}
+table.res{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+table.res th,table.res td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.res th{background:#E9ECF4;font-size:13px}
+table.res tr.new td{background:#FFF8DC}
+.p{color:var(--pos);font-weight:700}.n{color:var(--neg);font-weight:700}
+.empty{font-size:14px;color:var(--muted)}
+.sort{display:flex;flex-direction:column;gap:5px}
+.send{font-size:12.5px;color:var(--muted);font-weight:600}
+.srow{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:4px 6px}
+.srow.pick{border-color:#E0A800;background:#FFF4CC}.srow.ok{border-color:#9AD8B6;background:#E9F8F0}
+.srow .no{width:22px;text-align:center;font-weight:700;color:var(--muted)}
+.srow .nm{flex:1;border:none;background:none;text-align:left;padding:8px 4px;font-size:15px}
+.srow .ar{border:1px solid var(--line);background:var(--soft);border-radius:8px;width:40px;height:36px}
+.qcard{background:#fff;border:1.5px solid var(--yelB);border-radius:12px;padding:10px 12px;margin-top:8px}
+.qcard .qn{display:inline-block;background:var(--yelB);color:#5A4300;font-weight:700;font-size:12px;border-radius:8px;padding:1px 8px;margin-right:6px}
+.qcard p{margin:4px 0 8px;line-height:1.45}
+.qopt{display:block;width:100%;text-align:left;border:1.5px dashed #D9B23A;background:#FFFCF0;border-radius:10px;padding:9px 12px;margin-top:6px;min-height:42px}
+.qopt.ok{border-style:solid;border-color:var(--ok);background:#E9F8F0}
+.qopt.bad{border-style:solid;border-color:#E3A0A0;background:#FDF0F0}
+.fb{font-size:14px;margin-top:6px;line-height:1.45}.fb.ok{color:var(--ok)}.fb.bad{color:#B23A3A}
+.fbox{background:#EEF3FF;border:1.5px solid var(--blueB);border-radius:10px;padding:6px 10px;margin:6px 0;font-family:Mitr;text-align:center;font-size:17px}
+.modal{position:fixed;inset:0;background:rgba(20,26,50,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:18px;padding:18px;max-width:380px;width:100%;text-align:center}
+.mbox img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#FFF3C9}
+.mbox input{width:100%;font-size:18px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);margin:10px 0;font-family:inherit;text-align:center}
+.wrap.full{max-width:none;height:100vh;overflow:hidden}
+.wrap.full .main{min-height:0}
+.wrap.full .stage{flex:1 1 auto;height:auto}
+.wrap.full .panel{flex:none;max-height:42vh;overflow-y:auto}
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+ .wrap.full .main{flex-direction:row}
+ .wrap.full .panel{width:min(440px,36vw);max-height:none;height:100%;border-left:1px solid var(--line)}
+}
+@media (max-width:560px){
+ .pop{top:56px;bottom:auto;left:8px;transform:none;max-width:calc(58% - 16px);font-size:13.5px}
+ .ttl{display:none}.linebox span{display:none}.linebox{padding:3px}
+ .mats{grid-template-columns:repeat(5,1fr)}.mat{font-size:12px}
+ .stage{height:50vh}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header class="top">
+    <div class="brand"><img id="brandImg" alt=""><div><b>ParK<span>_iLab</span></b><small>โดย ปาร์คณัฐพล</small></div></div>
+    <div class="ttl">ลำดับการเกิดประจุ · ถูแล้วอิเล็กตรอนไปไหน</div>
+    <a class="linebox" href="https://line.me/ti/p/VN-hbrpTnR" target="_blank" rel="noopener"><img src="mascot/line-qr.png" alt="QR LINE"><span><b>สนใจแล็บ</b>ติดต่อ LINE</span></a>
+    <button class="ibtn" id="muteBtn" type="button" aria-label="เปิด/ปิดเสียง">🔈</button>
+  </header>
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="lab3" id="lab3"></div>
+      <div class="zoom" id="zoom"><div class="zt" id="zt">กรอบซูม · ผิวสัมผัส</div><canvas id="zc" width="400" height="250"></canvas></div>
+      <div class="pop" id="pop"></div>
+      <div class="hud" id="hud"></div>
+      <button class="ibtn fsbtn" id="fsBtn" type="button" aria-label="เต็มจอ">⛶</button>
+    </div>
+    <div class="panel" id="panel">
+      <div class="say"><img id="mImg" alt="ปาร์ตี้"><div class="bub" id="bub"></div></div>
+      <div class="miss" id="miss"></div>
+      <div id="ctrl"></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="nickModal" hidden>
+  <div class="mbox" id="nickBox"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+/* ---------- data ---------- */
+const MATS = [
+ {n:'แก้ว',      k:'rod',  c:0xBFE3F2, op:.55, en:'glass'},
+ {n:'เส้นผม',    k:'hair', c:0x4A3426, en:'hair'},
+ {n:'เปอร์สเปกซ์',k:'sheet',c:0xDDEEFF, op:.5, en:'perspex'},
+ {n:'ไนลอน',     k:'cloth',c:0x9CC8F0, gl:.35, en:'nylon'},
+ {n:'ผ้าสักหลาด', k:'cloth',c:0x8E2E3B, gl:.95, en:'felt'},
+ {n:'ผ้าไหม',    k:'cloth',c:0xE79BB8, gl:.25, en:'silk'},
+ {n:'ผ้าฝ้าย',   k:'cloth',c:0xEDE3CC, gl:.9, en:'cotton'},
+ {n:'อำพัน',     k:'rod',  c:0xE38B22, op:.8, en:'amber'},
+ {n:'ท่อพีวีซี', k:'pipe', c:0x8E98A3, en:'PVC'},
+ {n:'เทฟลอน',    k:'rod',  c:0xF1F0EA, en:'teflon'}
+];
+const HANG = {rod:1,pipe:1,sheet:1};
+const ELEC = 6.25e9; // electrons per nC
+const MOOD = {cheer:'cheer',smug:'smug',cool:'cool',wink:'wink',confused:'confused',cry:'cry',shy:'shy',sparkle:'sparkle',sweat:'sweat',shock:'shock',wave:'wave',love:'love'};
+const img = m => 'mascot/'+(MOOD[m]||'wave')+'.webp';
+const KEY = 'parkilab-tribo-v1';
+
+/* ---------- state ---------- */
+function fresh(){ return {nick:'', q:MATS.map(()=>0), pairs:{}, last:'', strokes:0, miss:{}, order:null, sortDone:false, ans:{}, paper:false, rep:false, att:false}; }
+let S = fresh();
+try { const t = JSON.parse(localStorage.getItem(KEY)||'null'); if(t && t.q && t.q.length===10) S = Object.assign(fresh(), t); } catch(_){}
+if(!S.order){ S.order = shuffle(MATS.map((_,i)=>i)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(_){} }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} if(a.every((v,i)=>v===i)) return shuffle(a); return a; }
+const P = {A:-1, B:-1, hang:-1, tgt:1, anim:null, say:null, pick:-1, sortMsg:'', fb:{}, newPair:''};
+const nk = () => S.nick || 'เพื่อน';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtQ = q => (q>0.005?'+':q<-0.005?'−':'')+Math.abs(q).toFixed(1)+' nC';
+const sup = s => String(s).replace(/[-0-9]/g, c => ({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c]));
+function sci(n){ if(n<1) return '0'; const e=Math.floor(Math.log10(n)); const m=n/Math.pow(10,e); return m.toFixed(1)+' × 10<sup>'+e+'</sup>'; }
+const pkey = (i,j) => Math.min(i,j)+'-'+Math.max(i,j);
+
+/* ---------- sound ---------- */
+const SFX = (function(){
+  let ac=null, g=null, nb=null, muted=false;
+  try{ muted = localStorage.getItem('parkilab-sfx-mute')==='1'; }catch(_){}
+  function un(){ if(ac){ if(ac.state==='suspended') ac.resume(); return; }
+    try{ ac=new (window.AudioContext||window.webkitAudioContext)(); g=ac.createGain(); g.gain.value=muted?0:.22; g.connect(ac.destination);
+      const len=ac.sampleRate, b=ac.createBuffer(1,len,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; nb=b; }catch(_){ ac=null; } }
+  function rub(){ if(!ac||muted) return; const s=ac.createBufferSource(); s.buffer=nb; const f=ac.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800+Math.random()*600; f.Q.value=.8; const e=ac.createGain(); const t=ac.currentTime; e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(.5,t+.03); e.gain.linearRampToValueAtTime(0,t+.16); s.connect(f); f.connect(e); e.connect(g); s.start(t); s.stop(t+.2); }
+  function tone(fr,dur,type,vol){ if(!ac||muted) return; const o=ac.createOscillator(), e=ac.createGain(), t=ac.currentTime; o.type=type||'sine'; o.frequency.setValueAtTime(fr,t); e.gain.setValueAtTime(vol||.3,t); e.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(e); e.connect(g); o.start(t); o.stop(t+dur); }
+  return { un, rub, pop:()=>tone(880,.09,'triangle',.25), ok:()=>{tone(660,.12);setTimeout(()=>tone(990,.16),110);}, bad:()=>tone(220,.22,'sawtooth',.12), tick:()=>tone(1400,.03,'square',.06),
+    toggle(){ muted=!muted; try{localStorage.setItem('parkilab-sfx-mute',muted?'1':'0');}catch(_){} if(g) g.gain.value=muted?0:.22; return muted; }, get muted(){return muted;} };
+})();
+document.addEventListener('pointerdown', SFX.un, {capture:true});
+const muteBtn = document.getElementById('muteBtn');
+const setMuteIcon = () => muteBtn.textContent = SFX.muted ? '🔇' : '🔈';
+setMuteIcon(); muteBtn.onclick = () => { SFX.toggle(); setMuteIcon(); };
+
+/* ---------- three ---------- */
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+renderer.domElement.className='gl';
+stage.insertBefore(renderer.domElement, stage.firstChild);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xEAF0FA);
+const cam = new THREE.PerspectiveCamera(38, 1, .05, 60);
+const controls = new THREE.OrbitControls(cam, renderer.domElement);
+controls.enablePan=false; controls.enableDamping=true; controls.minPolarAngle=.35; controls.maxPolarAngle=1.25; controls.minDistance=2.2; controls.maxDistance=9;
+scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xB59A78, .62));
+const sun = new THREE.DirectionalLight(0xFFFFFF, .62); sun.position.set(2,5,3); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xFFF3E0, .25); fill.position.set(-3,2,4); scene.add(fill);
+
+function canvasTex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); draw(x,w,h); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
+const woodTex = canvasTex(1024,512,(x,w,h)=>{ x.fillStyle='#C8935A'; x.fillRect(0,0,w,h);
+  for(let i=0;i<90;i++){ x.strokeStyle='rgba(140,90,45,'+(0.08+Math.random()*.12)+')'; x.lineWidth=1+Math.random()*3; x.beginPath(); const y=Math.random()*h; x.moveTo(0,y); for(let X=0;X<=w;X+=40) x.lineTo(X, y+Math.sin(X/120+i)*6); x.stroke(); }
+  for(let i=1;i<4;i++){ x.fillStyle='rgba(110,70,35,.25)'; x.fillRect(0,i*h/4-1,w,2); } });
+woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;
+const bench = new THREE.Mesh(new THREE.BoxGeometry(1,.12,1), new THREE.MeshStandardMaterial({map:woodTex, roughness:.75}));
+scene.add(bench);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30,30), new THREE.MeshStandardMaterial({color:0xC9D3E6, roughness:1}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-1.1; scene.add(floor);
+const trayMat = new THREE.MeshStandardMaterial({color:0x5F7FAF, roughness:.8});
+const tray = new THREE.Mesh(new THREE.BoxGeometry(1,.02,1), trayMat); scene.add(tray);
+
+function weave(col, fuzzy, shiny){ return canvasTex(256,256,(x,w,h)=>{ x.fillStyle=col; x.fillRect(0,0,w,h);
+  if(fuzzy){ for(let i=0;i<5000;i++){ x.fillStyle='rgba(255,255,255,'+(Math.random()*.08)+')'; x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5); x.fillStyle='rgba(0,0,0,'+(Math.random()*.08)+')'; x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5);} }
+  else { for(let i=0;i<w;i+=4){ x.fillStyle='rgba(0,0,0,.07)'; x.fillRect(i,0,1,h); x.fillRect(0,i,w,1);} }
+  if(shiny){ const gr=x.createLinearGradient(0,0,w,h); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.5,'rgba(255,255,255,.35)'); gr.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=gr; x.fillRect(0,0,w,h); } }); }
+const hairTex = canvasTex(512,128,(x,w,h)=>{ x.fillStyle='#3B2A1F'; x.fillRect(0,0,w,h); for(let i=0;i<500;i++){ x.strokeStyle='rgba('+(80+Math.random()*60)+','+(55+Math.random()*30)+',35,.7)'; x.lineWidth=1; x.beginPath(); const y=Math.random()*h; x.moveTo(0,y); x.bezierCurveTo(w*.3,y+Math.random()*16-8,w*.7,y+Math.random()*16-8,w,y+Math.random()*10-5); x.stroke(); } });
+const hex = c => '#'+c.toString(16).padStart(6,'0');
+
+const L = .5; // item length
+const items = MATS.map((m,i)=>{
+  const g = new THREE.Group(); let mesh, h;
+  if(m.k==='rod' || m.k==='pipe'){
+    const r = m.k==='pipe' ? .042 : .034;
+    const mat = new THREE.MeshStandardMaterial({color:m.c, roughness:m.k==='pipe'?.55:.25, metalness:0, transparent:!!m.op, opacity:m.op||1});
+    mesh = new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,24,1,false), mat); mesh.rotation.z = Math.PI/2; h = 2*r;
+    if(m.k==='pipe'){ const inner = new THREE.Mesh(new THREE.CircleGeometry(r*.7,20), new THREE.MeshStandardMaterial({color:0x444B55})); inner.position.x=L/2+.001; inner.rotation.y=Math.PI/2; g.add(inner); const in2=inner.clone(); in2.position.x=-L/2-.001; in2.rotation.y=-Math.PI/2; g.add(in2); }
+  } else if(m.k==='sheet'){
+    h=.02; mesh = new THREE.Mesh(new THREE.BoxGeometry(L,h,.2), new THREE.MeshStandardMaterial({color:m.c, transparent:true, opacity:m.op, roughness:.15}));
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({color:0x8FB5D8})); mesh.add(ed);
+  } else if(m.k==='hair'){
+    h=.03; mesh = new THREE.Mesh(new THREE.BoxGeometry(L,h,.17), new THREE.MeshStandardMaterial({map:hairTex, roughness:.6}));
+  } else {
+    h=.014; mesh = new THREE.Mesh(new THREE.BoxGeometry(L,h,.24), new THREE.MeshStandardMaterial({map:weave(hex(m.c), m.gl>.8, m.gl<.4), roughness:m.gl}));
+  }
+  g.add(mesh);
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(L+.1,.22,.32), new THREE.MeshBasicMaterial({visible:false})); hit.userData.idx=i; g.add(hit);
+  const signs = new THREE.Group(); g.add(signs);
+  scene.add(g);
+  return {i, g, mesh, hit, signs, h, home:new THREE.Vector3(), pos:new THREE.Vector3(), ry:0, nSign:-1, sgn:0};
+});
+const signTex = {p: canvasTex(64,64,(x)=>{x.fillStyle='#fff';x.beginPath();x.arc(32,32,26,0,7);x.fill();x.strokeStyle='#D64545';x.lineWidth=10;x.beginPath();x.moveTo(16,32);x.lineTo(48,32);x.moveTo(32,16);x.lineTo(32,48);x.stroke();}),
+                 n: canvasTex(64,64,(x)=>{x.fillStyle='#fff';x.beginPath();x.arc(32,32,26,0,7);x.fill();x.strokeStyle='#2F6BD8';x.lineWidth=10;x.beginPath();x.moveTo(16,32);x.lineTo(48,32);x.stroke();})};
+function updSigns(it){
+  const q = S.q[it.i]; const n = Math.min(10, Math.ceil(Math.abs(q)/0.7 - 0.05)); const s = q>0?1:q<0?-1:0;
+  if(n===it.nSign && s===it.sgn) return; it.nSign=n; it.sgn=s;
+  while(it.signs.children.length) it.signs.remove(it.signs.children[0]);
+  for(let k=0;k<n;k++){ const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:s>0?signTex.p:signTex.n, depthTest:false})); sp.scale.set(.075,.075,1);
+    const fx = ((k+.5)/n - .5) * (L*.85); sp.position.set(fx, it.h/2+.04+(k%2)*.02, (k%2?.03:-.03)); sp.renderOrder=5; it.signs.add(sp); }
+}
+
+/* stations */
+const stand = new THREE.Group(); scene.add(stand);
+const sMat = new THREE.MeshStandardMaterial({color:0x5A6474, metalness:.4, roughness:.45});
+const sBase = new THREE.Mesh(new THREE.BoxGeometry(.34,.03,.24), sMat); sBase.position.set(0,.015,-.3); stand.add(sBase);
+const sPole = new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.05,12), sMat); sPole.position.set(0,.525,-.3); stand.add(sPole);
+const sArm = new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,.32,12), sMat); sArm.rotation.x=Math.PI/2; sArm.position.set(0,1.04,-.15); stand.add(sArm);
+const thread = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.04,0), new THREE.Vector3(0,.66,0)]), new THREE.LineBasicMaterial({color:0x333333}));
+stand.add(thread);
+const HANG_Y = .62;
+const paper = new THREE.Group(); scene.add(paper);
+const bits = [];
+const bitCols = [0xFFFFFF,0xFFE7A3,0xCFE8FF,0xFFD3DF,0xD7F5DE];
+const plate = new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.008,32), new THREE.MeshStandardMaterial({color:0x4C5B7A, roughness:.9})); plate.position.y=.004; paper.add(plate);
+for(let k=0;k<18;k++){ const b = new THREE.Mesh(new THREE.BoxGeometry(.035,.003,.026), new THREE.MeshStandardMaterial({color:bitCols[k%5], roughness:.9}));
+  const a=Math.random()*6.28, r=Math.sqrt(Math.random())*.16; b.position.set(Math.cos(a)*r,.01+Math.random()*.004,Math.sin(a)*r); b.rotation.y=Math.random()*3; b.userData.home=b.position.clone(); b.userData.t=null; paper.add(b); bits.push(b); }
+
+/* layout */
+const LAY = {};
+function layout(){
+  const w = stage.clientWidth, h = stage.clientHeight; const portrait = w/h < 1.15;
+  LAY.portrait = portrait;
+  if(portrait){
+    LAY.bench=[2.9,2.7]; LAY.B=new THREE.Vector3(0,0,.22); LAY.A=new THREE.Vector3(0,0,.78);
+    LAY.stand=new THREE.Vector3(-1.0,0,.82); LAY.paper=new THREE.Vector3(1.0,0,.8);
+    LAY.rows=[-.62,-1.04]; LAY.step=.56; LAY.tgt=new THREE.Vector3(0,.05,0);
+  } else {
+    LAY.bench=[4.1,2.35]; LAY.B=new THREE.Vector3(0,0,.3); LAY.A=new THREE.Vector3(0,0,.78);
+    LAY.stand=new THREE.Vector3(-1.5,0,.45); LAY.paper=new THREE.Vector3(1.5,0,.5);
+    LAY.rows=[-.5,-.92]; LAY.step=.6; LAY.tgt=new THREE.Vector3(0,.05,-.05);
+  }
+  bench.scale.set(LAY.bench[0],1,LAY.bench[1]); bench.position.set(0,-.06,LAY.portrait?-.05:-.08);
+  woodTex.repeat.set(LAY.bench[0]/2.2,1);
+  tray.scale.set(LAY.step*5+.08,1,.86); tray.position.set(0,.01,(LAY.rows[0]+LAY.rows[1])/2);
+  stand.position.copy(LAY.stand); paper.position.copy(LAY.paper);
+  items.forEach(it=>{ const r = Math.floor(it.i/5), c = it.i%5; it.home.set((c-2)*LAY.step, .02+it.h/2, LAY.rows[r]); });
+  items.forEach(it=>{ it.pos.copy(restPos(it.i)); });
+  const a = w/h; cam.aspect=a; cam.updateProjectionMatrix();
+  const dir = new THREE.Vector3(0,.8,1).normalize();
+  const bw=LAY.bench[0]/2, bz0=bench.position.z-LAY.bench[1]/2, bz1=bench.position.z+LAY.bench[1]/2;
+  const pts=[[-bw,0,bz0],[bw,0,bz0],[-bw,-.12,bz1],[bw,-.12,bz1],[LAY.stand.x,1.08,LAY.stand.z-.3]].map(p=>new THREE.Vector3(...p));
+  let lo=2, hi=14;
+  for(let it=0;it<22;it++){ const d=(lo+hi)/2; cam.position.copy(LAY.tgt).addScaledVector(dir,d); cam.lookAt(LAY.tgt); cam.updateMatrixWorld();
+    const ok = pts.every(p=>{ const v=p.clone().project(cam); return Math.abs(v.x)<.97 && v.y<.86 && v.y>-.97; }); if(ok) hi=d; else lo=d; }
+  controls.target.copy(LAY.tgt); cam.position.copy(LAY.tgt).addScaledVector(dir,hi); controls.update();
+  renderer.setSize(w,h,false);
+}
+function restPos(i){
+  if(i===P.A) return new THREE.Vector3(LAY.A.x, items[i].h/2, LAY.A.z);
+  if(i===P.B) return new THREE.Vector3(LAY.B.x, items[i].h/2, LAY.B.z);
+  if(i===P.hang) return new THREE.Vector3(LAY.stand.x, HANG_Y, LAY.stand.z);
+  return items[i].home.clone();
+}
+
+/* labels */
+const lab3 = document.getElementById('lab3');
+const tl = items.map(it=>{ const d=document.createElement('div'); d.className='tl'; lab3.appendChild(d); return d; });
+const v3 = new THREE.Vector3();
+function scr(p){ v3.copy(p).project(cam); return {x:(v3.x+1)/2*stage.clientWidth, y:(1-v3.y)/2*stage.clientHeight}; }
+
+/* ---------- zoom view (2D) ---------- */
+const zc = document.getElementById('zc'), zx = zc.getContext('2d');
+const ZW=400, ZH=250, MID=ZH/2;
+let zEl = []; // flying electrons
+function zDraw(t){
+  zx.clearRect(0,0,ZW,ZH); zx.fillStyle='#0F1B33'; zx.fillRect(0,0,ZW,ZH);
+  const a = P.A, b = P.B;
+  if(a<0 || b<0){ zx.fillStyle='#9FB4DA'; zx.font='28px Mitr, sans-serif'; zx.textAlign='center'; zx.fillText('เลือกวัตถุ 2 ชิ้น',ZW/2,MID-8); zx.font='22px Anuphan, sans-serif'; zx.fillText('แล้วถูกัน ดูอิเล็กตรอนที่ผิว',ZW/2,MID+26); return; }
+  const top = a, bot = b;
+  const band = (y0,y1,i,label)=>{ zx.fillStyle = hex(MATS[i].c); zx.globalAlpha=.35; zx.fillRect(0,y0,ZW,y1-y0); zx.globalAlpha=1;
+    for(let k=0;k<7;k++){ const x=30+k*57, y=(y0+y1)/2 + (k%2?8:-8); zx.fillStyle='#F2B8B8'; zx.beginPath(); zx.arc(x,y,11,0,7); zx.fill(); zx.fillStyle='#8A1F1F'; zx.font='bold 17px sans-serif'; zx.textAlign='center'; zx.fillText('+',x,y+5);
+      const an=t*2+k; zx.fillStyle='#7FB2FF'; zx.beginPath(); zx.arc(x+Math.cos(an)*19,y+Math.sin(an)*12,5.5,0,7); zx.fill(); }
+    zx.fillStyle='rgba(15,27,51,.7)'; zx.fillRect(4, y0<MID? y0+4 : y1-34, zx.measureText(label).width*1.5+16, 30); zx.fillStyle='#FFFFFF'; zx.font='600 23px Mitr, sans-serif'; zx.textAlign='left'; zx.fillText(label, 12, y0<MID ? y0+27 : y1-11); };
+  const qa = S.q[top], qb = S.q[bot];
+  band(0,MID-6,top, MATS[top].n+'  '+fmtQ(qa));
+  band(MID+6,ZH,bot, MATS[bot].n+'  '+fmtQ(qb));
+  zx.strokeStyle='rgba(255,255,255,.35)'; zx.setLineDash([6,6]); zx.beginPath(); zx.moveTo(0,MID); zx.lineTo(ZW,MID); zx.stroke(); zx.setLineDash([]);
+  // extra electrons resting on the negative side, holes on positive side
+  const extra = Math.min(14, Math.round(Math.abs(qa)*1.6));
+  const negTop = qa<0;
+  for(let k=0;k<extra;k++){ const x = 24 + (k*41)%(ZW-40); const y = negTop ? MID-20-(k%3)*10 : MID+20+(k%3)*10; zx.fillStyle='#4D8DFF'; zx.beginPath(); zx.arc(x,y,7.5,0,7); zx.fill(); zx.fillStyle='#fff'; zx.font='bold 14px sans-serif'; zx.textAlign='center'; zx.fillText('−',x,y+4); }
+  zEl = zEl.filter(e=> t-e.t0 < .7);
+  zEl.forEach(e=>{ const f=(t-e.t0)/.7; const y = e.y0 + (e.y1-e.y0)*f; zx.fillStyle='#FFE066'; zx.beginPath(); zx.arc(e.x, y, 10,0,7); zx.fill(); zx.fillStyle='#1E2340'; zx.font='bold 15px sans-serif'; zx.textAlign='center'; zx.fillText('e⁻',e.x,y+4); });
+  if(P.lastDir){ zx.fillStyle='#FFE066'; zx.font='600 21px Mitr, sans-serif'; zx.textAlign='center'; zx.fillStyle='rgba(15,27,51,.85)'; const lw=zx.measureText(P.lastDir).width; zx.fillRect(ZW/2-lw/2-8, MID-15, lw+16, 30); zx.fillStyle='#FFE066'; zx.fillText(P.lastDir, ZW/2, MID+7); }
+}
+function zSpawn(fromTop){ const t = performance.now()/1000; for(let k=0;k<3;k++){ zEl.push({x:60+Math.random()*(ZW-120), y0: fromTop?MID-30:MID+30, y1: fromTop?MID+30:MID-30, t0:t+k*.08}); } }
+
+/* ---------- physics ---------- */
+function stroke(){
+  const i=P.A, j=P.B; if(i<0||j<0) return;
+  const lim = 0.9*Math.abs(i-j); const s = i<j ? 1 : -1; // smaller index loses electrons -> +
+  const diff = S.q[i]-S.q[j]; let t = 0.14*(s*lim - diff)/2;
+  if(s*t < 0) t = 0;
+  S.q[i]+=t; S.q[j]-=t; S.strokes++;
+  const k = pkey(i,j); const pr = S.pairs[k] || (S.pairs[k]={pos:s>0?i:j, neg:s>0?j:i, nc:0, n:0});
+  pr.nc += Math.abs(t); pr.n++; S.last=k; P.newPair=k;
+  const donor = s>0 ? i : j, acc = s>0 ? j : i;
+  P.lastDir = 'e⁻ : '+MATS[donor].n+' → '+MATS[acc].n;
+  zSpawn(donor===i);
+  SFX.rub();
+  if(pr.n===1 || pr.n%10===0){ showPop('อิเล็กตรอนย้ายจาก <b>'+MATS[donor].n+'</b> ไป <b>'+MATS[acc].n+'</b> · รวม ≈ '+sci(pr.nc*ELEC)+' ตัว'); }
+  if(pr.n===1){ say('sparkle', 'เห็นไหมครับ '+nk()+' อิเล็กตรอนกระโดดจาก'+MATS[donor].n+'ไป'+MATS[acc].n+' '+MATS[donor].n+'เลยเป็น <b class="p">+</b> ส่วน'+MATS[acc].n+'เป็น <b class="n">−</b> เท่ากันพอดีครับ'); }
+  checkMiss(); save(); scheduleUI();
+}
+let uiT = 0; function scheduleUI(){ if(uiT) return; uiT = setTimeout(()=>{ uiT=0; ui(); }, 120); }
+
+/* ---------- animation helpers ---------- */
+const tweens = [];
+function tween(it, to, dur, done){ const from = it.pos.clone(); tweens.push({it, from, to:to.clone(), t:0, dur, done}); }
+function busy(){ return !!P.anim || tweens.length>0; }
+
+function rubAuto(){
+  if(P.A<0||P.B<0||busy()) return;
+  const a = items[P.A], b = items[P.B];
+  const y = b.h + a.h/2 + .004;
+  P.anim = {type:'rub', t:0, n:0, base:new THREE.Vector3(LAY.B.x, y, LAY.B.z), last:0};
+  tween(a, P.anim.base, .35);
+  ui();
+}
+function paperTest(i){
+  if(i<0||busy()) return;
+  const it = items[i];
+  const over = new THREE.Vector3(LAY.paper.x, .3, LAY.paper.z);
+  P.anim = {type:'paper', i, t:0, phase:0};
+  tween(it, over, .5, ()=>{ P.anim.phase=1; P.anim.t=0;
+    const nb = Math.min(bits.length, Math.round(Math.abs(S.q[i])*2.4));
+    bits.forEach((b,k)=>{ b.userData.t = k<nb ? {t0:k*.05, to:new THREE.Vector3((k/Math.max(1,nb-1)-.5)*L*.8, .3-it.h/2-.006, (k%2?.025:-.025))} : null; });
+    if(nb>0){ S.paper=true; SFX.pop(); showPop(MATS[i].n+' ('+fmtQ(S.q[i])+') ดูดเศษกระดาษขึ้นมา '+nb+' ชิ้น'); say('cool', MATS[i].n+'มีประจุ'+(S.q[i]>0?'บวก':'ลบ')+'ก็ยังดูดเศษกระดาษได้ครับ '+nk()+' ลองคิดดูว่าทำไมทั้ง + และ − ดูดได้เหมือนกัน'); }
+    else { showPop(MATS[i].n+' ยังไม่มีประจุพอ เศษกระดาษไม่ขยับ'); say('confused','ยังไม่มีประจุเลยครับ ถูให้มากขึ้นก่อนแล้วลองใหม่นะ'); }
+    checkMiss(); save(); ui();
+  });
+  ui();
+}
+function hangIt(i){
+  if(i<0||busy()) return;
+  if(!HANG[MATS[i].k]){ say('sweat', MATS[i].n+'เป็นผ้าหรือเส้นผม แขวนแล้วจะพับลงมาครับ ลองแขวนแท่งหรือแผ่นแทนนะ'); ui(); return; }
+  if(P.hang>=0){ say('wink','ที่แขวนมีของอยู่แล้วครับ เอาลงก่อน หรือใช้ชิ้นนี้นำเข้าใกล้แทน'); ui(); return; }
+  if(i===P.A) P.A=-1; if(i===P.B) P.B=-1;
+  P.hang=i; P.hAng=0; P.hVel=0;
+  tween(items[i], new THREE.Vector3(LAY.stand.x, HANG_Y, LAY.stand.z), .5);
+  say('smug','แขวน'+MATS[i].n+'แล้วครับ ('+fmtQ(S.q[i])+') ทีนี้เอาวัตถุอีกชิ้นที่ถูแล้วมาใกล้ ๆ ดูว่าผลักหรือดูด');
+  ui();
+}
+function unhang(){ if(P.hang<0||busy()) return; const i=P.hang; P.hang=-1; tween(items[i], items[i].home, .5); ui(); }
+function approach(i){
+  if(i<0||P.hang<0||busy()||i===P.hang) return;
+  const near = new THREE.Vector3(LAY.stand.x + .38, HANG_Y, LAY.stand.z + .2);
+  P.anim = {type:'near', i, t:0, phase:0};
+  tween(items[i], near, .6, ()=>{ P.anim.phase=1; P.anim.t=0; judgeNear(i); });
+  ui();
+}
+function judgeNear(i){
+  const qh=S.q[P.hang], qo=S.q[i]; const h=MATS[P.hang].n, o=MATS[i].n;
+  if(Math.abs(qh)<.3 && Math.abs(qo)<.3){ showPop('ทั้งสองชิ้นยังไม่มีประจุ ไม่เกิดอะไร'); say('confused','ทั้งคู่ยังไม่มีประจุครับ ถูก่อนนะ'); }
+  else if(Math.abs(qh)<.3 || Math.abs(qo)<.3){ showPop('ดูดกันเล็กน้อย (มีประจุแค่ชิ้นเดียว)'); say('wink','มีประจุแค่ชิ้นเดียวก็ดูดได้นิดหน่อยครับ เหมือนตอนดูดเศษกระดาษ ลองทำให้มีประจุทั้งสองชิ้นดูนะ'); }
+  else if(qh*qo>0){ S.rep=true; SFX.pop(); showPop('<b>ผลักกัน</b> ⟵ ⟶ '+h+' '+fmtQ(qh)+' · '+o+' '+fmtQ(qo)); say('shock', h+'กับ'+o+'มีประจุชนิดเดียวกัน เลย<b>ผลัก</b>กันครับ '+nk()); }
+  else { S.att=true; SFX.pop(); showPop('<b>ดูดกัน</b> ⟶ ⟵ '+h+' '+fmtQ(qh)+' · '+o+' '+fmtQ(qo)); say('love', h+'กับ'+o+'มีประจุต่างชนิด เลย<b>ดูด</b>กันครับ'); }
+  checkMiss(); save(); ui();
+}
+function nearTorque(op){ // returns target angle for hung item given approaching item index and pos
+  if(P.hang<0) return 0;
+  const qh=S.q[P.hang], qo=S.q[op.i];
+  const dx = op.pos.x-LAY.stand.x, dz = op.pos.z-LAY.stand.z, dy = op.pos.y-HANG_Y;
+  const d2 = dx*dx+dz*dz+dy*dy; if(d2>0.6) return 0;
+  let k = qh*qo; if(Math.abs(qh)<.3 || Math.abs(qo)<.3) k = -Math.abs(qh||qo)*.3;
+  const A = Math.min(.9, Math.abs(k)*.05/Math.max(.04,d2));
+  let phi = Math.atan2(-dz, dx); let rel = phi - P.hAng; while(rel>Math.PI/2) rel-=Math.PI; while(rel<-Math.PI/2) rel+=Math.PI;
+  const s = k<0 ? 1 : -1; // attract: rotate toward
+  return P.hAng + s*Math.sign(rel)*Math.min(Math.abs(rel)+.15, A);
+}
+function discharge(){ if(busy()) return; S.q = S.q.map(()=>0); items.forEach(it=>it.nSign=-1); P.lastDir=''; say('cool','คายประจุทุกชิ้นแล้วครับ (เหมือนจับให้ประจุไหลลงดิน) เริ่มถูใหม่ได้เลย'); save(); ui(); }
+function swapAB(){ if(busy()||P.A<0||P.B<0) return; const a=P.A; P.A=P.B; P.B=a; tween(items[P.A], restPos(P.A), .4); tween(items[P.B], restPos(P.B), .4); ui(); }
+function pickMat(i){
+  if(busy()) return; SFX.tick();
+  if(i===P.hang){ unhang(); return; }
+  if(i===P.A){ P.A=-1; tween(items[i], items[i].home, .4); }
+  else if(i===P.B){ P.B=-1; tween(items[i], items[i].home, .4); }
+  else if(P.A<0){ P.A=i; tween(items[i], restPos(i), .45); }
+  else if(P.B<0){ P.B=i; tween(items[i], restPos(i), .45); }
+  else { const old=P.B; P.B=i; tween(items[old], items[old].home, .4); tween(items[i], restPos(i), .45); }
+  P.lastDir='';
+  ui();
+}
+
+/* ---------- pointer ---------- */
+const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
+let drag = null;
+function ndc(e){ const r=renderer.domElement.getBoundingClientRect(); mv.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); return r; }
+function pickAt(e){
+  const r = ndc(e); ray.setFromCamera(mv, cam);
+  const hs = ray.intersectObjects(items.map(it=>it.hit), false);
+  if(hs.length) return hs[0].object.userData.idx;
+  const px=e.clientX-r.left, py=e.clientY-r.top; let best=-1, bd=46;
+  items.forEach(it=>{ const s=scr(it.g.position); const d=Math.hypot(s.x-px,s.y-py); if(d<bd){bd=d;best=it.i;} });
+  return best;
+}
+const dragPlane = new THREE.Plane(new THREE.Vector3(0,1,0), 0), hitP = new THREE.Vector3();
+renderer.domElement.addEventListener('pointerdown', e=>{
+  if(busy()) return;
+  const i = pickAt(e); if(i<0) return;
+  e.stopImmediatePropagation(); controls.enabled=false;
+  try{ renderer.domElement.setPointerCapture(e.pointerId); }catch(_){}
+  drag = {i, x0:e.clientX, y0:e.clientY, moved:false, canDrag:(i===P.A||i===P.B), lastX:null, dir:0, ext:0};
+},{capture:true});
+renderer.domElement.addEventListener('pointermove', e=>{
+  if(!drag) return;
+  if(!drag.moved && Math.hypot(e.clientX-drag.x0, e.clientY-drag.y0) > 8) drag.moved = true;
+  if(!drag.moved || !drag.canDrag) return;
+  const it = items[drag.i];
+  ndc(e); ray.setFromCamera(mv, cam); dragPlane.constant = -(.14); if(!ray.ray.intersectPlane(dragPlane, hitP)) return;
+  const bx = LAY.bench[0]/2-.25, bz = LAY.bench[1]/2-.15;
+  hitP.x = Math.max(-bx, Math.min(bx, hitP.x)); hitP.z = Math.max(-1.1, Math.min(bz, hitP.z));
+  const other = drag.i===P.A ? P.B : P.A; let y = .14;
+  if(other>=0 && other!==P.hang){ const o = items[other];
+    if(Math.abs(hitP.x-o.pos.x) < .4 && Math.abs(hitP.z-o.pos.z) < .2){ y = o.pos.y + o.h/2 + it.h/2 + .004; hitP.z = o.pos.z;
+      // stroke detection along x
+      if(drag.lastX===null){ drag.lastX=hitP.x; drag.ext=hitP.x; drag.dir=0; }
+      const dx = hitP.x - drag.lastX;
+      if(Math.abs(dx) > .004){ const d = Math.sign(dx);
+        if(drag.dir!==0 && d!==drag.dir){ if(Math.abs(drag.lastX-drag.ext) >= .07){ rubOnce(drag.i, other); } drag.ext = drag.lastX; }
+        if(drag.dir===0) drag.ext = drag.lastX;
+        drag.dir = d; drag.lastX = hitP.x; }
+    } else { drag.lastX=null; drag.dir=0; }
+  }
+  it.pos.set(hitP.x, y, hitP.z);
+},{capture:true});
+function rubOnce(a,b){ // order matters only for which is A; physics uses slots
+  stroke();
+}
+function endDrag(e){
+  if(!drag) return; const d = drag; drag = null; controls.enabled = true;
+  if(!d.moved){ pickMat(d.i); return; }
+  if(!d.canDrag) return;
+  const it = items[d.i];
+  const dp = Math.hypot(it.pos.x-LAY.paper.x, it.pos.z-LAY.paper.z), ds = Math.hypot(it.pos.x-LAY.stand.x, it.pos.z-LAY.stand.z);
+  if(dp < .42){ paperTest(d.i); return; }
+  if(ds < .55){ if(P.hang<0) { hangIt(d.i); return; } if(d.i!==P.hang){ P.anim={type:'near', i:d.i, t:0, phase:1}; judgeNear(d.i); return; } }
+  tween(it, restPos(d.i), .4);
+}
+renderer.domElement.addEventListener('pointerup', endDrag, {capture:true});
+renderer.domElement.addEventListener('pointercancel', endDrag, {capture:true});
+
+/* ---------- loop ---------- */
+const clock = new THREE.Clock();
+function tick(){
+  const dt = Math.min(.05, clock.getDelta()); const now = performance.now()/1000;
+  for(let k=tweens.length-1;k>=0;k--){ const tw=tweens[k]; tw.t+=dt; const f=Math.min(1,tw.t/tw.dur), e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; tw.it.pos.lerpVectors(tw.from, tw.to, e); if(f>=1){ tweens.splice(k,1); tw.done&&tw.done(); } }
+  const an = P.anim;
+  if(an && !tweens.length){
+    an.t += dt;
+    if(an.type==='rub'){ const a=items[P.A]; const ph = an.t*Math.PI*2*1.4; a.pos.set(an.base.x + Math.sin(ph)*.17, an.base.y, an.base.z);
+      const half = Math.floor(ph/Math.PI); if(half>an.last){ an.last=half; an.n++; stroke(); }
+      if(an.n>=10){ P.anim=null; tween(a, restPos(P.A), .35); ui(); } }
+    else if(an.type==='paper' && an.phase===1 && an.t>2.4){ const i=an.i; P.anim=null; bits.forEach(b=>b.userData.t=null); tween(items[i], restPos(i), .5); ui(); }
+    else if(an.type==='near' && an.phase===1 && an.t>2.6){ const i=an.i; P.anim=null; tween(items[i], restPos(i), .5); ui(); }
+  }
+  // paper bits
+  bits.forEach(b=>{ const u=b.userData; if(u.t && P.anim && P.anim.type==='paper' && P.anim.phase===1){ const f=Math.min(1,Math.max(0,(P.anim.t-u.t.t0)/.35)); const tgt=u.t.to.clone().add(new THREE.Vector3(items[P.anim.i].pos.x-LAY.paper.x,0,items[P.anim.i].pos.z-LAY.paper.z)); b.position.lerpVectors(u.home,tgt,f*f); }
+    else { b.position.lerp(u.home, Math.min(1,dt*8)); } });
+  // hanging rotation
+  if(P.hang>=0){ let tgt = 0;
+    const op = (drag && drag.moved && drag.canDrag) ? items[drag.i] : (P.anim && P.anim.type==='near') ? items[P.anim.i] : null;
+    if(op) tgt = nearTorque(op);
+    const acc = (tgt - P.hAng)*18 - P.hVel*4.5; P.hVel += acc*dt; P.hAng += P.hVel*dt;
+    items[P.hang].ry = P.hAng; }
+  items.forEach(it=>{ it.g.position.copy(it.pos); it.g.rotation.y = (it.i===P.hang)? it.ry : 0; updSigns(it); });
+  thread.visible = P.hang>=0;
+  controls.update(); renderer.render(scene, cam);
+  // labels
+  items.forEach((it,k)=>{ const p = it.g.position.clone(); p.y += it.h/2 + .07; const s=scr(p); const d=tl[k];
+    const sel = it.i===P.A || it.i===P.B || it.i===P.hang;
+    const tag = it.i===P.A?'① ':it.i===P.B?'② ':'';
+    const qv = S.q[it.i]; const qh = sel && Math.abs(qv)>.005 ? ' <span class="q '+(qv>0?'p':'n')+'">'+fmtQ(qv)+'</span>' : '';
+    const html = tag+MATS[it.i].n+qh; if(d._h!==html){ d.innerHTML=html; d._h=html; }
+    d.classList.toggle('sel', sel); d.style.left=s.x+'px'; d.style.top=(s.y-2)+'px'; });
+  zDraw(now);
+  requestAnimationFrame(tick);
+}
+
+/* ---------- popups ---------- */
+const pop = document.getElementById('pop'); let popT=0;
+function showPop(h){ pop.innerHTML=h; pop.classList.add('on'); clearTimeout(popT); popT=setTimeout(()=>pop.classList.remove('on'), 3200); }
+function say(m, h){ P.say={m,h,t:Date.now()}; }
+
+/* ---------- missions ---------- */
+const MISS = [['m1','ถูคู่แรก'],['m2','ถูครบ 6 คู่'],['m3','ดูดเศษกระดาษ'],['m4','เห็นทั้งผลักและดูด'],['m5','เรียงลำดับถูก'],['m6','ตอบคำถามครบ']];
+function checkMiss(){
+  const np = Object.keys(S.pairs).length; const before = JSON.stringify(S.miss);
+  if(np>=1) S.miss.m1=1; if(np>=6) S.miss.m2=1; if(S.paper) S.miss.m3=1; if(S.rep&&S.att) S.miss.m4=1; if(S.sortDone) S.miss.m5=1;
+  if(QS.every(q=>S.ans[q.id]===q.a)) S.miss.m6=1;
+  if(JSON.stringify(S.miss)!==before) SFX.ok();
+}
+
+/* ---------- questions ---------- */
+const QS = [
+ {id:'q1', q:'ถูแก้วกับผ้าไหม อิเล็กตรอนย้ายไปทางไหน', o:['จากผ้าไหมไปแก้ว','จากแก้วไปผ้าไหม','ไม่มีการย้ายเลย'], a:1,
+  w:{0:['ดูผลในตารางอีกทีครับ แก้วเป็น + แปลว่าแก้ว "เสีย" อิเล็กตรอนไป ไม่ใช่ได้รับมา','แก้วเป็นบวกเพราะอิเล็กตรอนออกไปจากแก้วครับ ลองดูทิศลูกศรในกรอบซูม'],2:['วัตถุต่างชนิดถูกันต้องมีการย้ายครับ ลองถูคู่นี้แล้วดูกรอบซูม','ถ้าไม่มีการย้าย ทั้งสองชิ้นจะไม่มีประจุครับ แต่ในแล็บแก้วเป็น +']}, why:'แก้วอยู่ลำดับก่อนผ้าไหม แก้วเสียอิเล็กตรอนง่ายกว่า อิเล็กตรอนจึงย้ายจากแก้วไปผ้าไหม'},
+ {id:'q2', q:'ผ้าสักหลาดมีประจุบวกเสมอหรือไม่', o:['เป็นบวกเสมอ เพราะเป็นผ้า','เป็นลบเสมอ เพราะเป็นผ้า','ไม่เสมอ ขึ้นกับว่าถูกับอะไร'], a:2,
+  w:{0:['ลองถูผ้าสักหลาดกับแก้วดูครับ แล้วดูเครื่องหมายของผ้า','ถูกับท่อพีวีซีได้ + จริง แต่ลองถูกับแก้วหรือเส้นผมดูนะครับ'],1:['ลองถูผ้าสักหลาดกับท่อพีวีซีดูครับ ผ้าเป็นอะไร','ถูกับแก้วได้ − จริง แต่ถูกับท่อพีวีซีล่ะครับ']}, why:'ผ้าสักหลาดอยู่กลางลำดับ ถูกับวัตถุที่อยู่ก่อน (เช่น แก้ว) จะเป็น − ถูกับวัตถุที่อยู่หลัง (เช่น ท่อพีวีซี) จะเป็น +'},
+ {id:'q3', q:'ท่อพีวีซีได้รับอิเล็กตรอนจากผ้าสักหลาด 1.0 × 10¹⁰ ตัว ผ้าสักหลาดมีประจุเท่าใด', f:'Q = N e', o:['−1.6 nC','+1.6 nC','+16 nC','0 C'], a:1,
+  w:{0:['ผ้า "เสีย" อิเล็กตรอนไปให้ท่อครับ ตัวที่เสียอิเล็กตรอนเป็นบวก','เครื่องหมายกลับกันครับ ท่อได้อิเล็กตรอนเป็น − ส่วนผ้าที่ให้ไปเป็น +'],2:['เช็กเลขยกกำลังอีกทีครับ 10¹⁰ × 1.6 × 10⁻¹⁹ = 1.6 × 10⁻⁹ C = 1.6 nC','คูณเลขยกกำลังแล้วได้ 10⁻⁹ ครับ ไม่ใช่ 10⁻⁸'],3:['กฎอนุรักษ์ประจุครับ ท่อได้ไปเท่าไร ผ้าก็เสียไปเท่านั้น ผ้าจึงไม่เป็นกลาง','ประจุไม่หายไปไหนครับ ท่อเป็น − ผ้าต้องเป็น + ขนาดเท่ากัน']}, why:'Q = Ne = (1.0 × 10¹⁰)(1.6 × 10⁻¹⁹ C) = 1.6 × 10⁻⁹ C ผ้าเสียอิเล็กตรอนจึงเป็น +1.6 nC'},
+ {id:'q4', q:'เศษกระดาษถูกดูดได้ทั้งจากวัตถุประจุบวกและวัตถุประจุลบ เพราะอะไร', o:['กระดาษมีประจุบวกอยู่ก่อนแล้ว','ประจุในกระดาษถูกเหนี่ยวนำให้แยกฝั่ง','กระดาษเบามาก ลมพาลอยขึ้นเอง'], a:1,
+  w:{0:['ถ้ากระดาษเป็นบวก วัตถุประจุบวกต้องผลักกระดาษครับ แต่ในแล็บดูดทั้งคู่','ลองนึกดูครับ ถ้ากระดาษเป็น + แก้วที่เป็น + จะดูดได้ไหม'],2:['ลองนำวัตถุที่ไม่มีประจุเข้าใกล้ดูครับ กระดาษไม่ขยับเลย','ถ้าเป็นเพราะลม วัตถุไม่มีประจุก็ต้องยกกระดาษได้ด้วยครับ']}, why:'ประจุของวัตถุทำให้ประจุในกระดาษแยกฝั่ง ฝั่งที่ใกล้มีประจุตรงข้าม แรงดูดจึงมากกว่าแรงผลัก'},
+ {id:'q5', q:'แขวนแท่งแก้วที่ถูกับผ้าไหม แล้วนำแผ่นเปอร์สเปกซ์ที่ถูกับผ้าไหมเข้าใกล้ จะเกิดอะไรขึ้น', o:['ดูดกัน','ไม่เกิดอะไรขึ้น','ผลักกัน'], a:2,
+  w:{0:['ลองหาเครื่องหมายของแต่ละชิ้นก่อนครับ แก้วกับเปอร์สเปกซ์อยู่ก่อนผ้าไหมทั้งคู่','ถูกับผ้าไหม ทั้งแก้วและเปอร์สเปกซ์ได้ประจุชนิดเดียวกันครับ'],1:['ทั้งสองชิ้นมีประจุครับ ต้องมีแรงกระทำต่อกัน','ลองทำในแล็บดูครับ แขวนแก้ว แล้วนำเปอร์สเปกซ์เข้าใกล้']}, why:'แก้วและเปอร์สเปกซ์อยู่ก่อนผ้าไหม ถูแล้วเป็น + ทั้งคู่ ประจุชนิดเดียวกันจึงผลักกัน'},
+ {id:'q6', q:'ถ้าถูจำนวนครั้งเท่ากัน คู่ใดน่าจะได้ประจุมากที่สุด', o:['ผ้าไหมกับผ้าฝ้าย','แก้วกับเทฟลอน','ไนลอนกับผ้าสักหลาด'], a:1,
+  w:{0:['ผ้าไหมกับผ้าฝ้ายอยู่ติดกันในลำดับครับ ลองถูดูว่าได้กี่ nC','ลองถูคู่นี้เทียบกับแก้วกับเทฟลอนดูครับ'],2:['ไนลอนกับผ้าสักหลาดอยู่ใกล้กันในลำดับครับ ได้ประจุน้อย','ลองหาคู่ที่อยู่ห่างกันที่สุดในลำดับครับ']}, why:'แก้วกับเทฟลอนอยู่คนละปลายของลำดับ ยิ่งอยู่ห่างกัน อิเล็กตรอนยิ่งย้ายได้มาก'}
+];
+
+/* ---------- UI ---------- */
+const ctrl = document.getElementById('ctrl'), bub = document.getElementById('bub'), mImg = document.getElementById('mImg'), missEl = document.getElementById('miss'), hud = document.getElementById('hud');
+document.getElementById('brandImg').src = img('wave');
+function mascot(){
+  if(P.say && Date.now()-P.say.t < 15000) return [P.say.m, P.say.h];
+  if(P.A<0) return ['wave', nk()+' แตะวัตถุบนถาด 2 ชิ้นครับ ชิ้นแรกเป็นตัวถู ① ชิ้นที่สองวางรอง ② (แตะในภาพหรือกดปุ่มชื่อด้านล่างก็ได้)'];
+  if(P.B<0) return ['smug','เลือกอีกชิ้นมาวางรองครับ'];
+  if(!S.miss.m1) return ['cool','ลากชิ้นที่ ① ถูไปมาบนชิ้นที่ ② หรือกด "ถู 10 ครั้ง" ก็ได้ครับ แล้วดูกรอบซูมมุมขวาบนนะ'];
+  if(!S.miss.m2) return ['wink','ลองถูคู่อื่นด้วยครับ ให้ครบ 6 คู่ จดผลในตารางไว้ใช้เรียงลำดับตอนท้าย ('+Object.keys(S.pairs).length+'/6)'];
+  if(!S.miss.m3) return ['smug','ลองนำวัตถุที่ถูแล้วไปใกล้เศษกระดาษดูครับ ลากไปที่จานหรือกดปุ่ม "เศษกระดาษ"'];
+  if(!S.miss.m4) return ['cool','แขวนแท่งหรือแผ่นที่ถูแล้ว แล้วนำอีกชิ้นเข้าใกล้ หาให้เจอทั้งแบบผลักและแบบดูดนะครับ'];
+  if(!S.miss.m5) return ['sparkle','เรียงวัตถุ 10 ชิ้นจากที่ "เสียอิเล็กตรอนง่าย" ไป "รับอิเล็กตรอนง่าย" ใช้ผลในตารางช่วยครับ'];
+  if(!S.miss.m6) return ['wink','เกือบเสร็จแล้วครับ '+nk()+' ตอบคำถามด้านล่างให้ครบ'];
+  return ['love','เก่งมากครับ '+nk()+' ครบทุกภารกิจแล้ว เอาลำดับที่เรียงได้ไปเทียบกับสไลด์ได้เลย'];
+}
+function btn(id, label, cls, dis){ return '<button type="button" class="btn '+(cls||'')+'" data-a="'+id+'"'+(dis?' disabled':'')+'>'+label+'</button>'; }
+function qState(i){ const q=S.q[i]; return q>0.005?['p',fmtQ(q)]:q<-0.005?['n',fmtQ(q)]:['z','0']; }
+function ui(){
+  const [m,h] = mascot(); if(mImg._m!==m){ mImg.src=img(m); mImg._m=m; } if(bub._h!==h){ bub.innerHTML=h; bub._h=h; }
+  missEl.innerHTML = MISS.map(([k,t],n)=>'<span class="'+(S.miss[k]?'done':'')+'">'+(S.miss[k]?'✓ ':(n+1)+'. ')+t+'</span>').join('');
+  const b = busy(); const A=P.A, B=P.B;
+  const slot = (i,lbl) => '<div class="slot"><small>'+lbl+'</small>'+(i>=0?'<b>'+MATS[i].n+'</b> <span class="qv '+qState(i)[0]+'">'+qState(i)[1]+'</span>':'<span class="empty">แตะวัตถุเพื่อเลือก</span>')+'</div>';
+  const mats = MATS.map((mt,i)=>{ const [c,v]=qState(i); const cls = i===A?'s1':i===B?'s2':i===P.hang?'hg':''; const tag = i===A?'<i>①</i>':i===B?'<i>②</i>':i===P.hang?'<i>แขวน</i>':'';
+    return '<button type="button" class="mat '+cls+'" data-m="'+i+'">'+tag+mt.n+'<span class="d '+c+'">'+v+'</span></button>'; }).join('');
+  const tgtI = P.tgt===1?A:B;
+  const act = '<div class="lsec lact"><div class="lsh">🔧 ทำการทดลอง</div>'
+   + '<div class="slots">'+slot(A,'① ตัวถู')+slot(B,'② วางรอง')+'</div>'
+   + '<div class="mats">'+mats+'</div>'
+   + '<div class="row">'+btn('rub','🤚 ถู 10 ครั้ง','',b||A<0||B<0)+btn('swap','⇅ สลับ ①②','g',b||A<0||B<0)+btn('dis','✋ คายประจุทั้งหมด','g',b)+'</div>'
+   + '<div class="sub">ทดสอบวัตถุที่ถูแล้ว · ใช้ชิ้นที่</div>'
+   + '<div class="row"><div class="seg"><button type="button" data-t="1" class="'+(P.tgt===1?'on':'')+'">① '+(A>=0?MATS[A].n:'')+'</button><button type="button" data-t="2" class="'+(P.tgt===2?'on':'')+'">② '+(B>=0?MATS[B].n:'')+'</button></div></div>'
+   + '<div class="row" style="margin-top:8px">'+btn('paper','📄 เข้าใกล้เศษกระดาษ','o',b||tgtI<0)
+   + (P.hang<0 ? btn('hang','🧵 แขวนชิ้นนี้','o',b||tgtI<0) : btn('near','➡️ เข้าใกล้ของที่แขวน','o',b||tgtI<0)+btn('unhang','⬇ เอา'+MATS[P.hang].n+'ลง','g',b))+'</div></div>';
+  const rows = Object.keys(S.pairs).map(k=>({k,...S.pairs[k]})).sort((x,y)=> (y.k===S.last)-(x.k===S.last));
+  const res = '<div class="lsec lres"><div class="lsh">📋 ผลการถู ('+rows.length+' คู่)</div>'+(rows.length? '<table class="res"><tr><th>คู่ที่ถู</th><th>เป็น +</th><th>เป็น −</th><th>e⁻ ที่ย้าย (ตัว)</th></tr>'+rows.map(r=>'<tr class="'+(r.k===P.newPair?'new':'')+'"><td>'+MATS[Math.min(r.pos,r.neg)].n+' – '+MATS[Math.max(r.pos,r.neg)].n+'</td><td class="p">'+MATS[r.pos].n+'</td><td class="n">'+MATS[r.neg].n+'</td><td>≈ '+sci(r.nc*ELEC)+'</td></tr>').join('')+'</table>' : '<div class="empty">ยังไม่มีผล ถูวัตถุสักคู่ก่อนครับ</div>')+'</div>';
+  // sorting
+  const can = !!S.miss.m2;
+  const sortH = '<div class="lsh">🧩 ภารกิจ: เรียงลำดับการเกิดประจุ</div>'
+   + (S.sortDone ? '<div class="fb ok" style="font-size:15px">✓ เรียงถูกทั้งหมด (+) '+S.order.map(i=>MATS[i].n).join(' › ')+' (−) ตรงกับลำดับในสไลด์ครับ</div>' : can ? '<div class="send">⬆ เสียอิเล็กตรอนง่าย (ถูแล้วเป็น +)</div><div class="sort">'+S.order.map((mi,pos)=>'<div class="srow '+(S.sortDone?'ok':P.pick===pos?'pick':'')+'"><span class="no">'+(pos+1)+'</span><button type="button" class="nm" data-s="'+pos+'"'+(S.sortDone?' disabled':'')+'>'+MATS[mi].n+'</button>'+(S.sortDone?'':'<button type="button" class="ar" data-up="'+pos+'" aria-label="เลื่อนขึ้น">▲</button><button type="button" class="ar" data-dn="'+pos+'" aria-label="เลื่อนลง">▼</button>')+'</div>').join('')+'</div><div class="send">⬇ รับอิเล็กตรอนง่าย (ถูแล้วเป็น −)</div>'
+       + '<div class="row" style="margin-top:8px">'+btn('check','ตรวจลำดับ','')+'</div>'+(P.sortMsg?'<div class="fb bad">'+P.sortMsg+'</div>':'')+'<div class="empty" style="margin-top:4px">แตะชื่อ 2 ชื่อเพื่อสลับที่ หรือใช้ ▲ ▼</div>'
+     : '<div class="empty">ถูให้ครบ 6 คู่ก่อน แล้วภารกิจเรียงลำดับจะเปิดครับ ('+Object.keys(S.pairs).length+'/6)</div>');
+  let qh = '';
+  if(S.sortDone){ qh = QS.map((q,n)=>{ const an = S.ans[q.id]; const done = an===q.a; const fb = P.fb[q.id];
+     return '<div class="qcard"><span class="qn">ข้อ '+(n+1)+'</span><p>'+q.q+'</p>'+(q.f?'<div class="fbox">'+q.f+'</div>':'')
+      + q.o.map((o,k)=>'<button type="button" class="qopt '+(done&&k===q.a?'ok':(!done&&fb&&fb.k===k?'bad':''))+'" data-q="'+q.id+'" data-k="'+k+'"'+(done?' disabled':'')+'>'+o+'</button>').join('')
+      + (done?'<div class="fb ok">✓ '+q.why+'</div>':fb?'<div class="fb bad">'+fb.msg+'</div>':'')+'</div>'; }).join(''); }
+  const qsec = '<div class="lsec lq">'+sortH+(S.sortDone?'<div class="lsh" style="margin-top:12px">❓ คำถามท้ายแล็บ</div>'+qh:'')+'</div>';
+  const html = act + res + qsec;
+  if(ctrl._h!==html){ ctrl.innerHTML=html; ctrl._h=html; }
+  P.newPair='';
+}
+ctrl.addEventListener('click', e=>{
+  const t = e.target.closest('button'); if(!t||t.disabled) return; SFX.un();
+  if(t.dataset.m!==undefined){ pickMat(+t.dataset.m); return; }
+  if(t.dataset.t){ P.tgt=+t.dataset.t; ui(); return; }
+  const a = t.dataset.a; const ti = P.tgt===1?P.A:P.B;
+  if(a==='rub') rubAuto(); else if(a==='swap') swapAB(); else if(a==='dis') discharge();
+  else if(a==='paper') paperTest(ti); else if(a==='hang') hangIt(ti); else if(a==='near') approach(ti); else if(a==='unhang') unhang();
+  else if(a==='check') checkSort();
+  if(t.dataset.s!==undefined){ const p=+t.dataset.s; if(P.pick<0){ P.pick=p; } else { const o=S.order; [o[P.pick],o[p]]=[o[p],o[P.pick]]; P.pick=-1; P.sortMsg=''; save(); } SFX.tick(); ui(); }
+  if(t.dataset.up!==undefined){ const p=+t.dataset.up; if(p>0){ const o=S.order; [o[p-1],o[p]]=[o[p],o[p-1]]; P.sortMsg=''; save(); } P.pick=-1; ui(); }
+  if(t.dataset.dn!==undefined){ const p=+t.dataset.dn; if(p<9){ const o=S.order; [o[p+1],o[p]]=[o[p],o[p+1]]; P.sortMsg=''; save(); } P.pick=-1; ui(); }
+  if(t.dataset.q){ const q = QS.find(x=>x.id===t.dataset.q), k=+t.dataset.k;
+    if(k===q.a){ S.ans[q.id]=k; delete P.fb[q.id]; SFX.ok(); say('cheer','ถูกต้องครับ '+nk()+'!'); }
+    else { const arr = q.w[k]||['ยังไม่ใช่ครับ ลองดูผลในแล็บอีกที']; P.fb[q.id]={k, msg:arr[Math.floor(Math.random()*arr.length)]}; SFX.bad(); say('sweat','ยังไม่ใช่ครับ ลองอ่านคำใบ้ใต้ข้อดูนะ'); }
+    checkMiss(); save(); ui(); }
+});
+function checkSort(){
+  const o = S.order; const okN = o.filter((v,i)=>v===i).length;
+  if(okN===10){ S.sortDone=true; P.sortMsg=''; SFX.ok(); say('sparkle','เรียงถูกหมดเลยครับ '+nk()+'! ลำดับนี้ตรงกับสไลด์ ทีนี้ลองตอบคำถามด้านล่างนะ'); checkMiss(); save(); ui(); return; }
+  let hint = '';
+  for(let p=0;p<9;p++){ const x=o[p], y=o[p+1]; if(x>y){ const k=pkey(x,y);
+      hint = S.pairs[k] ? 'ดูผลคู่ '+MATS[Math.min(x,y)].n+' – '+MATS[Math.max(x,y)].n+' ในตารางอีกทีครับ ตัวที่เป็น + ต้องอยู่สูงกว่า' : 'ยังไม่ได้ถู '+MATS[x].n+' กับ '+MATS[y].n+' เลยครับ ลองถูคู่นี้ดูว่าใครเป็น +'; break; } }
+  P.sortMsg = 'ถูกตำแหน่ง '+okN+' จาก 10 ชิ้น · '+hint; SFX.bad(); say('confused','ยังไม่ถูกทั้งหมดครับ ใช้คำใบ้ใต้รายการช่วยนะ'); ui();
+}
+function hudUpdate(){
+  const parts=[]; if(P.A>=0) parts.push('<span class="chip '+(S.q[P.A]>0?'p':S.q[P.A]<0?'n':'')+'">① '+MATS[P.A].n+' '+fmtQ(S.q[P.A])+'</span>');
+  if(P.B>=0) parts.push('<span class="chip '+(S.q[P.B]>0?'p':S.q[P.B]<0?'n':'')+'">② '+MATS[P.B].n+' '+fmtQ(S.q[P.B])+'</span>');
+  if(P.A>=0&&P.B>=0){ const pr=S.pairs[pkey(P.A,P.B)]; if(pr) parts.push('<span class="chip">ถู '+pr.n+' ครั้ง · e⁻ ≈ '+sci(pr.nc*ELEC)+'</span>'); }
+  const h = parts.join(''); if(hud._h!==h){ hud.innerHTML=h; hud._h=h; }
+}
+setInterval(()=>{ hudUpdate(); const [m,h]=mascot(); if(bub._h!==h){ bub.innerHTML=h; bub._h=h; } if(mImg._m!==m){ mImg.src=img(m); mImg._m=m; } }, 300);
+
+/* ---------- fullscreen ---------- */
+const wrap = document.getElementById('wrap');
+document.getElementById('fsBtn').onclick = ()=>{ const on = !wrap.classList.contains('full'); wrap.classList.toggle('full', on);
+  try{ if(on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); else if(!on && document.fullscreenElement) document.exitFullscreen(); }catch(_){}
+  setTimeout(layout, 60); };
+document.addEventListener('fullscreenchange', ()=>{ if(!document.fullscreenElement && wrap.classList.contains('full')){ wrap.classList.remove('full'); setTimeout(layout,60);} });
+window.addEventListener('resize', ()=>{ clearTimeout(window._rz); window._rz=setTimeout(layout,80); });
+
+/* ---------- nickname ---------- */
+const nickModal = document.getElementById('nickModal'), nickBox = document.getElementById('nickBox');
+function askNick(stage2, val){
+  nickModal.hidden=false;
+  if(!stage2){ nickBox.innerHTML='<img src="'+img('wave')+'" alt=""><h3>สวัสดีครับ ผมปาร์ตี้</h3><p>พิมพ์ชื่อเล่นของคุณก่อนเริ่มแล็บนะครับ</p><input id="nk" maxlength="20" placeholder="ชื่อเล่น" value="'+esc(val||'')+'"><button type="button" class="btn" id="nkGo" style="width:100%">ต่อไป</button>';
+    const inp=document.getElementById('nk'); inp.focus();
+    const go=()=>{ const v=inp.value.trim(); if(!v){ inp.focus(); return; } askNick(true, v); };
+    document.getElementById('nkGo').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); };
+  } else {
+    nickBox.innerHTML='<img src="'+img('shy')+'" alt=""><h3>ชื่อเล่น "'+esc(val)+'" ใช่ไหมครับ</h3><p>บันทึกแล้วจะแก้ไขภายหลังไม่ได้นะครับ</p><div class="row" style="justify-content:center"><button type="button" class="btn g" id="nkBack">แก้ชื่อ</button><button type="button" class="btn" id="nkOk">ใช่ เริ่มเลย</button></div>';
+    document.getElementById('nkBack').onclick=()=>askNick(false,val);
+    document.getElementById('nkOk').onclick=()=>{ S.nick=val; save(); nickModal.hidden=true; say('wave','ยินดีต้อนรับครับ '+esc(val)+' วันนี้เราจะถูวัตถุ 10 ชนิด แล้วดูว่าอิเล็กตรอนย้ายไปทางไหน แตะวัตถุบนถาด 2 ชิ้นเพื่อเริ่มเลยครับ'); ui(); };
+  }
+}
+
+/* ---------- test hooks ---------- */
+window.__tribo = { S:()=>S, P:()=>P, pick:pickMat, rub:rubAuto, stroke, paper:paperTest, hang:hangIt, near:approach, unhang, check:checkSort, scr:i=>scr(items[i].g.position), items:()=>items.map(it=>({i:it.i,pos:it.pos.toArray()})), busy };
+
+layout(); checkMiss(); ui(); tick();
+if(!S.nick) askNick(false,'');
+})();
+</script>
+</body>
+</html>
