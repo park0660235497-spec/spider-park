@@ -95,7 +95,7 @@ body.full #app{height:100%}
  #view{height:100%;flex:1.6}
  #panel{flex:1;max-width:460px;border-left:1px solid var(--line)}
 }
-@media (max-width:560px){ .lineq span{display:none} header h1{font-size:14.5px} .mat{font-size:12px} }
+@media (max-width:560px){ #camBtns{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none} #camBtns button{flex:none} .lineq span{display:none} header h1{font-size:14.5px} .mat{font-size:12px} }
 </style>
 </head>
 <body>
@@ -171,7 +171,7 @@ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0xEFF3F8);
 const camera=new THREE.PerspectiveCamera(40,1,.01,20);
 const controls=new THREE.OrbitControls(camera,canvas);
-controls.enableDamping=true; controls.dampingFactor=.12; controls.enablePan=false; controls.minDistance=.15; controls.maxDistance=3; controls.maxPolarAngle=1.45;
+controls.enableDamping=true; controls.dampingFactor=.12; controls.enablePan=true; controls.screenSpacePanning=false; controls.panSpeed=.8; controls.minDistance=.15; controls.maxDistance=3; controls.maxPolarAngle=1.45;
 scene.add(new THREE.HemisphereLight(0xffffff,0xC9B79C,.9));
 const sun=new THREE.DirectionalLight(0xffffff,.8); sun.position.set(.7,1.8,1.1); sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-1.2,right:1.2,top:1,bottom:-1,near:.1,far:5}); sun.shadow.bias=-.0006; sun.shadow.normalBias=.02; scene.add(sun);
@@ -272,34 +272,36 @@ function buildObj(i){
 }
 
 /* ---------- bench layout ---------- */
-const kit=new THREE.Group(); kit.position.set(-.38,0,-.42); scene.add(kit);
-const kitBase=box(.86,.02,.34,mat(0x3B4250,{roughness:.55})); kitBase.position.y=.01; kit.add(kitBase);
-const kitIn=box(.82,.004,.3,mat(0xD9C9A8,{roughness:.9})); kitIn.position.y=.022; kit.add(kitIn);
-for(let k=1;k<5;k++){ const d=box(.006,.03,.3,mat(0x3B4250)); d.position.set(-.41+k*.164,.035,0); kit.add(d); }
-const dv=box(.82,.03,.006,mat(0x3B4250)); dv.position.set(0,.035,0); kit.add(dv);
-const kitLab=new THREE.Mesh(new THREE.PlaneGeometry(.5,.03),new THREE.MeshBasicMaterial({map:ctex(1024,64,(g)=>{ g.fillStyle='#fff'; g.font='bold 34px Sarabun, sans-serif'; g.fillText('ชุดทดลองไฟฟ้าสถิต · TRIBOELECTRIC KIT',8,44); }).t,transparent:true})); kitLab.position.set(-.13,.012,.1705); kit.add(kitLab);
-const KIT_POS=i=>{ const r=Math.floor(i/5), c=i%5; return new THREE.Vector3(-.38-.328+c*.164,.024,-.42-.075+r*.15); };
+const kit=new THREE.Group(); kit.position.set(0,0,-.45); scene.add(kit);
+const kitBase=box(1.74,.02,.38,mat(0x3B4250,{roughness:.55})); kitBase.position.y=.01; kit.add(kitBase);
+const kitIn=box(1.7,.004,.34,mat(0xD9C9A8,{roughness:.9})); kitIn.position.y=.022; kit.add(kitIn);
+for(let k=1;k<5;k++){ const d=box(.006,.03,.34,mat(0x3B4250)); d.position.set(-.85+k*.34,.035,0); kit.add(d); }
+const dv=box(1.7,.03,.006,mat(0x3B4250)); dv.position.set(0,.035,0); kit.add(dv);
+const kitLab=new THREE.Mesh(new THREE.PlaneGeometry(.5,.03),new THREE.MeshBasicMaterial({map:ctex(1024,64,(g)=>{ g.fillStyle='#fff'; g.font='bold 34px Sarabun, sans-serif'; g.fillText('ชุดทดลองไฟฟ้าสถิต · TRIBOELECTRIC KIT',8,44); }).t,transparent:true})); kitLab.position.set(-.5,.012,.1905); kit.add(kitLab);
+const KIT_POS=i=>{ const r=Math.floor(i/5), c=i%5; return new THREE.Vector3(-.68+c*.34,.024,-.45-.085+r*.17); };
 const rubMat=box(.42,.004,.26,mat(0x3E5049,{roughness:.95})); rubMat.position.set(0,.002,.24); scene.add(rubMat);
-const RUB_B=new THREE.Vector3(0,0,.2), RUB_A=new THREE.Vector3(0,0,.33);
+const RUB_B=new THREE.Vector3(0,0,.2), RUB_A=new THREE.Vector3(0,0,.37);
 // Faraday ice pail + electrometer
 const pail=new THREE.Group(); pail.position.set(.62,0,.12); scene.add(pail);
 const meshTex=ctex(256,256,(g,w,h)=>{ g.clearRect(0,0,w,h); g.strokeStyle='rgba(210,215,222,1)'; g.lineWidth=3; for(let i=0;i<=w;i+=16){ g.beginPath(); g.moveTo(i,0); g.lineTo(i,h); g.stroke(); g.beginPath(); g.moveTo(0,i); g.lineTo(w,i); g.stroke(); } }).t; meshTex.wrapS=meshTex.wrapT=THREE.RepeatWrapping; meshTex.repeat.set(6,2);
-const pBase=cyl(.11,.115,.015,mat(0x2B2F36),40); pBase.position.y=.0075; pail.add(pBase);
-const outerP=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.17,48,1,true),new THREE.MeshStandardMaterial({map:meshTex,transparent:true,alphaTest:.3,metalness:.8,roughness:.3,side:THREE.DoubleSide,envMap:ENV})); outerP.position.y=.1; pail.add(outerP);
-const ring1=new THREE.Mesh(new THREE.TorusGeometry(.1,.003,8,48),METAL); ring1.rotation.x=Math.PI/2; ring1.position.y=.185; pail.add(ring1);
-[0,1,2].forEach(k=>{ const c=cyl(.006,.006,.03,mat(0xF4F1E6),12); const a=k*2.09; c.position.set(Math.cos(a)*.04,.03,Math.sin(a)*.04); pail.add(c); });
-const innerP=cyl(.055,.055,.15,new THREE.MeshStandardMaterial({color:0xC9CED6,metalness:.9,roughness:.25,side:THREE.DoubleSide,envMap:ENV}),40,true); innerP.position.y=.12; pail.add(innerP);
-const innerB=cyl(.055,.055,.003,METAL,40); innerB.position.y=.046; pail.add(innerB);
-const ring2=new THREE.Mesh(new THREE.TorusGeometry(.055,.0025,8,40),METAL); ring2.rotation.x=Math.PI/2; ring2.position.y=.195; pail.add(ring2);
-const pailLab=new THREE.Mesh(new THREE.PlaneGeometry(.14,.025),new THREE.MeshBasicMaterial({map:ctex(512,96,(g,w,h)=>{ g.fillStyle='rgba(255,255,255,.92)'; g.fillRect(0,0,w,h); g.fillStyle='#1D2433'; g.font='bold 44px Sarabun, sans-serif'; g.textAlign='center'; g.fillText('FARADAY ICE PAIL',w/2,62); }).t})); pailLab.position.set(0,.03,.116); pail.add(pailLab);
-const PAIL_IN=new THREE.Vector3(.62,.13,.12), PAIL_OVER=new THREE.Vector3(.62,.32,.12);
+const pBase=cyl(.14,.145,.015,mat(0x2B2F36),40); pBase.position.y=.0075; pail.add(pBase);
+const outerP=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.2,48,1,true),new THREE.MeshStandardMaterial({map:meshTex,transparent:true,alphaTest:.3,metalness:.8,roughness:.3,side:THREE.DoubleSide,envMap:ENV})); outerP.position.y=.115; pail.add(outerP);
+const ring1=new THREE.Mesh(new THREE.TorusGeometry(.13,.003,8,48),METAL); ring1.rotation.x=Math.PI/2; ring1.position.y=.215; pail.add(ring1);
+[0,1,2].forEach(k=>{ const c=cyl(.006,.006,.03,mat(0xF4F1E6),12); const a=k*2.09; c.position.set(Math.cos(a)*.06,.03,Math.sin(a)*.06); pail.add(c); });
+const innerP=cyl(.085,.085,.17,new THREE.MeshStandardMaterial({color:0xC9CED6,metalness:.9,roughness:.25,side:THREE.DoubleSide,envMap:ENV}),40,true); innerP.position.y=.137; pail.add(innerP);
+const innerB=cyl(.085,.085,.003,METAL,40); innerB.position.y=.052; pail.add(innerB);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(.085,.0025,8,40),METAL); ring2.rotation.x=Math.PI/2; ring2.position.y=.222; pail.add(ring2);
+const pailLab=new THREE.Mesh(new THREE.PlaneGeometry(.14,.025),new THREE.MeshBasicMaterial({map:ctex(512,96,(g,w,h)=>{ g.fillStyle='rgba(255,255,255,.92)'; g.fillRect(0,0,w,h); g.fillStyle='#1D2433'; g.font='bold 44px Sarabun, sans-serif'; g.textAlign='center'; g.fillText('FARADAY ICE PAIL',w/2,62); }).t})); pailLab.position.set(0,.03,.146); pail.add(pailLab);
+const PAIL_C=new THREE.Vector3(.62,0,.12);
+const halfLen=i=>MATS[i].k==='cloth'?CW/2:MATS[i].k==='sheet'?RL*.45:RL/2;
+const pailIn=i=>new THREE.Vector3(PAIL_C.x,.058+halfLen(i),PAIL_C.z), pailOver=i=>new THREE.Vector3(PAIL_C.x,.25+halfLen(i),PAIL_C.z);
 const em=new THREE.Group(); em.position.set(.88,0,-.12); em.rotation.y=-.45; scene.add(em);
 const emB=box(.22,.11,.16,mat(0x1F2430,{roughness:.5})); emB.position.y=.055; em.add(emB);
 const emFace=ctex(512,256,()=>{}); const emF=new THREE.Mesh(new THREE.PlaneGeometry(.2,.1),new THREE.MeshStandardMaterial({map:emFace.t,roughness:.6})); emF.position.set(0,.056,.0805); em.add(emF);
 const zb=cyl(.008,.008,.006,mat(0xE23B3B),16); zb.rotation.x=Math.PI/2; zb.position.set(.075,.022,.083); em.add(zb);
 function lead(a,b,col){ const m1=a.clone().lerp(b,.3), m2=a.clone().lerp(b,.7); m1.y=Math.max(a.y,b.y)+.03; m2.y=m1.y-.01; const c=new THREE.CatmullRomCurve3([a,a.clone().add(new THREE.Vector3(0,.02,0)),m1,m2,b]); const t=new THREE.Mesh(new THREE.TubeGeometry(c,40,.0025,8,false),mat(col,{roughness:.45})); t.castShadow=true; scene.add(t); }
-lead(new THREE.Vector3(.62,.195,.065),new THREE.Vector3(.83,.03,-.06),0xD3202A);
-lead(new THREE.Vector3(.69,.185,.11),new THREE.Vector3(.86,.03,-.03),0x1E1E1E);
+lead(new THREE.Vector3(.62,.222,.035),new THREE.Vector3(.83,.03,-.06),0xD3202A);
+lead(new THREE.Vector3(.71,.215,.07),new THREE.Vector3(.86,.03,-.03),0x1E1E1E);
 function drawMeter(v){ const g=emFace.g; g.fillStyle='#2A2F3A'; g.fillRect(0,0,512,256);
   g.fillStyle='#fff'; g.font='bold 22px sans-serif'; g.textAlign='left'; g.fillText('ELECTROMETER  ·  CHARGE METER',16,30);
   g.fillStyle='#B9C4A8'; g.fillRect(16,44,380,120); g.fillStyle='#1a1f14'; g.font='bold 84px monospace'; g.textAlign='right';
@@ -333,7 +335,7 @@ const NEAR_TEST=new THREE.Vector3(STAND.x+RL+.035,HANG_Y,STAND.z+.06), NEAR_REST
 
 /* items */
 const items=MATS.map((_,i)=>buildObj(i));
-items.forEach(it=>{ it.home.copy(KIT_POS(it.i)); it.home.y+=it.h/2; if(it.hair) it.home.set(.2,it.h/2,-.45); it.pos.copy(it.home); });
+items.forEach(it=>{ it.home.copy(KIT_POS(it.i)); it.home.y+=it.h/2; if(it.hair) it.home.set(-1.02,it.h/2,-.45); it.pos.copy(it.home); });
 function updCloud(it,t){ const q=S.q[it.i]; const n=S.showE?Math.min(24,Math.ceil(Math.abs(q)/0.25-.05)):0; const s=q>0?1:q<0?-1:0;
   if(n!==it.shown||s!==it.sg){ it.shown=n; it.sg=s; it.sprites.forEach((sp,k)=>{ sp.visible=k<n; sp.material.map=s>0?pTex:eTex; sp.material.needsUpdate=true; }); }
   if(s<0) for(let k=0;k<n;k++){ const sp=it.sprites[k],u=sp.userData; sp.position.set(u.p.x+Math.sin(t*3+u.j)*.002,u.p.y+Math.cos(t*2.6+u.j)*.001,u.p.z+Math.cos(t*3.3+u.j)*.0015); } }
@@ -353,15 +355,13 @@ dlabel('ชุดวัสดุ 10 ชนิด',kit,.06); dlabel('ถังฟ
 const itemLab=items.map(()=>{ const el=document.createElement('div'); el.className='dl'; $('#labels').appendChild(el); return el; });
 
 /* ---------- camera presets ---------- */
-const CAMS=[
- [['ภาพรวม',[0,1.2,1.45],[0,0,-.02]],['จุดถู',[0,.3,.66],[0,.02,.22]],['ถังฟาราเดย์',[.48,.42,.58],[.7,.1,.02]]],
- [['ภาพรวม',[0,1.2,1.45],[0,0,-.02]],['จุดถู',[0,.3,.66],[0,.02,.22]],['ถังฟาราเดย์',[.48,.42,.58],[.7,.1,.02]]],
- [['ภาพรวม',[0,1.2,1.45],[0,0,-.02]],['ขาตั้งแขวน',[-.58,.4,.6],[-.6,.26,.02]],['จานเศษกระดาษ',[-.5,.32,.6],[-.5,.05,.26]]]];
+const CAMS=[['ภาพรวม',[0,1.2,1.45],[0,0,-.02]],['ถาดวัสดุ',[0,.9,.2],[0,0,-.42]],['จุดถู',[0,.3,.7],[0,.02,.24]],['ถังฟาราเดย์',[.52,.5,.66],[.72,.13,.04]],['จานเศษกระดาษ',[-.5,.32,.6],[-.5,.05,.26]],['ขาตั้งแขวน',[-.58,.4,.6],[-.6,.26,.02]]];
+const CAMI={all:0,kit:1,rub:2,pail:3,paper:4,hang:5};
 let camAnim=null;
-function camFor(i){ const nar=view.clientWidth/view.clientHeight<1.2; const c=CAMS[S.part][i]; let p=c[1].slice(), t=c[2].slice();
-  if(nar){ const T=new THREE.Vector3(...t), Pp=new THREE.Vector3(...p); const d=Pp.clone().sub(T).multiplyScalar(i===0?1.6:1.85); p=T.clone().add(d).toArray(); }
+function camFor(i){ const nar=view.clientWidth/view.clientHeight<1.2; const c=CAMS[i]||CAMS[0]; let p=c[1].slice(), t=c[2].slice();
+  if(nar){ const T=new THREE.Vector3(...t), Pp=new THREE.Vector3(...p); const d=Pp.clone().sub(T).multiplyScalar(i===0?1.6:i===1?2.4:1.85); p=T.clone().add(d).toArray(); }
   return [p,t]; }
-function setCam(i,instant){ S.cam[S.part]=i; const [p,t]=camFor(i); const T=new THREE.Vector3(...t), Pp=new THREE.Vector3(...p);
+function setCam(i,instant){ if(typeof i==='string') i=CAMI[i]; S.cam[S.part]=i; const [p,t]=camFor(i); const T=new THREE.Vector3(...t), Pp=new THREE.Vector3(...p);
   if(instant){ camera.position.copy(Pp); controls.target.copy(T); controls.update(); camAnim=null; } else camAnim={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:Pp,t1:T};
   document.querySelectorAll('#camBtns button[data-cam]').forEach(b=>b.classList.toggle('on',+b.dataset.cam===i)); save(); }
 function resize(){ const w=view.clientWidth,h=view.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
@@ -393,16 +393,16 @@ function stroke(){
   checkMiss(); save(); scheduleUI();
 }
 let uiT=0; function scheduleUI(){ if(uiT) return; uiT=setTimeout(()=>{uiT=0; renderPanel();},150); }
-function rubAuto(){ if(P.A<0||P.B<0||busy()) return; const a=items[P.A],b=items[P.B]; const y=b.h+a.h/2+.001; const base=new THREE.Vector3(RUB_B.x,y,isHair(P.B)?RUB_B.z-.02:RUB_B.z); P.anim={type:'rub',t:0,n:0,base,last:0,go:false}; tween(a,base,.35,()=>{ if(P.anim){ P.anim.go=true; P.anim.t=0; } }); setCam(1); renderPanel(); }
+function rubAuto(){ if(P.A<0||P.B<0||busy()) return; const a=items[P.A],b=items[P.B]; const y=b.h+a.h/2+.001; const base=new THREE.Vector3(RUB_B.x,y,isHair(P.B)?RUB_B.z-.02:RUB_B.z); P.anim={type:'rub',t:0,n:0,base,last:0,go:false}; tween(a,base,.35,()=>{ if(P.anim){ P.anim.go=true; P.anim.t=0; } }); setCam('rub'); renderPanel(); }
 function measure(i){ if(i<0||busy()) return;
   if(isHair(i)){ toast('หัวหุ่นใส่ถังไม่ได้ · ใช้กฎอนุรักษ์ประจุหาจากอีกชิ้น'); say('wink','หัวหุ่นใส่ในถังไม่ได้ครับ '+nk()+' วัดอีกชิ้นแล้วใช้กฎอนุรักษ์ประจุได้ เส้นผมมีประจุขนาดเท่ากันแต่ตรงข้าม'); renderPanel(); return; }
-  setCam(2); const it=items[i]; P.anim={type:'pail',i,t:0,phase:0};
-  tween(it,PAIL_OVER,.8,()=>{ tween(it,PAIL_IN,.6,()=>{ if(P.anim){ P.anim.phase=1; P.anim.t=0; } }); }); renderPanel(); }
+  setCam('pail'); const it=items[i]; P.anim={type:'pail',i,t:0,phase:0};
+  tween(it,pailOver(i),.8,()=>{ tween(it,pailIn(i),.7,()=>{ if(P.anim){ P.anim.phase=1; P.anim.t=0; } }); }); renderPanel(); }
 function recordMeas(i){ const v=S.q[i]*(1+rnd(-.015,.015)); S.meas[i]=v;
   const pr=S.pairs[S.last];
   if(pr&&(i===pr.pos||i===pr.neg)){ if(i===pr.pos) pr.mp=v; else pr.mn=v; const other=i===pr.pos?pr.neg:pr.pos; if(isHair(other)){ if(other===pr.pos) pr.mp=-v; else pr.mn=-v; } P.newRow=S.last; }
   SFX.beep(); toast('เครื่องวัดอ่านได้ '+fq(v)+' · บันทึกลงตารางแล้ว'); checkMiss(); save(); renderPanel(true); }
-function paperTest(i){ if(i<0||busy()) return; if(isHair(i)){ toast('หัวหุ่นยกไปที่จานไม่ได้'); return; } setCam(2); const it=items[i]; P.paperShown=false; P.anim={type:'paper',i,t:0,phase:0};
+function paperTest(i){ if(i<0||busy()) return; if(isHair(i)){ toast('หัวหุ่นยกไปที่จานไม่ได้'); return; } setCam('paper'); const it=items[i]; P.paperShown=false; P.anim={type:'paper',i,t:0,phase:0};
   tween(it,PAPER_OVER,.8,()=>{ tween(it,new THREE.Vector3(PAPER_OVER.x,.016+it.h/2,PAPER_OVER.z),.7,()=>{ if(P.anim){ P.anim.phase=1; P.anim.t=0; } }); }); renderPanel(); }
 function paperResult(i,n){ if(P.paperShown) return; P.paperShown=true;
   if(n>0){ S.paper=true; SFX.pop(); toast(MATS[i].n+' ('+fq(S.q[i])+') ดูดเศษกระดาษขึ้นมา '+n+' ชิ้น'); say('cool',MATS[i].n+'มีประจุ'+(S.q[i]>0?'บวก':'ลบ')+'ก็ดูดเศษกระดาษได้ครับ ลองชิ้นที่มีประจุตรงข้ามดู แล้วคิดว่าทำไมดูดได้ทั้งคู่'); }
@@ -410,9 +410,9 @@ function paperResult(i,n){ if(P.paperShown) return; P.paperShown=true;
   checkMiss(); save(); renderPanel(true); }
 function setHang(i){ if(busy()||i<0) return; if(!isRigid(i)){ toast(MATS[i].n+' แขวนแล้วพับ · เลือกแท่งหรือแผ่น'); return; }
   const old=P.hang; if(i===P.A) P.A=-1; if(i===P.B) P.B=-1; P.hang=i; P.hAng=0; P.hVel=0; P.judged=false; if(old>=0&&old!==i) tween(items[old],items[old].home,.6);
-  setCam(1); tween(items[i],slotPos(i),.9); say('smug','แขวน'+MATS[i].n+' ('+fq(S.q[i])+') ไว้ในห่วงแล้วครับ เลือกอีกชิ้น แล้วกด "นำเข้าใกล้" หรือลากเข้าไปเอง'); renderPanel(true); }
+  setCam('hang'); tween(items[i],slotPos(i),.9); say('smug','แขวน'+MATS[i].n+' ('+fq(S.q[i])+') ไว้ในห่วงแล้วครับ เลือกอีกชิ้น แล้วกด "นำเข้าใกล้" หรือลากเข้าไปเอง'); renderPanel(true); }
 function nearItem(){ return P.tgt===1?P.A:P.B; }
-function approach(){ const i=nearItem(); if(i<0||P.hang<0||busy()||i===P.hang) return; if(isHair(i)){ toast('หัวหุ่นยกไปไม่ได้'); return; } setCam(1); P.judged=false; P.anim={type:'near',i,t:0,phase:0};
+function approach(){ const i=nearItem(); if(i<0||P.hang<0||busy()||i===P.hang) return; if(isHair(i)){ toast('หัวหุ่นยกไปไม่ได้'); return; } setCam('hang'); P.judged=false; P.anim={type:'near',i,t:0,phase:0};
   tween(items[i],NEAR_REST,.8,()=>{ tween(items[i],NEAR_TEST,.6,()=>{ if(P.anim){ P.anim.phase=1; P.anim.t=0; } judgeNear(i); }); }); renderPanel(); }
 function judgeNear(i){ if(P.judged) return; P.judged=true; const qh=S.q[P.hang],qo=S.q[i],h=MATS[P.hang].n,o=MATS[i].n;
   if(Math.abs(qh)<.3&&Math.abs(qo)<.3){ toast('ทั้งสองชิ้นยังไม่มีประจุ ไม่เกิดอะไร'); say('confused','ทั้งคู่ยังไม่มีประจุครับ ถูก่อนนะ'); }
@@ -430,7 +430,7 @@ function pickMat(i){ if(busy()) return; SFX.tick();
   if(i===P.A) P.A=-1; else if(i===P.B) P.B=-1; else if(P.A<0) P.A=i; else if(P.B<0) P.B=i; else P.B=i;
   if(P.A>=0&&(isHair(P.A)||(isCloth(P.A)&&(isRigid(P.B)||isHair(P.B))))){ const a=P.A; P.A=P.B; P.B=a; say('wink',isHair(P.B)?'หัวหุ่นวางเป็นชิ้นรอง ② นะครับ เอาอีกชิ้นมาถูกับผม':'สลับให้ครับ ใช้แท่งหรือแผ่นเป็นตัวถู ① แล้วถูบนผ้า เหมือนในห้องแล็บ'); }
   [prevA,prevB,P.A,P.B].forEach(k=>{ if(k>=0) tween(items[k],slotPos(k),.7); });
-  if(S.part<2&&P.A>=0&&P.B>=0) setCam(1);
+  if(S.part<2&&P.A>=0&&P.B>=0) setCam('rub');
   renderPanel(true); }
 
 /* ---------- pointer ---------- */
@@ -454,16 +454,20 @@ canvas.addEventListener('pointermove',e=>{ if(!drag) return; if(!drag.moved&&Mat
       if(drag.lastX===null){ drag.lastX=hp.x; drag.ext=hp.x; drag.dir=0; }
       const dx=hp.x-drag.lastX; if(Math.abs(dx)>.0015){ const d=Math.sign(dx); if(drag.dir!==0&&d!==drag.dir){ if(Math.abs(drag.lastX-drag.ext)>=(isHair(other)?.012:.025)) stroke(); drag.ext=drag.lastX; } if(drag.dir===0) drag.ext=drag.lastX; drag.dir=d; drag.lastX=hp.x; }
     } else { drag.lastX=null; drag.dir=0; } }
-  if(Math.hypot(hp.x-PAIL_IN.x,hp.z-PAIL_IN.z)<.06){ y=PAIL_IN.y; hp.x=PAIL_IN.x; hp.z=PAIL_IN.z; }
+  if(Math.hypot(hp.x-PAIL_C.x,hp.z-PAIL_C.z)<.07){ y=pailIn(drag.i).y; hp.x=PAIL_C.x; hp.z=PAIL_C.z; } else if(Math.hypot(hp.x-PAIL_C.x,hp.z-PAIL_C.z)<.2) y=pailOver(drag.i).y;
   if(Math.hypot(hp.x-PAPER_OVER.x,hp.z-PAPER_OVER.z)<.09) y=.016+it.h/2;
   if(P.hang>=0&&Math.hypot(hp.x-RL/2-STAND.x,hp.z-STAND.z)<.3){ y=HANG_Y; if(Math.abs(hp.z-STAND.z)<.06&&hp.x<STAND.x+RL+.02) hp.x=STAND.x+RL+.02; }
   it.pos.set(hp.x,y,hp.z); },{capture:true});
 function endDrag(){ if(!drag) return; const d=drag; drag=null; controls.enabled=true;
   if(!d.moved){ pickMat(d.i); return; } if(!d.can) return; const it=items[d.i];
-  if(Math.hypot(it.pos.x-PAIL_IN.x,it.pos.z-PAIL_IN.z)<.01&&it.pos.y<PAIL_IN.y+.01){ P.anim={type:'pail',i:d.i,t:0,phase:1}; setCam(2); return; }
+  if(Math.hypot(it.pos.x-PAIL_C.x,it.pos.z-PAIL_C.z)<.01&&it.pos.y<pailIn(d.i).y+.01){ P.anim={type:'pail',i:d.i,t:0,phase:1}; setCam('pail'); return; }
   if(Math.hypot(it.pos.x-PAPER_OVER.x,it.pos.z-PAPER_OVER.z)<.09){ setTimeout(()=>{ if(!drag&&!busy()) tween(it,slotPos(d.i),.8); },1400); return; }
   if(P.hang>=0&&it.pos.y===HANG_Y){ setTimeout(()=>{ if(!drag&&!busy()) tween(it,slotPos(d.i),.7); },1600); return; }
   tween(it,slotPos(d.i),.4); }
+let lastTap=0;
+function focusAt(e){ ndc(e); ray.setFromCamera(mv,camera); const h=ray.intersectObject(table,false)[0]; if(!h) return; const T=h.point.clone(); T.y=.03; const off=camera.position.clone().sub(controls.target).multiplyScalar(.8); camAnim={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:T.clone().add(off),t1:T}; }
+canvas.addEventListener('dblclick',e=>{ if(!drag) focusAt(e); });
+canvas.addEventListener('pointerup',e=>{ if(e.pointerType==='touch'){ const now=performance.now(); if(now-lastTap<320&&!pickAt(e)) focusAt(e); lastTap=now; } });
 canvas.addEventListener('pointerup',endDrag,{capture:true}); canvas.addEventListener('pointercancel',endDrag,{capture:true});
 
 /* ---------- loop ---------- */
@@ -478,7 +482,7 @@ function tick(){
     else if(an.type==='pail'&&an.phase===1){ if(an.t>.9&&!an.rec){ an.rec=true; recordMeas(an.i); } if(an.t>2.4){ const i=an.i; P.anim=null; tween(items[i],slotPos(i),.9); renderPanel(true); } }
     else if(an.type==='paper'&&an.phase===1&&an.t>2.4){ const i=an.i; P.anim=null; tween(items[i],slotPos(i),.9); renderPanel(true); }
     else if(an.type==='near'&&an.phase===1&&an.t>2.6){ const i=an.i; P.anim=null; tween(items[i],slotPos(i),.8); renderPanel(true); } }
-  let inside=-1; items.forEach(it=>{ if(Math.hypot(it.pos.x-PAIL_IN.x,it.pos.z-PAIL_IN.z)<.03&&it.pos.y<.2) inside=it.i; });
+  let inside=-1; items.forEach(it=>{ if(Math.hypot(it.pos.x-PAIL_C.x,it.pos.z-PAIL_C.z)<.03&&it.pos.y<.235+halfLen(it.i)) inside=it.i; });
   const target=inside>=0?S.q[inside]*(1+((inside*37)%7-3)*.004):0; reading+=(target-reading)*Math.min(1,dt*6); P.reading=reading; const rv=Math.round(reading*100)/100; if(rv!==meterShown){ meterShown=rv; drawMeter(rv); }
   let rubbing=false;
   if(P.A>=0&&P.B>=0){ const a=items[P.A],b=items[P.B]; const contact=Math.abs(a.pos.x-b.pos.x)<.16&&Math.abs(a.pos.z-b.pos.z)<.07&&a.pos.y<b.pos.y+b.h/2+a.h/2+.006; const dx=a.prevX===null?0:a.pos.x-a.prevX; a.prevX=a.pos.x;
@@ -499,11 +503,13 @@ function tick(){
     const acc=(tg-P.hAng)*16-P.hVel*4; P.hVel+=acc*dt; P.hAng+=P.hVel*dt; items[P.hang].ry=P.hAng; stir.rotation.y=P.hAng; }
   thr.visible=stir.visible=P.hang>=0;
   items.forEach(it=>{ if(!rubbing||it.i!==P.A) it.tilt*=Math.max(0,1-dt*6); if(!rubbing||it.i!==P.B) it.slide*=Math.max(0,1-dt*3);
-    it.g.position.copy(it.pos); it.g.position.x+=it.slide; it.g.rotation.y=it.i===P.hang?it.ry:0; it.body.rotation.z=it.tilt; updCloud(it,now);
+    const upT=(!it.hair&&Math.hypot(it.pos.x-PAIL_C.x,it.pos.z-PAIL_C.z)<.2&&it.pos.y>.05)?1:0; it.up=(it.up||0)+(upT-(it.up||0))*Math.min(1,dt*7);
+    it.g.position.copy(it.pos); it.g.position.x+=it.slide; it.g.rotation.y=it.i===P.hang?it.ry:0; it.g.rotation.z=it.up*Math.PI/2; it.body.rotation.z=it.tilt; updCloud(it,now);
     if(it.cloth){ const c=it.cloth; const key=c.shift.toFixed(3)+'|'+c.dent.toFixed(4)+'|'+c.dentX.toFixed(3); if(c.key!==key){ clothShape(c); c.key=key; } }
     if(it.hair) setHair(it.hair,Math.min(.85,Math.abs(S.q[it.i])/3.5),rubbing&&it.i===P.B?now*30:0); });
   flies.forEach(f=>{ if(f.t>=1){ f.sp.visible=false; return; } f.t+=dt/.5; if(f.t<0){ f.sp.visible=false; return; } const t=Math.min(1,f.t),u=1-t; f.sp.position.set(u*u*f.a.x+2*u*t*f.c.x+t*t*f.b.x,u*u*f.a.y+2*u*t*f.c.y+t*t*f.b.y,u*u*f.a.z+2*u*t*f.c.z+t*t*f.b.z); f.sp.visible=true; const s=.015+.008*Math.sin(t*Math.PI); f.sp.scale.set(s,s,1); });
   puffs.forEach(p=>{ if(p.life<=0){ p.s.visible=false; return; } p.life-=dt; p.s.position.y+=dt*.02; p.s.material.opacity=Math.max(0,p.life/.5)*.7; });
+  controls.target.x=Math.max(-1.1,Math.min(1.1,controls.target.x)); controls.target.z=Math.max(-.6,Math.min(.65,controls.target.z)); controls.target.y=Math.max(0,Math.min(.4,controls.target.y));
   controls.update(); renderer.render(scene,camera);
   const wp=new THREE.Vector3();
   LABELS.forEach(L=>{ L.obj.getWorldPosition(wp); wp.y+=L.dy; const s=scr(wp); if(s.z>1){ L.el.style.display='none'; return; } L.el.style.display=''; if(L.el._t!==L.text){ L.el.textContent=L.text; L.el._t=L.text; } L.el.style.left=s.x+'px'; L.el.style.top=s.y+'px'; });
@@ -567,7 +573,7 @@ function resTable(){ const rows=Object.keys(S.pairs).map(k=>Object.assign({k},S.
 let panelSig='';
 function renderPanel(force){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',+t.dataset.p===S.part));
-  const cb=$('#camBtns'); const cbh=CAMS[S.part].map((c,i)=>`<button data-cam="${i}" class="${S.cam[S.part]===i?'on':''}">${c[0]}</button>`).join('')+`<button data-e="1" class="${S.showE?'on':''}">👁 อิเล็กตรอน</button>`; if(cb._h!==cbh){ cb.innerHTML=cbh; cb._h=cbh; }
+  const cb=$('#camBtns'); const cbh=CAMS.map((c,i)=>`<button data-cam="${i}" class="${S.cam[S.part]===i?'on':''}">${c[0]}</button>`).join('')+`<button data-e="1" class="${S.showE?'on':''}">👁 อิเล็กตรอน</button>`; if(cb._h!==cbh){ cb.innerHTML=cbh; cb._h=cbh; }
   const [m,h]=mascotLine(); const p=S.part, b=busy(), A=P.A, B=P.B;
   const miss='<div class="miss">'+PARTS[p].miss.map(([k,t],n)=>`<span class="${S.miss[p+k]?'done':''}">${S.miss[p+k]?'✓':(n+1)+'.'} ${t}</span>`).join('')+'</div>';
   let html=`<div class="card"><div class="say"><img src="${img(m)}" alt=""><div>${h}</div></div>${miss}</div>`;
@@ -614,7 +620,7 @@ function checkSort(){ const o=S.order, ok=o.filter((v,i)=>v===i).length;
   let hint=''; for(let p=0;p<9;p++){ const x=o[p],y=o[p+1]; if(x>y){ const r=S.pairs[pkey(x,y)]; hint=r&&r.mp!=null&&r.mn!=null?'ดูผลคู่ '+MATS[Math.min(x,y)].n+' – '+MATS[Math.max(x,y)].n+' ในตารางอีกทีครับ ชิ้นที่เป็น + ต้องอยู่สูงกว่า':'ยังไม่ได้ถูและวัด '+MATS[x].n+' กับ '+MATS[y].n+' เลยครับ ลองคู่นี้ดูว่าใครเป็น +'; break; } }
   P.sortMsg='ถูกตำแหน่ง '+ok+' จาก 10 · '+hint; SFX.bad(); say('confused','ยังไม่ถูกทั้งหมดครับ ใช้คำใบ้ใต้รายการช่วยนะ'); renderPanel(true); }
 $('#camBtns').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return; if(t.dataset.e){ S.showE=!S.showE; save(); renderPanel(true); return; } setCam(+t.dataset.cam); });
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ if(busy()) return; S.part=+t.dataset.p; P.say=null; save(); setCam(S.cam[S.part]||0); renderPanel(true); }));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ if(busy()) return; S.part=+t.dataset.p; P.say=null; save(); setCam(S.part===2?'hang':(P.A>=0&&P.B>=0?'rub':'all')); renderPanel(true); }));
 $('#fsb').onclick=()=>{ const on=!document.body.classList.contains('full'); document.body.classList.toggle('full',on); try{ if(on&&document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); else if(!on&&document.fullscreenElement) document.exitFullscreen(); }catch(_){} setTimeout(()=>{resize();setCam(S.cam[S.part],true);},80); };
 document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&document.body.classList.contains('full')){ document.body.classList.remove('full'); setTimeout(()=>{resize();setCam(S.cam[S.part],true);},80); } });
 window.addEventListener('resize',()=>{ clearTimeout(window._rz); window._rz=setTimeout(()=>{resize();setCam(S.cam[S.part],true);},100); });
@@ -626,7 +632,7 @@ function askNick(step,val){ const M=$('#modal'),bx=$('#mbox'); M.classList.add('
   else { bx.innerHTML=`<img src="${img('shy')}" alt=""><h3>ชื่อเล่น "${esc(val)}" ใช่ไหมครับ</h3><p>บันทึกแล้วแก้ไขภายหลังไม่ได้นะครับ</p><div class="row" style="justify-content:center"><button class="btn" id="nkB">แก้ชื่อ</button><button class="btn pri" id="nkOk">ใช่ เริ่มเลย</button></div>`;
     $('#nkB').onclick=()=>askNick(0,val); $('#nkOk').onclick=()=>{ S.nick=val; save(); M.classList.remove('show'); say('wave','ยินดีต้อนรับครับ '+esc(val)+' วันนี้เราจะถูวัตถุ 10 ชนิด วัดประจุด้วยถังฟาราเดย์ แล้วหาลำดับการเกิดประจุกันครับ'); renderPanel(true); }; } }
 
-window.__tribo={S:()=>S,P:()=>P,pick:pickMat,rub:rubAuto,stroke,measure,paper:paperTest,setHang,near:approach,check:checkSort,busy,camera,controls,setCam,scr:i=>scr(items[i].g.position),setPart:p=>{S.part=p;setCam(0,true);renderPanel(true);}};
+window.__tribo={items:()=>items.map(it=>({i:it.i,p:it.pos.toArray(),up:it.up||0})),S:()=>S,P:()=>P,pick:pickMat,rub:rubAuto,stroke,measure,paper:paperTest,setHang,near:approach,check:checkSort,busy,camera,controls,setCam,scr:i=>scr(items[i].g.position),setPart:p=>{S.part=p;setCam(0,true);renderPanel(true);}};
 resize(); setCam(S.cam[S.part]||0,true); checkMiss(); renderPanel(true); tick();
 if(!S.nick) askNick(0,'');
 </script>
