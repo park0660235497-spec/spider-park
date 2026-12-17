@@ -777,15 +777,20 @@ async function sendNow(i){
   if(!S.stu || !S.uid || i==null) return; S.sent = S.sent || {}; const t = S.sent[i] = S.sent[i] || {};
   if(!CONF.send){ t.st = 'nourl'; return; }
   const body = JSON.stringify(payload(i)), sig = sendSig(i);
-  t.st = 'sending'; try{ await fetch(CONF.send, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body});
-    t.st = 'ok'; t.at = Date.now(); t.sig = sig; }
-  catch(e){ t.st = 'fail'; t.sig = sig; }
+  /* read the receiver's reply: mark ok only when the Sheet answers {ok:true} */
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result' && ui.cp===i) render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'});
+    const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
   save(); if(ui.view==='result' && ui.cp===i) render(); }
-function sendWatch(){ if(!S.stu) return; PARTS.forEach((p,i)=>{ if(pStage(i)===0) return; const t = (S.sent || {})[i] || {}; if(t.sig===sendSig(i) && (t.st==='ok' || t.st==='win')) return; if(t.st==='fail' && t.sig===sendSig(i)) return; clearTimeout(sendT[i]); sendT[i] = setTimeout(()=>sendNow(i), 1500); }); }
-setInterval(sendWatch, 4000); window.addEventListener('online', ()=>sendWatch());
+function sendWatch(){ if(!S.stu) return; PARTS.forEach((p,i)=>{ if(pStage(i)===0) return; const t = (S.sent || {})[i] || {}; if(t.sig===sendSig(i) && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig(i) && (t.n || 0) >= 3) return; clearTimeout(sendT[i]); sendT[i] = setTimeout(()=>sendNow(i), 1500 + 3000*(t.n || 0)); }); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ Object.values(S.sent || {}).forEach(t=>{ if(t.st!=='ok') t.n = 0; }); sendWatch(); });
 function sendBox(i){ const t = (S.sent || {})[i] || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
-  const msg = !CONF.send ? 'ระบบส่งผลยังไม่ได้ตั้งค่า' : t.st==='ok' ? `ส่งผล${PARTS[i].k}ให้ครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว (${at} น.) ถ้าหน้าต่างนั้นขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งผลให้ครู...' : 'ส่งผลอัตโนมัติไม่ได้ กดปุ่ม “ส่งผลให้ครู” ด้านขวา ระบบจะเปิดหน้าต่างใหม่เพื่อส่งผล';
-  const btn = !CONF.send ? '' : (t.st==='fail' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin" data-v="${i}">ส่งผลให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend" data-v="${i}">ส่งผลอีกครั้ง</button>`;
+  const msg = !CONF.send ? 'ระบบส่งผลยังไม่ได้ตั้งค่า' : t.st==='ok' ? `ส่งผล${PARTS[i].k}ให้ครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว (${at} น.) ถ้าหน้าต่างนั้นขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งผลให้ครู...' : t.err==='offline' ? 'ยังไม่ได้ส่ง ✗ อินเทอร์เน็ตหลุด ระบบจะส่งให้เองเมื่อเน็ตกลับมา หรือกดปุ่ม “ส่งผลให้ครู”' : 'ยังยืนยันไม่ได้ว่าผลถึงครู ✗ กดปุ่ม “ส่งผลให้ครู” ด้านขวา ระบบจะเปิดหน้าต่างใหม่เพื่อส่งผล';
+  const btn = !CONF.send ? '' : (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin" data-v="${i}">ส่งผลให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend" data-v="${i}">ส่งผลอีกครั้ง</button>`;
   return `<section class="card pad sendbox ${t.st==='ok' ? 'ok' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 /* fallback when the page may not call other sites (e.g. inside claude.ai): open the receiver in a new window with the data in the address */
 function sendWin(i){ const d = payload(i); delete d._models; delete d._items; d.lab_record = String(d.lab_record || '').slice(0, 300); Object.keys(d).forEach(k=>{ if(/^(pre|post)_\d+$/.test(k) && typeof d[k]==='string') d[k] = d[k].slice(0, 300); });
@@ -1823,7 +1828,8 @@ const Lab = (function(){
   function q4(){ const s = P.s, sr = RODS[s.rod].sg, I = 5*prox();
     if(s.gap===0) return s.gnd ? {qk:0, ql:0, Q:0} : {qk:sr*2, ql:sr*3, Q:s.Q};
     if(s.gnd) return {qk:-sr*Math.min(4, I), ql:0, Q:Math.round(-sr*Math.min(4, I))};
-    return {qk:s.Q/2 - sr*I, ql:s.Q/2 + sr*I, Q:s.Q}; }
+    let ind = sr*I; if(s.Q){ ind *= .5; if(Math.sign(s.Q)!==sr) ind = sr*Math.min(Math.abs(ind), Math.abs(s.Q)/2); }
+    return {qk:s.Q/2 - ind, ql:s.Q/2 + ind, Q:s.Q}; }
   function buildP4(){ const W = R.world, s = P.s, rd = RODS[s.rod];
     const es = new THREE.Group(); es.position.set(KX, TABLE_Y, 0); W.add(es); P.es = es;
     es.add(at(cyl(.36,.4,.06, mat(0x6B4A2E,{roughness:.6}), 32), 0,.03,0));
