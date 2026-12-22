@@ -31,15 +31,35 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #9B8CF0;outline-offset:2px;border-radius:12px}
 .wrap{max-width:1120px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:24px}
 
-/* hero */
-.hero{position:relative;border-radius:28px;overflow:hidden;min-height:240px;display:flex;align-items:flex-end;padding:24px;
-  background:linear-gradient(120deg,#FFE3D6 0%,#E6DDFB 55%,#D6E6FF 100%)}
-.hero .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-card{position:relative;display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.9);border-radius:22px;padding:16px 22px 16px 16px;max-width:100%;backdrop-filter:blur(6px)}
-.avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;flex:none;background:var(--peach);display:grid;place-items:center;font-family:var(--display);font-size:30px;color:#9A5B45}
-.hero h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(26px,4.5vw,40px);line-height:1.15;text-wrap:balance}
-.hero p{margin:4px 0 0;color:var(--sub)}
+/* hero: ฉากวาดด้วย SVG เปลี่ยนตามเทศกาล (.day = ช่วงปกติ) */
+.hero{position:relative;border-radius:28px;overflow:hidden;overflow:clip;min-height:340px;color:#fff;isolation:isolate;
+  --sky1:#1D2150;--sky2:#4A4390;--sky3:#B586BE;--h1:#8D86C4;--h2:#C3BFE6;--h3:#F3F1FC;--tree:#2E3468;--cap:#E9E6F8;--star:1;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%)}
+.hero.day{--sky1:#2C5FA8;--sky2:#5B95D2;--sky3:#CBE5F2;--h1:#8DC0B4;--h2:#69AE92;--h3:#4C967A;--tree:#2F6E5C;--cap:#3F8570;--star:0}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-id{position:relative;z-index:3;display:flex;gap:18px;align-items:center;padding:28px 30px 0;max-width:680px}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;background:var(--peach);display:grid;place-items:center;font-family:var(--display);font-size:30px;color:#9A5B45;border:3px solid #fff}
+.hero h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(27px,4.6vw,44px);line-height:1.15;text-wrap:balance}
+.hero-text p{margin:4px 0 0;color:#ECEAFB}
 .hero-text{min-width:0}
+.party{position:absolute;right:5%;bottom:0;width:236px;height:236px;padding:0;border:0;background:none;cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent}
+.party img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;transform-origin:50% 100%}
+.party.hop img{animation:hop .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes hop{0%{transform:scale(1.05,.92)}40%{transform:translateY(-20px) scale(.98,1.03)}75%{transform:scale(1.03,.96)}100%{transform:none}}
+.bubble{position:absolute;right:calc(5% + 246px);bottom:92px;max-width:min(330px,42%);background:#fff;color:var(--ink);border-radius:20px;padding:13px 18px;font-size:16px;line-height:1.5;z-index:3;margin:0}
+.bubble::after{content:"";position:absolute;right:-9px;bottom:22px;border-left:11px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+
+/* ทำต่อจากเดิม */
+.resume{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:22px;padding:8px 10px 8px 8px}
+.resume[hidden]{display:none}
+.resume a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:6px}
+.resume .go{width:46px;height:46px;border-radius:14px;background:var(--lab);display:grid;place-items:center;flex:none;transition:transform .15s}
+.resume .go::after{content:"";margin-left:4px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.resume a:hover .go{transform:scale(1.06)}
+.resume b{display:block;font-family:var(--display);font-weight:500;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.resume small{color:var(--sub);font-size:13.5px}
+.resume button{border:0;background:none;cursor:pointer;width:44px;height:44px;border-radius:50%;font-size:20px;color:var(--mute);flex:none}
 
 /* toolbar */
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -65,7 +85,13 @@ button{font:inherit;color:inherit}
 .chapter h3{margin:0;font-size:16.5px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .15s,box-shadow .15s;min-width:0}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(91,79,196,.12)}
+.thumb img{transition:transform .35s}
+@media (hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(91,79,196,.16)} .card:hover .thumb img{transform:scale(1.05)}}
+.card:active{transform:scale(.97)}
+.rv{opacity:0;transform:translateY(22px)}
+.rv.in{opacity:1;transform:none;transition:opacity .45s ease-out var(--d,0ms),transform .45s cubic-bezier(.2,.7,.3,1) var(--d,0ms)}
+.lvl{margin:10px 0 -4px;font-family:var(--display);font-weight:500;font-size:19px}
+.lvl small{font-family:var(--body);font-weight:400;font-size:14px;color:var(--mute);margin-left:6px}
 .thumb{aspect-ratio:16/10;max-width:100%;position:relative;overflow:hidden;background:var(--tb)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb svg{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);stroke:var(--tc);opacity:.8}
@@ -97,28 +123,44 @@ mark{background:var(--butter);color:inherit;border-radius:4px;padding:0 2px}
 footer{text-align:center;color:var(--mute);font-size:13px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
 footer button{border:1.5px solid var(--field);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
 @media (max-width:560px){
-  .hero{min-height:200px;padding:14px;border-radius:22px}
-  .hero-card{padding:12px;gap:12px}
-  .avatar{width:56px;height:56px;font-size:22px}
+  .hero{min-height:338px;border-radius:22px}
+  .hero-id{padding:18px 16px 0;gap:12px}
+  .hero-text p{font-size:14px}
+  .avatar{width:60px;height:60px;font-size:22px;border-width:2px}
+  .party{right:4px;width:172px;height:172px}
+  .bubble{right:150px;left:14px;bottom:122px;max-width:none;font-size:14.5px;padding:10px 13px;border-radius:16px}
+  .bubble::after{bottom:16px}
   .unit-head{padding:16px}
   .unit-body{padding:0 16px 18px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .count{display:none}
 }
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}#snow{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero" id="hero">
-    <div class="hero-card">
+  <header class="hero day" id="hero">
+    <svg class="scene" viewBox="0 0 1120 340" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+      <g fill="#fff" style="opacity:var(--star)"><circle cx="673" cy="44" r="1.7" opacity="0.95"/><circle cx="108" cy="24" r="0.9" opacity="0.7"/><circle cx="128" cy="135" r="1.2" opacity="0.5"/><circle cx="186" cy="117" r="1.7" opacity="0.5"/><circle cx="502" cy="29" r="1.7" opacity="0.5"/><circle cx="263" cy="63" r="0.9" opacity="0.95"/><circle cx="822" cy="18" r="1.2" opacity="0.5"/><circle cx="282" cy="80" r="1.7" opacity="0.5"/><circle cx="251" cy="152" r="1.2" opacity="0.95"/><circle cx="380" cy="32" r="1.2" opacity="0.7"/><circle cx="209" cy="146" r="0.9" opacity="0.95"/><circle cx="132" cy="164" r="1.2" opacity="0.7"/><circle cx="1098" cy="115" r="1.2" opacity="0.7"/><circle cx="938" cy="98" r="1.2" opacity="0.5"/><circle cx="378" cy="68" r="0.9" opacity="0.95"/><circle cx="624" cy="140" r="1.7" opacity="0.7"/><circle cx="929" cy="79" r="0.9" opacity="0.5"/><circle cx="1058" cy="113" r="1.2" opacity="0.7"/><circle cx="321" cy="131" r="1.7" opacity="0.5"/><circle cx="168" cy="148" r="1.2" opacity="0.7"/><circle cx="727" cy="158" r="1.7" opacity="0.95"/><circle cx="944" cy="23" r="0.9" opacity="0.7"/><circle cx="980" cy="22" r="0.9" opacity="0.95"/><circle cx="644" cy="153" r="1.7" opacity="0.7"/><circle cx="800" cy="94" r="0.9" opacity="0.7"/><circle cx="737" cy="49" r="0.9" opacity="0.7"/><circle cx="130" cy="61" r="1.2" opacity="0.5"/><circle cx="517" cy="107" r="1.7" opacity="0.7"/><circle cx="175" cy="48" r="1.7" opacity="0.7"/><circle cx="579" cy="41" r="1.7" opacity="0.95"/><circle cx="580" cy="112" r="1.2" opacity="0.95"/><circle cx="789" cy="65" r="1.2" opacity="0.5"/><circle cx="370" cy="44" r="1.2" opacity="0.95"/><circle cx="487" cy="9" r="1.7" opacity="0.95"/><circle cx="383" cy="73" r="1.2" opacity="0.5"/><circle cx="308" cy="113" r="1.2" opacity="0.95"/><circle cx="662" cy="38" r="0.9" opacity="0.7"/><circle cx="813" cy="107" r="1.7" opacity="0.7"/><circle cx="222" cy="129" r="1.7" opacity="0.5"/><circle cx="400" cy="23" r="1.2" opacity="0.7"/><circle cx="342" cy="34" r="1.2" opacity="0.95"/><circle cx="117" cy="32" r="0.9" opacity="0.95"/><circle cx="319" cy="143" r="0.9" opacity="0.7"/><circle cx="62" cy="24" r="1.2" opacity="0.95"/><circle cx="780" cy="44" r="1.2" opacity="0.7"/><circle cx="755" cy="127" r="0.9" opacity="0.5"/><circle cx="1009" cy="125" r="1.7" opacity="0.7"/><circle cx="648" cy="27" r="1.2" opacity="0.5"/><circle cx="711" cy="73" r="1.7" opacity="0.95"/><circle cx="340" cy="138" r="0.9" opacity="0.5"/><circle cx="1091" cy="98" r="1.2" opacity="0.95"/><circle cx="65" cy="141" r="1.2" opacity="0.95"/><circle cx="196" cy="72" r="1.2" opacity="0.5"/><circle cx="738" cy="63" r="1.2" opacity="0.95"/><circle cx="466" cy="162" r="1.2" opacity="0.5"/><circle cx="830" cy="64" r="1.2" opacity="0.95"/><circle cx="1019" cy="97" r="0.9" opacity="0.5"/><circle cx="582" cy="126" r="1.2" opacity="0.5"/><circle cx="715" cy="120" r="1.2" opacity="0.7"/><circle cx="174" cy="62" r="0.9" opacity="0.5"/></g>
+      <path fill="var(--h1)" d="M0 238C120 196 230 214 340 226S560 190 700 214 960 178 1120 220V340H0Z"/>
+      <g transform="translate(330 262)"><path fill="var(--tree)" d="M-46 0v-44h92V0zM-40-46a40 40 0 0 1 80 0z"/><path fill="#FFE9A8" d="M6-83 20-78 14-48H0z"/><path stroke="var(--cap)" stroke-width="7" stroke-linecap="round" d="M9-62 40-104"/><path fill="#FFD98A" d="M-30-30h14v14h-14zM-7-30H7v14H-7zM16-30h14v14H16z"/><path fill="var(--cap)" d="M-50-48h100v6H-50z"/></g><g transform="translate(60 262) scale(0.8)"><path fill="var(--tree)" d="M-3 0h6v-12h-6zM0-92 20-58H10L28-32H15L36-8H-36L-15-32H-28L-10-58H-20Z"/><path fill="var(--cap)" d="M0-92 11-73 4-76-1-71-6-76-11-73ZM-28-32-19-45-12-39-3-44 6-39 15-45 28-32 17-36 8-32-2-36-12-32-18-36Z"/></g><g transform="translate(118 272) scale(1.05)"><path fill="var(--tree)" d="M-3 0h6v-12h-6zM0-92 20-58H10L28-32H15L36-8H-36L-15-32H-28L-10-58H-20Z"/><path fill="var(--cap)" d="M0-92 11-73 4-76-1-71-6-76-11-73ZM-28-32-19-45-12-39-3-44 6-39 15-45 28-32 17-36 8-32-2-36-12-32-18-36Z"/></g><g transform="translate(172 262) scale(0.7)"><path fill="var(--tree)" d="M-3 0h6v-12h-6zM0-92 20-58H10L28-32H15L36-8H-36L-15-32H-28L-10-58H-20Z"/><path fill="var(--cap)" d="M0-92 11-73 4-76-1-71-6-76-11-73ZM-28-32-19-45-12-39-3-44 6-39 15-45 28-32 17-36 8-32-2-36-12-32-18-36Z"/></g><g transform="translate(470 258) scale(0.62)"><path fill="var(--tree)" d="M-3 0h6v-12h-6zM0-92 20-58H10L28-32H15L36-8H-36L-15-32H-28L-10-58H-20Z"/><path fill="var(--cap)" d="M0-92 11-73 4-76-1-71-6-76-11-73ZM-28-32-19-45-12-39-3-44 6-39 15-45 28-32 17-36 8-32-2-36-12-32-18-36Z"/></g><g transform="translate(505 262) scale(0.8)"><path fill="var(--tree)" d="M-3 0h6v-12h-6zM0-92 20-58H10L28-32H15L36-8H-36L-15-32H-28L-10-58H-20Z"/><path fill="var(--cap)" d="M0-92 11-73 4-76-1-71-6-76-11-73ZM-28-32-19-45-12-39-3-44 6-39 15-45 28-32 17-36 8-32-2-36-12-32-18-36Z"/></g><g transform="translate(1082 268) scale(1.0)"><path fill="var(--tree)" d="M-3 0h6v-12h-6zM0-92 20-58H10L28-32H15L36-8H-36L-15-32H-28L-10-58H-20Z"/><path fill="var(--cap)" d="M0-92 11-73 4-76-1-71-6-76-11-73ZM-28-32-19-45-12-39-3-44 6-39 15-45 28-32 17-36 8-32-2-36-12-32-18-36Z"/></g><g transform="translate(1040 262) scale(0.7)"><path fill="var(--tree)" d="M-3 0h6v-12h-6zM0-92 20-58H10L28-32H15L36-8H-36L-15-32H-28L-10-58H-20Z"/><path fill="var(--cap)" d="M0-92 11-73 4-76-1-71-6-76-11-73ZM-28-32-19-45-12-39-3-44 6-39 15-45 28-32 17-36 8-32-2-36-12-32-18-36Z"/></g>
+      <path fill="var(--h2)" d="M0 270C170 244 300 270 470 262S800 236 1120 266V340H0Z"/>
+      <path fill="var(--h3)" d="M0 306C200 282 380 312 600 300S960 288 1120 302V340H0Z"/>
+    </svg>
+    <div class="hero-id">
       <div class="avatar" id="avatar" aria-hidden="true">ป</div>
       <div class="hero-text">
         <h1 id="title">สื่อการสอนของปาร์ค</h1>
         <p id="subtitle"></p>
       </div>
     </div>
+    <p class="bubble" id="say" role="status"></p>
+    <button class="party" id="party" type="button" aria-label="แตะเพื่อคุยกับปาร์ตี้"><img id="partyImg" src="lab/mascot/wave.webp" alt=""></button>
+    <canvas id="snow" aria-hidden="true"></canvas>
   </header>
+
+  <div class="resume" id="resume" hidden></div>
 
   <div class="toolbar">
     <div class="toolbar" role="tablist" aria-label="หมวดหมู่" id="tabs"></div>
@@ -171,7 +213,13 @@ function driveId(u){ const m = String(u||'').match(/\/d\/([\w-]{20,})/) || Strin
 function ytId(u){ const m = String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/); return m ? m[1] : null; }
 function isDrive(u){ return /(drive|docs)\.google\.com/.test(String(u||'')); }
 function imgURL(u, w){ if(!u) return ''; const id = isDrive(u) && driveId(u); return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${w||800}` : String(u).trim(); }
-function thumbFor(r){ if(r.ResImageURL) return imgURL(r.ResImageURL); const yt = ytId(r.ResURL); if(yt) return `https://i.ytimg.com/vi/${yt}/mqdefault.jpg`; if(isDrive(r.ResURL) && driveId(r.ResURL)) return imgURL(r.ResURL); return ''; }
+/* การ์ดที่ไม่ได้ใส่รูปในชีต: ใช้รูปของแล็บลิงก์เดียวกัน ถ้าไม่มีใช้ภาพแคปในโฟลเดอร์ thumbs */
+const LOCAL_THUMBS = ['wheatstone-bridge','m5-triboelectric','m1-herbarium','penalty-3d'];
+const linkKey = u => String(u || '').split(/[?#]/)[0].replace(/\/$/, '');
+let sameLink = {};
+function indexThumbs(){ sameLink = {}; DATA.resources.forEach(r => { const k = linkKey(r.ResURL); if(r.ResImageURL && k && !sameLink[k]) sameLink[k] = r.ResImageURL; }); }
+function sharedThumb(r){ const k = linkKey(r.ResURL); if(sameLink[k]) return imgURL(sameLink[k]); const n = (k.match(/spiderpark[^/]*\/(?:lab|game)\/([\w-]+)\.html$/) || [])[1]; return LOCAL_THUMBS.includes(n) ? 'thumbs/' + n + '.jpg' : ''; }
+function thumbFor(r){ if(r.ResImageURL) return imgURL(r.ResImageURL); if(r.ResType === 'lab'){ const t = sharedThumb(r); if(t) return t; } const yt = ytId(r.ResURL); if(yt) return `https://i.ytimg.com/vi/${yt}/mqdefault.jpg`; if(isDrive(r.ResURL) && driveId(r.ResURL)) return imgURL(r.ResURL); return ''; }
 const typeLabel = t => (DATA.site['label_' + t] || {slide:'สไลด์', lab:'แล็บ / กิจกรรม', sheet:'ใบงาน', video:'วิดีโอ'}[t] || 'ลิงก์');
 const diff = l => /เฉลย/.test(l) ? 'key' : /ง่าย/.test(l) ? 'easy' : /กลาง/.test(l) ? 'mid' : /ยาก/.test(l) ? 'hard' : '';
 const diffRank = l => ({easy:1, mid:2, hard:3, key:4})[diff(l)] || 0;
@@ -196,8 +244,6 @@ function renderHero(){
   const s = DATA.site;
   $('#title').textContent = s.title || 'สื่อการสอนของปาร์ค'; document.title = s.title || 'สื่อการสอนของปาร์ค';
   $('#subtitle').textContent = s.subtitle || '';
-  const old = $('#hero .cover'); if(old) old.remove();
-  if(s.coverimage){ const im = new Image(); im.className = 'cover'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); im.src = imgURL(s.coverimage, 1800); $('#hero').prepend(im); }
   const av = $('#avatar');
   if(s.headerimage){ const src = imgURL(s.headerimage, 300);
     if(av.tagName !== 'IMG'){ const im = new Image(); im.className = 'avatar'; im.id = 'avatar'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = () => {}; im.src = src; av.replaceWith(im); } else av.src = src; }
@@ -210,27 +256,14 @@ function resCard(r, q){
   const [bg, fg] = TYPE_STYLE[r.ResType] || ['--lilac','--key']; const th = thumbFor(r);
   const icon = ICONS[r.ResType] || ICONS.link;
   const vid = r.ResType === 'video' && ytId(r.ResURL);
-  return `<a class="card" href="${esc(r.ResURL)}" target="_blank" rel="noopener" style="--tb:var(${bg});--tc:var(${fg})"${vid ? ` data-v="${esc(vid)}"` : ''}>
+  return `<a class="card" href="${esc(r.ResURL)}" target="_blank" rel="noopener" style="--tb:var(${bg});--tc:var(${fg})"${vid ? ` data-v="${esc(vid)}"` : ''}${r.ResType === 'lab' ? ' data-lab' : ''}>
     <div class="thumb">${icon}${th ? `<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${vid ? '<span class="play" aria-hidden="true"></span>' : ''}</div>
     <div class="card-body"><span class="tag">${esc(typeLabel(r.ResType))}</span><span class="card-title">${hl(r.ResLabel || typeLabel(r.ResType), q)}</span></div></a>`;
 }
-function render(){
-  const L = group(); renderTabs(L);
-  const lv = L.find(l => l.id === level);
-  if(!lv){ $('#desc').textContent = ''; $('#units').innerHTML = '<div class="msg">ยังไม่มีข้อมูลบนเว็บไซต์นี้</div>'; return; }
-  $('#desc').textContent = lv.desc;
-  const q = $('#q').value.trim().toLowerCase();
-  const units = lv.units.map((u, ui) => {
-    const chs = u.ch.map(c => ({...c, res: q ? c.res.filter(r => [r.ResLabel, c.name, u.name].some(x => String(x).toLowerCase().includes(q))) : c.res}))
-      .filter(c => !q || c.res.length || c.name.toLowerCase().includes(q));
-    return {...u, ui, ch: chs};
-  }).filter(u => !q || u.ch.length || u.name.toLowerCase().includes(q));
-  if(!units.length){ $('#units').innerHTML = `<div class="msg">ไม่พบ "${esc(q)}" ลองคำอื่น หรือเลือกหมวดอื่น</div>`; return; }
-  if(!openUnits.size && units[0]) openUnits.add(level + '|' + units[0].order);
-  $('#units').innerHTML = units.map(u => {
-    const key = level + '|' + u.order, open = q || openUnits.has(key);
-    const total = u.ch.reduce((s,c) => s + c.res.length, 0);
-    return `<section class="unit ${open ? 'open' : ''}" style="--uc:var(${UNIT_COLORS[u.ui % UNIT_COLORS.length]})">
+function unitHTML(u, lid, q){
+  const key = lid + '|' + u.order, open = q || openUnits.has(key);
+  const total = u.ch.reduce((s,c) => s + c.res.length, 0);
+  return `<section class="unit ${open ? 'open' : ''}" style="--uc:var(${UNIT_COLORS[u.ui % UNIT_COLORS.length]})">
       <button class="unit-head" type="button" data-u="${esc(key)}" aria-expanded="${!!open}"><span class="num">${u.ui + 1}</span><h2>${hl(String(u.name).replace(/:\s*$/,''), q)}</h2><span class="count">${u.ch.length} เรื่อง · ${total} ชิ้น</span><span class="plus" aria-hidden="true">+</span></button>
       <div class="unit-body">${u.ch.map(c => {
         const main = c.res.filter(r => r.ResType !== 'sheet');
@@ -239,8 +272,100 @@ function render(){
           ${main.length ? `<div class="grid">${main.map(r => resCard(r, q)).join('')}</div>` : ''}
           ${sheets.length ? `<div class="sheets"><span class="lbl">${esc(typeLabel('sheet'))}</span>${sheets.map(r => `<a class="pill ${diff(r.ResLabel)}" href="${esc(r.ResURL)}" target="_blank" rel="noopener">${hl(r.ResLabel || typeLabel('sheet'), q)}</a>`).join('')}</div>` : ''}
           ${!c.res.length ? '<span class="soon">กำลังเตรียมสื่อ เร็ว ๆ นี้</span>' : ''}</div>`; }).join('')}</div></section>`;
-  }).join('');
 }
+const has = (x, q) => String(x || '').toLowerCase().includes(q);
+function filterUnits(lv, q){
+  return lv.units.map((u, ui) => {
+    const chs = u.ch.map(c => ({...c, res: q ? c.res.filter(r => [r.ResLabel, c.name, u.name].some(x => has(x, q))) : c.res}))
+      .filter(c => !q || c.res.length || has(c.name, q));
+    return {...u, ui, ch: chs};
+  }).filter(u => !q || u.ch.length || has(u.name, q));
+}
+function render(){
+  const L = group(); renderTabs(L);
+  const lv = L.find(l => l.id === level);
+  if(!lv){ $('#desc').textContent = ''; $('#units').innerHTML = '<div class="msg">ยังไม่มีข้อมูลบนเว็บไซต์นี้</div>'; return; }
+  const q = $('#q').value.trim().toLowerCase();
+  if(q){ /* ค้นหาทุกหมวด หมวดที่เปิดอยู่ขึ้นก่อน */
+    const found = [lv, ...L.filter(l => l !== lv)].map(l => ({l, units: filterUnits(l, q)})).filter(x => x.units.length);
+    const n = found.reduce((s,x) => s + x.units.reduce((a,u) => a + u.ch.reduce((b,c) => b + c.res.length, 0), 0), 0);
+    $('#desc').textContent = found.length ? `พบ ${n} ชิ้น ใน ${found.length} หมวด` : '';
+    $('#units').innerHTML = found.length ? found.map(x => `<h2 class="lvl">${esc(x.l.short)}<small>${esc(x.l.desc)}</small></h2>` + x.units.map(u => unitHTML(u, x.l.id, q)).join('')).join('')
+      : `<div class="msg">ไม่พบ "${esc(q)}" ในทุกหมวด ลองพิมพ์คำที่สั้นลง</div>`;
+    return;
+  }
+  $('#desc').textContent = lv.desc;
+  const units = filterUnits(lv, '');
+  if(!openUnits.size && units[0]) openUnits.add(level + '|' + units[0].order);
+  $('#units').innerHTML = units.map(u => unitHTML(u, level, '')).join('');
+  reveal($('#units'));
+}
+
+/* ---------- การ์ดลอยขึ้นตอนเลื่อนถึง ---------- */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = !calm && 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  let k = 0;
+  es.forEach(e => { if(!e.isIntersecting) return; const el = e.target; io.unobserve(el);
+    el.style.setProperty('--d', Math.min(k++, 5) * 55 + 'ms'); el.classList.add('in');
+    setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 900); });
+}, {rootMargin:'0px 0px -30px'}) : null;
+function reveal(root){ if(io) root.querySelectorAll('.card').forEach(c => { c.classList.add('rv'); io.observe(c); }); }
+
+/* ---------- ทำต่อจากเดิม (จำแล็บล่าสุดไว้ในเครื่องนี้) ---------- */
+function lastLab(){ try{ const o = JSON.parse(localStorage.getItem('park-last') || 'null'); return o && /^https?:/.test(o.u) ? o : null; }catch(_){ return null; } }
+function renderResume(){
+  const o = lastLab(), el = $('#resume'); el.hidden = !o; if(!o){ el.innerHTML = ''; return; }
+  el.innerHTML = `<a href="${esc(o.u)}" target="_blank" rel="noopener"><span class="go" aria-hidden="true"></span><span style="min-width:0"><small>ทำต่อจากเดิม${o.l ? ' · ' + esc(o.l) : ''}</small><b>${esc(o.t)}</b></span></a><button type="button" aria-label="ซ่อนแล็บนี้">×</button>`;
+}
+$('#resume').addEventListener('click', e => { if(!e.target.closest('button')) return; try{ localStorage.removeItem('park-last'); }catch(_){} renderResume(); });
+function rememberLab(card){
+  const ch = card.closest('.chapter')?.querySelector('h3')?.textContent || '', t = card.querySelector('.card-title').textContent;
+  const id = card.closest('.unit').querySelector('[data-u]').dataset.u.split('|')[0], lv = group().find(l => l.id === id);
+  try{ localStorage.setItem('park-last', JSON.stringify({u:card.href, t: ch && !t.includes(ch) ? ch + ' · ' + t : t, l: lv ? lv.short : ''})); }catch(_){}
+  setTimeout(renderResume, 400);
+}
+
+/* ---------- เทศกาล: หิมะและฉากกลางคืน 1 ธ.ค. – 3 ม.ค. แล้วกลับเป็นกลางวันเอง ---------- */
+const NOW = new Date(), MD = (NOW.getMonth() + 1) * 100 + NOW.getDate();
+const WINTER = MD >= 1201 || MD <= 103;
+$('#hero').classList.toggle('day', !WINTER);
+(function snow(){
+  if(!WINTER || calm) return;
+  const cv = $('#snow'), cx = cv.getContext('2d'); let W, H, F = [], on = false, seen = true, last = 0;
+  const mk = y => { const z = Math.random(); return {x:Math.random() * W, y:y ?? -6, r:1 + z * 2.2, v:14 + z * 26, a:.45 + z * .5, p:Math.random() * 6.3}; };
+  function size(){ const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); F = Array.from({length: W < 600 ? 34 : 64}, () => mk(Math.random() * H)); }
+  function frame(t){
+    if(!seen || document.hidden){ on = false; return; }
+    const dt = Math.min((t - last) / 1000, .05); last = t; cx.clearRect(0, 0, W, H); cx.fillStyle = '#fff';
+    F.forEach((f, i) => { f.y += f.v * dt; f.p += dt; f.x += Math.sin(f.p) * 9 * dt; if(f.y > H + 5) F[i] = mk(); cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill(); });
+    requestAnimationFrame(frame);
+  }
+  const start = () => { if(!on && seen && !document.hidden){ on = true; last = performance.now(); requestAnimationFrame(frame); } };
+  size(); start(); addEventListener('resize', size); document.addEventListener('visibilitychange', start);
+  if('IntersectionObserver' in window) new IntersectionObserver(e => { seen = e[0].isIntersecting; start(); }).observe(cv);
+})();
+
+/* ---------- ปาร์ตี้ ---------- */
+const hr = NOW.getHours();
+const HELLO = hr >= 5 && hr < 11 ? 'สวัสดีตอนเช้าครับ วันนี้จะทำแล็บไหนดี' : hr >= 11 && hr < 13 ? 'สวัสดีตอนเที่ยงครับ กินข้าวหรือยังเอ่ย' : hr >= 13 && hr < 17 ? 'สวัสดีตอนบ่ายครับ มาทำแล็บแก้ง่วงกัน' : hr >= 17 && hr < 21 ? 'สวัสดีตอนเย็นครับ ทบทวนกันสักเรื่องไหม' : 'ดึกแล้วนะครับ ทำเสร็จแล้วอย่าลืมพักด้วย';
+const FEST = MD === 1224 || MD === 1225 ? 'สุขสันต์วันคริสต์มาสครับ' : MD === 1231 || MD === 101 ? 'สวัสดีปีใหม่ครับ ขอให้ปีนี้เรียนสนุกทุกวัน' : '';
+const LINES = [
+  ['wink', 'พิมพ์ชื่อเรื่องในช่องค้นหาได้เลย ผมหาให้ทุกหมวดครับ'],
+  ...(WINTER ? [['smug', 'รู้ไหมครับ เกล็ดหิมะมักมี 6 แฉก เพราะโมเลกุลน้ำเรียงตัวเป็นรูปหกเหลี่ยม']] : []),
+  ['cool', 'แสงจากดวงอาทิตย์ใช้เวลาประมาณ 8 นาทีกว่าจะมาถึงโลก'],
+  ['shock', 'เสียงเดินทางในน้ำเร็วกว่าในอากาศประมาณ 4 เท่าเลยนะ'],
+  ['shy', 'แตะผมบ่อยๆ ผมเขินนะครับ'],
+  ['sparkle', 'พร้อมแล้วก็เลือกแล็บด้านล่างได้เลยครับ']
+];
+let li = 0; const ready = {};
+const face = m => 'lab/mascot/' + m + '.webp';
+$('#say').textContent = FEST || HELLO;
+$('#party').addEventListener('click', () => {
+  const [m, t] = LINES[li++ % LINES.length], b = $('#party');
+  $('#partyImg').src = face(m); $('#say').textContent = t;
+  b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
+  const nx = LINES[li % LINES.length][0]; if(!ready[nx]) (ready[nx] = new Image()).src = face(nx);
+});
 
 /* ---------- video player ---------- */
 let PL = [], PI = 0;
@@ -266,14 +391,16 @@ dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 dlg.addEventListener('close', () => { $('#plFrame').innerHTML = ''; });
 
 /* ---------- events ---------- */
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if(!b) return; level = b.dataset.l; openUnits.clear(); try{ localStorage.setItem('park-level', level); }catch(_){} render(); });
-$('#units').addEventListener('click', e => { const v = e.target.closest('.card[data-v]'); if(v && !e.ctrlKey && !e.metaKey && !e.shiftKey){ e.preventDefault(); openPlayer(v); return; } const b = e.target.closest('[data-u]'); if(!b) return; const k = b.dataset.u; openUnits.has(k) ? openUnits.delete(k) : openUnits.add(k); b.closest('.unit').classList.toggle('open'); b.setAttribute('aria-expanded', b.closest('.unit').classList.contains('open')); });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if(!b) return; level = b.dataset.l; $('#q').value = ''; openUnits.clear(); try{ localStorage.setItem('park-level', level); }catch(_){} render(); });
+$('#units').addEventListener('click', e => { const lab = e.target.closest('.card[data-lab]'); if(lab) rememberLab(lab); const v = e.target.closest('.card[data-v]'); if(v && !e.ctrlKey && !e.metaKey && !e.shiftKey){ e.preventDefault(); openPlayer(v); return; } const b = e.target.closest('[data-u]'); if(!b) return; const k = b.dataset.u; openUnits.has(k) ? openUnits.delete(k) : openUnits.add(k); b.closest('.unit').classList.toggle('open'); b.setAttribute('aria-expanded', b.closest('.unit').classList.contains('open')); });
 $('#q').addEventListener('input', render);
 $('#reload').addEventListener('click', () => boot());
+renderResume();
 async function boot(){
   $('#foot').textContent = 'กำลังโหลด…';
   try{
     DATA = await fetchData();
+    indexThumbs();
     try{ const s = localStorage.getItem('park-level'); if(s && !level) level = s; }catch(_){}
     renderHero(); render();
     $('#foot').textContent = (DATA.site.title || 'สื่อการสอนของปาร์ค') + ' · อัปเดตจากข้อมูลล่าสุด';
