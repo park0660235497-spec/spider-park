@@ -214,7 +214,7 @@ function ytId(u){ const m = String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocoo
 function isDrive(u){ return /(drive|docs)\.google\.com/.test(String(u||'')); }
 function imgURL(u, w){ if(!u) return ''; const id = isDrive(u) && driveId(u); return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${w||800}` : String(u).trim(); }
 /* การ์ดที่ไม่ได้ใส่รูปในชีต: ใช้รูปของแล็บลิงก์เดียวกัน ถ้าไม่มีใช้ภาพแคปในโฟลเดอร์ thumbs */
-const LOCAL_THUMBS = ['wheatstone-bridge','m5-triboelectric','m1-herbarium','penalty-3d'];
+const LOCAL_THUMBS = ['wheatstone-bridge','m5-triboelectric','m1-herbarium','penalty-3d','m5-refraction-tir'];
 const linkKey = u => String(u || '').split(/[?#]/)[0].replace(/\/$/, '');
 let sameLink = {};
 function indexThumbs(){ sameLink = {}; DATA.resources.forEach(r => { const k = linkKey(r.ResURL); if(r.ResImageURL && k && !sameLink[k]) sameLink[k] = r.ResImageURL; }); }

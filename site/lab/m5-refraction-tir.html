@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>การหักเหและการสะท้อนกลับหมดของแสง</title>
+<meta name="claude:search" content="แล็บเสมือน 3 มิติเรื่องการหักเหและการสะท้อนกลับหมดของแสง ระดับ ม.5 นักเรียนหมุนเลเซอร์ยิงผ่านแท่งพลาสติกใสและพลาสติกครึ่งวงกลม อ่านมุมจากไม้โปรแทรกเตอร์ บันทึกลงตาราง แล้วคำนวณดัชนีหักเหและหามุมวิกฤต">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F7;--card:#FFFFFF;--ink:#1D2433;--mute:#5B6475;--line:#D7DEE8;--pri:#1F6FEB;--pri2:#E7F0FE;--ok:#1F8A63;--okb:#E5F5EE;--bad:#C0392B;--badb:#FDECEA;--warn:#B7791F;--warnb:#FFF6E0;--chip:#F2F5F9;--q:#FFF6D8;--qb:#F2C94C;--pos:#D23B3B;--neg:#2563D9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151C;--card:#1A202B;--ink:#E7ECF3;--mute:#9AA5B6;--line:#2C3544;--pri:#5B9BFF;--pri2:#1C2B45;--ok:#4CC08F;--okb:#163126;--bad:#FF7B6B;--badb:#3A1E1B;--warn:#F0B94D;--warnb:#3A2F15;--chip:#232B38;--q:#3A3115;--qb:#8A6D1C;--pos:#FF7676;--neg:#7FA8FF}}
+:root[data-theme="dark"]{--bg:#11151C;--card:#1A202B;--ink:#E7ECF3;--mute:#9AA5B6;--line:#2C3544;--pri:#5B9BFF;--pri2:#1C2B45;--ok:#4CC08F;--okb:#163126;--bad:#FF7B6B;--badb:#3A1E1B;--warn:#F0B94D;--warnb:#3A2F15;--chip:#232B38;--q:#3A3115;--qb:#8A6D1C;--pos:#FF7676;--neg:#7FA8FF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px}
+header{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:6px}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#FFF3C9}
+.brand small{display:block;font-size:10.5px;color:var(--mute);line-height:1}
+header h1{font-size:16px;margin:0;flex:1;min-width:140px}
+.tabs{display:flex;gap:6px}
+.tab{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.lineq{display:flex;align-items:center;gap:5px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:2px 7px 2px 2px;font-size:11px;line-height:1.15}
+.lineq img{width:32px;height:32px;border-radius:5px}.lineq b{color:#139A43;display:block}
+.ib{border:1px solid var(--line);background:var(--chip);border-radius:9px;width:36px;height:36px;font-size:16px;cursor:pointer}
+#app{display:flex;flex-direction:column;height:calc(100% - 50px)}
+#view{position:relative;height:56vh;min-height:320px;background:#DDE5EE;touch-action:none;overflow:hidden}
+#c{width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.dl{position:absolute;transform:translate(-50%,-100%);background:rgba(20,28,40,.8);color:#fff;font-size:11.5px;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.dl .p{color:#FF9A9A;font-weight:700}.dl .n{color:#9CC2FF;font-weight:700}
+#camBtns{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 16px)}
+#camBtns button{font:inherit;font-size:12.5px;border:none;border-radius:8px;padding:7px 10px;background:rgba(255,255,255,.93);color:#1D2433;box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer}
+#camBtns button.on{background:#1F6FEB;color:#fff}
+#readout{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.93);color:#1D2433;border-radius:10px;padding:6px 9px;font-size:12.5px;line-height:1.45;box-shadow:0 1px 3px rgba(0,0,0,.2);max-width:58%}
+#readout b{font-variant-numeric:tabular-nums}
+#toast{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:rgba(20,28,40,.9);color:#fff;padding:7px 12px;border-radius:10px;font-size:13.5px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+#fsb{position:absolute;left:8px;top:8px;width:36px;height:36px;border:none;border-radius:9px;background:rgba(255,255,255,.93);box-shadow:0 1px 3px rgba(0,0,0,.2);font-size:16px;cursor:pointer}
+#panel{flex:1;overflow:auto;padding:10px 12px 40px;-webkit-overflow-scrolling:touch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card.act{border-left:5px solid var(--pri)}
+.card.res{border-left:5px solid #8A94A6}
+.card.qs{background:var(--q);border:1.5px solid var(--qb)}
+.say{display:flex;gap:8px;align-items:flex-start}
+.say img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:#FFF3C9}
+.say div{background:var(--chip);border-radius:4px 12px 12px 12px;padding:7px 10px;line-height:1.45;flex:1}
+.miss{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.miss span{font-size:12.5px;border-radius:999px;padding:2px 9px;background:var(--chip);color:var(--mute);border:1px solid var(--line)}
+.miss span.done{background:var(--okb);color:var(--ok);border-color:var(--ok)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:5px 0}
+.btn{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer;min-height:38px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.btn.on{background:var(--pri2);border-color:var(--pri);color:var(--pri);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.mute{color:var(--mute);font-size:13px}
+.mats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}
+.mat{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:9px;padding:6px 2px;cursor:pointer;position:relative;line-height:1.2;min-height:42px}
+.mat.s1{border:2px solid #E0A800;background:#FFF4CC;color:#1D2433}.mat.s2{border:2px solid var(--pri);background:var(--pri2)}
+.mat i{position:absolute;top:-7px;right:-3px;font-style:normal;font-size:11px;background:#1D2433;color:#fff;border-radius:8px;padding:0 5px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.slot{border:1px dashed var(--line);border-radius:10px;padding:5px 9px;background:var(--chip);min-height:48px}
+.slot small{display:block;color:var(--mute);font-size:12px}
+.p{color:var(--pos);font-weight:700}.n{color:var(--neg);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 5px;text-align:center}
+th{background:var(--chip);font-weight:600}
+tr.new td{background:var(--warnb)}
+.tw{overflow-x:auto}
+.fbox{background:var(--warnb);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;text-align:center;font-size:17px}
+.qcard{background:var(--card);border:1.5px solid var(--qb);border-radius:11px;padding:9px 11px;margin-top:8px}
+.qn{display:inline-block;background:var(--qb);color:#4A3700;font-weight:700;font-size:12px;border-radius:7px;padding:0 7px;margin-right:5px}
+.qcard p{margin:3px 0 6px;line-height:1.45}
+.qopt{display:block;width:100%;text-align:left;font:inherit;border:1.5px dashed #D9B23A;background:var(--q);color:var(--ink);border-radius:9px;padding:8px 11px;margin-top:5px;min-height:40px;cursor:pointer}
+.qopt.okc{border-style:solid;border-color:var(--ok);background:var(--okb)}
+.qopt.badc{border-style:solid;border-color:var(--bad);background:var(--badb)}
+.fb{font-size:13.5px;margin-top:5px;line-height:1.45}.fb.okc{color:var(--ok)}.fb.badc{color:var(--bad)}
+.sort{display:flex;flex-direction:column;gap:4px}
+.srow{display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px 5px}
+.srow.pick{border:2px solid #E0A800;background:#FFF4CC;color:#1D2433}
+.srow .no{width:22px;text-align:center;color:var(--mute);font-weight:700}
+.srow .nm{flex:1;font:inherit;text-align:left;border:none;background:none;color:inherit;padding:7px 4px;cursor:pointer}
+.srow .ar{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;width:38px;height:34px;cursor:pointer}
+.send{font-size:12.5px;color:var(--mute);font-weight:600;margin:3px 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+#modal.show{display:flex}
+#modal .box{background:var(--card);color:var(--ink);border-radius:14px;padding:16px;max-width:380px;width:100%;text-align:center}
+#modal img{width:80px;height:80px;border-radius:50%;object-fit:cover;background:#FFF3C9}
+#modal input{font:inherit;font-size:18px;width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin:8px 0;text-align:center;background:var(--card);color:var(--ink)}
+body.full header{display:none}
+body.full #app{height:100%}
+@media (min-width:900px){
+ #app{flex-direction:row}
+ #view{height:100%;flex:1.6}
+ #panel{flex:1;max-width:460px;border-left:1px solid var(--line)}
+}
+@media (max-width:560px){ #camBtns{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none} #camBtns button{flex:none} .lineq span{display:none} header h1{font-size:14.5px} .mat{font-size:12px} }
+
+
+.actl{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}.actl .btn{min-width:52px;font-weight:700}
+.ni{font:inherit;font-size:15px;padding:5px 4px;border:1.5px solid var(--line);border-radius:8px;text-align:center;background:var(--card);color:var(--ink)}
+select.ni{font-size:12.5px;max-width:118px;text-align:left}
+.ni.bad{border-color:var(--bad);background:var(--badb)}
+td.okc{color:var(--ok);font-weight:700;background:var(--okb)} td.ph{font-size:12px}
+tr.cur td{background:var(--pri2)}
+.btn.sm{min-height:30px;padding:3px 7px;font-size:12px;margin-left:3px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+.errs{margin:6px 0;padding-left:18px;font-size:13.5px;color:var(--bad);line-height:1.45}
+#view{background:#2B313A}
+#loupe{position:absolute;right:10px;bottom:58px;width:var(--ls,180px);height:calc(var(--ls,180px) + 26px);border:3px solid #1F4E79;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none;pointer-events:none;overflow:hidden}
+#loupe.show{display:block}#loupe .lt{position:absolute;left:0;right:0;bottom:0;height:26px;background:#1F4E79;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 8px}
+#loupe .lt button{pointer-events:auto;background:none;border:0;color:#fff;font-size:15px;min-width:30px;min-height:24px;cursor:pointer}
+#loupe:after{content:"";position:absolute;left:50%;top:0;bottom:26px;width:0;border-left:1.5px dashed rgba(220,38,38,.0)}
+.lb{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:6px 0}.lb .btn{min-width:46px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img id="brandImg" alt=""><div><b>ParK_iLab</b><small>โดย ปาร์คณัฐพล</small></div></div>
+ <h1>การหักเหและการสะท้อนกลับหมดของแสง</h1>
+ <div class="tabs"><button class="tab" data-p="0">ตอนที่ 1</button><button class="tab" data-p="1">ตอนที่ 2</button></div>
+ <a class="lineq" href="https://line.me/ti/p/VN-hbrpTnR" target="_blank" rel="noopener"><img src="mascot/line-qr.png" alt="QR LINE"><span><b>สนใจแล็บ</b>ติดต่อ LINE</span></a>
+ <button class="ib" id="muteBtn" type="button" aria-label="เสียง">🔈</button>
+</header>
+<div id="app">
+ <div id="view">
+  <canvas id="c"></canvas>
+  <div id="labels"></div>
+  <div id="readout"></div>
+  <button id="fsb" type="button" aria-label="เต็มจอ">⛶</button>
+  <div id="camBtns"></div>
+  <div id="toast"></div>
+  <div id="loupe"><div class="lt"><span id="loupeT"></span><button type="button" id="loupeX" aria-label="ปิด">✕</button></div></div>
+ </div>
+ <aside id="panel"></aside>
+</div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+const D2R=Math.PI/180, R2D=180/Math.PI;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MOODS=['wave','cheer','cool','wink','confused','smug','sparkle','sweat','shock','love','shy'];
+const img=m=>'mascot/'+(MOODS.includes(m)?m:'wave')+'.webp';
+const f1=v=>(Math.round(v*10)/10).toString();
+
+/* ---------- state ---------- */
+const KEY='parkilab-refr-v1';
+const P2T=[15,30,'c',60,75];
+function fresh(){ const tc=pickR([41,42,43]); return {v:1,nick:'',part:0,tc,n:1/Math.sin(tc*D2R),a1:35,a2:15,prot:0,cam:[0,0],
+  p1:[{},{},{}], p1avg:null, p2:P2T.map(()=>({})), p2n:null, miss:{}}; }
+let S; try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;} if(!S||S.v!==1) S=fresh();
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+const P={say:null,fb:{},drag:false,newRow:-1};
+const nk=()=>S.nick||'เพื่อน';
+const NREAL=()=>S.n;
+
+/* ---------- sound ---------- */
+const SFX=(function(){ let ac=null,g=null,muted=false; try{muted=localStorage.getItem('parkilab-sfx-mute')==='1';}catch(_){}
+  function un(){ if(ac){ if(ac.state==='suspended') ac.resume(); return; } try{ ac=new (window.AudioContext||window.webkitAudioContext)(); g=ac.createGain(); g.gain.value=muted?0:.2; g.connect(ac.destination); }catch(_){ac=null;} }
+  function tone(f,du,ty,v){ if(!ac||muted) return; const o=ac.createOscillator(),e=ac.createGain(),t=ac.currentTime; o.type=ty||'sine'; o.frequency.setValueAtTime(f,t); e.gain.setValueAtTime(v||.25,t); e.gain.exponentialRampToValueAtTime(.001,t+du); o.connect(e); e.connect(g); o.start(t); o.stop(t+du); }
+  return { un, ok:()=>{tone(660,.12);setTimeout(()=>tone(990,.15),110);}, bad:()=>tone(220,.2,'sawtooth',.1), tick:()=>tone(1500,.025,'square',.04), pop:()=>tone(880,.09,'triangle'),
+    toggle(){ muted=!muted; try{localStorage.setItem('parkilab-sfx-mute',muted?'1':'0');}catch(_){} if(g) g.gain.value=muted?0:.2; return muted; }, get muted(){return muted;} }; })();
+document.addEventListener('pointerdown',SFX.un,{capture:true});
+const muteBtn=$('#muteBtn'); const setMute=()=>muteBtn.textContent=SFX.muted?'🔇':'🔈'; setMute(); muteBtn.onclick=()=>{SFX.toggle();setMute();};
+$('#brandImg').src=img('wave');
+
+/* ---------- optics ---------- */
+/* Fresnel (unpolarised) from medium n1 to n2 at incidence ti (rad) */
+function fres(n1,n2,ti){ const s=n1/n2*Math.sin(ti); if(s>=1-1e-9) return {tir:s>1+1e-9,R:1,T:0,tt:Math.PI/2,graze:Math.abs(s-1)<1e-6};
+  const tt=Math.asin(s), ci=Math.cos(ti), ct=Math.cos(tt); const rs=((n1*ci-n2*ct)/(n1*ci+n2*ct))**2, rp=((n1*ct-n2*ci)/(n1*ct+n2*ci))**2; const R=(rs+rp)/2; return {tir:false,R,T:1-R,tt,graze:false}; }
+function truth1(a){ const t2=Math.asin(Math.sin(a*D2R)/NREAL())*R2D; return [a,t2,t2,a,a]; }
+function truth2(a){ const s=NREAL()*Math.sin(a*D2R); if(s>1+1e-9) return {ref:null,rfl:a,ph:2}; if(Math.abs(a-S.tc)<1e-6) return {ref:90,rfl:a,ph:1}; return {ref:Math.asin(s)*R2D,rfl:a,ph:0}; }
+const PH=['หักเหและสะท้อนบางส่วน','มุมวิกฤต (แสงหักเหเลียดผิว)','สะท้อนกลับหมด'];
+
+/* ---------- three setup ---------- */
+const view=$('#view'), canvas=$('#c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x2B313A);
+const camera=new THREE.PerspectiveCamera(38,1,.01,20);
+const controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true; controls.dampingFactor=.12; controls.enablePan=true; controls.screenSpacePanning=true; controls.panSpeed=.8; controls.minDistance=.06; controls.maxDistance=2.4; controls.maxPolarAngle=1.35;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a7458,.55));
+const sun=new THREE.DirectionalLight(0xffffff,.55); sun.position.set(.5,1.6,.8); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-.8,right:.8,top:.8,bottom:-.8,near:.1,far:4}); sun.shadow.bias=-.0005; sun.shadow.normalBias=.02; scene.add(sun);
+const lamp=new THREE.PointLight(0xFFE7C4,.35,3); lamp.position.set(-.6,1.1,.4); scene.add(lamp);
+function ctex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); draw(g,w,h); const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return {t,c,g}; }
+const ENV=(function(){ const pm=new THREE.PMREMGenerator(renderer); const es=new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.BoxGeometry(10,10,10), new THREE.MeshBasicMaterial({color:0x8E98A6, side:THREE.BackSide})));
+  const pnl=(p,w,h,c)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(...p); m.lookAt(0,0,0); es.add(m); };
+  pnl([0,4.8,0],6,2.4,0xFFFFFF); pnl([4.8,1.4,1.5],2,3,0xFFF3E2); pnl([-4.8,1.8,-1],2,3,0xEEF4FF); pnl([1,1,4.8],3,1.2,0xFFFFFF); pnl([0,-4.8,0],10,10,0x5A4330);
+  return pm.fromScene(es,.02).texture; })();
+const woodTex=ctex(1024,512,(g)=>{ g.fillStyle='#8B5E34'; g.fillRect(0,0,1024,512);
+  for(let i=0;i<150;i++){ const y=Math.random()*512; g.strokeStyle=`rgba(${60+Math.random()*40|0},${36+Math.random()*25|0},${18+Math.random()*15|0},${.15+Math.random()*.2})`; g.lineWidth=1+Math.random()*3; g.beginPath(); g.moveTo(0,y); for(let x=0;x<=1024;x+=64) g.lineTo(x,y+Math.sin(x/90+i)*4+Math.random()*2); g.stroke(); } }).t;
+woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping; woodTex.repeat.set(1.4,1);
+const table=new THREE.Mesh(new THREE.BoxGeometry(2.0,.04,1.3), new THREE.MeshStandardMaterial({map:woodTex,roughness:.55,envMap:ENV,envMapIntensity:.25})); table.position.set(0,-.02,-.05); table.receiveShadow=true; scene.add(table);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8), new THREE.MeshStandardMaterial({color:0x4A4F57,roughness:.9})); floor.rotation.x=-Math.PI/2; floor.position.y=-.75; scene.add(floor);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(8,4), new THREE.MeshStandardMaterial({color:0x56606C})); wall.position.set(0,1.2,-1.3); scene.add(wall);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o));
+const HIT=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+function box(w,h,d,m){ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); o.castShadow=true; o.receiveShadow=true; return o; }
+function cyl(r1,r2,h,m,s=24){ const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,s),m); o.castShadow=true; o.receiveShadow=true; return o; }
+
+/* ---------- scale drawing (0° on the normal, 90° on the surface) ---------- */
+function drawScale(g,cx,cy,R,opt){ const o=Object.assign({ink:'#1B1F27',full:true,font:'Sarabun, sans-serif'},opt||{});
+  g.save(); g.translate(cx,cy); g.strokeStyle=o.ink; g.fillStyle=o.ink;
+  g.lineWidth=R*.006; g.beginPath(); g.arc(0,0,R,0,Math.PI*2); g.stroke();
+  for(let d=0;d<360;d++){ const a=d*D2R; const q=d%90; const len=q%10===0?R*.11:q%5===0?R*.075:R*.045; g.lineWidth=q%10===0?R*.006:R*.0035;
+    const ca=Math.sin(a), sa=-Math.cos(a); g.beginPath(); g.moveTo(ca*R,sa*R); g.lineTo(ca*(R-len),sa*(R-len)); g.stroke(); }
+  g.font='600 '+(R*.06|0)+'px '+o.font; g.textAlign='center'; g.textBaseline='middle';
+  for(let d=0;d<360;d+=10){ const a=d*D2R; const q=d%180; const lab=q<=90?q:180-q; const rr=R*.81; g.save(); g.translate(Math.sin(a)*rr,-Math.cos(a)*rr); g.rotate(a); g.fillText(String(lab),0,0); g.restore(); }
+  g.setLineDash([R*.03,R*.02]); g.lineWidth=R*.004; g.beginPath(); g.moveTo(0,-R); g.lineTo(0,R); g.stroke(); g.setLineDash([]);
+  g.lineWidth=R*.005; g.beginPath(); g.moveTo(-R,0); g.lineTo(R,0); g.stroke();
+  g.beginPath(); g.arc(0,0,R*.012,0,Math.PI*2); g.fill();
+  g.restore(); }
+
+/* ---------- beams ---------- */
+const beamGeo=new THREE.PlaneGeometry(1,1); beamGeo.rotateX(-Math.PI/2); beamGeo.translate(.5,0,0);
+const glowTex=ctex(64,64,(g)=>{ const gr=g.createLinearGradient(0,0,0,64); gr.addColorStop(0,'rgba(255,30,20,0)'); gr.addColorStop(.5,'rgba(255,40,30,.55)'); gr.addColorStop(1,'rgba(255,30,20,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64); }).t;
+const spotTex=ctex(128,128,(g)=>{ const gr=g.createRadialGradient(64,64,2,64,64,62); gr.addColorStop(0,'rgba(255,120,100,1)'); gr.addColorStop(.3,'rgba(255,30,20,.7)'); gr.addColorStop(1,'rgba(255,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,128,128); }).t;
+const beams=[]; function mkBeam(){ const core=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({color:0xFF1E12,transparent:true,depthTest:false,depthWrite:false}));
+  const glow=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthTest:false,depthWrite:false}));
+  core.renderOrder=11; glow.renderOrder=10; scene.add(core); scene.add(glow); const b={core,glow}; beams.push(b); return b; }
+for(let k=0;k<12;k++) mkBeam();
+const spots=[]; for(let k=0;k<4;k++){ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:spotTex,transparent:true,depthTest:false,depthWrite:false})); s.renderOrder=12; s.scale.set(.03,.03,1); scene.add(s); spots.push(s); }
+let bI=0,sI=0;
+function beam(ax,az,bx,bz,I,y,inside){ const b=beams[bI++]; if(!b) return; const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz); const ang=-Math.atan2(dz,dx);
+  for(const [m,w,op] of [[b.core,inside?.0022:.0012,Math.min(1,I)],[b.glow,inside?.014:.0055,Math.min(1,inside?I*1.2:I)]]){ m.visible=I>.01; m.position.set(ax,y||.0022,az); m.rotation.set(0,ang,0); m.scale.set(L,1,w); m.material.opacity=op; } }
+function spot(x,z,s,I,y){ const p=spots[sI++]; if(!p) return; p.visible=true; p.position.set(x,(y||.003)+.002,z); p.scale.set(s,s,1); p.material.opacity=Math.min(1,I); }
+function beamsBegin(){ bI=0; sI=0; } function beamsEnd(){ for(let k=bI;k<beams.length;k++){ beams[k].core.visible=false; beams[k].glow.visible=false; } for(let k=sI;k<spots.length;k++) spots[k].visible=false; }
+const vis=x=>.22+.78*Math.sqrt(Math.max(0,x));
+
+/* ---------- laser box ---------- */
+function makeLaser(){ const g=new THREE.Group();
+  const bodyM=mat(0x23272E,{roughness:.35,metalness:.3,envMap:ENV,envMapIntensity:.6});
+  const body=box(.11,.034,.04,bodyM); body.position.set(-.055,.017,0); g.add(body);
+  const cap=box(.012,.038,.044,mat(0x3A4049,{roughness:.4,metalness:.5,envMap:ENV})); cap.position.set(-.004,.019,0); g.add(cap);
+  const noz=cyl(.007,.007,.016,mat(0xB9BEC6,{metalness:.9,roughness:.25,envMap:ENV}),20); noz.rotation.z=Math.PI/2; noz.position.set(.006,.019,0); g.add(noz);
+  const lens=new THREE.Mesh(new THREE.CircleGeometry(.0042,20),new THREE.MeshBasicMaterial({color:0xFF3B30})); lens.rotation.y=Math.PI/2; lens.position.set(.0145,.019,0); g.add(lens);
+  const lab=ctex(512,160,(q,w,h)=>{ q.fillStyle='#F7C600'; q.fillRect(0,0,w,h); q.fillStyle='#111'; q.fillRect(0,0,w,10); q.fillRect(0,h-10,w,10);
+    q.beginPath(); q.moveTo(60,30); q.lineTo(110,128); q.lineTo(10,128); q.closePath(); q.fill(); q.fillStyle='#F7C600'; q.beginPath(); q.arc(60,98,14,0,7); q.fill(); q.fillStyle='#111';
+    q.font='700 44px Sarabun, sans-serif'; q.fillText('LASER  650 nm',130,70); q.font='600 30px Sarabun, sans-serif'; q.fillText('CLASS II · ห้ามมองลำแสง',130,118); }).t;
+  for(const s of [1,-1]){ const pl=new THREE.Mesh(new THREE.PlaneGeometry(.08,.025),new THREE.MeshStandardMaterial({map:lab.t||lab,roughness:.5})); pl.position.set(-.058,.018,s*.0202); if(s<0) pl.rotation.y=Math.PI; g.add(pl); }
+  const sw=box(.012,.006,.012,mat(0xC62828,{roughness:.4})); sw.position.set(-.09,.036,0); g.add(sw);
+  const led=new THREE.Mesh(new THREE.SphereGeometry(.0025,12,8),new THREE.MeshBasicMaterial({color:0x39FF6A})); led.position.set(-.075,.0345,0); g.add(led);
+  const cord=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.11,.012,0),new THREE.Vector3(-.15,.006,.01),new THREE.Vector3(-.2,.004,-.03)]),20,.0028,8),mat(0x111111,{roughness:.8})); g.add(cord);
+  const hit=new THREE.Mesh(new THREE.BoxGeometry(.2,.08,.12),HIT); hit.position.set(-.05,.03,0); g.add(hit); g.userData.hit=hit;
+  scene.add(g); return g; }
+function makePen(){ const g=new THREE.Group(), r=.0085;
+  const lab=ctex(1024,256,(q,w,h)=>{ q.fillStyle='#141414'; q.fillRect(0,0,w,h); q.fillStyle='#C9CDD2'; q.fillRect(0,0,w,h*.5); q.fillStyle='#C62828'; q.fillRect(w*.08,h*.08,w*.5,h*.34);
+    q.fillStyle='#FFFFFF'; q.font='800 52px Sarabun, sans-serif'; q.fillText('DANGER',w*.2,h*.33); q.fillStyle='#111'; q.font='600 30px Sarabun, sans-serif'; q.fillText('LASER RADIATION · 650 nm · CLASS IIIA',w*.08,h*.62);
+    q.fillStyle='#F7C600'; q.beginPath(); q.moveTo(w*.66,h*.1); q.lineTo(w*.74,h*.42); q.lineTo(w*.58,h*.42); q.closePath(); q.fill(); q.fillStyle='#ddd'; q.font='600 26px Sarabun, sans-serif'; q.fillText('MADE IN CHINA',w*.08,h*.88); }).t;
+  const body=cyl(r,r,.13,new THREE.MeshStandardMaterial({map:lab,roughness:.4,metalness:.3,envMap:ENV,envMapIntensity:.5}),28); body.rotation.z=Math.PI/2; body.rotation.x=Math.PI/2; body.position.set(-.075,r,0); g.add(body);
+  const chrome=new THREE.MeshStandardMaterial({color:0xD5D9DE,metalness:.95,roughness:.18,envMap:ENV,envMapIntensity:1.1});
+  const head=cyl(r*1.02,r*1.02,.024,chrome,28); head.rotation.z=Math.PI/2; head.position.set(-.002,r,0); g.add(head);
+  const tail=cyl(r*1.02,r*1.02,.012,chrome,28); tail.rotation.z=Math.PI/2; tail.position.set(-.146,r,0); g.add(tail);
+  const lens=new THREE.Mesh(new THREE.CircleGeometry(r*.35,20),new THREE.MeshBasicMaterial({color:0xFF2A1A})); lens.rotation.y=Math.PI/2; lens.position.set(.0105,r,0); g.add(lens);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(r*.35,r*.6,24),new THREE.MeshBasicMaterial({color:0x222222})); ring.rotation.y=Math.PI/2; ring.position.set(.0104,r,0); g.add(ring);
+  const btn=box(.01,.004,.006,mat(0x111111,{roughness:.5})); btn.position.set(-.04,r*2+.001,0); g.add(btn);
+  const clip=box(.05,.002,.004,chrome); clip.position.set(-.115,r*2+.002,0); g.add(clip);
+  const hit=new THREE.Mesh(new THREE.BoxGeometry(.2,.06,.08),HIT); hit.position.set(-.07,.02,0); g.add(hit); g.userData.hit=hit;
+  scene.add(g); return g; }
+function aim(g,px,pz,tx,tz){ g.position.set(px,0,pz); g.rotation.y=-Math.atan2(tz-pz,tx-px); }
+
+/* ---------- part 1 : rectangular acrylic block ---------- */
+const BW=.30,BH=.03,BD=.12, O1={x:0,z:-BD/2}, L1=.29;
+const G1=new THREE.Group(); scene.add(G1);
+const paper1=ctex(2048,2048,(g,w,h)=>{ g.fillStyle='#FBFAF6'; g.fillRect(0,0,w,h); for(let i=0;i<9000;i++){ g.fillStyle='rgba(120,110,90,'+Math.random()*.05+')'; g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5); }
+  const k=w/.72, X=x=>w/2+x*k, Z=z=>h/2+(z+.08)*k;
+  g.strokeStyle='rgba(60,60,70,.75)'; g.lineWidth=3; g.strokeRect(X(-BW/2)-2,Z(-BD/2)-2,BW*k+4,BD*k+4);
+  g.setLineDash([16,12]); g.lineWidth=2.5; g.beginPath(); g.moveTo(X(0),Z(-BD/2-.16)); g.lineTo(X(0),Z(BD/2+.03)); g.stroke(); g.setLineDash([]);
+  g.fillStyle='rgba(50,50,60,.8)'; g.font='600 34px Sarabun, sans-serif'; g.fillText('เส้นปกติ',X(.006),Z(-BD/2-.15)); g.fillText('O',X(-.016),Z(-BD/2-.008)); g.fillText('อากาศ',X(.2),Z(-BD/2-.1)); g.fillText('อากาศ',X(.2),Z(BD/2+.08)); });
+const pap1=new THREE.Mesh(new THREE.PlaneGeometry(.72,.72),new THREE.MeshStandardMaterial({map:paper1.t,roughness:.95})); pap1.rotation.x=-Math.PI/2; pap1.position.set(0,.0008,-.08); pap1.receiveShadow=true; G1.add(pap1);
+const ACRY=new THREE.MeshStandardMaterial({color:0xD6F0FF,transparent:true,opacity:.3,roughness:.05,metalness:0,envMap:ENV,envMapIntensity:1.4,depthWrite:false});
+const block=new THREE.Mesh(new THREE.BoxGeometry(BW,BH,BD),ACRY); block.position.set(0,BH/2+.001,0); block.renderOrder=5; G1.add(block);
+const edgeM=new THREE.LineBasicMaterial({color:0x4FA3CC,transparent:true,opacity:.95});
+{ const ed=new THREE.LineSegments(new THREE.EdgesGeometry(block.geometry),edgeM); ed.position.copy(block.position); G1.add(ed); }
+const blockSh=new THREE.Mesh(new THREE.PlaneGeometry(BW,BD),new THREE.MeshBasicMaterial({color:0x0B3A55,transparent:true,opacity:.05,depthWrite:false})); blockSh.rotation.x=-Math.PI/2; blockSh.position.y=.0012; G1.add(blockSh);
+const laser1=makePen(); G1.add(laser1);
+/* transparent 360° protractor */
+const protTex=ctex(2048,2048,(g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle='rgba(235,245,255,.16)'; g.beginPath(); g.arc(w/2,h/2,w*.49,0,7); g.fill(); drawScale(g,w/2,h/2,w*.47,{ink:'#0E1A2B'});
+  g.fillStyle='rgba(14,26,43,.85)'; g.font='600 42px Sarabun, sans-serif'; g.textAlign='center'; g.fillText('ParK · Protractor',w/2,h*.64); }).t;
+const prot=new THREE.Mesh(new THREE.CircleGeometry(.12,96),new THREE.MeshBasicMaterial({map:protTex,transparent:true,depthWrite:false,toneMapped:false})); prot.rotation.x=-Math.PI/2; prot.renderOrder=9; G1.add(prot);
+const protRim=new THREE.Mesh(new THREE.RingGeometry(.119,.1215,96),new THREE.MeshBasicMaterial({color:0x7FB6D6,transparent:true,opacity:.7,depthWrite:false})); protRim.rotation.x=-Math.PI/2; protRim.renderOrder=9; G1.add(protRim);
+
+/* ---------- part 2 : semicircular block on angle disc ---------- */
+const R2=.15, L2=.32, DR=.205, PW2=.72, RP=.15;
+const G2=new THREE.Group(); scene.add(G2);
+function halfScale(g,cx,cy,R){ g.save(); g.translate(cx,cy); g.strokeStyle='#15181E'; g.fillStyle='#15181E';
+  g.lineWidth=R*.006; g.beginPath(); g.arc(0,0,R,0,Math.PI); g.stroke();
+  for(let d=-90;d<=90;d++){ const a=d*D2R, x=Math.sin(a), y=Math.cos(a), q=Math.abs(d); const len=q%10===0?R*.11:q%5===0?R*.075:R*.045; g.lineWidth=q%10===0?R*.006:R*.0032; g.beginPath(); g.moveTo(x*R,y*R); g.lineTo(x*(R-len),y*(R-len)); g.stroke(); }
+  g.textAlign='center'; g.textBaseline='middle';
+  for(let d=-90;d<=90;d+=10){ const a=d*D2R; for(const [rr,txt,f] of [[R*.82,String(Math.abs(d)),'700 '+(R*.058|0)+'px'],[R*.69,String(180-d),'600 '+(R*.048|0)+'px']]){ if(Math.abs(d)===90&&rr<R*.75) continue; g.save(); g.translate(Math.sin(a)*rr,Math.cos(a)*rr); g.rotate(-a); g.font=f+' Sarabun, sans-serif'; g.fillText(txt,0,0); g.restore(); } }
+  g.restore(); }
+const paper2=ctex(2048,2048,(g,w,h)=>{ g.fillStyle='#FBFAF6'; g.fillRect(0,0,w,h); for(let i=0;i<9000;i++){ g.fillStyle='rgba(120,110,90,'+Math.random()*.05+')'; g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5); }
+  const k=w/PW2, cx=w/2, cy=h/2; halfScale(g,cx,cy,DR*k);
+  g.strokeStyle='#15181E'; g.lineWidth=3; g.beginPath(); g.moveTo(cx-DR*k*1.12,cy); g.lineTo(cx+DR*k*1.12,cy); g.stroke();
+  g.setLineDash([14,10]); g.lineWidth=2.5; g.beginPath(); g.moveTo(cx,cy-DR*k*1.05); g.lineTo(cx,cy+DR*k*1.25); g.stroke(); g.setLineDash([]);
+  g.fillStyle='#15181E'; g.textAlign='center'; g.font='600 40px Sarabun, sans-serif'; g.fillText('เส้นปกติ (Normal line)',cx,cy+DR*k*1.33);
+  g.font='700 42px Sarabun, sans-serif'; g.fillText('ตอนที่ 2 การหามุมวิกฤตของปริซึมครึ่งวงกลม',cx,cy+DR*k*1.55);
+  g.globalAlpha=.25; g.lineWidth=2; for(let i=0;i<3;i++){ g.setLineDash([3,7]); g.beginPath(); g.moveTo(w*.08,cy+DR*k*(1.68+i*.11)); g.lineTo(w*.92,cy+DR*k*(1.68+i*.11)); g.stroke(); } g.setLineDash([]); g.globalAlpha=1; });
+const pap2=new THREE.Mesh(new THREE.PlaneGeometry(PW2,PW2),new THREE.MeshStandardMaterial({map:paper2.t,roughness:.95})); pap2.rotation.x=-Math.PI/2; pap2.position.set(0,.0008,0); pap2.receiveShadow=true; G2.add(pap2);
+const semiShape=new THREE.Shape(); semiShape.moveTo(-R2,0); semiShape.absarc(0,0,R2,Math.PI,0,true); semiShape.lineTo(-R2,0);
+const semiGeo=new THREE.ExtrudeGeometry(semiShape,{depth:.03,bevelEnabled:false,curveSegments:96}); semiGeo.rotateX(Math.PI/2); semiGeo.translate(0,.031,0);
+const ACRY2=ACRY.clone(); ACRY2.color.set(0xF4F8FA); ACRY2.opacity=.45;
+const semi=new THREE.Mesh(semiGeo,ACRY2); semi.renderOrder=5; G2.add(semi);
+G2.add(new THREE.LineSegments(new THREE.EdgesGeometry(semiGeo,25),new THREE.LineBasicMaterial({color:0xC9D6DE,transparent:true,opacity:.9})));
+/* school 180° protractor (cream plastic, red print) on the air side, centre on O */
+const prot2Tex=ctex(2048,1024,(g,w,h)=>{ const cx=w/2, cy=h*.94, R=w*.46; g.clearRect(0,0,w,h);
+  g.fillStyle='rgba(246,236,214,.72)'; g.beginPath(); g.moveTo(cx-R-w*.02,h); g.lineTo(cx-R-w*.02,cy); g.arc(cx,cy,R+w*.02,Math.PI,0); g.lineTo(cx+R+w*.02,h); g.closePath(); g.fill();
+  const ink='#D3222A'; g.strokeStyle=ink; g.fillStyle=ink;
+  for(let d=0;d<=180;d++){ const a=Math.PI+d*D2R, x=Math.cos(a), y=Math.sin(a); const len=d%10===0?R*.1:d%5===0?R*.07:R*.04; g.lineWidth=d%10===0?3.2:1.8; g.beginPath(); g.moveTo(cx+x*R,cy+y*R); g.lineTo(cx+x*(R-len),cy+y*(R-len)); g.stroke(); }
+  g.lineWidth=3; g.beginPath(); g.arc(cx,cy,R*.72,Math.PI,0); g.stroke(); g.beginPath(); g.arc(cx,cy,R*.18,Math.PI,0); g.stroke();
+  for(let d=10;d<180;d+=10){ const a=Math.PI+d*D2R; g.lineWidth=2.2; g.beginPath(); g.moveTo(cx+Math.cos(a)*R*.18,cy+Math.sin(a)*R*.18); g.lineTo(cx+Math.cos(a)*R*.72,cy+Math.sin(a)*R*.72); g.stroke(); }
+  g.lineWidth=3; g.beginPath(); g.moveTo(cx-R,cy); g.lineTo(cx+R,cy); g.stroke(); g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx,cy-R*.18); g.stroke();
+  g.textAlign='center'; g.textBaseline='middle';
+  for(let d=0;d<=180;d+=10){ const a=Math.PI+d*D2R; for(const [rr,txt,f] of [[R*.84,String(d),'700 46px'],[R*.62,String(180-d),'600 38px']]){ g.save(); g.translate(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr); g.rotate(a+Math.PI/2); g.font=f+' Sarabun, sans-serif'; g.fillText(txt,0,0); g.restore(); } } }).t;
+const prot2=new THREE.Mesh(new THREE.PlaneGeometry(RP*2/.92,RP/.92),new THREE.MeshBasicMaterial({map:prot2Tex,transparent:true,depthWrite:false})); prot2.rotation.x=-Math.PI/2; prot2.position.set(0,.0026,-RP/.92/2+RP/.92*.06); prot2.renderOrder=6; G2.add(prot2);
+const laser2=makePen(); G2.add(laser2);
+
+/* ---------- labels ---------- */
+const LABELS=[];
+function dlabel(text,fn,part){ const el=document.createElement('div'); el.className='dl'; el.textContent=text; $('#labels').appendChild(el); LABELS.push({fn,el,part}); }
+dlabel('ปากกาเลเซอร์',()=>laser1.localToWorld(new THREE.Vector3(-.08,.04,0)),0);
+dlabel('แท่งพลาสติกใส',()=>new THREE.Vector3(-.1,.04,.02),0);
+dlabel('ไม้โปรแทรกเตอร์',()=>new THREE.Vector3(prot.position.x+.09,.04,prot.position.z+.09),0);
+dlabel('ปากกาเลเซอร์',()=>laser2.localToWorld(new THREE.Vector3(-.08,.04,0)),1);
+dlabel('ปริซึมครึ่งวงกลม',()=>new THREE.Vector3(-.13,.04,.11),1);
+dlabel('ไม้โปรแทรกเตอร์ 180°',()=>new THREE.Vector3(-.1,.01,-.15),1);
+const _v=new THREE.Vector3();
+function placeLabels(){ const w=view.clientWidth,h=view.clientHeight; const far=camera.position.distanceTo(controls.target)<.42;
+  LABELS.forEach(L=>{ if(L.part!==S.part||far){ L.el.style.display='none'; return; } _v.copy(L.fn()).project(camera); if(_v.z>1){ L.el.style.display='none'; return; } L.el.style.display=''; L.el.style.left=((_v.x+1)/2*w)+'px'; L.el.style.top=((1-_v.y)/2*h)+'px'; }); }
+
+/* ---------- geometry per frame ---------- */
+function exit1(a){ const t2=Math.asin(Math.sin(a*D2R)/NREAL()); return {x:O1.x+BD*Math.tan(t2),z:BD/2,t2}; }
+function layout(){ beamsBegin();
+  if(S.part===0){ const a=S.a1*D2R, n=NREAL(); const lx=O1.x-L1*Math.sin(a), lz=O1.z-L1*Math.cos(a); aim(laser1,lx,lz,O1.x,O1.z);
+    const sx=lx+.015*Math.sin(a), sz=lz+.015*Math.cos(a);
+    const f=fres(1,n,a), E=exit1(S.a1), f2=fres(n,1,f.tt);
+    beam(sx,sz,O1.x,O1.z,1);
+    beam(O1.x,O1.z,O1.x+.4*Math.sin(a),O1.z-.4*Math.cos(a),vis(f.R));
+    beam(O1.x,O1.z,E.x,E.z,vis(f.T),.016,true);
+    const Ie=f.T*f2.T; beam(E.x,E.z,E.x+.4*Math.sin(a),E.z+.4*Math.cos(a),vis(Ie));
+    spot(O1.x,O1.z,.022,1,.0015); spot(E.x,E.z,.018,.8,.0015);
+    const px=S.prot===0?O1.x:E.x, pz=S.prot===0?O1.z:E.z; prot.position.set(px,BH+.0035,pz); protRim.position.set(px,BH+.0036,pz);
+  } else { const a=S.a2*D2R, n=NREAL(); const lx=-L2*Math.sin(a), lz=L2*Math.cos(a); aim(laser2,lx,lz,0,0);
+    const sx=lx+.012*Math.sin(a), sz=lz-.012*Math.cos(a); const ex=-R2*Math.sin(a), ez=R2*Math.cos(a);
+    const f=fres(n,1,a), Ir=f.tir?1:vis(f.R);
+    beam(sx,sz,ex,ez,1); beam(ex,ez,0,0,1,.016,true);
+    beam(0,0,R2*Math.sin(a),R2*Math.cos(a),Ir,.016,true); beam(R2*Math.sin(a),R2*Math.cos(a),.45*Math.sin(a),.45*Math.cos(a),Ir*.8);
+    if(!f.tir){ if(f.graze){ beam(0,-.0016,.42,-.0016,.75,.004); spot(.2,-.0016,.02,.5,.0015); } else beam(0,0,.42*Math.sin(f.tt),-.42*Math.cos(f.tt),Math.max(.3,vis(f.T)),.004); }
+    spot(0,0,.022,1,.0015);
+  }
+  beamsEnd(); }
+
+/* ---------- camera ---------- */
+const CAMS=[
+  [['ภาพรวม',[.04,.46,.42],[0,0,-.07]],['มองจากบน',[0,.78,-.059],[0,0,-.06]],['จุดเข้า O',[0,.3,-.059],[0,0,-.06]],['จุดออก',null,null]],
+  [['ภาพรวม',[-.03,.55,.58],[-.04,0,.08]],['มองจากบน',[0,.8,.031],[0,0,.03]],['ใกล้จุด O',[0,.5,.001],[0,0,0]]]];
+let camAnim=null;
+function camFor(i){ const nar=view.clientWidth/view.clientHeight<1.2; const C=CAMS[S.part][i]||CAMS[S.part][0]; let p,t;
+  if(C[1]){ p=C[1].slice(); t=C[2].slice(); } else { const E=exit1(S.a1); p=[E.x,.3,E.z+.001]; t=[E.x,0,E.z]; }
+  if(nar){ const T=new THREE.Vector3(...t), Pp=new THREE.Vector3(...p); const d=Pp.clone().sub(T).multiplyScalar(i===0?1.7:i===1?1.55:1.3); p=T.clone().add(d).toArray(); }
+  return [p,t]; }
+function setCam(i,instant){ S.cam[S.part]=i; const [p,t]=camFor(i); const T=new THREE.Vector3(...t), Pp=new THREE.Vector3(...p);
+  if(instant){ camera.position.copy(Pp); controls.target.copy(T); controls.update(); camAnim=null; } else camAnim={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:Pp,t1:T};
+  if(S.part===0&&(i===2||i===3)){ S.prot=i===2?0:1; }
+  save(); renderPanel(true); }
+function resize(){ const w=view.clientWidth,h=view.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+
+/* ---------- laser angle ---------- */
+const LIM=[[5,80],[0,85]];
+function setAngle(v){ const [lo,hi]=LIM[S.part]; v=Math.max(lo,Math.min(hi,Math.round(v*2)/2)); const k=S.part===0?'a1':'a2'; if(S[k]===v) return; S[k]=v; SFX.tick(); save(); scheduleUI(); }
+let uiT=0; function scheduleUI(){ if(uiT) return; uiT=setTimeout(()=>{uiT=0; renderPanel();},120); }
+
+/* drag the laser around the circle (1-finger); everything also has panel buttons */
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), plane=new THREE.Plane(new THREE.Vector3(0,1,0),0), hitP=new THREE.Vector3();
+function scr(v){ const p=v.clone().project(camera); return {x:(p.x+1)/2*view.clientWidth,y:(1-p.y)/2*view.clientHeight}; }
+function evXY(e){ const r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+canvas.addEventListener('pointerdown',e=>{ const {x,y}=evXY(e); ndc.set(x/view.clientWidth*2-1,-(y/view.clientHeight)*2+1); ray.setFromCamera(ndc,camera);
+  const L=S.part===0?laser1:laser2; let hit=ray.intersectObject(L.userData.hit,false).length>0;
+  if(!hit){ const s=scr(L.localToWorld(new THREE.Vector3(-.05,.02,0))); hit=Math.hypot(s.x-x,s.y-y)<60; }
+  if(!hit) return; P.drag=true; controls.enabled=false; canvas.setPointerCapture(e.pointerId); e.stopImmediatePropagation(); },{capture:true});
+canvas.addEventListener('pointermove',e=>{ if(!P.drag) return; const {x,y}=evXY(e); ndc.set(x/view.clientWidth*2-1,-(y/view.clientHeight)*2+1); ray.setFromCamera(ndc,camera); if(!ray.ray.intersectPlane(plane,hitP)) return;
+  if(S.part===0){ const dx=hitP.x-O1.x, dz=hitP.z-O1.z; if(dz>-.01) return; setAngle(Math.atan2(-dx,-dz)*R2D); }
+  else { const dx=hitP.x, dz=hitP.z; if(dz<.01) return; setAngle(Math.atan2(-dx,dz)*R2D); } });
+const endDrag=()=>{ if(P.drag){ P.drag=false; controls.enabled=true; renderPanel(true); } }; canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
+
+/* ---------- missions ---------- */
+const PARTS=[{t:'หาดัชนีหักเหของแท่งพลาสติก',miss:[['a','วัดมุม θ₁–θ₅ ครบ 3 ครั้ง'],['b','คำนวณ n₂ ทุกครั้ง'],['c','หา n₂ เฉลี่ย']]},
+  {t:'หามุมวิกฤตของพลาสติกครึ่งวงกลม',miss:[['a','บันทึกมุม 15° และ 30°'],['b','หามุมวิกฤต'],['c','บันทึกมุม 60° และ 75°'],['d','คำนวณ n₂ จากมุมวิกฤต']]}];
+function checkMiss(){ const m=S.miss, b=JSON.stringify(m);
+  if(S.p1.every(r=>r.okA)) m['0a']=1; if(S.p1.every(r=>r.okN)) m['0b']=1; if(S.p1avg&&S.p1avg.ok) m['0c']=1;
+  if(S.p2[0].ok&&S.p2[1].ok) m['1a']=1; if(S.p2[2].ok) m['1b']=1; if(S.p2[3].ok&&S.p2[4].ok) m['1c']=1; if(S.p2n&&S.p2n.ok) m['1d']=1;
+  if(JSON.stringify(m)!==b){ SFX.ok(); save(); } }
+
+/* ---------- checking with diagnosis ---------- */
+const OKTOL=1.2;
+const HINT={
+  surf:['ค่านี้วัดจากผิวรอยต่อครับ มุมในการทดลองนี้ต้องวัดจาก <b>เส้นปกติ</b> (เส้นประที่ตั้งฉากกับผิว)','ดูเหมือนอ่านเป็นมุมกับผิวแท่งครับ ลองนับจากเลข 0 ที่อยู่บนเส้นปกติใหม่','มุมกับผิว + มุมกับเส้นปกติ = 90° ครับ ค่านี้คือมุมกับผิว ลองใช้อีกค่าหนึ่ง'],
+  air:['ค่านี้เท่ากับมุมในอากาศครับ แต่แสงที่เข้าไปในพลาสติกจะหักเห <b>เข้าหาเส้นปกติ</b> มุมจึงต้องเล็กกว่า','ในตัวกลางที่หนาแน่นกว่า มุมต้องเล็กลงครับ ลองดูลำแสงที่อยู่ใต้แท่งพลาสติกอีกที'],
+  out:['แสงที่ออกจากแท่งสู่อากาศจะขนานกับลำแสงตกกระทบเดิมครับ θ₄ จึงควรเท่ากับ θ₁','ค่านี้ใกล้มุมในพลาสติกครับ แต่ θ₄ เป็นมุมในอากาศ ให้วางไม้โปรแทรกเตอร์ที่จุดออกแล้วอ่านใหม่'],
+  near:['ใกล้แล้วครับ คลาดไปไม่กี่องศา ลองซูมเข้าไปดูขีดสเกลให้ชัดขึ้น','เกือบถูกครับ อ่านขีดสเกลที่ลำแสงตัดผ่านอีกที (ขีดเล็ก = 1°)'],
+  far:['ยังคลาดไปเยอะครับ ดูว่าอ่านลำแสงเส้นที่ถูกหรือเปล่า แล้วนับจากเลข 0 บนเส้นปกติ','ค่านี้ยังไม่ตรงกับลำแสงในภาพครับ ลองกด "มองจากบน" แล้วอ่านใหม่']};
+function diag1(k,v,t,a,t2){ if(!isFinite(v)) return 'ยังไม่ได้กรอก'; const d=Math.abs(v-t); if(d<=OKTOL) return '';
+  if((k===1||k===2)&&Math.abs(v-a)<=OKTOL) return pickR(HINT.air);
+  if(k===3&&Math.abs(v-t2)<=OKTOL) return pickR(HINT.out);
+  if(Math.abs(v-(90-t))<=OKTOL) return pickR(HINT.surf);
+  return d<=4?pickR(HINT.near):pickR(HINT.far); }
+const nOf=(a,b)=>Math.sin(a*D2R)/Math.sin(b*D2R);
+function checkP1(r){ const row=S.p1[r], inp=P.in1[r]||{}; const a=S.a1;
+  if(!row.okA){ if(S.p1.some((x,k)=>k!==r&&x.okA&&x.ang===a)){ P.fb['1-'+r]={bad:1,m:'มุมตกกระทบนี้ใช้ไปแล้วในครั้งก่อนครับ หมุนเลเซอร์ไปมุมใหม่ก่อน'}; SFX.bad(); renderPanel(true); return; }
+    const T=truth1(a); const vals=[0,1,2,3,4].map(k=>parseFloat(inp['t'+k])); const msg=vals.map((v,k)=>diag1(k,v,T[k],a,T[1]));
+    row.vals=vals; row.err=msg;
+    if(msg.every(m=>!m)){ row.okA=true; row.ang=a; P.fb['1-'+r]={ok:1,m:'มุมถูกครบทั้ง 5 มุม ✓ ต่อไปคำนวณ n ครับ'}; SFX.ok(); say('cheer','อ่านมุมแม่นมากครับ '+nk()+' สังเกตว่า θ₁ = θ₅ (กฎการสะท้อน) และ θ₄ = θ₁ ด้วยนะ'); P.newRow=r; }
+    else { const nb=msg.filter(m=>m).length; P.fb['1-'+r]={bad:1,m:'ยังไม่ถูก '+nb+' ช่อง ดูคำใบ้ในช่องสีแดงครับ'}; SFX.bad(); say('confused','อ่านมุมใหม่เฉพาะช่องสีแดงนะครับ จำไว้ว่าทุกมุมวัดจากเส้นปกติ'); }
+  } else if(!row.okN){ const v=parseFloat(inp.n); const want=nOf(row.vals[0],row.vals[1]);
+    if(!isFinite(v)){ P.fb['1-'+r]={bad:1,m:'กรอกค่า n ก่อนครับ'}; }
+    else if(Math.abs(v-want)<=.02){ row.okN=true; row.n=v; P.fb['1-'+r]={ok:1,m:'n = '+v.toFixed(2)+' ✓'}; SFX.ok(); P.newRow=r; }
+    else { let m; const inv=nOf(row.vals[1],row.vals[0]); if(Math.abs(v-inv)<=.02) m='กลับเศษส่วนครับ n = sin θ₁ ÷ sin θ₂ (มุมในอากาศอยู่ด้านบน) ค่า n ของพลาสติกต้องมากกว่า 1';
+      else if(Math.abs(v-row.vals[0]/row.vals[1])<=.03) m='เอามุมมาหารกันตรง ๆ ครับ ต้องหาค่า sin ของแต่ละมุมก่อน แล้วค่อยหาร';
+      else if(Math.abs(v-Math.cos(row.vals[0]*D2R)/Math.cos(row.vals[1]*D2R))<=.03) m='ใช้ cos แทน sin ครับ กฎของสเนลล์ใช้ค่า sin';
+      else m=pickR(['ยังไม่ตรงครับ ลองแทนค่า sin θ₁ และ sin θ₂ ใหม่ (เครื่องคิดเลขต้องอยู่โหมด DEG)','คำนวณใหม่อีกทีครับ ตรวจว่าเครื่องคิดเลขตั้งเป็นองศา (DEG) ไม่ใช่เรเดียน']);
+      P.fb['1-'+r]={bad:1,m}; SFX.bad(); }
+  }
+  checkMiss(); save(); renderPanel(true); }
+function checkAvg(){ const v=parseFloat(P.inAvg); const want=S.p1.reduce((s,r)=>s+r.n,0)/3;
+  if(Math.abs(v-want)<=.015){ S.p1avg={ok:true,v}; SFX.ok(); say('love','n เฉลี่ยของแท่งพลาสติก = '+v.toFixed(2)+' ครับ '+nk()+' จำค่านี้ไว้ ตอนที่ 2 เราจะหา n อีกวิธีจากมุมวิกฤตแล้วเทียบกัน'); P.fb.avg={ok:1,m:'✓ ถูกต้อง'}; }
+  else { P.fb.avg={bad:1,m:!isFinite(v)?'กรอกค่าก่อนครับ':Math.abs(v-(S.p1.reduce((s,r)=>s+r.n,0)))<=.05?'รวมแล้วต้องหารด้วย 3 ครับ':'ยังไม่ตรงครับ เอา n ทั้ง 3 ครั้งมาบวกกันแล้วหารด้วย 3'}; SFX.bad(); }
+  checkMiss(); save(); renderPanel(true); }
+function checkP2(r){ const row=S.p2[r], inp=P.in2[r]||{}; const tgt=P2T[r], a=S.a2, T=truth2(a);
+  const ph=inp.ph===undefined||inp.ph===''?NaN:+inp.ph; const none=!!inp.none; const ref=parseFloat(inp.ref), rfl=parseFloat(inp.rfl);
+  let m='';
+  if(tgt==='c'){ const ai=parseFloat(inp.ai);
+    if(a!==S.tc){ m=a<S.tc?(S.tc-a<=2?'ใกล้มากแล้วครับ ตรงนี้มุมหักเหเปลี่ยนเร็วมาก เพิ่มทีละ +0.5° แล้วดูแสงหักเหด้านบน จนมันวิ่งทับเส้นรอยต่อพอดี':'ตอนนี้แสงหักเหยังไม่เลียดผิวรอยต่อครับ เพิ่มมุมตกกระทบทีละ +1° จนแสงหักเหวิ่งทับเส้นรอยต่อ (มุมหักเห 90°)'):'เกินมุมวิกฤตแล้วครับ แสงหักเหหายไปหมด ลดมุมตกกระทบลงทีละ −0.5°'; }
+    else if(!isFinite(ai)) m='กรอกมุมตกกระทบที่อ่านได้ครับ';
+    else if(Math.abs(ai-a)>OKTOL) m=Math.abs(ai-(90-a))<=OKTOL?pickR(HINT.surf):'มุมที่กรอกยังไม่ตรงกับมุมของลำแสงตกกระทบครับ อ่านที่สเกลด้านพลาสติก (ด้านล่าง)';
+    else if(ph!==1) m='ที่มุมนี้แสงหักเหทำมุม 90° กับเส้นปกติพอดี ปรากฏการณ์นี้เรียกว่าอะไรครับ';
+    if(!m){ row.ok=true; row.ai=ai; row.ph=1; }
+  } else {
+    if(a!==tgt){ m='ตอนนี้ลำแสงตกกระทบยังไม่ได้ทำมุม '+tgt+'° กับเส้นปกติครับ อ่านสเกลบนแผ่นวัดมุมแล้วหมุนเลเซอร์ให้ตรงก่อน'; }
+    else { const wantNone=T.ref===null;
+      if(!isFinite(rfl)) m='กรอกมุมสะท้อนครับ'; else if(Math.abs(rfl-T.rfl)>OKTOL) m=Math.abs(rfl-(90-T.rfl))<=OKTOL?pickR(HINT.surf):'มุมสะท้อนยังไม่ตรงครับ ตามกฎการสะท้อน มุมสะท้อนเท่ากับมุมตกกระทบ';
+      else if(wantNone&&!none) m='ที่มุมนี้ไม่มีแสงหักเหออกไปในอากาศเลยครับ ลองดูด้านบนของรอยต่อ แล้วกด "ไม่มีแสงหักเห"';
+      else if(!wantNone&&none) m='ยังมีแสงหักเหออกไปในอากาศครับ (อาจจางหน่อย) ลองดูด้านบนของรอยต่อดี ๆ';
+      else if(!wantNone&&!isFinite(ref)) m='กรอกมุมหักเหครับ';
+      else if(!wantNone&&Math.abs(ref-T.ref)>OKTOL) m=Math.abs(ref-a)<=OKTOL?'ค่านี้คือมุมตกกระทบครับ แสงออกจากพลาสติกสู่อากาศจะหักเห <b>ออกจากเส้นปกติ</b> มุมหักเหจึงต้องโตกว่า':Math.abs(ref-(90-T.ref))<=OKTOL?pickR(['ค่านี้อ่านจากไม้โปรแทรกเตอร์ตรง ๆ ครับ ซึ่งวัดจากผิวรอยต่อ (เลข 0 อยู่ที่ขอบ) แต่มุมหักเหต้องวัดจากเส้นปกติ ลองเอา 90 ลบค่าที่อ่านได้','โปรแทรกเตอร์ 180° มีเลข 90 อยู่บนเส้นปกติครับ ค่าที่อ่านได้จึงยังไม่ใช่มุมหักเห ต้องคิดต่อว่าห่างจาก 90 กี่องศา']):Math.abs(ref-(90+T.ref))<=OKTOL?'อ่านสเกลนอกของโปรแทรกเตอร์มาครับ ค่านี้เกิน 90 ลองคิดว่าห่างจากเลข 90 (เส้นปกติ) กี่องศา':pickR(HINT.near);
+      else if(ph!==T.ph) m=T.ph===2?'มุมตกกระทบเกินมุมวิกฤต แสงทั้งหมดสะท้อนกลับเข้าพลาสติก เรียกว่าอะไรครับ':'ยังมีทั้งแสงหักเหและแสงสะท้อนครับ เลือกปรากฏการณ์ใหม่';
+      if(!m){ row.ok=true; row.ref=wantNone?null:ref; row.rfl=rfl; row.ph=T.ph; } } }
+  if(row.ok){ P.fb['2-'+r]={ok:1,m:'✓ บันทึกแล้ว'}; SFX.ok(); P.newRow=r;
+    say(tgt==='c'?'sparkle':T.ph===2?'shock':'cool', tgt==='c'?'เจอมุมวิกฤตแล้วครับ '+nk()+' θc = '+row.ai+'° ทีนี้ใช้ค่านี้คำนวณ n ได้เลย':T.ph===2?'เห็นไหมครับ แสงหักเหหายไปหมด เหลือแต่แสงสะท้อนที่สว่างเต็มที่ นี่คือการสะท้อนกลับหมด':'สังเกตว่ามุมหักเหโตกว่ามุมตกกระทบครับ เพราะแสงออกจากพลาสติกไปอากาศ'); }
+  else { P.fb['2-'+r]={bad:1,m}; SFX.bad(); }
+  checkMiss(); save(); renderPanel(true); }
+function checkN2(){ const v=parseFloat(P.inN2); const tc=S.p2[2].ai; const want=1/Math.sin(tc*D2R);
+  if(Math.abs(v-want)<=.02){ S.p2n={ok:true,v}; SFX.ok(); P.fb.n2={ok:1,m:'✓ ถูกต้อง'}; const n1=S.p1avg&&S.p1avg.v; say('love','n จากมุมวิกฤต = '+v.toFixed(2)+(n1?' ใกล้กับ n เฉลี่ยจากตอนที่ 1 ('+n1.toFixed(2)+') เพราะเป็นพลาสติกชนิดเดียวกันครับ':' ครับ')+' เก่งมาก '+nk()); }
+  else { P.fb.n2={bad:1,m:!isFinite(v)?'กรอกค่าก่อนครับ':Math.abs(v-Math.sin(tc*D2R))<=.02?'นั่นคือ sin θc ครับ n = 1 ÷ sin θc ต้องได้ค่ามากกว่า 1':Math.abs(v-1/Math.cos(tc*D2R))<=.03?'ใช้ cos แทน sin ครับ':'ยังไม่ตรงครับ ตรวจว่าเครื่องคิดเลขอยู่โหมด DEG'}; SFX.bad(); }
+  checkMiss(); save(); renderPanel(true); }
+
+/* ---------- panel ---------- */
+P.in1=[{},{},{}]; P.in2=P2T.map(()=>({})); P.inAvg=''; P.inN2='';
+let tT=0; function toast(m){ const t=$('#toast'); t.innerHTML=m; t.classList.add('show'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('show'),3200); }
+function say(m,h){ P.say={m,h,t:Date.now()}; }
+function mascotLine(){ if(P.say&&Date.now()-P.say.t<14000) return [P.say.m,P.say.h];
+  if(S.part===0){ const r=S.p1.findIndex(x=>!x.okA||!x.okN);
+    if(r<0) return S.p1avg&&S.p1avg.ok?['love','ตอนที่ 1 เสร็จแล้วครับ '+nk()+' ไปตอนที่ 2 หามุมวิกฤตกันต่อ']:['wink','หา n เฉลี่ยจากทั้ง 3 ครั้งครับ'];
+    if(!S.p1[r].okA) return r===0?['wave','หมุนเลเซอร์ (ลากในภาพหรือกดปุ่ม) แล้วอ่านมุมจากไม้โปรแทรกเตอร์ ถ้าขีดเล็กไป กดปุ่ม 🔍 แว่นขยาย เลือกมุมที่จะอ่านได้เลยครับ']:['cool','ครั้งที่ '+(r+1)+' เปลี่ยนมุมตกกระทบให้ต่างจากครั้งก่อนก่อนนะครับ แล้วอ่านมุมใหม่ทั้ง 5 มุม'];
+    return ['smug','ใช้กฎของสเนลล์คำนวณ n จาก θ₁ และ θ₂ ครับ'];
+  }
+  const r=S.p2.findIndex(x=>!x.ok);
+  if(r<0) return S.p2n&&S.p2n.ok?['love','เสร็จครบทั้ง 2 ตอนแล้วครับ '+nk()+' เยี่ยมมาก']:['wink','ใช้มุมวิกฤตคำนวณ n ครับ'];
+  const t=P2T[r]; if(t==='c'){ const g=truth2(S.a2); if(g.ph===1) return ['shock','นั่นไงครับ แสงหักเหวิ่งทับเส้นรอยต่อพอดี (มุมหักเห 90°) อ่านมุมตกกระทบตอนนี้แล้วบันทึกเลย']; if(g.ph===2) return ['sweat','เกินมุมวิกฤตแล้วครับ แสงหักเหหายไป ลดมุมลงทีละ −0.5°']; if(g.ref>70) return ['sparkle','ใกล้แล้วครับ แถวนี้มุมหักเหเปลี่ยนเร็วมาก ใช้ปุ่ม +0.5° ค่อย ๆ เพิ่ม จนแสงหักเหวิ่งทับเส้นรอยต่อ']; return ['sparkle','ค่อย ๆ เพิ่มมุมตกกระทบ ดูแสงหักเหด้านบนเอียงลงเรื่อย ๆ จนวิ่งทับเส้นรอยต่อพอดี มุมนั้นคือมุมวิกฤตครับ']; }
+  return ['cool','หมุนเลเซอร์ให้ลำแสงตกกระทบทำมุม '+t+'° กับเส้นปกติ (อ่านจากแผ่นวัดมุมด้านพลาสติก) แล้วอ่านมุมหักเหกับมุมสะท้อนครับ']; }
+const btn=(a,l,c,d)=>`<button type="button" class="btn ${c||''}" data-a="${a}"${d?' disabled':''}>${l}</button>`;
+const ni=(key,val,w,dis,cls,ph)=>`<input class="ni ${cls||''}" inputmode="decimal" data-i="${key}" value="${esc(val==null?'':val)}" style="width:${w||48}px"${ph?' placeholder="'+ph+'"':''}${dis?' disabled':''}>`;
+function fbH(k){ const f=P.fb[k]; return f?`<div class="fb ${f.ok?'okc':'badc'}">${f.m}</div>`:''; }
+const FRAC=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+function angleCtl(){ return `<div class="actl"><span class="mute">หมุนเลเซอร์</span>${btn('am5','−5°','')}${btn('am1','−1°','')}${btn('amh','−0.5°','')}${btn('aph','+0.5°','')}${btn('ap1','+1°','')}${btn('ap5','+5°','')}</div>`; }
+function panel1(){ const r=S.p1.findIndex(x=>!x.okA||!x.okN);
+  let h=`<div class="card act"><h3>🔦 ตอนที่ 1 · ${PARTS[0].t}</h3>${angleCtl()}
+   <div class="row"><span class="mute">ไม้โปรแทรกเตอร์:</span><button type="button" class="btn ${S.prot===0?'on':''}" data-a="pO">วางที่จุดเข้า O</button><button type="button" class="btn ${S.prot===1?'on':''}" data-a="pE">วางที่จุดออก</button></div>
+   <div class="lb"><span class="mute">🔍 แว่นขยาย:</span>${LOUPE[0].map(([k,l])=>`<button type="button" class="btn ${P.loupe===k?'on':''}" data-lp="${k}">${l}</button>`).join('')}</div>
+   <div class="mute">θ₁ ตกกระทบ · θ₅ สะท้อน · θ₂ หักเหในแท่ง (อ่านที่จุด O) · θ₃ ตกกระทบผิวล่าง · θ₄ แสงออก (อ่านที่จุดออก) · ทุกมุมวัดจากเส้นปกติ</div></div>`;
+  h+=`<div class="card res"><h3>📋 ตารางบันทึกผล</h3><div class="tw"><table class="t1"><tr><th>ครั้ง</th><th>θ₁</th><th>θ₂</th><th>θ₃</th><th>θ₄</th><th>θ₅</th><th>n₂</th></tr>`;
+  S.p1.forEach((row,k)=>{ const cur=k===r, inp=P.in1[k]; const cells=[0,1,2,3,4].map(q=>{ if(row.okA) return `<td class="okc">${f1(row.vals[q])}</td>`; if(!cur) return '<td class="mute">–</td>'; const bad=row.err&&row.err[q]; return `<td>${ni('1-'+k+'-t'+q,inp['t'+q],44,false,bad?'bad':'')}</td>`; }).join('');
+    const nc=row.okN?`<td class="okc">${row.n.toFixed(2)}</td>`:cur&&row.okA?`<td>${ni('1-'+k+'-n',inp.n,56)}</td>`:'<td class="mute">–</td>';
+    h+=`<tr class="${P.newRow===k&&S.part===0?'new':''}"><td>${k+1}</td>${cells}${nc}</tr>`; });
+  h+='</table></div>';
+  if(r>=0){ const row=S.p1[r]; const errs=(row.err||[]).map((m,q)=>m&&!row.okA?`<li><b>θ${'₁₂₃₄₅'[q]}:</b> ${m}</li>`:'').join('');
+    if(errs) h+=`<ul class="errs">${errs}</ul>`;
+    if(row.okA) h+=`<div class="fbox">n₂ = ${FRAC('sin θ₁','sin θ₂')} = ${FRAC('sin '+f1(row.vals[0])+'°','sin '+f1(row.vals[1])+'°')}</div>`;
+    h+=`<div class="row">${btn('c1',row.okA?'ตรวจค่า n ครั้งที่ '+(r+1):'ตรวจมุมครั้งที่ '+(r+1),'pri')}</div>${fbH('1-'+r)}`; }
+  else { h+=`<div class="fbox">n<sub>เฉลี่ย</sub> = ${FRAC('n₁ + n₂ + n₃','3')}</div><div class="row">n<sub>เฉลี่ย</sub> = ${S.p1avg&&S.p1avg.ok?'<b class="okc">'+S.p1avg.v.toFixed(2)+'</b>':ni('avg',P.inAvg,64)+btn('cavg','ตรวจ','pri')}</div>${fbH('avg')}`; }
+  return h+'</div>'; }
+function panel2(){ const r=S.p2.findIndex(x=>!x.ok);
+  let h=`<div class="card act"><h3>🔦 ตอนที่ 2 · ${PARTS[1].t}</h3>${angleCtl()}<div class="lb"><span class="mute">🔍 แว่นขยาย:</span>${LOUPE[1].map(([k,l])=>`<button type="button" class="btn ${P.loupe===k?'on':''}" data-lp="${k}">${l}</button>`).join('')}</div><div class="mute">ลำแสงพุ่งผ่านผิวโค้งไปที่จุดศูนย์กลาง O จึงไม่หักเหที่ผิวโค้ง · มุมตกกระทบและมุมสะท้อนอ่านจากสเกลที่พิมพ์บนกระดาษ (0 อยู่บนเส้นปกติ) · มุมหักเหอ่านจาก <b>ไม้โปรแทรกเตอร์ 180°</b> ฝั่งอากาศ (เลข 90 อยู่บนเส้นปกติ)</div></div>`;
+  h+=`<div class="card res"><h3>📋 ตารางบันทึกผล</h3><div class="tw"><table class="t2"><tr><th>ครั้ง</th><th>มุมตกกระทบ</th><th>มุมหักเห</th><th>มุมสะท้อน</th><th>ปรากฏการณ์</th></tr>`;
+  S.p2.forEach((row,k)=>{ const t=P2T[k], cur=k===r, inp=P.in2[k];
+    const phSel=`<select class="ni" data-i="2-${k}-ph"><option value="">เลือก</option>${PH.map((p,q)=>`<option value="${q}"${String(inp.ph)===String(q)?' selected':''}>${p}</option>`).join('')}</select>`;
+    let c1,c2,c3,c4;
+    if(row.ok){ c1=t==='c'?f1(row.ai)+'°':t+'°'; c2=t==='c'?'90°':row.ref==null?'ไม่มี':f1(row.ref)+'°'; c3=t==='c'?'–':f1(row.rfl)+'°'; c4=PH[row.ph]; return h+=`<tr class="${P.newRow===k&&S.part===1?'new':''}"><td>${k+1}</td><td class="okc">${c1}</td><td class="okc">${c2}</td><td class="okc">${c3}</td><td class="okc ph">${c4}</td></tr>`; }
+    if(!cur){ h+=`<tr><td>${k+1}</td><td>${t==='c'?'?':t+'°'}</td><td class="mute">${t==='c'?'90°':'–'}</td><td class="mute">–</td><td class="mute">–</td></tr>`; return; }
+    if(t==='c'){ c1=ni('2-'+k+'-ai',inp.ai,52,false,'','θc'); c2='90°'; c3='<span class="mute">–</span>'; }
+    else { c1=t+'°'; c2=inp.none?`<button type="button" class="btn sm on" data-a="none">ไม่มี ✕</button>`:ni('2-'+k+'-ref',inp.ref,46)+`<button type="button" class="btn sm" data-a="none">ไม่มี</button>`; c3=ni('2-'+k+'-rfl',inp.rfl,46); }
+    h+=`<tr class="cur"><td>${k+1}</td><td>${c1}</td><td>${c2}</td><td>${c3}</td><td>${phSel}</td></tr>`; });
+  h+='</table></div>';
+  if(r>=0&&P2T[r]==='c'){ const g=truth2(S.a2); const st=g.ph===1?'<b class="okc">✓ แสงหักเหวิ่งทับเส้นรอยต่อแล้ว (มุมหักเห 90°) อ่านมุมตกกระทบตอนนี้ แล้วกรอกในช่อง θc</b>':g.ph===2?'<b style="color:var(--bad)">✕ ไม่มีแสงหักเหออกไปในอากาศแล้ว (เกินมุมวิกฤต) → กด −0.5°</b>':g.ref>70?'<b>ใกล้แล้ว! แสงหักเหเกือบทับเส้นรอยต่อ → กด +0.5°</b>':'<b>ยังมีแสงหักเหพุ่งขึ้นไปในอากาศ → กด +1° ไปเรื่อย ๆ</b>';
+    h+=`<div class="fbox" style="text-align:left;font-size:14px;line-height:1.55"><b>ครั้งที่ 3 หามุมวิกฤต (θc)</b> · ดัชนีหักเหของปริซึมครึ่งวงกลม = n₂<br>ไม่ต้องหมุนเลเซอร์ไป 90° นะครับ ค่า 90° ในตารางคือ <b>มุมหักเห</b> (แสงที่ออกไปฝั่งอากาศ)<br>① กด +1° ทีละครั้ง ดูแสงหักเหฝั่งอากาศค่อย ๆ เอียงลง<br>② พอใกล้เส้นรอยต่อ เปลี่ยนเป็น +0.5°<br>③ เมื่อแสงหักเหวิ่งทับเส้นรอยต่อพอดี อ่านมุมตกกระทบ = θc<div style="margin-top:6px">ตอนนี้: ${st}</div></div>`; }
+  if(r>=0) h+=`<div class="row">${btn('c2','บันทึกครั้งที่ '+(r+1),'pri')}</div>${fbH('2-'+r)}`;
+  if(S.p2[2].ok){ const tc=S.p2[2].ai; h+=`<div class="fbox">n₂ = ${FRAC('1','sin θ<sub>c</sub>')} = ${FRAC('1','sin '+f1(tc)+'°')}</div><div class="row">n₂ = ${S.p2n&&S.p2n.ok?'<b class="okc">'+S.p2n.v.toFixed(2)+'</b>':ni('n2',P.inN2,64)+btn('cn2','ตรวจ','pri')}</div>${fbH('n2')}`; }
+  return h+'</div>'; }
+let panelSig='';
+function renderPanel(force){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',+t.dataset.p===S.part));
+  const cb=$('#camBtns'); const cbh=CAMS[S.part].map((c,i)=>`<button data-cam="${i}" class="${S.cam[S.part]===i?'on':''}">${c[0]}</button>`).join(''); if(cb._h!==cbh){ cb.innerHTML=cbh; cb._h=cbh; }
+  const ro=S.part===0?`<b>🔴 เลเซอร์ 650 nm</b><br>ครั้งที่ ${Math.min(3,S.p1.filter(x=>x.okA&&x.okN).length+1)} จาก 3`:`<b>🔴 เลเซอร์ 650 nm</b><br>บันทึกแล้ว ${S.p2.filter(x=>x.ok).length} จาก 5`;
+  const ro_=$('#readout'); if(ro_._h!==ro){ ro_.innerHTML=ro; ro_._h=ro; }
+  const ae=document.activeElement; if(!force&&ae&&(ae.tagName==='INPUT'||ae.tagName==='SELECT')&&$('#panel').contains(ae)) return;
+  const [m,h0]=mascotLine(); const p=S.part;
+  const miss='<div class="miss">'+PARTS[p].miss.map(([k,t],n)=>`<span class="${S.miss[p+k]?'done':''}">${S.miss[p+k]?'✓':(n+1)+'.'} ${t}</span>`).join('')+'</div>';
+  const html=`<div class="card"><div class="say"><img src="${img(m)}" alt=""><div>${h0}</div></div>${miss}<div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" class="btn sm" data-a="reset">↺ ทำตอนที่ ${p+1} ใหม่</button></div></div>`+(p===0?panel1():panel2());
+  if(force||html!==panelSig){ const keepF=ae&&ae.dataset&&ae.dataset.i; panelSig=html; $('#panel').innerHTML=html; if(keepF&&force){ const el=$('#panel [data-i="'+keepF+'"]'); if(el&&!el.disabled){ el.focus(); } } }
+  P.newRow=-1; }
+setInterval(()=>renderPanel(),400);
+$('#panel').addEventListener('input',e=>{ const k=e.target.dataset.i; if(!k) return; const v=e.target.value;
+  if(k==='avg') P.inAvg=v; else if(k==='n2') P.inN2=v;
+  else { const [pt,r,f]=k.split('-'); (pt==='1'?P.in1:P.in2)[+r][f]=v; } });
+$('#panel').addEventListener('change',e=>{ const k=e.target.dataset.i; if(k&&e.target.tagName==='SELECT'){ const [,r,f]=k.split('-'); P.in2[+r][f]=e.target.value; } });
+$('#panel').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.tagName==='INPUT'){ e.preventDefault(); const k=e.target.dataset.i; e.target.blur(); if(k==='avg') checkAvg(); else if(k==='n2') checkN2(); else if(k.startsWith('1-')) checkP1(+k.split('-')[1]); else checkP2(+k.split('-')[1]); } });
+$('#panel').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t||t.disabled) return; SFX.un(); if(t.dataset.lp){ setLoupe(t.dataset.lp); return; } const a=t.dataset.a; const k=S.part===0?'a1':'a2';
+  if(a==='am5') setAngle(S[k]-5); else if(a==='am1') setAngle(S[k]-1); else if(a==='ap1') setAngle(S[k]+1); else if(a==='amh') setAngle(S[k]-.5); else if(a==='aph') setAngle(S[k]+.5); else if(a==='ap5') setAngle(S[k]+5);
+  else if(a==='pO'||a==='pE'){ S.prot=a==='pO'?0:1; if(P.loupe&&((P.loupe==='t3'||P.loupe==='t4')!==(S.prot===1))) P.loupe=null; save(); setCam(a==='pO'?2:3); return; }
+  else if(a==='reset'){ askReset(); return; }
+  else if(a==='c1') checkP1(S.p1.findIndex(x=>!x.okA||!x.okN)); else if(a==='cavg') checkAvg();
+  else if(a==='c2') checkP2(S.p2.findIndex(x=>!x.ok)); else if(a==='cn2') checkN2();
+  else if(a==='none'){ const r=S.p2.findIndex(x=>!x.ok); P.in2[r].none=!P.in2[r].none; if(P.in2[r].none) P.in2[r].ref=''; }
+  renderPanel(true); });
+$('#camBtns').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return; setCam(+t.dataset.cam); });
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ S.part=+t.dataset.p; P.say=null; P.loupe=null; save(); G1.visible=S.part===0; G2.visible=S.part===1; setCam(S.cam[S.part]||0,true); renderPanel(true); }));
+$('#fsb').onclick=()=>{ const on=!document.body.classList.contains('full'); document.body.classList.toggle('full',on); try{ if(on&&document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); else if(!on&&document.fullscreenElement) document.exitFullscreen(); }catch(_){} setTimeout(()=>{resize();setCam(S.cam[S.part],true);},80); };
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&document.body.classList.contains('full')){ document.body.classList.remove('full'); setTimeout(()=>{resize();setCam(S.cam[S.part],true);},80); } });
+window.addEventListener('resize',()=>{ clearTimeout(window._rz); window._rz=setTimeout(()=>{resize();setCam(S.cam[S.part],true);},100); });
+
+/* ---------- reset one part (in-page confirm, no alert) ---------- */
+function askReset(){ const M=$('#modal'),bx=$('#mbox'), p=S.part; M.classList.add('show');
+  bx.innerHTML=`<img src="${img('sweat')}" alt=""><h3>ทำตอนที่ ${p+1} ใหม่ใช่ไหมครับ</h3><p>ค่าที่บันทึกในตารางของตอนที่ ${p+1} จะถูกลบทั้งหมด ส่วนตอนอื่นยังอยู่เหมือนเดิม</p><div class="row" style="justify-content:center"><button class="btn" id="rsNo">ยกเลิก</button><button class="btn pri" id="rsOk">ล้างแล้วเริ่มใหม่</button></div>`;
+  $('#rsNo').onclick=()=>M.classList.remove('show');
+  $('#rsOk').onclick=()=>{ if(p===0){ S.p1=[{},{},{}]; S.p1avg=null; P.in1=[{},{},{}]; P.inAvg=''; S.a1=35; } else { S.p2=P2T.map(()=>({})); S.p2n=null; P.in2=P2T.map(()=>({})); P.inN2=''; S.a2=15; }
+    Object.keys(S.miss).forEach(k=>{ if(k[0]===String(p)) delete S.miss[k]; }); Object.keys(P.fb).forEach(k=>{ if(k.startsWith(String(p+1)+'-')||(p===0&&k==='avg')||(p===1&&k==='n2')) delete P.fb[k]; });
+    P.loupe=null; save(); M.classList.remove('show'); say('wave','ล้างตอนที่ '+(p+1)+' แล้วครับ เริ่มใหม่ได้เลย'); setCam(0,true); renderPanel(true); }; }
+
+/* ---------- nickname ---------- */
+function askNick(step,val){ const M=$('#modal'),bx=$('#mbox'); M.classList.add('show');
+  if(!step){ bx.innerHTML=`<img src="${img('wave')}" alt=""><h3>สวัสดีครับ ผมปาร์ตี้</h3><p>พิมพ์ชื่อเล่นก่อนเริ่มแล็บนะครับ</p><input id="nk" maxlength="20" placeholder="ชื่อเล่น" value="${esc(val||'')}"><button class="btn pri" id="nkGo" style="width:100%">ต่อไป</button>`;
+    const inp=$('#nk'); inp.focus(); const go=()=>{ const v=inp.value.trim(); if(v) askNick(1,v); }; $('#nkGo').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); }; }
+  else { bx.innerHTML=`<img src="${img('shy')}" alt=""><h3>ชื่อเล่น "${esc(val)}" ใช่ไหมครับ</h3><p>บันทึกแล้วแก้ไขภายหลังไม่ได้นะครับ</p><div class="row" style="justify-content:center"><button class="btn" id="nkB">แก้ชื่อ</button><button class="btn pri" id="nkOk">ใช่ เริ่มเลย</button></div>`;
+    $('#nkB').onclick=()=>askNick(0,val); $('#nkOk').onclick=()=>{ S.nick=val; save(); M.classList.remove('show'); say('wave','ยินดีต้อนรับครับ '+esc(val)+' วันนี้เราจะยิงเลเซอร์ผ่านพลาสติกใส วัดมุมหักเห หาดัชนีหักเห แล้วตามหามุมวิกฤตกันครับ'); renderPanel(true); }; } }
+
+/* ---------- magnifier: zoomed top view where a ray crosses the scale ---------- */
+const lcam=new THREE.OrthographicCamera(-1,1,1,-1,.01,3);
+const LOUPE=[[['t1','θ₁'],['t2','θ₂'],['t5','θ₅'],['t3','θ₃'],['t4','θ₄']],[['inc','แสงตกกระทบ'],['ref','แสงหักเห'],['rfl','แสงสะท้อน']]];
+function loupeGeom(k){ if(S.part===0){ const a=S.a1*D2R, t2=Math.asin(Math.sin(a)/NREAL()); const E=exit1(S.a1);
+    const d={t1:[-Math.sin(a),-Math.cos(a)],t5:[Math.sin(a),-Math.cos(a)],t2:[Math.sin(t2),Math.cos(t2)],t3:[-Math.sin(t2),-Math.cos(t2)],t4:[Math.sin(a),Math.cos(a)]}[k];
+    const c=(k==='t3'||k==='t4')?E:O1; return {cx:c.x,cz:c.z,dx:d[0],dz:d[1],r:.103,h:.017,y:BH+.0035}; }
+  const a=S.a2*D2R, s=NREAL()*Math.sin(a); let d;
+  if(k==='inc') d=[-Math.sin(a),Math.cos(a)]; else if(k==='rfl') d=[Math.sin(a),Math.cos(a)]; else { if(s>1+1e-9) return {none:true}; const tt=Math.asin(Math.min(1,s)); d=[Math.sin(tt),-Math.cos(tt)]; }
+  return k==='ref'?{cx:0,cz:0,dx:d[0],dz:d[1],r:RP*.88,h:.026,y:.003}:{cx:0,cz:0,dx:d[0],dz:d[1],r:DR*.87,h:.026,y:.001}; }
+function setLoupe(k){ if(P.loupe===k||!k){ P.loupe=null; } else { P.loupe=k; if(S.part===0){ const want=(k==='t3'||k==='t4')?1:0; if(S.prot!==want){ S.prot=want; save(); } } SFX.pop(); } renderPanel(true); }
+$('#loupeX').onclick=()=>setLoupe(null);
+function renderLoupe(){ const el=$('#loupe'); if(!P.loupe){ el.classList.remove('show'); return; }
+  const g=loupeGeom(P.loupe); const lab=(LOUPE[S.part].find(x=>x[0]===P.loupe)||[])[1]||'';
+  if(g.none){ el.classList.add('show'); $('#loupeT').textContent='🔍 '+lab+' : ไม่มีแสงหักเห'; }
+  else $('#loupeT').textContent='🔍 อ่าน '+lab;
+  el.classList.add('show');
+  const W=view.clientWidth,H=view.clientHeight, ls=Math.round(Math.min(200,Math.max(140,W*.42))); el.style.setProperty('--ls',ls+'px');
+  if(g.none) return;
+  const cx=g.cx+g.dx*g.r, cz=g.cz+g.dz*g.r; lcam.left=-g.h; lcam.right=g.h; lcam.top=g.h; lcam.bottom=-g.h; lcam.updateProjectionMatrix();
+  lcam.position.set(cx,g.y+.4,cz); lcam.up.set(g.dx,0,g.dz); lcam.lookAt(cx,0,cz);
+  const x=W-10-3-ls, y=58+3+26; renderer.setScissorTest(true); renderer.setViewport(x,y,ls,ls); renderer.setScissor(x,y,ls,ls); renderer.render(scene,lcam);
+  renderer.setScissorTest(false); renderer.setViewport(0,0,W,H); }
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock();
+function tick(){ const dt=Math.min(.06,clock.getDelta());
+  if(camAnim){ camAnim.t+=dt/.8; const f=Math.min(1,camAnim.t),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; camera.position.lerpVectors(camAnim.p0,camAnim.p1,e); controls.target.lerpVectors(camAnim.t0,camAnim.t1,e); if(f>=1) camAnim=null; }
+  controls.update(); layout(); renderer.render(scene,camera); renderLoupe(); placeLabels(); requestAnimationFrame(tick); }
+window.__refr={S:()=>S,P:()=>P,setAngle,setCam,truth1,truth2,checkP1,checkP2,checkAvg,checkN2,setLoupe,setPart:p=>{S.part=p;P.loupe=null;G1.visible=p===0;G2.visible=p===1;setCam(S.cam[p]||0,true);renderPanel(true);},reset:()=>{S=fresh();save();location.reload();}};
+G1.visible=S.part===0; G2.visible=S.part===1;
+resize(); setCam(S.cam[S.part]||0,true); checkMiss(); renderPanel(true); tick();
+if(!S.nick) askNick(0,'');
+</script>
+</body>
+</html>
