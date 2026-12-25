@@ -426,6 +426,7 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -487,7 +488,7 @@ const CONF = {
   title:'งานและพลังงาน', short:'ม.4 ฟิสิกส์ บทที่ 5 งานและพลังงาน', subject:'ฟิสิกส์ ม.4', senior:true, hs:true,
   tags:['ฟิสิกส์ ม.4','งานและพลังงาน','ห้องแลป 3 มิติ'],
   sub:'แขวนตุ้มน้ำหนักกับสปริงเพื่อหาค่าคงตัวสปริงและพลังงานศักย์ยืดหยุ่น ปล่อยลูกบอลบนรางโค้งเพื่อตรวจสอบกฎการอนุรักษ์พลังงานกล และเปรียบเทียบงานกับกำลังเมื่อยกกล่องด้วยวิธีต่าง ๆ',
-  key:'parkilab-m4-energy-v1', file:'ParK_iLab-M4-Physics-Ch5-work-and-energy-worksheet.pdf',
+  key:'parkilab-m4-energy-v1', send:'https://script.google.com/macros/s/AKfycbzikSz5G1vHksJ930PgTfCjj8UQRh4q4jCm4Z2dGH_9rlI327igHxsSuS1nQxDOSg33/exec', sheetLab:'งานและพลังงาน ม.4', file:'ParK_iLab-M4-Physics-Ch5-work-and-energy-worksheet.pdf',
   hint:'แตะตุ้มน้ำหนักเพื่อเพิ่มมวล · แตะลูกบอลเพื่อปล่อย · แตะกล่องเพื่อยก',
   observe:'สังเกตระยะยืดของสปริงเมื่อเพิ่มแรง แท่งพลังงานศักย์ พลังงานจลน์ และความร้อน ขณะลูกบอลกลิ้งบนราง และแรงกับระยะทางเมื่อยกกล่องด้วยวิธีต่างกัน',
   guide:[
@@ -584,11 +585,14 @@ const fresh = () => ({
   qv:2, pre:{a:Array(NQ).fill(null), done:false, score:null},
   guideRead:false, labDone:PARTS.map(()=>false), pred:PARTS.map(()=>null),
   nick:'', miss:Object.fromEntries(PARTS.map((_,i)=>[i,{}])), sheet:{}, sheetDone:false,
-  post:{a:Array(NQ).fill(null), done:false, score:null}
+  post:{a:Array(NQ).fill(null), done:false, score:null},
+  stu:null, uid:'', tm:{}, sent:{}
 });
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
 const QV0 = S && S.qv; S = Object.assign(fresh(), S);
+if(S.nick && !S.stu) S.stu = {name:S.nick}; /* learners who started before scores were sent */
+if(S.stu && !S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 /* repair answer arrays (a fast double tap once wrote past the last question) */
 ['pre','post'].forEach(k=>{ const a = (S[k] && Array.isArray(S[k].a)) ? S[k].a : []; S[k].a = Array.from({length:NQ}, (_,i)=>a[i]==null ? null : a[i]); });
 /* balanced, stable option order: the correct choice lands on ก ข ค ง equally often (same order for every learner) */
@@ -621,23 +625,68 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
+/* nickname length = Thai consonants (ก–ฮ) + Latin letters/digits; vowels and tone marks are not counted */
+const nickLen = t => (String(t).match(/[\u0E01-\u0E2Ea-zA-Z0-9]/g) || []).length;
 function showNick(force){
-  const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
-    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
-    <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
-    <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:flex-end;gap:8px">${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
-  const inp = $('#nickIn');
-  const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
-    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
-    $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
-    $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
-  const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
-  setTimeout(()=>inp.focus(), 60);
+  const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
+  m.hidden = false; const d = showNick.d || {k:S.nick && nickLen(S.nick) <= 5 ? S.nick : ''};
+  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',88)}<div><h2 id="nickH" style="font-size:22px">สวัสดีครับ ผมชื่อ "ปาร์ตี้"</h2><div class="note">พิมพ์ชื่อเล่นของเรา แล้วเริ่มกันเลย</div></div></div>
+    <label for="nickIn" style="font-weight:600">ชื่อเล่น</label><input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(d.k)}" placeholder="เช่น ปาร์ค">
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" type="button" id="nickGo">ต่อไป ${ICON.arrow}</button></div></div>`;
+  const ni = $('#nickIn');
+  ni.addEventListener('input', ()=>{ let v = ni.value.replace(/\s+/g,''); while(nickLen(v) > 5) v = v.slice(0, -1); if(v !== ni.value) ni.value = v; });
+  const ok = ()=>{ const v = {k:ni.value.trim().replace(/\s+/g,'')};
+    if(!v.k){ ni.focus(); toast('พิมพ์ชื่อเล่นก่อนนะครับ'); return; }
+    if(nickLen(v.k) > 5){ ni.focus(); toast('ชื่อเล่นยาวได้ไม่เกิน 5 พยัญชนะนะครับ'); return; }
+    showNick.d = v;
+    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:20px">ข้อมูลถูกต้องไหมครับ?</h2><div class="note">ยืนยันแล้วแก้ไขไม่ได้ ตรวจให้ดีก่อนนะครับ</div></div></div>
+      <div class="regsum" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px"><span class="note">ชื่อเล่น</span><b>${esc(v.k)}</b></div>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
+    $('#nickBack').addEventListener('click', ()=>showNick());
+    $('#nickYes').addEventListener('click', ()=>{ S.nick = v.k; S.stu = {name:v.k}; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v.k}!`); }); };
+  $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  setTimeout(()=>ni.focus(), 60);
 }
+const stuTxt = () => S.stu ? S.stu.name : (S.nick || '');
+
+/* ---------- time on task + sending a summary row to the teacher's Google Sheet ---------- */
+setInterval(()=>{ if(document.hidden || !S.stu) return; const v = ui.view==='lab' ? 'lab' : ui.view==='pre' ? 'pre' : (ui.view==='post' || ui.view==='result') ? 'post' : null; if(!v) return; S.tm = S.tm || {}; S.tm[v] = (S.tm[v] || 0) + 5; save(); }, 5000);
+const sStage = () => S.post.done ? 3 : S.labDone.every(Boolean) ? 2 : S.pre.done ? 1 : 0;
+function payload(){
+  const st = S.stu || {}, min = x => Math.round((x || 0)/6)/10, tm = S.tm || {}, pre = S.pre, post = S.post;
+  const o = {uid:S.uid, attempt:1, sent_at:new Date().toLocaleString('th-TH'), stage:['เริ่ม','ก่อนเรียน','แล็บครบ','หลังเรียน'][sStage()],
+    lab:CONF.sheetLab, name:st.name || '',
+    pre_score:pre.done ? pre.score : '', post_score:post.done ? post.score : '', max_score:NQ,
+    gain:pre.done && post.done && pre.score < NQ ? Math.round((post.score - pre.score)/(NQ - pre.score)*100)/100 : '',
+    parts_done:S.labDone.filter(Boolean).length + '/' + PARTS.length};
+  PARTS.forEach((p,i)=>{ const m = S.miss[i] || {}; o['p' + (i + 1)] = p.miss.filter(x=>m[x[0]]).length + '/' + p.miss.length; });
+  let ew = 0; PARTS.forEach((_,i)=>{ const es = (S.eq || {})[i] || {w:{}, wr:{}}; Object.values(es.w || {}).forEach(n=>ew += n || 0); Object.values(es.wr || {}).forEach(n=>ew += n || 0); }); o.endq_wrong = ew;
+  ['pre','post'].forEach(k=>{ const q = S[k]; QUIZ.forEach((it,j)=>{ o[`${k}_${j+1}`] = q.done ? (q.a[j]===it.a ? 1 : 0) : ''; }); });
+  ['pre','lab','post'].forEach(k=>{ o['min_' + k] = min(tm[k]); });
+  o._open = []; o._models = {}; o._items = QUIZ.map(it=>String(it.q));
+  return o; }
+const sendSig = () => [sStage(), S.labDone.filter(Boolean).length].join(',');
+let sendT = null;
+async function sendNow(){
+  if(!S.stu || !S.uid) return; const t = S.sent = S.sent || {};
+  if(!CONF.send){ t.st = 'nourl'; return; }
+  const body = JSON.stringify(payload()), sig = sendSig();
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result') render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'}); const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
+  save(); if(ui.view==='result') render(); }
+function sendWatch(){ if(!S.stu || sStage()===0) return; const t = S.sent || {}; if(t.sig===sendSig() && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig() && (t.n || 0) >= 3) return; clearTimeout(sendT); sendT = setTimeout(sendNow, 1500 + 3000*(t.n || 0)); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ if(S.sent && S.sent.st!=='ok') S.sent.n = 0; sendWatch(); });
+function sendWin(){ const d = payload(); delete d._models; delete d._items; const b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const w = window.open(CONF.send + '?d=' + b, '_blank'); const t = S.sent = S.sent || {}; t.st = w ? 'win' : 'fail'; t.at = Date.now(); t.sig = sendSig(); save(); render(); if(!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วกดอีกครั้ง'); }
+function sendBox(){ if(!S.stu) return ''; const t = S.sent || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+  const msg = t.st==='ok' ? `ส่งคะแนนให้คุณครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว ถ้าขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งคะแนนให้คุณครู...' : t.err==='offline' ? 'ยังไม่มีอินเทอร์เน็ต จะส่งให้อัตโนมัติเมื่อต่อเน็ตได้' : t.st ? 'ส่งคะแนนไม่สำเร็จ กดปุ่มส่งอีกครั้ง' : 'คะแนนจะส่งให้คุณครูอัตโนมัติ';
+  const btn = (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin">ส่งคะแนนให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend">ส่งอีกครั้ง</button>`;
+  return `<section class="card pad row spread" style="gap:10px;${t.st==='ok' ? 'background:var(--ok-soft)' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 
 /* ---------- rail ---------- */
 function renderRail(){
@@ -693,6 +742,8 @@ function render(){
 document.getElementById('main').addEventListener('click', e=>{
   const a = e.target.closest('[data-act]'); if(!a || a.disabled) return;
   const act = a.dataset.act, v = a.dataset.v;
+  if(act==='resend'){ if(S.sent) S.sent.n = 0; sendNow(); return; }
+  if(act==='sendwin'){ sendWin(); return; }
   if(act==='go') go(v);
   if(act==='part') go('lab', {part:+v});
   if(act==='ans'){ const st = S[ui.view], q0 = Math.min(NQ - 1, Math.max(0, ui.q)); ui.q = q0; st.a[q0] = +v; st.a.length = NQ; save(); if(q0<NQ-1) { setTimeout(()=>{ if(ui.q===q0){ ui.q = q0 + 1; render(); } }, 180); } render(); }
@@ -1239,6 +1290,7 @@ function vResult(){
   const line = hi ? (diff>0 ? `ได้ ${post} คะแนน เพิ่มขึ้น ${diff} คะแนน ${SR ? 'ทำได้ดีมาก รักษามาตรฐานนี้ไว้' : 'เก่งมาก สู้ ๆ ต่อไปนะ!'}` : `ได้ ${post} คะแนน ${SR ? 'ทำได้ดีมาก' : 'เก่งมาก!'}`) : mid ? `ได้ ${post} คะแนน ${SR ? 'ผ่านเกณฑ์ครึ่งหนึ่งแล้ว ทบทวนเฉลยข้อที่ผิดให้เข้าใจเหตุผล' : 'เกือบแล้ว! ลองอ่านเฉลยข้อที่ผิดดูนะ'}` : `ได้ ${post} คะแนน ${SR ? 'ยังต่ำกว่าเกณฑ์ อ่านเฉลยแล้วกลับไปทดลองซ้ำในตอนที่ยังไม่เข้าใจ' : 'ไม่เป็นไรนะ ลองอ่านเฉลยแล้วกลับไปทดลองอีกครั้ง'}`;
   return `<div class="wrap" style="max-width:980px">
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag g">ทำครบทุกขั้นตอน</span></div><h1 class="h1">ผลคะแนน</h1></header>
+    ${sendBox()}
     <section class="card pad mascot-row">${mascot(hi?(post===NQ?'sparkle':'cool'):mid?'sweat':'tired',110)}<div class="say"><b>${esc(nk(line))}</b><span>เทียบคะแนนก่อนเรียนกับหลังเรียนของเรา</span></div></section>
     <div class="score-row">
       <div class="score"><span class="note">ก่อนเรียน</span><span class="big">${NOPRE ? '<small>ไม่ได้ทำ</small>' : `${pre}<small> / ${NQ}</small>`}</span><div class="bar"><i style="width:${NOPRE ? 0 : pre/NQ*100}%;background:#9CB5EA"></i></div></div>
@@ -1294,15 +1346,15 @@ const Lab = (function(){
   const V = (x,y,z) => new THREE.Vector3(x,y,z), UP = V(0,1,0);
   const CAMS = [
     {pos:V(0,1.9,4.6), tgt:V(0,1.45,0)},
-    {pos:V(0.25,1.7,5.8), tgt:V(0.25,.9,0)},
+    {pos:V(0.45,1.7,5.9), tgt:V(0.45,.9,0)},
     {pos:V(-.1,2.0,5.4), tgt:V(0.1,1.05,0)}
   ];
   function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
   const METAL = () => mat(0xB9C0CE, {metalness:.8, roughness:.3});
-  const GLASS = (op=.2) => new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
   const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
   function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
   function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
   function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
   function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
@@ -1344,6 +1396,7 @@ const Lab = (function(){
       mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
       const world = new THREE.Group(); scene.add(world);
       R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
@@ -1351,20 +1404,22 @@ const Lab = (function(){
 
   /* ----- shared equipment ----- */
   function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
     const g = new THREE.Group(); g.userData.id = id;
     const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
     const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
-    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9AA3B5), -r*.55, h*k/4, r*.97); g.add(t); }
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
     const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
     Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
   function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
   function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
     const g = new THREE.Group(); g.userData.id = id;
-    g.add(box(1.1,.22,1.0, mat(0xC9D1E3), 0,.11,0));
-    const pl = cyl(.44,.44,.04, mat(0x3A3F55,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
-    const kn = cyl(.08,.08,.06, mat(0xF2994A), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
     const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
     Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
@@ -1390,8 +1445,9 @@ const Lab = (function(){
   function hint(arr){ let t, n = 0; do{ t = arr[Math.floor(Math.random()*arr.length)]; n++; } while(arr.length > 1 && t===P.lastHint && n < 9); P.lastHint = t; return t; }
   const near = (a, b, e) => Math.abs(a - b) <= e, rel = (a, b, r) => Math.abs(a - b) <= Math.abs(b)*r;
   const GG = 10;
-  function dispTex(w, h){ return canvasTex(w, h, ()=>{}); }
-  function drawDisp(t, txt, bg='#C8E6C9', fg='#1B3A20'){ const c = t.userData.c, x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0,0,c.width,c.height); x.fillStyle = fg; x.font = `700 ${Math.round(c.height*.5)}px monospace`; x.textAlign = 'center'; x.fillText(txt, c.width/2, c.height*.68); t.needsUpdate = true; }
+  function dispTex(w, h){ return canvasTex(480, Math.round(480*h/w), ()=>{}); }
+  function drawDisp(t, txt){ LabKit.paint(t, txt); }
+  const KT = LabKit;
 
   /* ----- constants ----- */
   const KS = [20,25,40,50], SX = 4, TOPY = () => TABLE_Y + 2.55, L0 = .7;
@@ -1405,7 +1461,7 @@ const Lab = (function(){
   const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} return s; };
   const fresh = i => ({i, s:restoreS(i), labels:[], celebrate:false, dirty:false, ctrlSig:'', warn:null});
   function clearWorld(){ while(R.world.children.length) R.world.remove(R.world.children[0]); }
-  function fitNarrow(){ const el = R.renderer.domElement, a = el.clientWidth/Math.max(1, el.clientHeight); if(a < 1){ const k = Math.min(1.3, .85/a); R.camera.position.sub(R.controls.target).multiplyScalar(k).add(R.controls.target); } }
+  function fitNarrow(){ const el = R.renderer.domElement, a = el.clientWidth/Math.max(1, el.clientHeight); if(a < 1){ const k = window.LabKit ? 1 : Math.min(1.3, .85/a); R.camera.position.sub(R.controls.target).multiplyScalar(k).add(R.controls.target); } }
   function build(){
     clearWorld(); P.labels = [];  P.ctrlSig = '';
     const cam = CAMS[P.i]; R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt); fitNarrow();
@@ -1417,24 +1473,22 @@ const Lab = (function(){
   const ext = () => P.s.m/1000*GG/P.s.k;  // metres
   function buildSpring(){
     const W = R.world, top = TOPY();
-    const st = new THREE.Group(); st.add(box(1.0,.06,.6, mat(0x5B6280), -.3,.03,0)); st.add(at(cyl(.035,.035, top - TABLE_Y + .05, METAL(), 12), -.7,(top - TABLE_Y)/2,0)); st.add(at(box(.85,.05,.05, METAL()), -.3, top - TABLE_Y + .02, 0));
-    st.position.y = TABLE_Y; shadowAll(st); W.add(st);
-    const pts = []; for(let j=0;j<=240;j++){ const t = j/240; pts.push(V(Math.cos(t*Math.PI*2*14)*.07, -t, Math.sin(t*Math.PI*2*14)*.07)); }
-    P.spr = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, .009, 6), METAL()); P.spr.position.set(0, top, 0); W.add(P.spr);
-    P.hg = new THREE.Group(); P.hg.userData.id = 'hanger'; P.hg.add(at(cyl(.006,.006,.12, METAL(), 6), 0,-.06,0)); P.hg.add(at(cyl(.07,.07,.02, METAL(), 18), 0,-.12,0));
-    P.ptr = box(.22,.012,.012, mat(0xE25555), .14,-.01,0); P.hg.add(P.ptr);
-    P.discs = []; for(let j=0;j<6;j++){ const d = cyl(.075,.075,.035, mat(0xD8B04A,{metalness:.6, roughness:.35}), 20); d.position.y = -.15 - j*.037; d.visible = false; P.hg.add(d); P.discs.push(d); }
+    const st = KT.stand(top - TABLE_Y + .2, {w:1.1, d:.62, bx:.3}); st.children[1].scale.x = st.children[1].scale.z = 1.35; st.position.set(-.7, TABLE_Y, 0); W.add(st); const bh = KT.bosshead(); bh.rotation.y = Math.PI/2; bh.position.set(-.7, top + .03, 0); W.add(bh); const ar = KT.cyl(.018,.018,.82, KT.M.chrome(), -.3, top + .03, 0); ar.rotation.z = Math.PI/2; W.add(ar); W.add(KT.cyl(.028,.028,.03, KT.M.brass(), 0, top + .03, 0)); W.add(KT.cyl(.005,.005,.05, KT.M.steel(), 0, top + .005, 0));
+    const pts = []; for(let j=0;j<=560;j++){ const t = j/560, e = Math.min(1, Math.min(t, 1 - t)*18); pts.push(V(Math.cos(t*Math.PI*2*22)*.07*e, -t, Math.sin(t*Math.PI*2*22)*.07*e)); }
+    P.spr = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 1100, .0085, 7), KT.std(0xC4CAD1, {metalness:.95, roughness:.2})); P.spr.castShadow = true; P.spr.position.set(0, top, 0); W.add(P.spr);
+    P.hg = new THREE.Group(); P.hg.userData.id = 'hanger'; P.hg.add(KT.cyl(.007,.007,.4, KT.M.steel(), 0,-.2,0)); P.ptr = KT.extr([[0,-.014],[.24,-.002],[.24,.002],[0,.014]], .006, KT.std(0xB3261E, {roughness:.4}), .001); P.ptr.position.set(.0,-.01,0); P.hg.add(P.ptr);
+    P.pan = KT.cyl(.082,.082,.014, KT.M.steel(), 0,-.14,0, 40); P.hg.add(P.pan);
+    P.discs = []; for(let j=0;j<6;j++){ const d = new THREE.Group(), m = KT.slotted(.08,.034,true); m.rotation.y = j*.9; d.add(m); d.position.y = -.13 - j*.036 + .19; d.visible = false; P.hg.add(d); P.discs.push(d); } KT.shadow(P.hg);
     P.hg.add(at(hitBox(.5,.6,.5,-.25), 0,0,0)); W.add(P.hg);
     const rz = top - L0 - .01; P.zeroY = rz;
-    const rt = canvasTex(128, 1024, (x,w,h)=>{ x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.fillStyle = '#1C2236'; x.font = '700 30px sans-serif'; for(let c=0;c<=25;c++){ const py = 20 + c*(h-40)/25; x.fillRect(0, py-1.5, c%5 ? 34 : 60, 3); if(c%5===0) x.fillText(String(c), 66, py + 10); } });
-    const rh = 25/100*SX*(1 + 40/(1024-40)); const rl = new THREE.Mesh(new THREE.PlaneGeometry(.22, rh), new THREE.MeshStandardMaterial({map:rt})); rl.position.set(.36, rz - rh/2 + 20/1024*rh, .0); W.add(rl);
+    const rh = 25/100*SX*(1 + 40/(1024-40)); const rl = KT.rule(.2, rh, (x,w,h)=>{ x.font = '700 92px sans-serif'; x.textAlign = 'left'; for(let c=0;c<=250;c++){ const py = 40 + c/250*(h - 80); x.fillRect(0, py - 1.5, c%10 ? (c%5 ? 40 : 66) : 110, c%10 ? 3 : 5); if(c%50===0) x.fillText(String(c/10), 124, Math.min(h - 6, py + 32)); } }); rl.position.set(.36, rz - rh/2 + 20/1024*rh, .0); W.add(rl); const rs = KT.stand(rz - TABLE_Y + .02, {w:.34, d:.34}); rs.position.set(.36, TABLE_Y, -.1); W.add(rs);
     P.labels.push({obj:rl, dy:rh/2 + .1, text:()=>'ไม้บรรทัด (cm)'});
-    const tray = new THREE.Group(); tray.userData.id = 'tray'; for(let j=0;j<6;j++) tray.add(at(cyl(.075,.075,.035, mat(0xD8B04A,{metalness:.6, roughness:.35}), 20), 0,.02 + j*.037,0)); tray.add(at(hitBox(.5,.6,.5,.15), 0,0,0)); tray.position.set(1.0, TABLE_Y, .2); shadowAll(tray); W.add(tray); P.tray = tray;
-    P.labels.push({obj:tray, dy:.5, text:()=>'ตุ้มน้ำหนัก 50 g (แตะเพื่อแขวน)'});
-    P.labels.push({obj:P.hg, dy:-.45 - P.s.m/50*.037, text:()=>`${P.s.m} g`});
+    const tray = new THREE.Group(); tray.userData.id = 'tray'; tray.add(KT.box(.42,.05,.32, KT.woodM(0xC98F5C, .2, .15), 0,.025,0)); for(let j=0;j<6;j++){ const m = KT.slotted(.08,.034,true); m.position.set((j%3 - 1)*.0 + (j<3 ? -.1 : .1), .05 + (j%3)*.036, 0); m.rotation.y = j*1.1; tray.add(m); } KT.shadow(tray); tray.add(at(hitBox(.5,.6,.5,.15), 0,0,0)); tray.position.set(1.05, TABLE_Y, .25); W.add(tray); P.tray = tray;
+    P.labels.push({obj:tray, dy:.36, text:()=>'ตุ้มน้ำหนัก 50 g (แตะเพื่อแขวน)'});
+    P.labels.push({obj:P.hg, dy:-.55, text:()=>`${P.s.m} g`});
     P.yv = 0; P.ycur = 0;
   }
-  function syncSpring(){ if(!P.spr) return; const x = P.ycur, top = TOPY(), L = L0 + x*SX; P.spr.scale.set(1, L, 1); P.hg.position.set(0, top - L, 0); const n = P.s.m/50; P.discs.forEach((d,j)=>d.visible = j < n); }
+  function syncSpring(){ if(!P.spr) return; const x = P.ycur, top = TOPY(), L = L0 + x*SX; P.spr.scale.set(1, L, 1); P.hg.position.set(0, top - L, 0); const n = P.s.m/50; P.discs.forEach((d,j)=>{ d.visible = j < n; d.position.y = -.4 + .008 + j*.036; }); P.pan.position.y = -.4; }
   function setMass(m){ const s = P.s; s.m = Math.max(0, Math.min(300, m)); if(s.m > 0){ const xm = ext(); s.rows[s.m] = +(xm*100).toFixed(2); P.lastM = s.m; P.say = `แขวน ${s.m} g → F = ${(s.m/100).toFixed(1)} N สปริงยืด ${(xm*100).toFixed(2)} cm บันทึกลงตารางแล้วครับ`; } }
   const fitK = () => { const r = Object.entries(P.s.rows).map(([m,x])=>[x/100, m/100]); const n = r.length; if(n < 2) return null; const sxx = r.reduce((a,p)=>a + p[0]*p[0],0), sxy = r.reduce((a,p)=>a + p[0]*p[1],0); return sxy/sxx; };
   function checkK(v){ const s = P.s, x = num(v); if(Object.keys(s.rows).length < 2){ P.warn = 'บันทึกข้อมูลอย่างน้อย 2 ค่าก่อนครับ'; return; } if(x===null){ P.warn = 'พิมพ์ค่า k เป็นตัวเลข หน่วย N/m เช่น 30'; return; }
@@ -1461,23 +1515,22 @@ const Lab = (function(){
   /* ===== part 2: track ===== */
   const trY = x => AU*x*x, BASE = () => TABLE_Y + .12;
   function buildTrack(){
-    const W = R.world, b = BASE(), xm = 1.85;
+    const W = R.world, b = BASE(), xm = 1.85, stl = KT.std(0xBFC6CD, {metalness:.92, roughness:.24});
     const pts = []; for(let j=0;j<=80;j++){ const x = -xm + 2*xm*j/80; pts.push(V(x, b + trY(x), 0)); }
-    [-.07,.07].forEach(z=>{ const tb = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>p.clone().add(V(0,0,z)))), 120, .018, 8), METAL()); W.add(tb); });
-    [-1.6,-.9,0,.9,1.6].forEach(x=>{ W.add(at(box(.04, trY(x) + .12, .2, mat(0x5B6280)), x, TABLE_Y + (trY(x) + .12)/2, 0)); });
-    const hs = canvasTex(128, 1024, (x,w,h)=>{ x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.fillStyle = '#1C2236'; x.font = '700 30px sans-serif'; for(let c=0;c<=90;c+=5){ const py = h - 16 - c/90*(h-32); x.fillRect(0, py-1.5, c%10 ? 30 : 56, 3); if(c%20===0) x.fillText((c/100).toFixed(1), 60, py + 10); } });
-    const hl = .9*KH, rl = new THREE.Mesh(new THREE.PlaneGeometry(.22, hl*1024/(1024-32)), new THREE.MeshStandardMaterial({map:hs})); rl.position.set(-2.05, b + hl/2, -.1); W.add(rl);
+    [-.07,.07].forEach(z=>{ const tb = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>p.clone().add(V(0,0,z)))), 160, .018, 14), stl); W.add(KT.shadow(tb)); });
+    [-1.6,-1.2,-.8,-.4,.4,.8,1.2,1.6].forEach(x=>{ const c = KT.box(.03,.022,.18, KT.std(0x2E3338, {metalness:.5, roughness:.45}), x, b + trY(x) - .026, 0); c.rotation.z = Math.atan(2*AU*x); W.add(KT.shadow(c)); });
+    [-1.6,-.8,.8,1.6].forEach(x=>{ const h = b + trY(x) - .03 - TABLE_Y; W.add(KT.shadow(KT.cyl(.018,.018,h, KT.M.chrome(), x, TABLE_Y + h/2, 0))); W.add(KT.shadow(KT.box(.2,.03,.36, KT.std(0x2E3338, {metalness:.5, roughness:.45}), x, TABLE_Y + .015, 0))); }); W.add(KT.shadow(KT.box(.16,b - TABLE_Y - .03,.26, KT.std(0x2E3338, {metalness:.5, roughness:.45}), 0, TABLE_Y + (b - TABLE_Y - .03)/2, 0)));
+    const hl = .9*KH, rl = KT.rule(.22, hl*1024/(1024-32), (x,w,h)=>{ x.font = '700 74px sans-serif'; for(let c=0;c<=90;c++){ const py = h - 32 - c/90*(h - 64); x.fillRect(0, py - 1.5, c%10 ? (c%5 ? 38 : 60) : 92, c%10 ? 3 : 5); if(c%10===0) x.fillText((c/100).toFixed(1), 104, py + 26); } }); rl.position.set(-2.05, b + hl/2, -.1); W.add(rl); const rs = KT.stand(hl, {w:.34, d:.3}); rs.position.set(-2.05, TABLE_Y, -.2); W.add(rs);
     P.labels.push({obj:rl, dy:hl/2 + .12, text:()=>'ความสูง (m)'});
-    P.ball = sph(.08, mat(0xF2994A,{roughness:.35}), 20); P.ball.userData.id = 'ball'; P.ball.add(hitBox(.6,.6,.6,0)); W.add(P.ball);
-    const gate = new THREE.Group(); gate.add(at(box(.04,.4,.04, mat(0x2B3050)), 0,.2,-.16)); gate.add(at(box(.04,.4,.04, mat(0x2B3050)), 0,.2,.16)); gate.add(at(box(.04,.04,.36, mat(0x2B3050)), 0,.4,0));
-    P.gd = dispTex(320, 110); const gm = new THREE.Mesh(new THREE.PlaneGeometry(.5,.17), new THREE.MeshBasicMaterial({map:P.gd})); gm.position.set(0,.55,0); gate.add(gm); gate.position.set(0, b, 0); W.add(gate); drawDisp(P.gd, '– m/s');
-    P.labels.push({obj:gate, dy:.85, text:()=>'เครื่องวัดอัตราเร็ว'});
-    P.bars = {}; [['ep','Ep',0x5B8DEF,0],['ek','Ek',0xE25555,1],['q','ความร้อน',0x9AA3B5,2]].forEach(([k,t,c,j])=>{ const m = box(.18,1,.18, mat(c)); m.position.set(2.05 + j*.26, b, 0); W.add(m); P.bars[k] = m; P.labels.push({obj:m, dy:-.05, text:()=>t, base:true}); });
-    W.add(at(box(.9,.02,.3, mat(0x2B3050)), 2.31, b - .01, 0));
-    
+    P.ball = new THREE.Group(); const bs = sph(.08, KT.std(0xC86A1E, {metalness:.15, roughness:.18}), 40); P.ball.add(bs); KT.shadow(P.ball); P.ball.userData.id = 'ball'; P.ball.add(hitBox(.6,.6,.6,0)); W.add(P.ball);
+    const gate = new THREE.Group(); const pg = KT.photogate(.32, {h:.34, up:true}); pg.position.y = .09; gate.add(pg);
+    P.gd = dispTex(320, 110); const gm = new THREE.Mesh(new THREE.PlaneGeometry(.52,.18), new THREE.MeshBasicMaterial({map:P.gd})); gm.position.set(0,.62,.02); gate.add(gm); KT.encase(gm, .52, .18, {text:[]}); gate.add(KT.box(.05,.1,.05, KT.std(0x3A3F46), 0,.43,-.05)); gate.position.set(0, b, 0); KT.shadow(gate); W.add(gate); drawDisp(P.gd, '– m/s');
+    P.labels.push({obj:gate, dy:.86, text:()=>'เครื่องวัดอัตราเร็ว'});
+    P.bars = {}; W.add(KT.shadow(at(KT.box(.94,.05,.34, KT.std(0x2A2E33, {roughness:.55})), 2.31, b - .025, 0)));
+    [['ep','Ep',0x2C67B8,0],['ek','Ek',0xBE2D22,1],['q','ความร้อน',0xC98A24,2]].forEach(([k,t,c,j])=>{ const m = KT.cyl(.074,.074,1, new THREE.MeshStandardMaterial({color:c, roughness:.25, emissive:c, emissiveIntensity:.18}), 2.05 + j*.26, b, 0, 32); W.add(m); P.bars[k] = m; const g = KT.cyl(.088,.088,1.74, KT.glass(.22), 2.05 + j*.26, b + .87, 0, 36); g.renderOrder = 4; W.add(g); W.add(KT.cyl(.092,.092,.03, KT.std(0x2A2E33), 2.05 + j*.26, b + 1.75, 0)); const o = new THREE.Object3D(); o.position.set(2.05 + j*.26, b - .1, .2); W.add(o); P.labels.push({obj:o, dy:-.05, text:()=>t, base:true}); });
     P.bx = -Math.sqrt(P.s.h*KH/AU); placeBall(P.bx); setBars(1, 0, 0);
   }
-  function placeBall(x){ const b = BASE(), dy = 2*AU*x, nl = Math.hypot(1, dy); P.ball.position.set(x - dy/nl*.08, b + trY(x) + .08/nl + .015, 0); }
+  function placeBall(x){ const b = BASE(), dy = 2*AU*x, nl = Math.hypot(1, dy); P.ball.position.set(x - dy/nl*.075, b + trY(x) + .075/nl, 0); P.ball.children[0].rotation.z = -x/.08; }
   function setBars(ep, ek, q){ const b = BASE(), H = 1.7; [['ep',ep],['ek',ek],['q',q]].forEach(([k,f])=>{ const m = P.bars[k], h = Math.max(.002, f*H); m.scale.y = h; m.position.y = b + h/2; }); }
   function setH(h){ const s = P.s; if(s.run) return; s.h = h; P.bx = -Math.sqrt(h*KH/AU); placeBall(P.bx); setBars(1,0,0); drawDisp(P.gd, '– m/s'); }
   function release(){ const s = P.s; if(s.run){ s.run = null; P.say = 'หยุดลูกบอลแล้วครับ'; return; } const x0 = -Math.sqrt(s.h*KH/AU); s.run = {x:x0, dir:1, e:GS*trY(x0), e0:GS*trY(x0), t:0, rec:false, h:s.h, fric:s.fric}; P.say = `ปล่อยลูกบอลจากความสูง ${s.h.toFixed(1)} m${s.fric ? ' (รางมีแรงเสียดทาน)' : ''} ดูแท่งพลังงานข้างรางครับ`; }
@@ -1499,30 +1552,31 @@ const Lab = (function(){
   /* ===== part 3: lift ===== */
   const SHX = 1.25, SHH = HSH*KB, RAMPL = SHH/Math.sin(RAMPA*Math.PI/180);
   function buildLift(){
-    const W = R.world, b = TABLE_Y;
-    W.add(at(box(.9, SHH, .9, mat(0xC9D1E3)), SHX, b + SHH/2, 0));
-    const fr = new THREE.Group(); fr.add(at(box(.05,1.2,.05, METAL()), SHX + .38, b + SHH + .6, -.38)); fr.add(at(box(.05,.05,.9, METAL()), SHX + .38, b + SHH + 1.2, 0)); fr.add(at(box(.6,.05,.05, METAL()), SHX + .1, b + SHH + 1.2, .38));
-    const pul = cyl(.08,.08,.04, mat(0x2B3050), 16); pul.rotation.x = Math.PI/2; pul.position.set(SHX - .2, b + SHH + 1.15, .38); fr.add(pul); W.add(fr);
-    P.motor = box(.2,.16,.16, mat(0xE25555), SHX + .1, b + SHH + 1.2, .5); W.add(P.motor);
+    const W = R.world, b = TABLE_Y, wd = KT.woodM(0xF2DDB8, .3, .25), al = KT.std(0xAEB5BC, {metalness:.85, roughness:.33});
+    W.add(KT.shadow(at(new THREE.Mesh(new THREE.BoxGeometry(.92,.06,.92), wd), SHX, b + SHH - .03, 0))); [[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].forEach(([x,z])=>W.add(KT.shadow(at(new THREE.Mesh(new THREE.BoxGeometry(.07,SHH - .06,.07), wd), SHX + x, b + (SHH - .06)/2, z)))); W.add(KT.shadow(at(new THREE.Mesh(new THREE.BoxGeometry(.76,.04,.76), wd), SHX, b + .3, 0)));
+    const vr = KT.rule(.1, HSH*KB, (x,w,h)=>{ x.font = '700 66px sans-serif'; for(let c=0;c<=50;c++){ const py = h - 12 - c/50*(h - 24); x.fillRect(0, py - 2, c%10 ? (c%5 ? 30 : 48) : 74, 4); if(c%10===0 && c) x.fillText(String(c), 84, Math.min(h - 6, py + 24)); } }); vr.position.set(SHX + .4, b + SHH/2, .45); W.add(vr);
+    const fr = new THREE.Group(); [[.4,-.4],[.4,.4]].forEach(([x,z])=>fr.add(KT.box(.05,1.24,.05, al, SHX + x, b + SHH + .62, z))); fr.add(KT.box(.05,.05,.86, al, SHX + .4, b + SHH + 1.22, 0)); fr.add(KT.box(.72,.05,.05, al, SHX + .06, b + SHH + 1.22, .4)); fr.add(KT.box(.05,.05,.34, al, SHX - .2, b + SHH + 1.22, .55)); const br = KT.box(.05,.5,.035, al, SHX + .22, b + SHH + 1.03, .4); br.rotation.z = .9; fr.add(br);
+    const pul = KT.pulley(.085); pul.position.set(SHX - .285, b + SHH + 1.12, .66); fr.add(pul); fr.add(KT.box(.04,.12,.012, KT.M.iron(), SHX - .285, b + SHH + 1.17, .695)); KT.shadow(fr); W.add(fr);
+    P.motor = new THREE.Group(); const mc = KT.cyl(.1,.1,.26, KT.std(0xA8271C, {metalness:.3, roughness:.4}), 0,0,-.02, 40); mc.rotation.x = Math.PI/2; P.motor.add(mc); for(let k=0;k<6;k++){ const r = KT.cyl(.108,.108,.01, KT.std(0x8F2016, {metalness:.3, roughness:.45}), 0,0,-.12 + k*.034, 40); r.rotation.x = Math.PI/2; P.motor.add(r); } const dm = KT.cyl(.055,.055,.09, KT.M.brass(), 0,0,.15, 30); dm.rotation.x = Math.PI/2; P.motor.add(dm); P.motor.add(KT.box(.24,.03,.22, KT.M.iron(), 0,-.115,-.02)); P.motor.position.set(SHX + .14, b + SHH + 1.38, .36); KT.shadow(P.motor); W.add(P.motor); W.add(KT.cord(V(SHX + .1, b + SHH + 1.42, .5), V(SHX - .285, b + SHH + 1.21, .66), 0xE6DFCB, .007));
     const rl = RAMPL, dx = rl*Math.cos(RAMPA*Math.PI/180); P.rampBot = V(SHX - .45 - dx, b, -.15); P.rampTop = V(SHX - .45, b + SHH, -.15);
-    const ramp = box(rl, .05, .5, mat(0xC9A26B,{roughness:.9})); ramp.position.copy(P.rampBot.clone().add(P.rampTop).multiplyScalar(.5)).add(V(0,-.02,0)); ramp.rotation.z = RAMPA*Math.PI/180; W.add(ramp);
-    P.box = new THREE.Group(); P.box.userData.id = 'box'; P.box.add(box(.3,.26,.3, mat(0xF2994A), 0,.13,0)); P.box.add(hitBox(.7,.7,.7,.15)); shadowAll(P.box); W.add(P.box);
-    P.rope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0,0,0),V(0,1,0)]), new THREE.LineBasicMaterial({color:0x2B3050})); W.add(P.rope);
-    P.fd = dispTex(360, 110); P.fdm = new THREE.Mesh(new THREE.PlaneGeometry(.6,.18), new THREE.MeshBasicMaterial({map:P.fd})); W.add(P.fdm); drawDisp(P.fd, 'F = 0 N');
-    P.labels.push({obj:P.box, dy:.55, text:()=>P.s.act ? '' : `กล่อง ${P.s.bm} kg (แตะเพื่อเริ่ม)`});
+    const ramp = new THREE.Mesh(new THREE.BoxGeometry(rl, .045, .5), KT.woodM(0xE3BE86, .5, .12)); KT.shadow(ramp); ramp.position.copy(P.rampBot.clone().add(P.rampTop).multiplyScalar(.5)).add(V(0,-.02,0)); ramp.rotation.z = RAMPA*Math.PI/180; W.add(ramp);
+    P.box = new THREE.Group(); P.box.userData.id = 'box'; const cr = KT.crate(.3,.26,.3); cr.position.y = .13; P.box.add(cr); const tag = KT.plane(.2,.09, KT.cv(200,90,(x)=>{ x.fillStyle = '#F4F1E6'; x.fillRect(0,0,200,90); x.fillStyle = '#15181C'; x.font = '700 52px sans-serif'; x.textAlign = 'center'; x.fillText(P.s.bm + ' kg', 100, 62); })); tag.position.set(0,.08,.1512); P.box.add(tag); const ey = new THREE.Mesh(new THREE.TorusGeometry(.026,.007,8,20), KT.M.steel()); ey.position.y = .28; P.box.add(ey); KT.shadow(P.box); P.box.add(hitBox(.7,.7,.7,.15)); W.add(P.box);
+    P.rope = KT.cord(V(0,0,0), V(0,1,0), 0xE6DFCB, .007); W.add(P.rope);
+    P.fd = dispTex(360, 110); P.fdm = new THREE.Mesh(new THREE.PlaneGeometry(.58,.177), new THREE.MeshBasicMaterial({map:P.fd})); W.add(P.fdm); KT.encase(P.fdm, .58, .177, {ph:.08, pw:.08, text:[]}); drawDisp(P.fd, 'F = 0 N');
+    P.labels.push({obj:P.box, dy:-.12, text:()=>P.s.act ? '' : `กล่อง ${P.s.bm} kg (แตะเพื่อเริ่ม)`});
     P.labels.push({obj:ramp, dy:-.3, text:()=>`พื้นเอียง ${RAMPA}° ยาว ${(RAMPL/KB).toFixed(1)} m`});
-    P.labels.push({obj:P.motor, dy:.25, text:()=>'มอเตอร์'});
+    P.labels.push({obj:P.motor, dy:.3, text:()=>'มอเตอร์'});
     resetBox();
   }
-  function startPos(meth){ return meth==='ramp' ? P.rampBot.clone().add(V(-.2,0,0)) : V(SHX - .2, TABLE_Y, .38); }
-  function resetBox(){ if(!P.box) return; const p = startPos(P.s.meth); P.box.position.copy(p); P.box.rotation.z = 0; P.rope.visible = false; P.fdm.position.copy(p).add(V(0,.6,.25)); drawDisp(P.fd, 'F = 0 N'); }
+  function startPos(meth){ return meth==='ramp' ? P.rampBot.clone().add(V(-.2,0,0)) : V(SHX - .2, TABLE_Y, .66); }
+  function resetBox(){ if(!P.box) return; const p = startPos(P.s.meth); P.box.position.copy(p); P.box.rotation.z = 0; P.rope.visible = false; P.fdm.position.copy(p).add(P.s.act ? (P.s.act.m==='ramp' ? V(-.15,.62,.1) : V(-.6,.24,0)) : (P.s.meth==='ramp' ? V(-.15,.62,.1) : V(-.6,.24,0))); drawDisp(P.fd, 'F = 0 N'); }
   function startAct(){ const s = P.s; if(s.act){ P.warn = 'กำลังยกอยู่ รอสักครู่ครับ'; return; } resetBox(); const w = s.bm*GG, m = s.meth;
     const F = m==='ramp' ? w*Math.sin(RAMPA*Math.PI/180) : w, dist = m==='ramp' ? RAMPL/KB : HSH, T = m==='m2' ? 2 : m==='m4' ? 4 : m==='ramp' ? 2.4 : 1.6;
     s.act = {m, t:0, T, F, s:dist}; P.say = `${METH[m]}: เครื่องชั่งสปริงอ่านแรงได้ ${F.toFixed(1)} N`; }
   function stepAct(dt){ const s = P.s, a = s.act; if(!a) return; a.t += dt; const f = Math.min(1, a.t/a.T); let p;
     if(a.m==='ramp'){ const p0 = startPos('ramp'); if(f < .1) p = p0.clone().lerp(P.rampBot, f/.1); else if(f < .85) p = P.rampBot.clone().lerp(P.rampTop, (f - .1)/.75); else p = P.rampTop.clone().lerp(V(SHX, TABLE_Y + SHH, 0), (f - .85)/.15); P.box.rotation.z = f > .1 && f < .85 ? RAMPA*Math.PI/180 : 0; }
     else { const p0 = startPos(a.m), up = V(p0.x, TABLE_Y + SHH + .02, p0.z); p = f < .8 ? p0.clone().lerp(up, f/.8) : up.clone().lerp(V(SHX, TABLE_Y + SHH, 0), (f - .8)/.2); }
-    P.box.position.copy(p); P.fdm.position.copy(p).add(V(0,.6,.25)); drawDisp(P.fd, `F = ${a.F.toFixed(1)} N`);
+    P.box.position.copy(p); P.fdm.position.copy(p).add(P.s.act ? (P.s.act.m==='ramp' ? V(-.15,.62,.1) : V(-.6,.24,0)) : (P.s.meth==='ramp' ? V(-.15,.62,.1) : V(-.6,.24,0))); drawDisp(P.fd, `F = ${a.F.toFixed(1)} N`);
     const motor = a.m==='m2' || a.m==='m4'; P.rope.visible = motor && f < .8; if(P.rope.visible) P.rope.geometry.setFromPoints([p.clone().add(V(0,.26,0)), V(p.x, TABLE_Y + SHH + 1.12, p.z)]);
     if(f >= 1){ s.act = null; s.recs[a.m] = {F:+a.F.toFixed(1), s:+a.s.toFixed(2), t:a.T}; P.lastRec = a.m; P.say = `บันทึกแล้วครับ ${METH[a.m]}: F = ${a.F.toFixed(1)} N, s = ${a.s.toFixed(2)} m${motor ? `, t = ${a.T} s` : ''}`; P.dirty = true; } }
   function checkW(v){ const s = P.s, x = num(v), W0 = s.bm*GG*HSH; if(!s.recs.lift && !s.recs.ramp){ P.warn = 'ยกกล่องก่อนครับ'; return; } if(x===null){ P.warn = 'พิมพ์งานเป็นตัวเลข หน่วย J'; return; }
@@ -1728,7 +1782,7 @@ if(x===null){ _w = 'พิมพ์กำลังเป็นตัวเลข
   function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
   const v3 = new THREE.Vector3();
   function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
     box.querySelectorAll('[data-l]').forEach(el=>{
       const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
       if(!t || !l.obj.visible){ el.hidden = true; return; }

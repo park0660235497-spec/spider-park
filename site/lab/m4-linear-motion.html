@@ -426,6 +426,7 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -487,7 +488,7 @@ const CONF = {
   title:'การเคลื่อนที่แนวตรง', short:'ม.4 ฟิสิกส์ บทที่ 2 การเคลื่อนที่แนวตรง', subject:'ฟิสิกส์ ม.4', senior:true, hs:true,
   tags:['ฟิสิกส์ ม.4','การเคลื่อนที่แนวตรง','ห้องแลป 3 มิติ'],
   sub:'ใช้เครื่องเคาะสัญญาณเวลาหาความเร็วจากแถบกระดาษ ปล่อยรถบนพื้นเอียงแล้ววิเคราะห์กราฟ s–t และ v–t เพื่อหาความเร่ง และศึกษาการตกอย่างเสรีในหลอดสุญญากาศ',
-  key:'parkilab-m4-motion-v1', file:'ParK_iLab-M4-Physics-Ch2-linear-motion-worksheet.pdf',
+  key:'parkilab-m4-motion-v1', send:'https://script.google.com/macros/s/AKfycbzikSz5G1vHksJ930PgTfCjj8UQRh4q4jCm4Z2dGH_9rlI327igHxsSuS1nQxDOSg33/exec', sheetLab:'การเคลื่อนที่แนวตรง ม.4', file:'ParK_iLab-M4-Physics-Ch2-linear-motion-worksheet.pdf',
   hint:'แตะรถทดลองหรือหลอดเพื่อปล่อย · ลาก 1 นิ้วหมุนมุมมอง',
   observe:'สังเกตระยะห่างระหว่างจุดบนแถบกระดาษ รูปร่างของกราฟ s–t และ v–t และเวลาที่วัตถุตกถึงพื้นเมื่อมีและไม่มีอากาศ',
   guide:[
@@ -521,7 +522,7 @@ const PARTS = [
    pred:{q:"ถ้ารถเคลื่อนที่เร็วขึ้นเรื่อย ๆ จุดบนแถบกระดาษจะเป็นอย่างไร", o:["ห่างเท่ากันตลอด", "ห่างกันมากขึ้นเรื่อย ๆ", "ชิดกันมากขึ้นเรื่อย ๆ"], a:1}, why:{"why": "ตาเรามองตำแหน่งของรถที่เคลื่อนที่เร็วไม่ทัน เครื่องเคาะสัญญาณเวลาช่วย “จด” ตำแหน่งของรถไว้บนแถบกระดาษทุกช่วงเวลาเท่ากัน จึงวิเคราะห์ความเร็วได้ภายหลัง", "find": "ช่วงเวลาระหว่างจุด ความเร็วของรถบนพื้นราบ และแถบใดแสดงการเคลื่อนที่แบบมีความเร่ง", "how": "เครื่องเคาะ 50 Hz เจาะจุด 50 จุดต่อวินาที จุดที่ติดกันจึงห่างกัน {1|50} = 0.02 s ระยะระหว่างจุดยิ่งมาก แปลว่ารถเคลื่อนที่ได้ไกลในเวลาเท่าเดิม คือเร็วขึ้น", "steps": ["ดันรถบนพื้นราบ แล้วปล่อยรถบนพื้นเอียง", "เปิดภาพขยายแถบกระดาษทั้งสองแบบ", "นับจุดและวัดระยะ เช่น 5 ช่วงจุด = 0.10 s", "คำนวณ v = {s|t}", "เปรียบเทียบระยะระหว่างจุดของสองแถบ"]}, refl:{"q": "ทำไมจุดบนแถบของรถบนพื้นเอียงจึงห่างกันมากขึ้นเรื่อย ๆ", "o": ["รถมีความเร่ง จึงเคลื่อนที่ได้ไกลขึ้นในช่วงเวลา 0.02 s ที่เท่ากัน", "เครื่องเคาะเจาะจุดช้าลงเมื่อรถลงพื้นเอียง", "แถบกระดาษยืดออกเมื่อรถวิ่งเร็ว"], "a": 0, "why": "ช่วงเวลาระหว่างจุดคงที่ 0.02 s เสมอ ระยะที่เพิ่มขึ้นจึงหมายความว่าความเร็วเพิ่มขึ้น คือมีความเร่ง", "hint": "ช่วงเวลาระหว่างจุดเปลี่ยนไหม แล้วอะไรที่เปลี่ยน"},
    miss:[['run','ทดลองครบทั้ง 2 แบบ'],['v','คำนวณความเร็วจากแถบกระดาษ']]},
   {k:'ตอนที่ 2', t:'กราฟ s–t และ v–t', d:'ปล่อยรถบนพื้นเอียงมุมต่าง ๆ ให้เซนเซอร์ตรวจวัดการเคลื่อนที่บันทึกข้อมูล วิเคราะห์กราฟ และหาความเร่งจากความชันของกราฟ v–t', time:'ประมาณ 20 นาที', bg:'#FFF4D6',
-   pred:{q:"ถ้าเพิ่มมุมของพื้นเอียง ความเร่งของรถจะเป็นอย่างไร", o:["น้อยลง", "เท่าเดิม", "มากขึ้น"], a:2}, why:{"why": "กราฟบอกการเคลื่อนที่ได้ครบในภาพเดียว ความชันของกราฟ s–t คือความเร็ว และความชันของกราฟ v–t คือความเร่ง จึงหาความเร่งได้โดยไม่ต้องจับเวลาเอง", "find": "ลักษณะกราฟ v–t ของรถบนพื้นเอียง ความเร่งจากความชัน และความหมายของพื้นที่ใต้กราฟ", "how": "เซนเซอร์วัดตำแหน่งของรถทุก 0.2 s แล้วคำนวณความเร็ว ถ้าความเร่งคงตัว กราฟ v–t เป็นเส้นตรง ความชัน a = {Δv|Δt} และพื้นที่ใต้กราฟ v–t คือระยะทาง", "steps": ["เลือกมุมพื้นเอียง แล้วกดปล่อยรถ", "ดูกราฟ s–t และ v–t", "อ่านค่าสองจุดบนกราฟ v–t", "คำนวณ a = {Δv|Δt}", "เปลี่ยนมุมแล้วเปรียบเทียบ"]}, refl:{"q": "ทำไมเพิ่มมุมพื้นเอียงแล้วความชันของกราฟ v–t จึงมากขึ้น", "o": ["ส่วนประกอบของแรงโน้มถ่วงตามพื้นเอียง mg sinθ มากขึ้น ความเร่งจึงมากขึ้น", "รถมีมวลมากขึ้นเมื่อพื้นชันขึ้น", "เซนเซอร์อยู่ใกล้รถมากขึ้น"], "a": 0, "why": "ความเร่งบนพื้นเอียงลื่น a = g sinθ เมื่อ θ เพิ่ม sinθ เพิ่ม ความชันของกราฟ v–t (คือ a) จึงเพิ่ม", "hint": "แรงที่ดึงรถลงตามพื้นเอียงขึ้นกับมุมอย่างไร"},
+   pred:{q:"ถ้าเพิ่มมุมของพื้นเอียง ความเร่งของรถจะเป็นอย่างไร", o:["น้อยลง", "เท่าเดิม", "มากขึ้น"], a:2}, why:{"why": "กราฟบอกการเคลื่อนที่ได้ครบในภาพเดียว ความชันของกราฟ s–t คือความเร็ว และความชันของกราฟ v–t คือความเร่ง จึงหาความเร่งได้โดยไม่ต้องจับเวลาเอง", "find": "ลักษณะกราฟ v–t ของรถบนพื้นเอียง ความเร่งจากความชัน และความหมายของพื้นที่ใต้กราฟ", "how": "เซนเซอร์วัดตำแหน่งของรถทุก 0.2 s แล้วคำนวณความเร็ว ถ้าความเร่งคงตัว กราฟ v–t เป็นเส้นตรง ความชัน a = {Δv|Δt} และพื้นที่ใต้กราฟ v–t คือการกระจัด", "steps": ["เลือกมุมพื้นเอียง แล้วกดปล่อยรถ", "ดูกราฟ s–t และ v–t", "อ่านค่าสองจุดบนกราฟ v–t", "คำนวณ a = {Δv|Δt}", "เปลี่ยนมุมแล้วเปรียบเทียบ"]}, refl:{"q": "ทำไมเพิ่มมุมพื้นเอียงแล้วความชันของกราฟ v–t จึงมากขึ้น", "o": ["ส่วนประกอบของแรงโน้มถ่วงตามพื้นเอียง mg sinθ มากขึ้น ความเร่งจึงมากขึ้น", "รถมีมวลมากขึ้นเมื่อพื้นชันขึ้น", "เซนเซอร์อยู่ใกล้รถมากขึ้น"], "a": 0, "why": "ความเร่งบนพื้นเอียงลื่น a = g sinθ เมื่อ θ เพิ่ม sinθ เพิ่ม ความชันของกราฟ v–t (คือ a) จึงเพิ่ม", "hint": "แรงที่ดึงรถลงตามพื้นเอียงขึ้นกับมุมอย่างไร"},
    miss:[['run2','ปล่อยรถอย่างน้อย 2 มุม'],['a','คำนวณความเร่งจากกราฟ']]},
   {k:'ตอนที่ 3', t:'การตกอย่างเสรี', d:'ปล่อยขนนกกับลูกเหล็กในหลอดที่มีอากาศและหลอดสุญญากาศ เปรียบเทียบผล แล้วใช้ภาพแสงกะพริบทุก 0.1 s คำนวณความเร่งโน้มถ่วง g', time:'ประมาณ 15 นาที', bg:'#FDE8EC',
    pred:{q:"ในหลอดสุญญากาศ ถ้าปล่อยขนนกกับลูกเหล็กพร้อมกัน อะไรถึงก้นหลอดก่อน", o:["ลูกเหล็กถึงก่อน", "ถึงพร้อมกัน", "ขนนกถึงก่อน"], a:1}, why:{"why": "ในชีวิตจริงเห็นของหนักตกเร็วกว่าของเบา แต่เป็นเพราะแรงต้านอากาศ การตัดอากาศออกช่วยให้เห็นว่าแรงโน้มถ่วงเร่งวัตถุทุกชนิดเท่ากัน แล้วจึงวัดค่า g ได้", "find": "ผลของอากาศต่อการตก และค่าความเร่งโน้มถ่วง g จากภาพแสงกะพริบ", "how": "ไฟกะพริบทุก 0.1 s บันทึกตำแหน่งของลูกเหล็กเป็นภาพ ถ้าปล่อยจากหยุดนิ่ง s = ½gt² จึงได้ g = {2s|t²}", "steps": ["ปล่อยขนนกและลูกเหล็กในหลอดที่มีอากาศ", "สูบอากาศออก แล้วปล่อยอีกครั้ง", "เปิดภาพแสงกะพริบ อ่านระยะ s และเวลา t", "คำนวณ g = {2s|t²}"]}, refl:{"q": "ทำไมขนนกกับลูกเหล็กถึงก้นหลอดพร้อมกันในสุญญากาศ", "o": ["ไม่มีแรงต้านอากาศ ทั้งสองมีความเร่งเท่ากัน คือ g", "ในสุญญากาศไม่มีแรงโน้มถ่วง", "ขนนกหนักขึ้นเมื่อไม่มีอากาศ"], "a": 0, "why": "แรงโน้มถ่วงแปรผันตามมวล แต่มวลก็ต้านการเร่งด้วย a = {mg|m} = g เท่ากันทุกวัตถุ ที่ขนนกช้าในอากาศเพราะแรงต้านอากาศเทียบกับน้ำหนักมีค่ามาก", "hint": "เมื่อตัดแรงต้านอากาศออก เหลือแรงอะไรกระทำ และความเร่งเป็นเท่าใด"},
@@ -584,11 +585,14 @@ const fresh = () => ({
   qv:2, pre:{a:Array(NQ).fill(null), done:false, score:null},
   guideRead:false, labDone:PARTS.map(()=>false), pred:PARTS.map(()=>null),
   nick:'', miss:Object.fromEntries(PARTS.map((_,i)=>[i,{}])), sheet:{}, sheetDone:false,
-  post:{a:Array(NQ).fill(null), done:false, score:null}
+  post:{a:Array(NQ).fill(null), done:false, score:null},
+  stu:null, uid:'', tm:{}, sent:{}
 });
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
 const QV0 = S && S.qv; S = Object.assign(fresh(), S);
+if(S.nick && !S.stu) S.stu = {name:S.nick}; /* learners who started before scores were sent */
+if(S.stu && !S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 /* repair answer arrays (a fast double tap once wrote past the last question) */
 ['pre','post'].forEach(k=>{ const a = (S[k] && Array.isArray(S[k].a)) ? S[k].a : []; S[k].a = Array.from({length:NQ}, (_,i)=>a[i]==null ? null : a[i]); });
 /* balanced, stable option order: the correct choice lands on ก ข ค ง equally often (same order for every learner) */
@@ -621,23 +625,68 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
+/* nickname length = Thai consonants (ก–ฮ) + Latin letters/digits; vowels and tone marks are not counted */
+const nickLen = t => (String(t).match(/[\u0E01-\u0E2Ea-zA-Z0-9]/g) || []).length;
 function showNick(force){
-  const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
-    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
-    <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
-    <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:flex-end;gap:8px">${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
-  const inp = $('#nickIn');
-  const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
-    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
-    $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
-    $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
-  const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
-  setTimeout(()=>inp.focus(), 60);
+  const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
+  m.hidden = false; const d = showNick.d || {k:S.nick && nickLen(S.nick) <= 5 ? S.nick : ''};
+  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',88)}<div><h2 id="nickH" style="font-size:22px">สวัสดีครับ ผมชื่อ "ปาร์ตี้"</h2><div class="note">พิมพ์ชื่อเล่นของเรา แล้วเริ่มกันเลย</div></div></div>
+    <label for="nickIn" style="font-weight:600">ชื่อเล่น</label><input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(d.k)}" placeholder="เช่น ปาร์ค">
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" type="button" id="nickGo">ต่อไป ${ICON.arrow}</button></div></div>`;
+  const ni = $('#nickIn');
+  ni.addEventListener('input', ()=>{ let v = ni.value.replace(/\s+/g,''); while(nickLen(v) > 5) v = v.slice(0, -1); if(v !== ni.value) ni.value = v; });
+  const ok = ()=>{ const v = {k:ni.value.trim().replace(/\s+/g,'')};
+    if(!v.k){ ni.focus(); toast('พิมพ์ชื่อเล่นก่อนนะครับ'); return; }
+    if(nickLen(v.k) > 5){ ni.focus(); toast('ชื่อเล่นยาวได้ไม่เกิน 5 พยัญชนะนะครับ'); return; }
+    showNick.d = v;
+    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:20px">ข้อมูลถูกต้องไหมครับ?</h2><div class="note">ยืนยันแล้วแก้ไขไม่ได้ ตรวจให้ดีก่อนนะครับ</div></div></div>
+      <div class="regsum" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px"><span class="note">ชื่อเล่น</span><b>${esc(v.k)}</b></div>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
+    $('#nickBack').addEventListener('click', ()=>showNick());
+    $('#nickYes').addEventListener('click', ()=>{ S.nick = v.k; S.stu = {name:v.k}; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v.k}!`); }); };
+  $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  setTimeout(()=>ni.focus(), 60);
 }
+const stuTxt = () => S.stu ? S.stu.name : (S.nick || '');
+
+/* ---------- time on task + sending a summary row to the teacher's Google Sheet ---------- */
+setInterval(()=>{ if(document.hidden || !S.stu) return; const v = ui.view==='lab' ? 'lab' : ui.view==='pre' ? 'pre' : (ui.view==='post' || ui.view==='result') ? 'post' : null; if(!v) return; S.tm = S.tm || {}; S.tm[v] = (S.tm[v] || 0) + 5; save(); }, 5000);
+const sStage = () => S.post.done ? 3 : S.labDone.every(Boolean) ? 2 : S.pre.done ? 1 : 0;
+function payload(){
+  const st = S.stu || {}, min = x => Math.round((x || 0)/6)/10, tm = S.tm || {}, pre = S.pre, post = S.post;
+  const o = {uid:S.uid, attempt:1, sent_at:new Date().toLocaleString('th-TH'), stage:['เริ่ม','ก่อนเรียน','แล็บครบ','หลังเรียน'][sStage()],
+    lab:CONF.sheetLab, name:st.name || '',
+    pre_score:pre.done ? pre.score : '', post_score:post.done ? post.score : '', max_score:NQ,
+    gain:pre.done && post.done && pre.score < NQ ? Math.round((post.score - pre.score)/(NQ - pre.score)*100)/100 : '',
+    parts_done:S.labDone.filter(Boolean).length + '/' + PARTS.length};
+  PARTS.forEach((p,i)=>{ const m = S.miss[i] || {}; o['p' + (i + 1)] = p.miss.filter(x=>m[x[0]]).length + '/' + p.miss.length; });
+  let ew = 0; PARTS.forEach((_,i)=>{ const es = (S.eq || {})[i] || {w:{}, wr:{}}; Object.values(es.w || {}).forEach(n=>ew += n || 0); Object.values(es.wr || {}).forEach(n=>ew += n || 0); }); o.endq_wrong = ew;
+  ['pre','post'].forEach(k=>{ const q = S[k]; QUIZ.forEach((it,j)=>{ o[`${k}_${j+1}`] = q.done ? (q.a[j]===it.a ? 1 : 0) : ''; }); });
+  ['pre','lab','post'].forEach(k=>{ o['min_' + k] = min(tm[k]); });
+  o._open = []; o._models = {}; o._items = QUIZ.map(it=>String(it.q));
+  return o; }
+const sendSig = () => [sStage(), S.labDone.filter(Boolean).length].join(',');
+let sendT = null;
+async function sendNow(){
+  if(!S.stu || !S.uid) return; const t = S.sent = S.sent || {};
+  if(!CONF.send){ t.st = 'nourl'; return; }
+  const body = JSON.stringify(payload()), sig = sendSig();
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result') render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'}); const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
+  save(); if(ui.view==='result') render(); }
+function sendWatch(){ if(!S.stu || sStage()===0) return; const t = S.sent || {}; if(t.sig===sendSig() && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig() && (t.n || 0) >= 3) return; clearTimeout(sendT); sendT = setTimeout(sendNow, 1500 + 3000*(t.n || 0)); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ if(S.sent && S.sent.st!=='ok') S.sent.n = 0; sendWatch(); });
+function sendWin(){ const d = payload(); delete d._models; delete d._items; const b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const w = window.open(CONF.send + '?d=' + b, '_blank'); const t = S.sent = S.sent || {}; t.st = w ? 'win' : 'fail'; t.at = Date.now(); t.sig = sendSig(); save(); render(); if(!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วกดอีกครั้ง'); }
+function sendBox(){ if(!S.stu) return ''; const t = S.sent || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+  const msg = t.st==='ok' ? `ส่งคะแนนให้คุณครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว ถ้าขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งคะแนนให้คุณครู...' : t.err==='offline' ? 'ยังไม่มีอินเทอร์เน็ต จะส่งให้อัตโนมัติเมื่อต่อเน็ตได้' : t.st ? 'ส่งคะแนนไม่สำเร็จ กดปุ่มส่งอีกครั้ง' : 'คะแนนจะส่งให้คุณครูอัตโนมัติ';
+  const btn = (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin">ส่งคะแนนให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend">ส่งอีกครั้ง</button>`;
+  return `<section class="card pad row spread" style="gap:10px;${t.st==='ok' ? 'background:var(--ok-soft)' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 
 /* ---------- rail ---------- */
 function renderRail(){
@@ -693,6 +742,8 @@ function render(){
 document.getElementById('main').addEventListener('click', e=>{
   const a = e.target.closest('[data-act]'); if(!a || a.disabled) return;
   const act = a.dataset.act, v = a.dataset.v;
+  if(act==='resend'){ if(S.sent) S.sent.n = 0; sendNow(); return; }
+  if(act==='sendwin'){ sendWin(); return; }
   if(act==='go') go(v);
   if(act==='part') go('lab', {part:+v});
   if(act==='ans'){ const st = S[ui.view], q0 = Math.min(NQ - 1, Math.max(0, ui.q)); ui.q = q0; st.a[q0] = +v; st.a.length = NQ; save(); if(q0<NQ-1) { setTimeout(()=>{ if(ui.q===q0){ ui.q = q0 + 1; render(); } }, 180); } render(); }
@@ -1239,6 +1290,7 @@ function vResult(){
   const line = hi ? (diff>0 ? `ได้ ${post} คะแนน เพิ่มขึ้น ${diff} คะแนน ${SR ? 'ทำได้ดีมาก รักษามาตรฐานนี้ไว้' : 'เก่งมาก สู้ ๆ ต่อไปนะ!'}` : `ได้ ${post} คะแนน ${SR ? 'ทำได้ดีมาก' : 'เก่งมาก!'}`) : mid ? `ได้ ${post} คะแนน ${SR ? 'ผ่านเกณฑ์ครึ่งหนึ่งแล้ว ทบทวนเฉลยข้อที่ผิดให้เข้าใจเหตุผล' : 'เกือบแล้ว! ลองอ่านเฉลยข้อที่ผิดดูนะ'}` : `ได้ ${post} คะแนน ${SR ? 'ยังต่ำกว่าเกณฑ์ อ่านเฉลยแล้วกลับไปทดลองซ้ำในตอนที่ยังไม่เข้าใจ' : 'ไม่เป็นไรนะ ลองอ่านเฉลยแล้วกลับไปทดลองอีกครั้ง'}`;
   return `<div class="wrap" style="max-width:980px">
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag g">ทำครบทุกขั้นตอน</span></div><h1 class="h1">ผลคะแนน</h1></header>
+    ${sendBox()}
     <section class="card pad mascot-row">${mascot(hi?(post===NQ?'sparkle':'cool'):mid?'sweat':'tired',110)}<div class="say"><b>${esc(nk(line))}</b><span>เทียบคะแนนก่อนเรียนกับหลังเรียนของเรา</span></div></section>
     <div class="score-row">
       <div class="score"><span class="note">ก่อนเรียน</span><span class="big">${NOPRE ? '<small>ไม่ได้ทำ</small>' : `${pre}<small> / ${NQ}</small>`}</span><div class="bar"><i style="width:${NOPRE ? 0 : pre/NQ*100}%;background:#9CB5EA"></i></div></div>
@@ -1293,16 +1345,16 @@ const Lab = (function(){
   const TABLE_Y = 0.15;
   const V = (x,y,z) => new THREE.Vector3(x,y,z), UP = V(0,1,0);
   const CAMS = [
-    {pos:V(-.3,2.7,6.0), tgt:V(-.3,.75,0)},
-    {pos:V(-.3,2.7,6.0), tgt:V(-.3,.75,0)},
+    {pos:V(-.25,1.9,4.7), tgt:V(-.25,.35,0)},
+    {pos:V(-.25,2.0,4.9), tgt:V(-.25,.5,0)},
     {pos:V(0.4,1.7,5.6), tgt:V(0.4,1.3,0)}
   ];
   function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
   const METAL = () => mat(0xB9C0CE, {metalness:.8, roughness:.3});
-  const GLASS = (op=.2) => new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
   const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
   function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
   function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
   function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
   function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
@@ -1344,6 +1396,7 @@ const Lab = (function(){
       mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
       const world = new THREE.Group(); scene.add(world);
       R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
@@ -1351,20 +1404,22 @@ const Lab = (function(){
 
   /* ----- shared equipment ----- */
   function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
     const g = new THREE.Group(); g.userData.id = id;
     const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
     const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
-    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9AA3B5), -r*.55, h*k/4, r*.97); g.add(t); }
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
     const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
     Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
   function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
   function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
     const g = new THREE.Group(); g.userData.id = id;
-    g.add(box(1.1,.22,1.0, mat(0xC9D1E3), 0,.11,0));
-    const pl = cyl(.44,.44,.04, mat(0x3A3F55,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
-    const kn = cyl(.08,.08,.06, mat(0xF2994A), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
     const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
     Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
@@ -1409,28 +1464,23 @@ const Lab = (function(){
 
   /* ===== part 1-2: track + cart ===== */
   const trackTh = () => P.i===0 ? (P.s.mode==='a' ? ACC_TH : 0) : P.s.th;
+  const KT = LabKit;
   function makeTrack(){
     const W = R.world, th = trackTh();
-    if(P.track) W.remove(P.track); if(P.sup) W.remove(P.sup);
+    if(P.track) W.remove(P.track); if(P.sup) W.remove(P.sup); P.labels = [];
     const g = new THREE.Group(); g.position.set(TX, TABLE_Y + TY, 0); g.rotation.z = -th*DEG;
-    const rail = box(TL,.06,.42, mat(0xC9D1E3,{metalness:.4, roughness:.4}), -TL/2,0,0); g.add(rail);
-    [-.19,.19].forEach(z=>g.add(box(TL,.05,.03, METAL(), -TL/2,.05,z)));
-    const rt = canvasTex(1024, 32, (x,w,h)=>{ x.fillStyle = '#F4F6FB'; x.fillRect(0,0,w,h); x.fillStyle = '#2B3050'; x.font = '600 18px sans-serif'; for(let c=0;c<=120;c++){ const px = 20 + c*(w-40)/120; const L = c%10 ? (c%5 ? 8 : 14) : 22; x.fillRect(px-1,0,2,L); if(c%10===0) x.fillText(String(c/100), px+3, 30); } });
-    const rl = new THREE.Mesh(new THREE.PlaneGeometry(TL*.95,.1), new THREE.MeshStandardMaterial({map:rt})); rl.rotation.x = -Math.PI/2; rl.position.set(-TL/2,.032,.3); g.add(rl);
-    g.add(box(.06,.18,.42, mat(0x5B6280), -.25,.1,0));
-    const cart = new THREE.Group(); cart.add(box(.36,.14,.26, mat(0x5B8DEF,{roughness:.4}), 0,.13,0)); cart.add(box(.2,.06,.2, mat(0x3E6FD0), 0,.23,0));
-    [[-.12,-.14],[-.12,.14],[.12,-.14],[.12,.14]].forEach(([x,z])=>{ const w = cyl(.05,.05,.03, mat(0x2B3050), 14); w.rotation.x = Math.PI/2; w.position.set(x,.07,z); cart.add(w); });
-    cart.add(hitBox(.6,.5,.5,.18)); cart.userData.id = 'cart'; g.add(cart); P.cart = cart;
-    if(P.i===0){ const tk = new THREE.Group(); tk.add(box(.24,.2,.3, mat(0x3BB78F), 0,.13,0)); tk.add(box(.08,.05,.08, mat(0xE25555), 0,.26,0)); tk.position.x = -3.85; g.add(tk);
-      P.tapeM = box(1,.006,.07, mat(0xF6E7C1), 0,.12,0); g.add(P.tapeM); P.labels.push({obj:tk, dy:.85, text:()=>'เครื่องเคาะสัญญาณเวลา 50 Hz'}); }
-    else { const sn = new THREE.Group(); sn.add(box(.18,.18,.22, mat(0x2B3050), 0,.14,0)); const cn = cyl(.07,.07,.03, mat(0xD9DEE8), 18); cn.rotation.z = Math.PI/2; cn.position.set(.1,.14,0); sn.add(cn); sn.position.x = -3.85; g.add(sn);
-      P.labels.push({obj:sn, dy:.85, text:()=>'เซนเซอร์ตรวจวัดการเคลื่อนที่'}); }
-    shadowAll(g); W.add(g); P.track = g;
-    const hL = TL*Math.sin(th*DEG); if(hL > .01){ const sp = box(.18, hL + TY, .3, mat(0x9AA3B5), TX - TL*Math.cos(th*DEG) + .12, TABLE_Y + (hL + TY)/2, 0); shadowAll(sp); W.add(sp); P.sup = sp; }
-    P.labels.push({obj:cart, dy:.55, text:()=>P.s.run ? '' : 'รถทดลอง (แตะเพื่อปล่อย)'});
+    g.add(KT.track(TL, {n:110, sW:3.3*4096/3936, sx:X0 + 1.65})); const sp0 = KT.stopper(); sp0.position.set(-.25,.02,0); g.add(sp0);
+    const cart = KT.cart(0x1F5FA8); cart.add(hitBox(.6,.5,.5,.18)); cart.userData.id = 'cart'; g.add(cart); P.cart = cart; P.lx = null;
+    if(P.i===0){ const tk = KT.ticker(); tk.position.set(-3.86,.02,0); g.add(tk);
+      P.tapeM = new THREE.Mesh(new THREE.BoxGeometry(1,.004,.06), KT.std(0xF1E8CF, {roughness:.9})); P.tapeM.castShadow = true; P.tapeM.position.y = .155; g.add(P.tapeM); P.labels.push({obj:tk, dy:-.3, text:()=>'เครื่องเคาะสัญญาณเวลา 50 Hz'}); }
+    else { const sn = KT.sonar(); sn.position.set(-3.88,.02,0); g.add(sn);
+      P.labels.push({obj:sn, dy:-.3, text:()=>'เซนเซอร์ตรวจวัดการเคลื่อนที่'}); }
+    W.add(g); P.track = g;
+    const hL = TL*Math.sin(th*DEG); if(hL > .01){ const sp = KT.jack(.5); sp.userData.set(hL + TY - .11); sp.position.set(TX - TL*Math.cos(th*DEG) + .42, TABLE_Y, 0); sp.userData.set(Math.max(.12, (TL*Math.cos(th*DEG) - .42)*Math.tan(th*DEG) + TY - .1)); W.add(sp); P.sup = sp; } else P.sup = null;
+    P.labels.push({obj:cart, dy:.42, text:()=>P.s.run ? '' : 'รถทดลอง (แตะเพื่อปล่อย)'}); labelsDOM();
     placeCart(0);
   }
-  function placeCart(sm){ if(!P.cart) return; const x = X0 + sm*K; P.cart.position.set(x, .03, 0); if(P.tapeM){ const a = -3.73, b = x - .18, L = Math.max(.01, b - a); P.tapeM.scale.x = L; P.tapeM.position.x = (a + b)/2; } }
+  function placeCart(sm){ if(!P.cart) return; const x = X0 + sm*K; P.cart.position.set(x, .02, 0); P.cart.userData.roll(x - X0); if(P.tapeM){ const a = -3.73, b = x - .18, L = Math.max(.01, b - a); P.tapeM.scale.x = L; P.tapeM.position.x = (a + b)/2; } }
   function startRun(){ const s = P.s; if(s.run){ P.warn = 'รถกำลังเคลื่อนที่อยู่ รอให้ถึงปลายรางก่อน'; return; }
     s.run = {t:0, th:trackTh(), mode:s.mode}; P.say = P.i===0 ? (s.mode==='u' ? 'ดันรถบนพื้นราบแล้ว สังเกตจุดบนแถบกระดาษครับ' : 'ปล่อยรถบนพื้นเอียงแล้ว สังเกตจุดบนแถบกระดาษครับ') : `ปล่อยรถบนพื้นเอียง ${s.th}° เซนเซอร์กำลังบันทึกข้อมูลครับ`; }
   function runPos(r){ if(P.i===0 && r.mode==='u') return P.s.vu*r.t; const a = accOf(r.th), u = P.i===0 ? .2 : 0; return u*r.t + .5*a*r.t*r.t; }
@@ -1476,31 +1526,33 @@ const Lab = (function(){
 
   /* ===== part 3: vacuum tube ===== */
   function buildTube(){
-    const W = R.world, s = P.s, H = TUBE.H*TUBE.K3 + .3;
+    const W = R.world, s = P.s, H = TUBE.H*TUBE.K3 + .3, ac = KT.std(0x2A2E33, {metalness:.4, roughness:.5});
     const g = new THREE.Group(); g.position.set(TUBE.x, TABLE_Y, 0);
-    g.add(at(cyl(.4,.45,.12, mat(0x5B6280)), 0,.06,0));
-    g.add(at(cyl(.24,.24,H, GLASS(.2), 32, true), 0,.12 + H/2,0));
-    g.add(at(cyl(.27,.27,.08, METAL()), 0,.16,0)); g.add(at(cyl(.27,.27,.1, METAL()), 0,.12 + H,0));
-    g.add(hitBox(.6, H, .6, .12 + H/2)); g.userData.id = 'tube'; shadowAll(g); W.add(g); P.tube = g;
+    g.add(KT.lathe([[0,0],[.46,0],[.46,.05],[.42,.075],[.3,.085],[.3,.2],[.27,.21],[0,.21]], ac, 56));
+    P.tubeG = KT.cyl(.24,.24,H, KT.glass(.2), 0,.12 + H/2,0, 56); P.tubeG.renderOrder = 4; g.add(P.tubeG);
+    g.add(at(KT.lathe([[0,-.05],[.27,-.05],[.285,-.035],[.285,.05],[.25,.075],[.05,.08],[.045,.14],[0,.14]], ac, 56), 0,.14 + H,0)); [-.19,.19].forEach(x=>[-.19,.19].forEach(z=>{ g.add(KT.cyl(.011,.011,H + .06, KT.M.steel(), x*1.05,.13 + H/2,z*1.05, 10)); }));
+    g.add(hitBox(.6, H, .6, .12 + H/2)); g.userData.id = 'tube'; KT.shadow(g); W.add(g); P.tube = g;
     P.labels.push({obj:g, dy:-.05, text:()=>(s.air ? 'หลอดมีอากาศ' : 'หลอดสุญญากาศ') + ' (แตะเพื่อปล่อย)'});
-    const rt = canvasTex(128, 1024, (x,w,h)=>{ x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.fillStyle = '#1C2236'; x.font = '700 26px sans-serif'; for(let c=0;c<=125;c+=5){ const py = 12 + c/125*(h-24); x.fillRect(0, py-1.5, c%10 ? 30 : 56, 3); if(c%20===0) x.fillText(String(c), 62, py + 9); } });
-    const rl = new THREE.Mesh(new THREE.PlaneGeometry(.22, TUBE.H*TUBE.K3*1.0195), new THREE.MeshStandardMaterial({map:rt})); rl.position.set(TUBE.x - .42, TUBE_TOP() - TUBE.H*TUBE.K3/2, .05); W.add(rl);
-    P.ball = sph(.06, mat(0x6B7390,{metalness:.8, roughness:.25}), 18); W.add(P.ball);
-    const fe = new THREE.Group(); const vane = sph(.07, mat(0xE9C98A,{roughness:.9}), 12); vane.scale.set(.6,2.0,.2); fe.add(vane); fe.add(at(cyl(.005,.005,.26, mat(0xB9A57A), 6), 0,0,0)); W.add(fe); P.feather = fe;
-    const pump = new THREE.Group(); pump.add(box(.5,.35,.4, mat(0x3BB78F), 0,.175,0)); pump.add(at(cyl(.09,.09,.04, mat(0x2B3050), 16), 0,.37,0)); pump.position.set(1.2, TABLE_Y, .1); pump.add(hitBox(.6,.6,.5,.25)); pump.userData.id = 'pump'; shadowAll(pump); W.add(pump);
-    const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.95,.2,.1), V(.6,.05,.25), V(.3,.1,.1)].map(v=>v.add(V(0,TABLE_Y,0)))), 20, .025, 8), mat(0x2B3050)); W.add(hose);
-    P.labels.push({obj:pump, dy:.6, text:()=>s.air ? 'ปั๊มสุญญากาศ (แตะเพื่อสูบอากาศออก)' : 'ปั๊มสุญญากาศ (แตะเพื่อปล่อยอากาศเข้า)'});
-    P.ghosts = STROBE.map(t=>{ const m = sph(.06, TRANS(0xF2994A, .55), 14); m.position.set(TUBE.x + .08, TUBE_TOP() - .5*G*t*t*TUBE.K3, 0); m.visible = false; W.add(m); return m; });
+    const rl = KT.rule(.22, TUBE.H*TUBE.K3*1.0195, (x,w,h)=>{ x.font = '700 60px sans-serif'; for(let c=0;c<=125;c++){ const py = 24 + c/125*(h - 48); x.fillRect(0, py - 1.5, c%10 ? (c%5 ? 34 : 52) : 78, 3); if(c%10===0) x.fillText(String(c), 92, Math.min(h - 8, py + 20)); } }); rl.position.set(TUBE.x - .5, TUBE_TOP() - TUBE.H*TUBE.K3/2, .05); W.add(rl); const rs = KT.stand(TUBE_TOP() - TABLE_Y, {w:.3, d:.3}); rs.position.set(TUBE.x - .5, TABLE_Y, -.06); W.add(rs);
+    P.ball = sph(.06, KT.std(0xC7CDD3, {metalness:.95, roughness:.13}), 36); P.ball.castShadow = true; W.add(P.ball);
+    const fe = new THREE.Group(), ft = canvasTex(128, 512, (x)=>{ x.clearRect(0,0,128,512); for(let k=0;k<170;k++){ const u = k/169, y = 30 + u*420, w = 52*Math.pow(Math.sin(Math.PI*Math.min(1, u*.92 + .06)), .55); [-1,1].forEach(q=>{ x.strokeStyle = `rgba(${232 - (k*7%5)*9},${226 - (k*7%5)*10},${212 - (k*5%7)*9},.95)`; x.lineWidth = 2.4; x.beginPath(); x.moveTo(64, y); x.quadraticCurveTo(64 + q*w*.6, y - 6, 64 + q*w*(.92 + (k*13%7)*.016), y - 30); x.stroke(); }); } x.strokeStyle = '#A8905F'; x.lineWidth = 4; x.beginPath(); x.moveTo(64, 14); x.lineTo(64, 508); x.stroke(); });
+    const fg = new THREE.PlaneGeometry(.12, .34, 4, 12), fp = fg.attributes.position; for(let i=0;i<fp.count;i++) fp.setZ(i, .03*Math.pow(fp.getY(i)/.17, 2) - .02*Math.pow(fp.getX(i)/.06, 2)); fg.computeVertexNormals(); fe.add(new THREE.Mesh(fg, new THREE.MeshStandardMaterial({map:ft, transparent:true, alphaTest:.2, side:THREE.DoubleSide, roughness:.9}))); W.add(fe); P.feather = fe;
+    const pump = new THREE.Group(); pump.add(KT.box(.74,.05,.42, KT.std(0x2A2E33, {roughness:.6}), 0,.045,0)); const mo = KT.cyl(.15,.15,.36, KT.std(0x2B6A55, {metalness:.35, roughness:.45}), -.14,.23,0, 40); mo.rotation.z = Math.PI/2; pump.add(mo); for(let k=0;k<7;k++){ const r = KT.cyl(.158,.158,.012, KT.std(0x24594A, {metalness:.35, roughness:.5}), -.28 + k*.045,.23,0, 40); r.rotation.z = Math.PI/2; pump.add(r); } pump.add(KT.box(.26,.3,.3, KT.std(0x2B6A55, {metalness:.35, roughness:.45}), .2,.22,0)); pump.add(KT.cyl(.035,.035,.1, KT.M.brass(), .12,.41,0)); const hn = new THREE.Mesh(new THREE.TorusGeometry(.12,.014,8,24,Math.PI), KT.M.black()); hn.position.set(0,.38,0); pump.add(hn); [[-.3,.15],[.3,.15],[-.3,-.15],[.3,-.15]].forEach(([x,z])=>pump.add(KT.cyl(.03,.03,.04, KT.M.rubber(), x,.02,z)));
+    P.vg = KT.gauge(.11, {max:100, div:20, sub:2, unit:'kPa'}); P.vg.position.set(.24,.5,.02); pump.add(P.vg); pump.add(KT.cyl(.014,.014,.1, KT.M.brass(), .24,.4,0)); P.vg.userData.set(s.air ? 100 : 0);
+    pump.position.set(1.25, TABLE_Y, .1); pump.add(hitBox(.8,.75,.5,.3)); pump.userData.id = 'pump'; KT.shadow(pump); W.add(pump);
+    W.add(KT.lead([[1.37, TABLE_Y + .44, .1],[1.2, TABLE_Y + .5, .24],[.8, TABLE_Y + .1, .45],[.45, TABLE_Y + .06, .36],[.24, TABLE_Y + .14, .16]], 0x3A2520, {r:.026}));
+    P.labels.push({obj:pump, dy:.68, text:()=>s.air ? 'ปั๊มสุญญากาศ (แตะเพื่อสูบอากาศออก)' : 'ปั๊มสุญญากาศ (แตะเพื่อปล่อยอากาศเข้า)'});
+    P.ghosts = STROBE.map(t=>{ const m = sph(.06, TRANS(0xD9DEE3, .5), 24); m.position.set(TUBE.x + .08, TUBE_TOP() - .5*G*t*t*TUBE.K3, 0); m.visible = false; W.add(m); return m; });
     placeFall(0, 0);
   }
   const featherS = (t, air) => air ? .45*(t - .06*(1 - Math.exp(-t/.06))) : .5*G*t*t;
-  function placeFall(sb, sf){ const top = TUBE_TOP(), bot = TABLE_Y + .24; P.ball.position.set(TUBE.x + .08, Math.max(bot + .06, top - sb*TUBE.K3), 0); P.feather.position.set(TUBE.x - .08, Math.max(bot + .1, top - sf*TUBE.K3), 0); P.feather.rotation.z = P.s.drop && P.s.air ? Math.sin(sf*14)*.4 : 0; }
+  function placeFall(sb, sf){ const top = TUBE_TOP(), bot = TABLE_Y + .24; P.ball.position.set(TUBE.x + .08, Math.max(bot + .06, top - sb*TUBE.K3), 0); P.feather.position.set(TUBE.x - .08, Math.max(bot + .17, top - sf*TUBE.K3), 0); P.feather.rotation.z = P.s.drop && P.s.air ? Math.sin(sf*14)*.4 : 0; }
   function drop(){ const s = P.s; if(s.drop){ P.warn = 'วัตถุกำลังตกอยู่ รอให้ถึงก้นหลอดก่อน'; return; } s.drop = {t:0, air:s.air}; P.ghosts.forEach(m=>m.visible = false); P.say = s.air ? 'ปล่อยในหลอดที่มีอากาศ สังเกตว่าอะไรถึงก้นหลอดก่อนครับ' : 'ปล่อยในสุญญากาศ สังเกตว่าอะไรถึงก้นหลอดก่อนครับ'; }
   function stepFall(dt){ const s = P.s, d = s.drop; if(!d) return; d.t += dt; const sb = Math.min(TUBE.H, .5*G*d.t*d.t), sf = Math.min(TUBE.H, featherS(d.t, d.air));
     P.ghosts.forEach((m,k)=>{ if(d.t >= STROBE[k]) m.visible = true; });
     placeFall(sb, sf);
     if(sb >= TUBE.H && sf >= TUBE.H){ s.drop = null; s.strobe = true; if(d.air){ s.dropAir = true; P.say = 'ในอากาศ ลูกเหล็กถึงก้นหลอดก่อนขนนกมาก เพราะขนนกมีแรงต้านอากาศมากเมื่อเทียบกับน้ำหนักครับ'; } else { s.dropVac = true; P.say = 'ในสุญญากาศ สังเกตเห็นอะไรครับ ตอบคำถามในแผงด้านข้าง'; } P.dirty = true; } }
-  function togglePump(){ const s = P.s; if(s.drop) return; s.air = !s.air; P.say = s.air ? 'ปล่อยอากาศเข้าหลอดแล้วครับ' : 'สูบอากาศออกจนเป็นสุญญากาศแล้วครับ'; if(P.tube) P.tube.children[1].material.color.set(s.air ? 0xDCEBFB : 0xE8E0FB); }
+  function togglePump(){ const s = P.s; if(s.drop) return; s.air = !s.air; P.say = s.air ? 'ปล่อยอากาศเข้าหลอดแล้วครับ' : 'สูบอากาศออกจนเป็นสุญญากาศแล้วครับ'; if(P.vg) P.vg.userData.set(s.air ? 100 : 0); }
   function checkG(v){ const s = P.s; if(!s.strobe){ P.warn = 'ปล่อยวัตถุก่อน เพื่อให้ได้ภาพแสงกะพริบ'; return; } const x = num(v);
     if(x!==null && Math.abs(x - G) <= .3){ s.gOk = true; P.say = `ถูกต้อง! จาก s = ½gt² ที่ t = 0.5 s ตกได้ 122.5 cm ได้ g = 2s/t² = ${G.toFixed(1)} m/s²`; }
     else { s.wrong += 1; P.warn = 'ยังไม่ถูก ใช้ s = ½gt² จัดรูปเป็น g = 2s ÷ t² อย่าลืมเปลี่ยน cm เป็น m';  if(P.warn && escN(P.s, 'checkG') >= 3){ try{ const _w = String(`ถูกต้อง! จาก s = ½gt² ที่ t = 0.5 s ตกได้ 122.5 cm ได้ g = 2s/t² = ${G.toFixed(1)} m/s²`).replace(/^ถูกต้อง(แล้ว)?(ครับ)?[ !:,]*/,''); P.warn = '📘 ลองมาหลายครั้งแล้ว ดูวิธีทำครับ: ' + _w + ' → พิมพ์ค่านี้แล้วกดตรวจอีกครั้ง'; }catch(_){} }} }
@@ -1685,7 +1737,7 @@ const x = 0;
   function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
   const v3 = new THREE.Vector3();
   function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
     box.querySelectorAll('[data-l]').forEach(el=>{
       const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
       if(!t || !l.obj.visible){ el.hidden = true; return; }
