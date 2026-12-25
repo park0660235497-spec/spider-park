@@ -455,6 +455,7 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -1543,10 +1544,10 @@ const Lab = (function(){
   function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
   let ENVMAP = null;
   const METAL = () => mat(0xC9CFDA, {metalness:.9, roughness:.22, envMap:ENVMAP, envMapIntensity:1});
-  const GLASS = (op=.2) => new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, envMap:ENVMAP, envMapIntensity:1.6, metalness:.1, side:THREE.DoubleSide, depthWrite:false});
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, envMap:ENVMAP, envMapIntensity:1.6, metalness:.1, side:THREE.DoubleSide, depthWrite:false});
   const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
   function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
   function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
   function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
   function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
@@ -1604,6 +1605,7 @@ const Lab = (function(){
       mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
       const world = new THREE.Group(); scene.add(world);
       R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
@@ -1611,20 +1613,22 @@ const Lab = (function(){
 
   /* ----- shared equipment ----- */
   function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
     const g = new THREE.Group(); g.userData.id = id;
     const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
     const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
-    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9AA3B5), -r*.55, h*k/4, r*.97); g.add(t); }
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
     const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
     Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
   function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
   function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
     const g = new THREE.Group(); g.userData.id = id;
-    g.add(box(1.1,.22,1.0, mat(0xC9D1E3), 0,.11,0));
-    const pl = cyl(.44,.44,.04, mat(0x3A3F55,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
-    const kn = cyl(.08,.08,.06, mat(0xF2994A), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
     const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
     Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
@@ -1649,19 +1653,19 @@ const Lab = (function(){
   const num = v => { const x = parseFloat(String(v||'').replace(',', '.')); return isFinite(x) ? x : null; };
   function hint(arr){ let t, n = 0; do{ t = arr[Math.floor(Math.random()*arr.length)]; n++; } while(arr.length > 1 && t===P.lastHint && n < 9); P.lastHint = t; return t; }
   const rel = (a, b, r) => Math.abs(a - b) <= Math.abs(b)*r + 1e-9, pick1 = a => a[Math.floor(Math.random()*a.length)], K = 9e9;
-  function post(x, z, top, c){ const g = new THREE.Group(); g.add(at(cyl(.12,.14,.04, mat(0x2B3050), 20), 0,.02,0)); g.add(at(cyl(.022,.022, top - TABLE_Y, mat(c || 0xE8E2C8,{roughness:.3}), 10), 0, (top - TABLE_Y)/2, 0)); g.position.set(x, TABLE_Y, z); return g; }
+  function post(x, z, top, c){ const g = new THREE.Group(); g.add(at(cyl(.12,.14,.04, mat(0x2C3035), 20), 0,.02,0)); g.add(at(cyl(.022,.022, top - TABLE_Y, mat(c || 0xE8E2C8,{roughness:.3}), 10), 0, (top - TABLE_Y)/2, 0)); g.position.set(x, TABLE_Y, z); return g; }
   function lcd(w, h){ const t = canvasTex(320,128,()=>{}); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:t})); m.userData.t = t; return m; }
-  function lcdSet(m, txt, unit){ const c = m.userData.t.userData.c.getContext('2d'); c.fillStyle = '#C8E6C9'; c.fillRect(0,0,320,128); c.fillStyle = '#1B3A20'; c.font = '700 58px monospace'; c.textAlign = 'right'; c.fillText(txt, unit ? 236 : 300, 86); if(unit){ c.font = '700 30px sans-serif'; c.textAlign = 'left'; c.fillText(unit, 244, 86); } m.userData.t.needsUpdate = true; }
+  function lcdSet(m, txt, unit){ LabKit.lcdSet(m, txt, unit); }
   function arrow(col){ const a = new THREE.ArrowHelper(V(1,0,0), V(0,0,0), .3, col, .08, .06); R.world.add(a); return a; }
   const CHT = {};
   function chTex(sg){ if(CHT[sg]) return CHT[sg]; return CHT[sg] = canvasTex(64, 64, (x)=>{ x.fillStyle = sg > 0 ? '#E5484D' : '#2F6FED'; x.beginPath(); x.arc(32,32,28,0,7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.moveTo(17,32); x.lineTo(47,32); if(sg > 0){ x.moveTo(32,17); x.lineTo(32,47); } x.stroke(); }); }
   function chSpr(sg, sz){ const m = new THREE.Sprite(new THREE.SpriteMaterial({map:chTex(sg || 1), depthTest:false, transparent:true})); m.scale.set(sz || .05, sz || .05, 1); m.renderOrder = 9; return m; }
   function textSpr(t, col){ const tx = canvasTex(256, 96, (x,w,h)=>{ x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.roundRect ? x.roundRect(4,4,w-8,h-8,30) : x.rect(4,4,w-8,h-8); x.fill(); x.fillStyle = col; x.font = '700 54px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w/2, h/2 + 3); }); const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tx, depthTest:false, transparent:true})); sp.scale.set(.2, .075, 1); sp.renderOrder = 8; return sp; }
   function tube(pts, c, r){ const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 28, r || .012, 6, false), mat(c, {roughness:.5})); R.world.add(m); return m; }
-  function makePS(x, z, ry, knob){ const g = new THREE.Group(); g.add(at(box(.8,.42,.42, mat(0x2B3050,{roughness:.45})), 0,.21,0)); g.add(at(box(.82,.04,.44, mat(0x3A4166)), 0,.44,0));
-    const d = lcd(.32,.12); d.position.set(-.16,.27,.211); g.add(d);
-    const kn = new THREE.Group(); if(knob) kn.userData.id = 'knob'; const kc = cyl(.075,.085,.07, mat(0xF2994A,{roughness:.35}), 24); kc.rotation.x = Math.PI/2; kn.add(kc); kn.add(at(box(.014,.06,.012, mat(0xffffff)), 0,.035,.04)); if(knob) kn.add(at(hitBox(.32,.32,.3,0), 0,0,.05)); kn.position.set(.22,.25,.24); g.add(kn);
-    [[-.3,0xE25555],[-.18,0x22263A]].forEach(([tx,c])=>{ const t = cyl(.026,.026,.05, mat(c), 12); t.rotation.x = Math.PI/2; t.position.set(tx,.1,.225); g.add(t); });
+  function makePS(x, z, ry, knob){ const g = new THREE.Group(); const K = LabKit; g.add(K.box(.82,.44,.44, K.std(0xC6C8C3, {roughness:.55, metalness:.12}), 0,.235,-.012)); [[-.33,.15],[.33,.15],[-.33,-.17],[.33,-.17]].forEach(([a,b])=>g.add(K.cyl(.032,.028,.03, K.M.rubber(), a,.012,b))); for(let k=0;k<6;k++) [-1,1].forEach(q=>g.add(K.box(.004,.18,.026, K.std(0x3A3F45), q*.411,.26,-.17 + k*.06))); { const pn = K.panel(.78,.4, {lx:-.16, ly:.04, lw:.32, lh:.12, text:[['DC POWER SUPPLY',-.2,.16,24],['VOLTAGE',.22,.16,22],['+',-.3,-.18,26],['−',-.18,-.18,26]]}); pn.position.set(0,.235,.213); g.add(pn); }
+    const d = lcd(.32,.12); d.position.set(-.16,.275,.2215); g.add(d);
+    const kn = new THREE.Group(); if(knob) kn.userData.id = 'knob'; const kc = cyl(.075,.085,.07, mat(0xC07A32,{roughness:.35}), 24); kc.rotation.x = Math.PI/2; kn.add(kc); kn.add(at(box(.014,.06,.012, mat(0xffffff)), 0,.035,.04)); if(knob) kn.add(at(hitBox(.32,.32,.3,0), 0,0,.05)); kn.position.set(.22,.26,.25); g.add(kn);
+    [[-.3,0xE25555],[-.18,0x22263A]].forEach(([tx,c])=>{ const t = cyl(.026,.026,.05, mat(c), 12); t.rotation.x = Math.PI/2; t.position.set(tx,.12,.24); g.add(t); });
     g.position.set(x, TABLE_Y, z); g.rotation.y = ry || 0; g.userData.d = d; g.userData.kn = kn; R.world.add(g); return g; }
   function cable(a, b, c, sag, r){ const pts = []; for(let k=0;k<=16;k++){ const t = k/16, p = a.clone().lerp(b, t); p.y -= (sag==null ? .25 : sag)*4*t*(1 - t); p.y = Math.max(TABLE_Y + .012, p.y); pts.push(p); } return tube(pts, c, r || .011); }
   const crackle = () => { for(let k=0;k<7;k++) setTimeout(()=>SFX.tick(), k*28 + Math.random()*20); SFX.pop(); };
@@ -1691,14 +1695,14 @@ const Lab = (function(){
   /* ===== part 1: Coulomb ===== */
   const F1 = (q1, r) => K*q1*1e-6*P.s.q2*1e-6/(r*r)*1e3; // mN
   function buildP1(){ const W = R.world;
-    W.add(at(box(2.6,.05,.16, mat(0x8A93A8,{metalness:.5})), XB - 1.0, TABLE_Y + .025, 0));
+    W.add(at(box(2.6,.05,.16, mat(0x8D949B,{metalness:.5})), XB - 1.0, TABLE_Y + .025, 0));
     const rt = canvasTex(2048, 64, (x,w,h)=>{ x.fillStyle = '#FFF6D8'; x.fillRect(0,0,w,h); x.fillStyle = '#1C2236'; x.font = '700 24px sans-serif'; x.textAlign = 'center'; for(let c=0;c<=50;c++){ const px = w - 8 - c*(w - 16)/50, L = c%10 ? (c%5 ? 14 : 24) : 34; x.fillRect(px - 1.5, 0, 3, L); if(c%10===0) x.fillText(c + (c===50 ? ' cm' : ''), Math.max(30, px), 58); } });
     const rl = new THREE.Mesh(new THREE.PlaneGeometry(2.0, .1), new THREE.MeshStandardMaterial({map:rt})); rl.rotation.x = -Math.PI/2; rl.position.set(XB - 1.0, TABLE_Y + .052, .2); W.add(rl);
-    W.add(post(XB, 0, SY - .08)); const sb = sph(.08, mat(0x5B8DEF,{metalness:.6, roughness:.25}), 28); sb.position.set(XB, SY, 0); W.add(sb); P.sb = sb;
-    const sen = new THREE.Group(); sen.add(box(.34,.3,.26, mat(0x2B3050))); sen.add(at(box(.18,.025,.025, METAL()), -.17,.0,0)); P.fd = lcd(.26,.1); P.fd.position.set(0,.03,.131); sen.add(P.fd); sen.position.set(XB + .3, SY - .26, 0); W.add(sen); W.add(at(box(.04, SY - .41 - TABLE_Y, .04, METAL()), XB + .3, TABLE_Y + (SY - .41 - TABLE_Y)/2, 0));
+    W.add(post(XB, 0, SY - .08)); const sb = sph(.08, mat(0x2C62A6,{metalness:.6, roughness:.25}), 28); sb.position.set(XB, SY, 0); W.add(sb); P.sb = sb;
+    const sen = new THREE.Group(); sen.add(box(.34,.3,.26, mat(0x2C3035))); sen.add(at(box(.18,.025,.025, METAL()), -.17,.0,0)); P.fd = lcd(.26,.1); P.fd.position.set(0,.03,.1405); sen.add(P.fd); { const q = LabKit.panel(.31,.27, {lx:0, ly:.03, lw:.26, lh:.1, text:[['FORCE SENSOR',0,-.085,26]]}); q.position.z = .132; sen.add(q); } sen.position.set(XB + .3, SY - .26, 0); W.add(sen); W.add(at(box(.04, SY - .41 - TABLE_Y, .04, METAL()), XB + .3, TABLE_Y + (SY - .41 - TABLE_Y)/2, 0));
     P.labels.push({obj:sb, dy:-.75, text:()=>'ทรงกลม B (ประจุ ?)', dyx:0}); P.labels.push({obj:sen, dy:.24, text:()=>'เครื่องวัดแรง'});
-    const A = new THREE.Group(); A.userData.id = 'A'; A.add(at(cyl(.12,.14,.04, mat(0x2B3050), 20), 0,.02,0)); A.add(at(cyl(.022,.022, SY - .08 - TABLE_Y, mat(0xE8E2C8,{roughness:.3}), 10), 0, (SY - .08 - TABLE_Y)/2, 0));
-    A.add(at(sph(.08, mat(0xE25555,{metalness:.6, roughness:.25}), 28), 0, SY - TABLE_Y, 0)); A.add(hitBox(.4, SY - TABLE_Y + .3, .4, (SY - TABLE_Y)/2)); W.add(A); P.A = A;
+    const A = new THREE.Group(); A.userData.id = 'A'; A.add(at(cyl(.12,.14,.04, mat(0x2C3035), 20), 0,.02,0)); A.add(at(cyl(.022,.022, SY - .08 - TABLE_Y, mat(0xE8E2C8,{roughness:.3}), 10), 0, (SY - .08 - TABLE_Y)/2, 0));
+    A.add(at(sph(.08, mat(0xB52A20,{metalness:.6, roughness:.25}), 28), 0, SY - TABLE_Y, 0)); A.add(hitBox(.4, SY - TABLE_Y + .3, .4, (SY - TABLE_Y)/2)); W.add(A); P.A = A;
     P.labels.push({obj:A, dy:SY - TABLE_Y + .22, text:()=>`ทรงกลม A +${P.s.q1.toFixed(2)} µC`});
     P.fa = [arrow(0xE25555), arrow(0x5B8DEF)]; P.fa.forEach(a=>{ [a.line, a.cone].forEach(o=>{ o.material.depthTest = false; o.renderOrder = 7; }); });
     updP1();
@@ -1733,8 +1737,8 @@ const Lab = (function(){
       const ed = new THREE.LineSegments(new THREE.EdgesGeometry(pg), new THREE.LineBasicMaterial({color:0x1E9BD7, transparent:true, opacity:.8})); ed.rotation.y = Math.PI/2; g.add(ed);
       const t = textSpr(Math.round(s.V0*k/s.d) + ' V', '#13739F'); t.position.set(0, .47, -.42); g.add(t);
       g.position.set(h - k/100*KD, PY, 0); W.add(g); P.eqp.push(g); }
-    const pr = new THREE.Group(); pr.userData.id = 'probe'; pr.add(at(cyl(.008,.008,.5, METAL(), 6), 0,.25,0)); pr.add(at(cyl(.025,.025,.2, mat(0xE25555), 10), 0,.55,0)); pr.add(at(sph(.02, mat(0xF2C94C,{emissive:0xF2994A, emissiveIntensity:.5}), 10), 0,0,0)); pr.add(hitBox(.25,.8,.25,.35)); W.add(pr); P.pr = pr;
-    const vm = new THREE.Group(); vm.add(box(.4,.3,.12, mat(0xF2C94C))); P.vmd = lcd(.3,.12); P.vmd.position.set(0,.03,.061); vm.add(P.vmd); vm.position.set(.85, TABLE_Y + .3, .7); vm.rotation.y = -.4; W.add(vm);
+    const pr = new THREE.Group(); pr.userData.id = 'probe'; pr.add(at(cyl(.008,.008,.5, METAL(), 6), 0,.25,0)); pr.add(at(cyl(.025,.025,.2, mat(0xB52A20), 10), 0,.55,0)); pr.add(at(sph(.02, mat(0xC9941A,{emissive:0xF2994A, emissiveIntensity:.5}), 10), 0,0,0)); pr.add(hitBox(.25,.8,.25,.35)); W.add(pr); P.pr = pr;
+    const vm = new THREE.Group(); vm.add(box(.4,.3,.12, mat(0xC9941A))); P.vmd = lcd(.3,.12); P.vmd.position.set(0,.045,.0705); vm.add(P.vmd); { const q = LabKit.panel(.37,.27, {lx:0, ly:.045, lw:.3, lh:.12, text:[['VOLTMETER',-.06,-.055,24],['V',-.05,-.105,24]], jacks:[[.05,-.095,0x15171A],[.13,-.095,0xB3261E]]}); q.position.z = .062; vm.add(q); } vm.position.set(.85, TABLE_Y + .3, .7); vm.rotation.y = -.4; W.add(vm);
     P.labels.push({obj:vm, dy:.28, text:()=>'โวลต์มิเตอร์'}); P.labels.push({obj:pr, dy:.75, text:()=>`ห่างแผ่นลบ ${sOf().toFixed(1)} cm`});
     P.lead = null;
     updP2();
@@ -1761,8 +1765,8 @@ const Lab = (function(){
   function buildP3(){ const W = R.world, s = P.s;
     // duct (glass) on stands
     W.add(at(box(2.2, .5, .5, GLASS(.13)), 0, PCY, 0));
-    [-1.1, 1.1].forEach(x=>{ const fr = new THREE.Mesh(new THREE.TorusGeometry(.33,.018,6,4), mat(0x9AA3B5,{metalness:.6, roughness:.3})); fr.rotation.set(0, Math.PI/2, Math.PI/4); fr.scale.set(1,1,1); fr.position.set(x, PCY, 0); W.add(fr); });
-    [-.85, .85].forEach(x=>{ W.add(at(box(.06, PCY - .25 - TABLE_Y, .06, mat(0x9AA3B5,{metalness:.6, roughness:.3})), x, TABLE_Y + (PCY - .25 - TABLE_Y)/2, -.18)); W.add(at(box(.06, PCY - .25 - TABLE_Y, .06, mat(0x9AA3B5,{metalness:.6, roughness:.3})), x, TABLE_Y + (PCY - .25 - TABLE_Y)/2, .18)); });
+    [-1.1, 1.1].forEach(x=>{ const fr = new THREE.Mesh(new THREE.TorusGeometry(.33,.018,6,4), mat(0x9BA2A9,{metalness:.6, roughness:.3})); fr.rotation.set(0, Math.PI/2, Math.PI/4); fr.scale.set(1,1,1); fr.position.set(x, PCY, 0); W.add(fr); });
+    [-.85, .85].forEach(x=>{ W.add(at(box(.06, PCY - .25 - TABLE_Y, .06, mat(0x9BA2A9,{metalness:.6, roughness:.3})), x, TABLE_Y + (PCY - .25 - TABLE_Y)/2, -.18)); W.add(at(box(.06, PCY - .25 - TABLE_Y, .06, mat(0x9BA2A9,{metalness:.6, roughness:.3})), x, TABLE_Y + (PCY - .25 - TABLE_Y)/2, .18)); });
     // collecting plates (grounded) + discharge wire (−)
     P.pm3 = new THREE.MeshStandardMaterial({color:0xC9CFDA, metalness:.75, roughness:.35, envMap:ENVMAP, side:THREE.DoubleSide});
     [-PZ - .012, PZ + .012].forEach(y=>W.add(at(box(PL, .012, .44, P.pm3), 0, PCY + y, 0)));
@@ -1771,13 +1775,13 @@ const Lab = (function(){
     P.cor = new THREE.Mesh(new THREE.CylinderGeometry(.05,.05, PL, 16, 1, true), new THREE.MeshBasicMaterial({color:0x7FB8FF, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending})); P.cor.rotation.z = Math.PI/2; P.cor.position.set(0, PCY, 0); W.add(P.cor);
     P.labels.push({obj:wr, dy:-.36, text:()=>'ลวดไฟแรงสูง (−) · แผ่นบน-ล่างต่อดิน'});
     // fan at the inlet (tap to change wind speed)
-    const fan = new THREE.Group(); fan.userData.id = 'fan'; fan.userData.hy = 0; const ring = new THREE.Mesh(new THREE.TorusGeometry(.24,.02,8,32), mat(0x2B3050)); ring.rotation.y = Math.PI/2; fan.add(ring);
-    P.blade = new THREE.Group(); for(let k=0;k<4;k++){ const b = box(.012,.2,.07, mat(0xF2994A,{roughness:.4})); b.position.y = .11; const p = new THREE.Group(); p.add(b); p.rotation.x = k*Math.PI/2; b.rotation.y = .5; P.blade.add(p); } P.blade.add(sph(.035, mat(0x2B3050), 12)); fan.add(P.blade);
-    fan.add(at(box(.06, PCY - TABLE_Y, .06, mat(0x2B3050)), 0, -(PCY - TABLE_Y)/2, 0)); fan.add(at(box(.3,.03,.3, mat(0x2B3050)), 0, -(PCY - TABLE_Y) + .015, 0));
+    const fan = new THREE.Group(); fan.userData.id = 'fan'; fan.userData.hy = 0; const ring = new THREE.Mesh(new THREE.TorusGeometry(.24,.02,8,32), mat(0x2C3035)); ring.rotation.y = Math.PI/2; fan.add(ring);
+    P.blade = new THREE.Group(); for(let k=0;k<4;k++){ const b = box(.012,.2,.07, mat(0xC07A32,{roughness:.4})); b.position.y = .11; const p = new THREE.Group(); p.add(b); p.rotation.x = k*Math.PI/2; b.rotation.y = .5; P.blade.add(p); } P.blade.add(sph(.035, mat(0x2C3035), 12)); fan.add(P.blade);
+    fan.add(at(box(.06, PCY - TABLE_Y, .06, mat(0x2C3035)), 0, -(PCY - TABLE_Y)/2, 0)); fan.add(at(box(.3,.03,.3, mat(0x2C3035)), 0, -(PCY - TABLE_Y) + .015, 0));
     fan.add(hitBox(.4,.7,.7,0)); fan.position.set(-1.38, PCY, 0); W.add(fan); P.fan = fan;
     P.labels.push({obj:fan, dy:.36, text:()=>`พัดลม ระดับ ${P.s.u}`});
     // dust sensors (in / out)
-    const sens = (x, lbl) => { const g = new THREE.Group(); g.add(at(box(.22,.16,.1, mat(0xF2C94C,{roughness:.45})), 0,0,0)); const d = lcd(.18,.07); d.position.set(0,.01,.051); g.add(d); g.position.set(x, PCY + .38, .2); W.add(g); W.add(at(cyl(.008,.008,.14, METAL(), 6), x, PCY + .25, .2)); g.userData.d = d; return g; };
+    const sens = (x, lbl) => { const g = new THREE.Group(); g.add(at(box(.22,.16,.1, mat(0xC9941A,{roughness:.45})), 0,0,0)); const d = lcd(.18,.07); d.position.set(0,.01,.051); g.add(d); g.position.set(x, PCY + .38, .2); W.add(g); W.add(at(cyl(.008,.008,.14, METAL(), 6), x, PCY + .25, .2)); g.userData.d = d; return g; };
     P.sIn = sens(-.95); P.sOut = sens(.95);
     // high-voltage supply
     const ps = makePS(1.5, -.45, -.6, true); P.vd = ps.userData.d; P.kn = ps.userData.kn; P.kn.userData.hy = 0;
@@ -1855,7 +1859,7 @@ const Lab = (function(){
     const rb = cyl(.024,.024, RODL, rm, 16); rb.rotation.z = Math.PI/2; rb.position.x = -RODL/2; rod.add(rb);
     rod.add(at(sph(.024, rm, 12), 0,0,0));
     const hd = cyl(.032,.032,.18, mat(0x8A5A2B,{roughness:.7}), 16); hd.rotation.z = Math.PI/2; hd.position.x = -RODL + .1; rod.add(hd);
-    const sh = KY - TABLE_Y; rod.add(at(cyl(.014,.014, sh, mat(0x9AA3B5,{metalness:.6, roughness:.3}), 8), -RODL + .16, -sh/2, 0)); rod.add(at(cyl(.1,.12,.035, mat(0x2B3050), 20), -RODL + .16, -sh + .018, 0));
+    const sh = KY - TABLE_Y; rod.add(at(cyl(.014,.014, sh, mat(0x9BA2A9,{metalness:.6, roughness:.3}), 8), -RODL + .16, -sh/2, 0)); rod.add(at(cyl(.1,.12,.035, mat(0x2C3035), 20), -RODL + .16, -sh + .018, 0));
     rod.add(at(hitBox(RODL + .2, .35, .35, 0), -RODL/2, 0, 0));
     P.cr = [-.05,-.13,-.21,-.29].map(x=>{ const c = chSpr(rd.sg, .042); c.position.set(x, .045, .02); rod.add(c); return c; });
     W.add(rod); P.rod = rod;
@@ -1876,7 +1880,7 @@ const Lab = (function(){
   }
   function gndWire(){ const s = P.s; if(P.gwOn === s.gnd) return; P.gwOn = s.gnd; if(P.gw){ R.world.remove(P.gw); R.world.remove(P.gcl); }
     const A = V(GX, TABLE_Y + .03, GZ), pts = s.gnd ? [A, V(GX, TABLE_Y + .3, GZ), V(KX + .45, KY - .05, .1), V(KX + .07, KY, 0)] : [A, V(GX, TABLE_Y + .28, GZ), V(GX - .16, TABLE_Y + .4, GZ), V(GX - .3, TABLE_Y + .34, GZ)];
-    P.gw = tube(pts, 0x2E9E5B, .01); const e = pts[pts.length - 1]; P.gcl = at(box(.05,.03,.03, mat(0xE25555,{roughness:.4})), e.x + (s.gnd ? .02 : 0), e.y, e.z); R.world.add(P.gcl); }
+    P.gw = tube(pts, 0x2E9E5B, .01); const e = pts[pts.length - 1]; P.gcl = at(box(.05,.03,.03, mat(0xB52A20,{roughness:.4})), e.x + (s.gnd ? .02 : 0), e.y, e.z); R.world.add(P.gcl); }
   function updP4(){ const s = P.s; if(!P.rod) return; P.rod.position.set(KX - .07 - s.gap, KY, 0);
     const c = q4(), sh = s.show;
     const put = (arr, n, sg) => arr.forEach((sp,k)=>{ sp.visible = sh && k < n; if(sp.visible && sg) sp.material.map = chTex(sg); });
@@ -1918,18 +1922,18 @@ const Lab = (function(){
   function buildP5(){ const W = R.world, s = P.s, w = Math.sqrt(s.A)*3.2, cy = TABLE_Y + Math.sqrt(.04)*1.6 + .14; P.w = w; P.cy = cy;
     const pm = new THREE.MeshStandardMaterial({color:0xC9CFDA, metalness:.9, roughness:.25, envMap:ENVMAP});
     const plate = (edge, id, sg) => { const g = new THREE.Group(); if(id){ g.userData.id = id; g.userData.hy = 0; } g.add(box(.03, w, w, pm)); g.add(box(.036,.03, w + .01, mat(edge), 0, w/2, 0));
-      const ph = cy - TABLE_Y - w/2; g.add(at(cyl(.02,.02, ph, mat(0xE8E2C8), 8), 0, -w/2 - ph/2, 0)); g.add(at(cyl(.1,.12,.035, mat(0x2B3050), 20), 0, -(cy - TABLE_Y) + .018, 0)); g.add(hitBox(.1, w + .04, w + .04, 0));
+      const ph = cy - TABLE_Y - w/2; g.add(at(cyl(.02,.02, ph, mat(0xE8E2C8), 8), 0, -w/2 - ph/2, 0)); g.add(at(cyl(.1,.12,.035, mat(0x2C3035), 20), 0, -(cy - TABLE_Y) + .018, 0)); g.add(hitBox(.1, w + .04, w + .04, 0));
       const sp = []; for(let r=0;r<3;r++) for(let c=0;c<4;c++){ const m = chSpr(sg, .045); m.position.set(-sg*.03, (r - 1)*w*.3, (c - 1.5)*w*.24); g.add(m); sp.push(m); } sp.sort((a,b)=>a.position.length() - b.position.length()); g.userData.sp = sp; W.add(g); return g; };
     P.lp = plate(0xE25555, null, 1); P.mp = plate(0x5B8DEF, 'plate', -1); P.cp = P.lp.userData.sp; P.cn = P.mp.userData.sp;
     P.ar = []; for(const y of [-w/4, 0, w/4]) for(const z of [-w/4, 0, w/4]){ const a = new THREE.ArrowHelper(V(1,0,0), V(0, cy + y, z), .2, 0xF2994A, .04, .03); a.line.material.transparent = a.cone.material.transparent = true; W.add(a); a.userData.yz = [cy + y, z]; P.ar.push(a); }
     const ps = makePS(-1.25, -.3, .3, true); P.ps = ps; P.vd = ps.userData.d; P.kn = ps.userData.kn; P.kn.userData.hy = 0;
     P.labels.push({obj:ps, dy:.58, text:()=>'แหล่งจ่ายไฟ'});
-    const qm = new THREE.Group(); qm.add(at(box(.46,.32,.14, mat(0xF2C94C,{roughness:.45})), 0,.16,0)); P.qd = lcd(.36,.13); P.qd.position.set(0,.18,.071); qm.add(P.qd); qm.position.set(.7, TABLE_Y, -.45); qm.rotation.y = .2; W.add(qm); P.qm = qm;
+    const qm = new THREE.Group(); qm.add(at(box(.46,.32,.14, mat(0xC9941A,{roughness:.45})), 0,.16,0)); P.qd = lcd(.36,.13); P.qd.position.set(0,.2,.0805); qm.add(P.qd); { const q = LabKit.panel(.43,.29, {lx:0, ly:.04, lw:.36, lh:.13, text:[['COULOMBMETER',-.07,-.065,24],['nC',-.07,-.11,22]], jacks:[[.08,-.1,0x15171A],[.16,-.1,0xB3261E]]}); q.position.set(0,.16,.072); qm.add(q); } qm.position.set(.7, TABLE_Y, -.45); qm.rotation.y = .2; W.add(qm); P.qm = qm;
     P.labels.push({obj:qm, dy:.44, text:()=>'คูลอมบ์มิเตอร์'});
     P.labels.push({obj:P.mp, dy:w/2 + .1, text:()=>`d = ${P.s.cd} mm`});
     P.labels.push({obj:P.lp, dy:-w/2 - .06, text:()=>`A = ${P.s.A} m²`});
     // spare plate sizes lying on the table: tap one to fit plates of that size
-    P.ask = AS.map((a,k)=>{ const g = new THREE.Group(), ww = Math.sqrt(a)*1.6; g.userData.id = 'as:' + a; g.userData.hy = .02; g.add(at(box(ww, .012, ww, a===s.A ? mat(0xF2994A,{metalness:.5, roughness:.3}) : pm), 0, .006, 0)); g.add(hitBox(Math.max(.26, ww + .04), .12, Math.max(.26, ww + .04), .04)); g.position.set(-.55 + k*.36, TABLE_Y, .72); W.add(g); return g; });
+    P.ask = AS.map((a,k)=>{ const g = new THREE.Group(), ww = Math.sqrt(a)*1.6; g.userData.id = 'as:' + a; g.userData.hy = .02; g.add(at(box(ww, .012, ww, a===s.A ? mat(0xC07A32,{metalness:.5, roughness:.3}) : pm), 0, .006, 0)); g.add(hitBox(Math.max(.26, ww + .04), .12, Math.max(.26, ww + .04), .04)); g.position.set(-.55 + k*.36, TABLE_Y, .72); W.add(g); return g; });
     P.labels.push({obj:P.ask[1], dy:.12, text:()=>'ขนาดแผ่น (แตะเลือก)'});
     P.cdW = null; P.vdV = null; updP5(); }
   function cables5(){ (P.cab || []).forEach(m=>R.world.remove(m)); const gp = P.s.cd*GK, by = TABLE_Y + .03;
@@ -2226,7 +2230,7 @@ const p = s.pts[s.pts.length - 1], t = p.V0/(p.d/100);
   function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
   const v3 = new THREE.Vector3();
   function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
     box.querySelectorAll('[data-l]').forEach(el=>{
       const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
       if(!t || !l.obj.visible){ el.hidden = true; return; }

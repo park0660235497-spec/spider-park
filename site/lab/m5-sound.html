@@ -440,6 +440,7 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -502,7 +503,7 @@ const CONF = {
   title:'เสียง', short:'ม.5 ฟิสิกส์ บทที่ 10 เสียง', subject:'ฟิสิกส์ ม.5', senior:true, hs:true,
   tags:['ฟิสิกส์ ม.5','เสียง','ห้องแลป 3 มิติ'],
   sub:'หาอัตราเร็วเสียงด้วยการสั่นพ้องในท่อปลายปิด วัดระดับความเข้มเสียงที่ระยะต่าง ๆ จากลำโพง แล้วฟังบีตส์จากส้อมเสียงสองอันเพื่อหาความถี่ที่ไม่ทราบค่า',
-  key:'parkilab-m5-sound-v1', file:'ParK_iLab-M5-Physics-Ch10-sound-worksheet.pdf',
+  key:'parkilab-m5-sound-v1', send:'https://script.google.com/macros/s/AKfycbzikSz5G1vHksJ930PgTfCjj8UQRh4q4jCm4Z2dGH_9rlI327igHxsSuS1nQxDOSg33/exec', sheetLab:'เสียง ม.5', file:'ParK_iLab-M5-Physics-Ch10-sound-worksheet.pdf',
   hint:'แตะส้อมเสียงเพื่อเคาะ · ลากถังน้ำขึ้นลงเพื่อปรับระดับน้ำ · ลากเครื่องวัดระดับเสียงเพื่อเปลี่ยนระยะ',
   observe:'สังเกตความดังเมื่อปรับระดับน้ำในท่อ ค่าระดับความเข้มเสียงเมื่อระยะเพิ่มเป็นสองเท่า และจังหวะเสียงดังค่อยเมื่อเคาะส้อมเสียงสองอันพร้อมกัน',
   guide:[
@@ -599,11 +600,14 @@ const fresh = () => ({
   qv:2, pre:{a:Array(NQ).fill(null), done:false, score:null},
   guideRead:false, labDone:PARTS.map(()=>false), pred:PARTS.map(()=>null),
   nick:'', miss:Object.fromEntries(PARTS.map((_,i)=>[i,{}])), sheet:{}, sheetDone:false,
-  post:{a:Array(NQ).fill(null), done:false, score:null}
+  post:{a:Array(NQ).fill(null), done:false, score:null},
+  stu:null, uid:'', tm:{}, sent:{}
 });
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
 const QV0 = S && S.qv; S = Object.assign(fresh(), S);
+if(S.nick && !S.stu) S.stu = {name:S.nick}; /* learners who started before scores were sent */
+if(S.stu && !S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 /* repair answer arrays (a fast double tap once wrote past the last question) */
 ['pre','post'].forEach(k=>{ const a = (S[k] && Array.isArray(S[k].a)) ? S[k].a : []; S[k].a = Array.from({length:NQ}, (_,i)=>a[i]==null ? null : a[i]); });
 /* balanced, stable option order: the correct choice lands on ก ข ค ง equally often (same order for every learner) */
@@ -636,23 +640,68 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
+/* nickname length = Thai consonants (ก–ฮ) + Latin letters/digits; vowels and tone marks are not counted */
+const nickLen = t => (String(t).match(/[\u0E01-\u0E2Ea-zA-Z0-9]/g) || []).length;
 function showNick(force){
-  const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
-    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
-    <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
-    <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:flex-end;gap:8px">${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
-  const inp = $('#nickIn');
-  const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
-    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
-    $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
-    $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
-  const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
-  setTimeout(()=>inp.focus(), 60);
+  const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
+  m.hidden = false; const d = showNick.d || {k:S.nick && nickLen(S.nick) <= 5 ? S.nick : ''};
+  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',88)}<div><h2 id="nickH" style="font-size:22px">สวัสดีครับ ผมชื่อ "ปาร์ตี้"</h2><div class="note">พิมพ์ชื่อเล่นของเรา แล้วเริ่มกันเลย</div></div></div>
+    <label for="nickIn" style="font-weight:600">ชื่อเล่น</label><input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(d.k)}" placeholder="เช่น ปาร์ค">
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" type="button" id="nickGo">ต่อไป ${ICON.arrow}</button></div></div>`;
+  const ni = $('#nickIn');
+  ni.addEventListener('input', ()=>{ let v = ni.value.replace(/\s+/g,''); while(nickLen(v) > 5) v = v.slice(0, -1); if(v !== ni.value) ni.value = v; });
+  const ok = ()=>{ const v = {k:ni.value.trim().replace(/\s+/g,'')};
+    if(!v.k){ ni.focus(); toast('พิมพ์ชื่อเล่นก่อนนะครับ'); return; }
+    if(nickLen(v.k) > 5){ ni.focus(); toast('ชื่อเล่นยาวได้ไม่เกิน 5 พยัญชนะนะครับ'); return; }
+    showNick.d = v;
+    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:20px">ข้อมูลถูกต้องไหมครับ?</h2><div class="note">ยืนยันแล้วแก้ไขไม่ได้ ตรวจให้ดีก่อนนะครับ</div></div></div>
+      <div class="regsum" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px"><span class="note">ชื่อเล่น</span><b>${esc(v.k)}</b></div>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
+    $('#nickBack').addEventListener('click', ()=>showNick());
+    $('#nickYes').addEventListener('click', ()=>{ S.nick = v.k; S.stu = {name:v.k}; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v.k}!`); }); };
+  $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  setTimeout(()=>ni.focus(), 60);
 }
+const stuTxt = () => S.stu ? S.stu.name : (S.nick || '');
+
+/* ---------- time on task + sending a summary row to the teacher's Google Sheet ---------- */
+setInterval(()=>{ if(document.hidden || !S.stu) return; const v = ui.view==='lab' ? 'lab' : ui.view==='pre' ? 'pre' : (ui.view==='post' || ui.view==='result') ? 'post' : null; if(!v) return; S.tm = S.tm || {}; S.tm[v] = (S.tm[v] || 0) + 5; save(); }, 5000);
+const sStage = () => S.post.done ? 3 : S.labDone.every(Boolean) ? 2 : S.pre.done ? 1 : 0;
+function payload(){
+  const st = S.stu || {}, min = x => Math.round((x || 0)/6)/10, tm = S.tm || {}, pre = S.pre, post = S.post;
+  const o = {uid:S.uid, attempt:1, sent_at:new Date().toLocaleString('th-TH'), stage:['เริ่ม','ก่อนเรียน','แล็บครบ','หลังเรียน'][sStage()],
+    lab:CONF.sheetLab, name:st.name || '',
+    pre_score:pre.done ? pre.score : '', post_score:post.done ? post.score : '', max_score:NQ,
+    gain:pre.done && post.done && pre.score < NQ ? Math.round((post.score - pre.score)/(NQ - pre.score)*100)/100 : '',
+    parts_done:S.labDone.filter(Boolean).length + '/' + PARTS.length};
+  PARTS.forEach((p,i)=>{ const m = S.miss[i] || {}; o['p' + (i + 1)] = p.miss.filter(x=>m[x[0]]).length + '/' + p.miss.length; });
+  let ew = 0; PARTS.forEach((_,i)=>{ const es = (S.eq || {})[i] || {w:{}, wr:{}}; Object.values(es.w || {}).forEach(n=>ew += n || 0); Object.values(es.wr || {}).forEach(n=>ew += n || 0); }); o.endq_wrong = ew;
+  ['pre','post'].forEach(k=>{ const q = S[k]; QUIZ.forEach((it,j)=>{ o[`${k}_${j+1}`] = q.done ? (q.a[j]===it.a ? 1 : 0) : ''; }); });
+  ['pre','lab','post'].forEach(k=>{ o['min_' + k] = min(tm[k]); });
+  o._open = []; o._models = {}; o._items = QUIZ.map(it=>String(it.q));
+  return o; }
+const sendSig = () => [sStage(), S.labDone.filter(Boolean).length].join(',');
+let sendT = null;
+async function sendNow(){
+  if(!S.stu || !S.uid) return; const t = S.sent = S.sent || {};
+  if(!CONF.send){ t.st = 'nourl'; return; }
+  const body = JSON.stringify(payload()), sig = sendSig();
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result') render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'}); const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
+  save(); if(ui.view==='result') render(); }
+function sendWatch(){ if(!S.stu || sStage()===0) return; const t = S.sent || {}; if(t.sig===sendSig() && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig() && (t.n || 0) >= 3) return; clearTimeout(sendT); sendT = setTimeout(sendNow, 1500 + 3000*(t.n || 0)); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ if(S.sent && S.sent.st!=='ok') S.sent.n = 0; sendWatch(); });
+function sendWin(){ const d = payload(); delete d._models; delete d._items; const b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const w = window.open(CONF.send + '?d=' + b, '_blank'); const t = S.sent = S.sent || {}; t.st = w ? 'win' : 'fail'; t.at = Date.now(); t.sig = sendSig(); save(); render(); if(!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วกดอีกครั้ง'); }
+function sendBox(){ if(!S.stu) return ''; const t = S.sent || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+  const msg = t.st==='ok' ? `ส่งคะแนนให้คุณครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว ถ้าขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งคะแนนให้คุณครู...' : t.err==='offline' ? 'ยังไม่มีอินเทอร์เน็ต จะส่งให้อัตโนมัติเมื่อต่อเน็ตได้' : t.st ? 'ส่งคะแนนไม่สำเร็จ กดปุ่มส่งอีกครั้ง' : 'คะแนนจะส่งให้คุณครูอัตโนมัติ';
+  const btn = (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin">ส่งคะแนนให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend">ส่งอีกครั้ง</button>`;
+  return `<section class="card pad row spread" style="gap:10px;${t.st==='ok' ? 'background:var(--ok-soft)' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 
 /* ---------- rail ---------- */
 function renderRail(){
@@ -710,6 +759,8 @@ document.getElementById('main').addEventListener('click', e=>{
   const act = a.dataset.act, v = a.dataset.v;
   if(act==='sfx'){ const m = SFX.toggle(); a.innerHTML = m ? SND_OFF : SND_ON; a.setAttribute('aria-label', m ? 'เปิดเสียง' : 'ปิดเสียง'); toast(m ? 'ปิดเสียงแล้ว' : 'เปิดเสียงแล้ว'); if(typeof Lab!=='undefined' && Lab.muted) Lab.muted(m); return; }
   if(act==='ans' || act==='pred') SFX.pick(); else if(!(act==='lab' && /^(cam|z(in|out))/.test(String(v)))) SFX.click();
+  if(act==='resend'){ if(S.sent) S.sent.n = 0; sendNow(); return; }
+  if(act==='sendwin'){ sendWin(); return; }
   if(act==='go') go(v);
   if(act==='part') go('lab', {part:+v});
   if(act==='ans'){ const st = S[ui.view], q0 = Math.min(NQ - 1, Math.max(0, ui.q)); ui.q = q0; st.a[q0] = +v; st.a.length = NQ; save(); if(q0<NQ-1) { setTimeout(()=>{ if(ui.q===q0){ ui.q = q0 + 1; render(); } }, 180); } render(); }
@@ -1257,6 +1308,7 @@ function vResult(){
   const line = hi ? (diff>0 ? `ได้ ${post} คะแนน เพิ่มขึ้น ${diff} คะแนน ${SR ? 'ทำได้ดีมาก รักษามาตรฐานนี้ไว้' : 'เก่งมาก สู้ ๆ ต่อไปนะ!'}` : `ได้ ${post} คะแนน ${SR ? 'ทำได้ดีมาก' : 'เก่งมาก!'}`) : mid ? `ได้ ${post} คะแนน ${SR ? 'ผ่านเกณฑ์ครึ่งหนึ่งแล้ว ทบทวนเฉลยข้อที่ผิดให้เข้าใจเหตุผล' : 'เกือบแล้ว! ลองอ่านเฉลยข้อที่ผิดดูนะ'}` : `ได้ ${post} คะแนน ${SR ? 'ยังต่ำกว่าเกณฑ์ อ่านเฉลยแล้วกลับไปทดลองซ้ำในตอนที่ยังไม่เข้าใจ' : 'ไม่เป็นไรนะ ลองอ่านเฉลยแล้วกลับไปทดลองอีกครั้ง'}`;
   return `<div class="wrap" style="max-width:980px">
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag g">ทำครบทุกขั้นตอน</span></div><h1 class="h1">ผลคะแนน</h1></header>
+    ${sendBox()}
     <section class="card pad mascot-row">${mascot(hi?(post===NQ?'sparkle':'cool'):mid?'sweat':'tired',110)}<div class="say"><b>${esc(nk(line))}</b><span>เทียบคะแนนก่อนเรียนกับหลังเรียนของเรา</span></div></section>
     <div class="score-row">
       <div class="score"><span class="note">ก่อนเรียน</span><span class="big">${NOPRE ? '<small>ไม่ได้ทำ</small>' : `${pre}<small> / ${NQ}</small>`}</span><div class="bar"><i style="width:${NOPRE ? 0 : pre/NQ*100}%;background:#9CB5EA"></i></div></div>
@@ -1369,10 +1421,10 @@ const Lab = (function(){
   function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
   let ENVMAP = null;
   const METAL = () => mat(0xC9CFDA, {metalness:.9, roughness:.22, envMap:ENVMAP, envMapIntensity:1});
-  const GLASS = (op=.2) => new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, envMap:ENVMAP, envMapIntensity:1.6, metalness:.1, side:THREE.DoubleSide, depthWrite:false});
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, envMap:ENVMAP, envMapIntensity:1.6, metalness:.1, side:THREE.DoubleSide, depthWrite:false});
   const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
   function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
   function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
   function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
   function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
@@ -1430,6 +1482,7 @@ const Lab = (function(){
       mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
       const world = new THREE.Group(); scene.add(world);
       R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
@@ -1437,20 +1490,22 @@ const Lab = (function(){
 
   /* ----- shared equipment ----- */
   function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
     const g = new THREE.Group(); g.userData.id = id;
     const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
     const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
-    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9AA3B5), -r*.55, h*k/4, r*.97); g.add(t); }
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
     const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
     Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
   function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
   function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
     const g = new THREE.Group(); g.userData.id = id;
-    g.add(box(1.1,.22,1.0, mat(0xC9D1E3), 0,.11,0));
-    const pl = cyl(.44,.44,.04, mat(0x3A3F55,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
-    const kn = cyl(.08,.08,.06, mat(0xF2994A), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
     const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
     Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
@@ -1475,10 +1530,10 @@ const Lab = (function(){
   const num = v => { const x = parseFloat(String(v||'').replace(',', '.')); return isFinite(x) ? x : null; };
   function hint(arr){ let t, n = 0; do{ t = arr[Math.floor(Math.random()*arr.length)]; n++; } while(arr.length > 1 && t===P.lastHint && n < 9); P.lastHint = t; return t; }
   const rel = (a, b, r) => Math.abs(a - b) <= Math.abs(b)*r + 1e-9, TAU = Math.PI*2, pick1 = a => a[Math.floor(Math.random()*a.length)];
-  function post(x, z, top){ const g = new THREE.Group(); g.add(at(cyl(.12,.14,.04, mat(0x2B3050), 20), 0,.02,0)); g.add(at(cyl(.025,.025, top - TABLE_Y, METAL(), 10), 0, (top - TABLE_Y)/2, 0)); g.position.set(x, TABLE_Y, z); return g; }
+  function post(x, z, top){ const g = new THREE.Group(); g.add(at(cyl(.12,.14,.04, mat(0x2C3035), 20), 0,.02,0)); g.add(at(cyl(.025,.025, top - TABLE_Y, METAL(), 10), 0, (top - TABLE_Y)/2, 0)); g.position.set(x, TABLE_Y, z); return g; }
   function woodTex(){ if(woodTex.t) return woodTex.t; woodTex.t = canvasTex(256, 256, (x)=>{ x.fillStyle = '#C89A62'; x.fillRect(0,0,256,256); let sd = 4; const r = ()=>{ sd = (sd*9301+49297)%233280; return sd/233280; };
       for(let y=0;y<256;y+=5){ x.strokeStyle = `rgba(90,55,20,${(.10 + r()*.2).toFixed(2)})`; x.lineWidth = 1 + r()*2.5; x.beginPath(); const ph = r()*6; x.moveTo(0,y); for(let q=0;q<=256;q+=16) x.lineTo(q, y + Math.sin(q/40 + ph)*2.5); x.stroke(); } }); return woodTex.t; }
-  const WOOD = (c=0xFFFFFF) => new THREE.MeshStandardMaterial({map:woodTex(), roughness:.6, color:c});
+  const WOOD = (c=0xFFFFFF) => new THREE.MeshStandardMaterial({map:LabKit.oak(.5,.35), roughness:.5, color:new THREE.Color(c).lerp(new THREE.Color(0xC99A72), .45)});
   const RUBBER = () => mat(0x23262F, {roughness:.9});
   function makeFork(h){ const g = new THREE.Group(), m = METAL(); g.add(at(cyl(.014,.014,.16, m, 12), 0, h + .08, 0)); g.add(at(sph(.022, m, 12), 0, h + .17, 0));
     const br = new THREE.Mesh(new THREE.TorusGeometry(.04,.013,10,20,Math.PI), m); br.position.set(0, h, 0); br.rotation.z = Math.PI; br.scale.y = .001; g.add(br); g.add(at(box(.106,.026,.026, m), 0, h, 0));
@@ -1526,7 +1581,7 @@ const Lab = (function(){
   const vs = () => 331 + .6*P.s.T, lamT = () => vs()/P.s.f;
   const xn = n => (2*n - 1)*lamT()/4 - EC;
   function amp1(){ const s = P.s, q = lamT()/4, x = s.L + EC, n = Math.max(1, Math.round((x/q + 1)/2)); return 1/(1 + ((x - (2*n - 1)*q)/.008)**2); }
-  function buildP1(){ const W = R.world, DK = mat(0x2B3050, {roughness:.45, metalness:.3});
+  function buildP1(){ const W = R.world, DK = mat(0x2C3035, {roughness:.45, metalness:.3});
     const bs = box(.56,.035,.42, DK); bs.position.set(TX - .02, TABLE_Y + .0175, 0); W.add(bs); [[-.25,-.18],[.25,-.18],[-.25,.18],[.25,.18]].forEach(([x,z])=>W.add(at(cyl(.03,.03,.012, RUBBER(), 10), TX - .02 + x, TABLE_Y + .006, z)));
     W.add(at(cyl(.018,.018, TT - TABLE_Y + .1, METAL(), 12), TX - .2, (TT + TABLE_Y + .1)/2, -.12)); W.add(at(sph(.024, METAL(), 10), TX - .2, TT + .1, -.12));
     [TT - .15, TT - .8].forEach(y=>{ const c = new THREE.Group(); c.add(at(box(.05,.05,.05, DK), -.2,0,-.12)); const arm = cyl(.01,.01,.24, METAL(), 8); arm.rotation.z = Math.PI/2; arm.rotation.y = -.55; arm.position.set(-.1,0,-.06); c.add(arm); const rg = new THREE.Mesh(new THREE.TorusGeometry(.072,.009,8,24), METAL()); rg.rotation.x = Math.PI/2; c.add(rg); const kn = cyl(.014,.014,.05, RUBBER(), 8); kn.rotation.x = Math.PI/2; kn.position.set(-.2,0,-.075); c.add(kn); c.position.set(TX, y, 0); W.add(c); });
@@ -1541,7 +1596,7 @@ const Lab = (function(){
     P.labels.push({obj:P.water, dy:.0, text:()=>`L = ${(P.s.L*100).toFixed(1)} cm`});
     const rv = new THREE.Group(); rv.userData.id = 'res'; rv.add(cyl(.13,.1,.24, GLASS(.28), 28, true)); rv.add(at(cyl(.118,.095,.15, TRANS(0x4FA3EA,.6), 24), 0,-.04,0)); rv.add(at(cyl(.1,.1,.012, GLASS(.45), 24), 0,-.12,0));
     const rim = new THREE.Mesh(new THREE.TorusGeometry(.13,.007,8,28), GLASS(.6)); rim.rotation.x = Math.PI/2; rim.position.y = .12; rv.add(rim); rv.add(at(cyl(.02,.02,.05, GLASS(.4), 12), 0,-.15,0));
-    const hd = new THREE.Mesh(new THREE.TorusGeometry(.06,.01,8,16,Math.PI), mat(0xF2994A,{roughness:.5})); hd.rotation.z = -Math.PI/2; hd.position.set(.14,0,0); rv.add(hd);
+    const hd = new THREE.Mesh(new THREE.TorusGeometry(.06,.01,8,16,Math.PI), mat(0xC07A32,{roughness:.5})); hd.rotation.z = -Math.PI/2; hd.position.set(.14,0,0); rv.add(hd);
     rv.add(hitBox(.5,.55,.5,0)); W.add(rv); P.rv = rv;
     P.labels.push({obj:rv, dy:.25, text:()=>'ถังน้ำ (ลากขึ้นลง)'});
     P.hose = new THREE.Mesh(new THREE.BufferGeometry(), RUBBER()); P.hose.castShadow = true; W.add(P.hose);
@@ -1599,7 +1654,7 @@ const Lab = (function(){
     P.labels.push({obj:P.spk[0], dy:.8, text:()=>P.s.n===2 ? 'ลำโพง 2 ตัว' : 'ลำโพง'});
     const mt = new THREE.Group(); mt.userData.id = 'meter'; [0,1,2].forEach(q=>{ const l = cyl(.009,.012,.34, RUBBER(), 6); const a = q/3*Math.PI*2; l.position.set(Math.cos(a)*.09,.15,Math.sin(a)*.09); l.rotation.set(Math.sin(a)*.55, 0, -Math.cos(a)*.55); mt.add(l); });
     mt.add(at(cyl(.016,.016,.3, METAL(), 10), 0,.43,0)); mt.add(at(cyl(.03,.03,.04, RUBBER(), 12), 0,.3,0));
-    mt.add(at(box(.15,.3,.06, mat(0xF2994A,{roughness:.45})), 0,.72,0)); mt.add(at(box(.13,.1,.012, mat(0x20242E)), 0,.76,.032)); mt.add(at(cyl(.02,.03,.08, mat(0x20242E), 12), 0,.9,0));
+    mt.add(at(box(.15,.3,.06, mat(0xC07A32,{roughness:.45})), 0,.72,0)); mt.add(at(box(.13,.1,.012, mat(0x20242E)), 0,.76,.032)); mt.add(at(cyl(.02,.03,.08, mat(0x20242E), 12), 0,.9,0));
     [[-.035,.63],[.035,.63],[0,.6]].forEach(([x,yy])=>mt.add(at(cyl(.014,.014,.012, mat(0xFFFFFF), 10), x,yy,.032))); mt.children.slice(-3).forEach(b=>b.rotation.x = Math.PI/2);
     const mic = sph(.055, mat(0x2A2A2E,{roughness:1}), 16); mic.position.set(0,.97,0); mt.add(mic);
     P.dtex = canvasTex(256,128,()=>{}); mt.add(at(new THREE.Mesh(new THREE.PlaneGeometry(.118,.085), new THREE.MeshBasicMaterial({map:P.dtex})), 0,.76,.0385)); mt.add(hitBox(.55,1.15,.55,.5)); W.add(mt); P.meter = mt;
@@ -1884,7 +1939,7 @@ if(x===null){ _w = 'พิมพ์จำนวนบีตส์ต่อวิ
   function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
   const v3 = new THREE.Vector3();
   function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
     box.querySelectorAll('[data-l]').forEach(el=>{
       const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
       if(!t || !l.obj.visible){ el.hidden = true; return; }

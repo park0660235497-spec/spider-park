@@ -426,6 +426,7 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -487,7 +488,7 @@ const CONF = {
   title:'แสงเชิงฟิสิกส์', short:'ม.5 ฟิสิกส์ บทที่ 9 แสงเชิงฟิสิกส์', subject:'ฟิสิกส์ ม.5', senior:true, hs:true,
   tags:['ฟิสิกส์ ม.5','แสงเชิงฟิสิกส์','ห้องแลป 3 มิติ'],
   sub:'ฉายแสงเลเซอร์ผ่านสลิตคู่เพื่อดูแถบสว่างแถบมืดและหาความยาวคลื่น ใช้สเปกโทรมิเตอร์กับเกรตติงวัดมุมแถบสว่าง แล้วหมุนแผ่นโพลารอยด์เพื่อศึกษาโพลาไรเซชันของแสง',
-  key:'parkilab-m5-light-v1', file:'ParK_iLab-M5-Physics-Ch9-physical-optics-worksheet.pdf',
+  key:'parkilab-m5-light-v1', send:'https://script.google.com/macros/s/AKfycbzikSz5G1vHksJ930PgTfCjj8UQRh4q4jCm4Z2dGH_9rlI327igHxsSuS1nQxDOSg33/exec', sheetLab:'แสงเชิงฟิสิกส์ ม.5', file:'ParK_iLab-M5-Physics-Ch9-physical-optics-worksheet.pdf',
   hint:'แตะเลเซอร์เพื่อเปิด/ปิด · ลากกล้องโทรทรรศน์หมุนหาแถบสว่าง · แตะแผ่นโพลารอยด์เพื่อหมุน',
   observe:'สังเกตระยะห่างแถบสว่างเมื่อเปลี่ยนสีแสง ระยะห่างสลิต และระยะฉาก มุมของแถบสว่างแต่ละอันดับ และความสว่างเมื่อหมุนแผ่นโพลารอยด์',
   guide:[
@@ -503,7 +504,7 @@ const QUIZ = [
   {q:'ในการทดลองสลิตคู่ ระยะห่างระหว่างแถบสว่างที่ถัดกัน (Δy) เท่ากับข้อใด', o:['λL/d','dL/λ','λd/L','L/(λd)'], a:0, why:'Δy = {λL|d}'},
   {q:'ถ้าเปลี่ยนเลเซอร์จากสีแดงเป็นสีน้ำเงิน แถบสว่างจะเป็นอย่างไร', o:['ชิดกันมากขึ้น','ห่างกันมากขึ้น','เท่าเดิม','หายไป'], a:0, why:'แสงสีน้ำเงินมีความยาวคลื่นสั้นกว่า Δy = {λL|d} จึงลดลง'},
   {q:'ถ้าเพิ่มระยะห่างระหว่างสลิต (d) แถบสว่างจะเป็นอย่างไร', o:['ชิดกันมากขึ้น','ห่างกันมากขึ้น','เท่าเดิม','กว้างขึ้นเป็นสองเท่าเสมอ'], a:0, why:'Δy แปรผกผันกับ d'},
-  {q:'สลิตคู่ห่างกัน 0.2 mm ฉากห่าง 1.0 m วัดระยะแถบสว่างถัดกันได้ 3.0 mm ความยาวคลื่นเท่าใด', o:['600 nm','300 nm','667 nm','6 nm'], a:0, why:'λ = {dΔy|L} = (0.2 × 10⁻³){3.0 × 10⁻³|1.0} = 6 × 10⁻⁷ m = 600 nm'},
+  {q:'สลิตคู่ห่างกัน 0.2 mm ฉากห่าง 1.0 m วัดระยะแถบสว่างถัดกันได้ 3.0 mm ความยาวคลื่นเท่าใด', o:['600 nm','300 nm','667 nm','6 nm'], a:0, why:'λ = {dΔy|L} = {(0.2 × 10⁻³)(3.0 × 10⁻³)|1.0} = 6 × 10⁻⁷ m = 600 nm'},
   {q:'เกรตติง 500 เส้นต่อมิลลิเมตร มีระยะห่างระหว่างช่องเท่าใด', o:['2 × 10⁻⁶ m','5 × 10⁻⁴ m','2 × 10⁻³ m','500 m'], a:0, why:'d = 1/500 mm = 0.002 mm = 2 × 10⁻⁶ m'},
   {q:'สมการของเกรตติงสำหรับแถบสว่างคือข้อใด', o:['d sin θ = nλ','d cos θ = nλ','d tan θ = {λ|n}','d = nλ sin θ'], a:0, why:'แถบสว่างเกิดเมื่อผลต่างทางเดินแสง d sin θ = nλ'},
   {q:'เกรตติงที่มีจำนวนเส้นต่อมิลลิเมตรมากขึ้น ทำให้มุมของแถบสว่างเป็นอย่างไร', o:['มุมกว้างขึ้น','มุมแคบลง','เท่าเดิม','ไม่เกิดแถบ'], a:0, why:'เส้นมากขึ้น d เล็กลง sin θ = {nλ|d} จึงมากขึ้น'},
@@ -584,11 +585,14 @@ const fresh = () => ({
   qv:2, pre:{a:Array(NQ).fill(null), done:false, score:null},
   guideRead:false, labDone:PARTS.map(()=>false), pred:PARTS.map(()=>null),
   nick:'', miss:Object.fromEntries(PARTS.map((_,i)=>[i,{}])), sheet:{}, sheetDone:false,
-  post:{a:Array(NQ).fill(null), done:false, score:null}
+  post:{a:Array(NQ).fill(null), done:false, score:null},
+  stu:null, uid:'', tm:{}, sent:{}
 });
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
 const QV0 = S && S.qv; S = Object.assign(fresh(), S);
+if(S.nick && !S.stu) S.stu = {name:S.nick}; /* learners who started before scores were sent */
+if(S.stu && !S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 /* repair answer arrays (a fast double tap once wrote past the last question) */
 ['pre','post'].forEach(k=>{ const a = (S[k] && Array.isArray(S[k].a)) ? S[k].a : []; S[k].a = Array.from({length:NQ}, (_,i)=>a[i]==null ? null : a[i]); });
 /* balanced, stable option order: the correct choice lands on ก ข ค ง equally often (same order for every learner) */
@@ -621,23 +625,68 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
+/* nickname length = Thai consonants (ก–ฮ) + Latin letters/digits; vowels and tone marks are not counted */
+const nickLen = t => (String(t).match(/[\u0E01-\u0E2Ea-zA-Z0-9]/g) || []).length;
 function showNick(force){
-  const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
-    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
-    <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
-    <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:flex-end;gap:8px">${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
-  const inp = $('#nickIn');
-  const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
-    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
-    $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
-    $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
-  const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
-  setTimeout(()=>inp.focus(), 60);
+  const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
+  m.hidden = false; const d = showNick.d || {k:S.nick && nickLen(S.nick) <= 5 ? S.nick : ''};
+  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',88)}<div><h2 id="nickH" style="font-size:22px">สวัสดีครับ ผมชื่อ "ปาร์ตี้"</h2><div class="note">พิมพ์ชื่อเล่นของเรา แล้วเริ่มกันเลย</div></div></div>
+    <label for="nickIn" style="font-weight:600">ชื่อเล่น</label><input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(d.k)}" placeholder="เช่น ปาร์ค">
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" type="button" id="nickGo">ต่อไป ${ICON.arrow}</button></div></div>`;
+  const ni = $('#nickIn');
+  ni.addEventListener('input', ()=>{ let v = ni.value.replace(/\s+/g,''); while(nickLen(v) > 5) v = v.slice(0, -1); if(v !== ni.value) ni.value = v; });
+  const ok = ()=>{ const v = {k:ni.value.trim().replace(/\s+/g,'')};
+    if(!v.k){ ni.focus(); toast('พิมพ์ชื่อเล่นก่อนนะครับ'); return; }
+    if(nickLen(v.k) > 5){ ni.focus(); toast('ชื่อเล่นยาวได้ไม่เกิน 5 พยัญชนะนะครับ'); return; }
+    showNick.d = v;
+    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:20px">ข้อมูลถูกต้องไหมครับ?</h2><div class="note">ยืนยันแล้วแก้ไขไม่ได้ ตรวจให้ดีก่อนนะครับ</div></div></div>
+      <div class="regsum" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px"><span class="note">ชื่อเล่น</span><b>${esc(v.k)}</b></div>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
+    $('#nickBack').addEventListener('click', ()=>showNick());
+    $('#nickYes').addEventListener('click', ()=>{ S.nick = v.k; S.stu = {name:v.k}; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v.k}!`); }); };
+  $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  setTimeout(()=>ni.focus(), 60);
 }
+const stuTxt = () => S.stu ? S.stu.name : (S.nick || '');
+
+/* ---------- time on task + sending a summary row to the teacher's Google Sheet ---------- */
+setInterval(()=>{ if(document.hidden || !S.stu) return; const v = ui.view==='lab' ? 'lab' : ui.view==='pre' ? 'pre' : (ui.view==='post' || ui.view==='result') ? 'post' : null; if(!v) return; S.tm = S.tm || {}; S.tm[v] = (S.tm[v] || 0) + 5; save(); }, 5000);
+const sStage = () => S.post.done ? 3 : S.labDone.every(Boolean) ? 2 : S.pre.done ? 1 : 0;
+function payload(){
+  const st = S.stu || {}, min = x => Math.round((x || 0)/6)/10, tm = S.tm || {}, pre = S.pre, post = S.post;
+  const o = {uid:S.uid, attempt:1, sent_at:new Date().toLocaleString('th-TH'), stage:['เริ่ม','ก่อนเรียน','แล็บครบ','หลังเรียน'][sStage()],
+    lab:CONF.sheetLab, name:st.name || '',
+    pre_score:pre.done ? pre.score : '', post_score:post.done ? post.score : '', max_score:NQ,
+    gain:pre.done && post.done && pre.score < NQ ? Math.round((post.score - pre.score)/(NQ - pre.score)*100)/100 : '',
+    parts_done:S.labDone.filter(Boolean).length + '/' + PARTS.length};
+  PARTS.forEach((p,i)=>{ const m = S.miss[i] || {}; o['p' + (i + 1)] = p.miss.filter(x=>m[x[0]]).length + '/' + p.miss.length; });
+  let ew = 0; PARTS.forEach((_,i)=>{ const es = (S.eq || {})[i] || {w:{}, wr:{}}; Object.values(es.w || {}).forEach(n=>ew += n || 0); Object.values(es.wr || {}).forEach(n=>ew += n || 0); }); o.endq_wrong = ew;
+  ['pre','post'].forEach(k=>{ const q = S[k]; QUIZ.forEach((it,j)=>{ o[`${k}_${j+1}`] = q.done ? (q.a[j]===it.a ? 1 : 0) : ''; }); });
+  ['pre','lab','post'].forEach(k=>{ o['min_' + k] = min(tm[k]); });
+  o._open = []; o._models = {}; o._items = QUIZ.map(it=>String(it.q));
+  return o; }
+const sendSig = () => [sStage(), S.labDone.filter(Boolean).length].join(',');
+let sendT = null;
+async function sendNow(){
+  if(!S.stu || !S.uid) return; const t = S.sent = S.sent || {};
+  if(!CONF.send){ t.st = 'nourl'; return; }
+  const body = JSON.stringify(payload()), sig = sendSig();
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result') render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'}); const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
+  save(); if(ui.view==='result') render(); }
+function sendWatch(){ if(!S.stu || sStage()===0) return; const t = S.sent || {}; if(t.sig===sendSig() && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig() && (t.n || 0) >= 3) return; clearTimeout(sendT); sendT = setTimeout(sendNow, 1500 + 3000*(t.n || 0)); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ if(S.sent && S.sent.st!=='ok') S.sent.n = 0; sendWatch(); });
+function sendWin(){ const d = payload(); delete d._models; delete d._items; const b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const w = window.open(CONF.send + '?d=' + b, '_blank'); const t = S.sent = S.sent || {}; t.st = w ? 'win' : 'fail'; t.at = Date.now(); t.sig = sendSig(); save(); render(); if(!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วกดอีกครั้ง'); }
+function sendBox(){ if(!S.stu) return ''; const t = S.sent || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+  const msg = t.st==='ok' ? `ส่งคะแนนให้คุณครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว ถ้าขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งคะแนนให้คุณครู...' : t.err==='offline' ? 'ยังไม่มีอินเทอร์เน็ต จะส่งให้อัตโนมัติเมื่อต่อเน็ตได้' : t.st ? 'ส่งคะแนนไม่สำเร็จ กดปุ่มส่งอีกครั้ง' : 'คะแนนจะส่งให้คุณครูอัตโนมัติ';
+  const btn = (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin">ส่งคะแนนให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend">ส่งอีกครั้ง</button>`;
+  return `<section class="card pad row spread" style="gap:10px;${t.st==='ok' ? 'background:var(--ok-soft)' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 
 /* ---------- rail ---------- */
 function renderRail(){
@@ -693,6 +742,8 @@ function render(){
 document.getElementById('main').addEventListener('click', e=>{
   const a = e.target.closest('[data-act]'); if(!a || a.disabled) return;
   const act = a.dataset.act, v = a.dataset.v;
+  if(act==='resend'){ if(S.sent) S.sent.n = 0; sendNow(); return; }
+  if(act==='sendwin'){ sendWin(); return; }
   if(act==='go') go(v);
   if(act==='part') go('lab', {part:+v});
   if(act==='ans'){ const st = S[ui.view], q0 = Math.min(NQ - 1, Math.max(0, ui.q)); ui.q = q0; st.a[q0] = +v; st.a.length = NQ; save(); if(q0<NQ-1) { setTimeout(()=>{ if(ui.q===q0){ ui.q = q0 + 1; render(); } }, 180); } render(); }
@@ -1239,6 +1290,7 @@ function vResult(){
   const line = hi ? (diff>0 ? `ได้ ${post} คะแนน เพิ่มขึ้น ${diff} คะแนน ${SR ? 'ทำได้ดีมาก รักษามาตรฐานนี้ไว้' : 'เก่งมาก สู้ ๆ ต่อไปนะ!'}` : `ได้ ${post} คะแนน ${SR ? 'ทำได้ดีมาก' : 'เก่งมาก!'}`) : mid ? `ได้ ${post} คะแนน ${SR ? 'ผ่านเกณฑ์ครึ่งหนึ่งแล้ว ทบทวนเฉลยข้อที่ผิดให้เข้าใจเหตุผล' : 'เกือบแล้ว! ลองอ่านเฉลยข้อที่ผิดดูนะ'}` : `ได้ ${post} คะแนน ${SR ? 'ยังต่ำกว่าเกณฑ์ อ่านเฉลยแล้วกลับไปทดลองซ้ำในตอนที่ยังไม่เข้าใจ' : 'ไม่เป็นไรนะ ลองอ่านเฉลยแล้วกลับไปทดลองอีกครั้ง'}`;
   return `<div class="wrap" style="max-width:980px">
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag g">ทำครบทุกขั้นตอน</span></div><h1 class="h1">ผลคะแนน</h1></header>
+    ${sendBox()}
     <section class="card pad mascot-row">${mascot(hi?(post===NQ?'sparkle':'cool'):mid?'sweat':'tired',110)}<div class="say"><b>${esc(nk(line))}</b><span>เทียบคะแนนก่อนเรียนกับหลังเรียนของเรา</span></div></section>
     <div class="score-row">
       <div class="score"><span class="note">ก่อนเรียน</span><span class="big">${NOPRE ? '<small>ไม่ได้ทำ</small>' : `${pre}<small> / ${NQ}</small>`}</span><div class="bar"><i style="width:${NOPRE ? 0 : pre/NQ*100}%;background:#9CB5EA"></i></div></div>
@@ -1299,10 +1351,10 @@ const Lab = (function(){
   ];
   function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
   const METAL = () => mat(0xB9C0CE, {metalness:.8, roughness:.3});
-  const GLASS = (op=.2) => new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
   const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
   function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
   function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
   function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
   function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
@@ -1344,6 +1396,7 @@ const Lab = (function(){
       mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
       const world = new THREE.Group(); scene.add(world);
       R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
@@ -1351,20 +1404,22 @@ const Lab = (function(){
 
   /* ----- shared equipment ----- */
   function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
     const g = new THREE.Group(); g.userData.id = id;
     const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
     const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
-    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9AA3B5), -r*.55, h*k/4, r*.97); g.add(t); }
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
     const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
     Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
   function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
   function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
     const g = new THREE.Group(); g.userData.id = id;
-    g.add(box(1.1,.22,1.0, mat(0xC9D1E3), 0,.11,0));
-    const pl = cyl(.44,.44,.04, mat(0x3A3F55,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
-    const kn = cyl(.08,.08,.06, mat(0xF2994A), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
     const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
     Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
@@ -1390,8 +1445,8 @@ const Lab = (function(){
   function hint(arr){ let t, n = 0; do{ t = arr[Math.floor(Math.random()*arr.length)]; n++; } while(arr.length > 1 && t===P.lastHint && n < 9); P.lastHint = t; return t; }
   const rel = (a, b, r) => Math.abs(a - b) <= Math.abs(b)*r + 1e-9, f2 = v => (+v).toFixed(2), DEG = Math.PI/180;
   const BM = (c, o) => new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false, side:THREE.DoubleSide});
-  function post(x, z, top){ const g = new THREE.Group(); g.add(at(cyl(.12,.14,.04, mat(0x2B3050), 20), 0,.02,0)); g.add(at(cyl(.025,.025, top - TABLE_Y, METAL(), 10), 0, (top - TABLE_Y)/2, 0)); g.position.set(x, TABLE_Y, z); return g; }
-
+  function post(x, z, h){ const g = LabKit.mount(h); g.position.set(x, TABLE_Y, z); return g; }
+  const K = LabKit;
   /* ----- constants ----- */
   const COL = {red:{n:'แดง', l:650, c:'#FF2A2A', h:0xFF2A2A}, green:{n:'เขียว', l:532, c:'#2BE04F', h:0x2BE04F}, blue:{n:'น้ำเงิน', l:450, c:'#4466FF', h:0x4466FF}};
   const CK = ['red','green','blue'], DS = [.2,.25], LS = [1.0,1.5,2.0], AW = .02;
@@ -1406,9 +1461,9 @@ const Lab = (function(){
   const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} return s; };
   const fresh = i => ({i, s:restoreS(i), labels:[], celebrate:false, dirty:false, ctrlSig:'', warn:null, tt:0});
   function clearWorld(){ while(R.world.children.length) R.world.remove(R.world.children[0]); }
-  function fitNarrow(){ const el = R.renderer.domElement, a = el.clientWidth/Math.max(1, el.clientHeight); if(a < 1){ const k = Math.min(1.25, .8/a); R.camera.position.sub(R.controls.target).multiplyScalar(k).add(R.controls.target); } }
+  function fitNarrow(){ const el = R.renderer.domElement, a = el.clientWidth/Math.max(1, el.clientHeight); if(a < 1){ const k = window.LabKit ? 1 : Math.min(1.25, .8/a); R.camera.position.sub(R.controls.target).multiplyScalar(k).add(R.controls.target); } }
   function build(){
-    clearWorld(); P.labels = []; P.ctrlSig = '';
+    clearWorld(); if(R.kit) R.kit.dimTo = 0; P.labels = []; P.ctrlSig = '';
     const cam = CAMS[P.i]; R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt); fitNarrow();
     if(P.i===0) buildP1(); else if(P.i===1) buildP2(); else buildP3();
     labelsDOM(); sync(); refresh();
@@ -1417,26 +1472,27 @@ const Lab = (function(){
   /* ===== part 1: double slit ===== */
   const dy1 = (c, d, L) => COL[c].l*L/d*1e-3; // mm
   function fr(z, s){ const lam = COL[s.c].l, dy = dy1(s.c, s.d, s.L), b = Math.PI*AW*z/(lam*s.L*1e-3), env = Math.abs(b) < 1e-6 ? 1 : (Math.sin(b)/b)**2; return Math.cos(Math.PI*z/dy)**2*env; }
-  function paintFr(x, w, h, zr, s){ x.fillStyle = '#0B0D16'; x.fillRect(0,0,w,h); if(!s.on) return; const col = COL[s.c].c;
+  function paintFr(x, w, h, zr, s){ x.fillStyle = '#000000'; x.fillRect(0,0,w,h); if(!s.on) return; const col = COL[s.c].c;
     for(let i=0;i<w;i++){ const z = (i/(w - 1) - .5)*2*zr, I = fr(z, s); if(I < .01) continue; x.globalAlpha = Math.min(1, I*1.1); x.fillStyle = col; x.fillRect(i, 0, 1, h); } x.globalAlpha = 1; }
-  function buildP1(){ const W = R.world;
-    const las = new THREE.Group(); las.userData.id = 'laser'; las.add(at(box(.8,.18,.18, mat(0x2B3050)), 0,0,0)); las.add(at(cyl(.05,.05,.04, METAL(), 12), .41,0,0)); las.children[1].rotation.z = Math.PI/2;
-    P.led = sph(.03, mat(0x444444,{emissive:0xFF0000, emissiveIntensity:0}), 8); P.led.position.set(-.2,.1,.09); las.add(P.led); las.add(hitBox(1.0,.5,.5,0)); las.position.set(XL - .45, BY, 0); W.add(las); P.laser = las;
-    W.add(post(XL - .45, 0, BY - .09));
+  function buildP1(){ const W = R.world, RH = .065;
+    W.add(at(K.rail(5.3,.24), -.72, TABLE_Y, 0)); const car = x => { const g = K.mount(BY - TABLE_Y - RH); g.children[0].visible = false; g.add(K.box(.2,.05,.3, K.std(0x2B2F35, {metalness:.5, roughness:.45}), 0,.02,0)); const kn = K.cyl(.028,.028,.05, K.M.brass(), 0,.02,.17, 16); kn.rotation.x = Math.PI/2; g.add(kn); g.position.set(x, TABLE_Y + RH, 0); W.add(K.shadow(g)); return g; };
+    const las = K.laser(.86); las.userData.id = 'laser'; P.led = sph(.018, mat(0x444444,{emissive:0xFF2010, emissiveIntensity:0}), 12); P.led.position.set(-.36,.108,0); las.add(P.led); las.add(hitBox(1.0,.5,.5,0)); las.position.set(XL - .45, BY, 0); W.add(las); P.laser = las; car(XL - .45);
+    const cb = K.lead([[XL - .9, BY, 0],[XL - 1.05, BY - .1, -.05],[XL - 1.1, TABLE_Y + .1, -.4],[XL - .9, TABLE_Y + .02, -1.2],[XL - .5, TABLE_Y + .02, -2.6]], 0x202226); W.add(cb);
     P.labels.push({obj:las, dy:.35, text:()=>`เลเซอร์${COL[P.s.c].n} ${COL[P.s.c].l} nm`});
-    const sl = new THREE.Group(); sl.add(box(.03,.5,.7, mat(0x3A3F55))); sl.add(at(box(.035,.12,.012, mat(0xFFFFFF,{emissive:0xFFFFFF, emissiveIntensity:.4})), 0,0,-.03)); sl.add(at(box(.035,.12,.012, mat(0xFFFFFF,{emissive:0xFFFFFF, emissiveIntensity:.4})), 0,0,.03)); sl.position.set(XSL, BY, 0); W.add(sl); W.add(post(XSL, 0, BY - .25));
-    P.labels.push({obj:sl, dy:.4, text:()=>`สลิตคู่ d = ${P.s.d.toFixed(2)} mm`});
-    P.beam = cyl(.012,.012, XSL - XL, BM(0xFF2A2A,.9), 8); P.beam.rotation.z = Math.PI/2; P.beam.position.set((XL + XSL)/2, BY, 0); W.add(P.beam);
-    P.fan = new THREE.Mesh(new THREE.BufferGeometry(), BM(0xFF2A2A,.16)); P.fan.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); W.add(P.fan);
-    const sg = new THREE.Group(); sg.add(at(box(.03,.62,1.32, mat(0xF4F6FB)), .03,0,0));
-    P.ftex = canvasTex(512, 64, ()=>{}); const sm = new THREE.Mesh(new THREE.PlaneGeometry(1.2,.5), new THREE.MeshBasicMaterial({map:P.ftex})); sm.rotation.y = -Math.PI/2; sm.position.x = .01; sg.add(sm);
-    W.add(sg); P.scrG = sg; P.scrPost = post(0, 0, BY - .31); W.add(P.scrPost);
-    P.labels.push({obj:sg, dy:.45, text:()=>`ฉาก · L = ${P.s.L.toFixed(1)} m`});
+    const sl = new THREE.Group(), fr = K.std(0x23262B, {metalness:.45, roughness:.5}); [[.62,.06,0,.28],[.62,.06,0,-.28]].forEach(q=>sl.add(K.box(.05,q[1],q[0], fr, 0,q[3],0))); [-.28,.28].forEach(z=>sl.add(K.box(.05,.62,.06, fr, 0,0,z)));
+    sl.add(K.box(.026,.5,.5, K.std(0x8E959C, {metalness:.8, roughness:.38}), 0,0,0)); [-1,1].forEach(q=>{ const w = new THREE.Mesh(new THREE.PlaneGeometry(.2,.16), new THREE.MeshStandardMaterial({roughness:.5, map:K.cv(200,160,(x)=>{ x.fillStyle = '#101214'; x.fillRect(0,0,200,160); x.fillStyle = '#E9F1F6'; x.fillRect(88,30,5,100); x.fillRect(107,30,5,100); })})); w.rotation.y = q*Math.PI/2; w.position.x = q*.0268; sl.add(w); }); sl.position.set(XSL, BY, 0); W.add(K.shadow(sl)); car(XSL);
+    P.labels.push({obj:sl, dy:.42, text:()=>`สลิตคู่ d = ${P.s.d.toFixed(2)} mm`});
+    P.beam = K.beam(0xFF2A2A, XSL - XL, .008); P.beam.rotation.z = Math.PI/2; P.beam.position.set((XL + XSL)/2, BY, 0); W.add(P.beam);
+    P.fan = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color:0xFF2A2A, transparent:true, opacity:.2, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending})); P.fan.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); W.add(P.fan);
+    const sg = new THREE.Group(); sg.add(at(K.box(.03,.66,1.36, K.std(0x3A3F45, {roughness:.6})), .032,0,0)); sg.add(at(K.box(.012,.6,1.3, K.std(0xD8D4C8, {roughness:.95})), .012,0,0));
+    P.ftex = canvasTex(1024, 128, ()=>{}); const sm = new THREE.Mesh(new THREE.PlaneGeometry(1.2,.5), new THREE.MeshBasicMaterial({map:P.ftex, transparent:true, opacity:1, blending:THREE.AdditiveBlending, depthWrite:false})); sm.rotation.y = -Math.PI/2; sm.position.x = .004; sg.add(sm); P.scrM = sm;
+    W.add(sg); K.shadow(sg); P.scrG = sg; P.scrPost = car(0);
+    P.labels.push({obj:sg, dy:.48, text:()=>`ฉาก · L = ${P.s.L.toFixed(1)} m`});
     updP1();
   }
   function updP1(){ const s = P.s; if(!P.scrG) return; const xs = XS(s.L), hc = COL[s.c].h;
     P.scrG.position.set(xs, BY, 0); P.scrPost.position.x = xs;
-    P.beam.visible = P.fan.visible = s.on; P.beam.material.color.setHex(hc); P.fan.material.color.setHex(hc); P.led.material.emissiveIntensity = s.on ? 1.5 : 0;
+    P.beam.visible = P.fan.visible = s.on; P.beam.userData.set(hc); P.scrM.visible = s.on; if(R.kit) R.kit.dimTo = s.on ? .62 : 0; P.fan.material.color.setHex(hc); P.led.material.emissiveIntensity = s.on ? 2.2 : 0;
     const pa = P.fan.geometry.attributes.position; pa.setXYZ(0, XSL, BY, 0); pa.setXYZ(1, xs - .01, BY, -.6); pa.setXYZ(2, xs - .01, BY, .6); pa.needsUpdate = true; P.fan.geometry.computeBoundingSphere();
     const k = [s.on, s.c, s.d, s.L].join('|'); if(P.fk !== k){ P.fk = k; const c = P.ftex.userData.c; paintFr(c.getContext('2d'), c.width, c.height, 30, s); P.ftex.needsUpdate = true; } }
   function drawZoom(){ const cv = $('#zc'); if(!cv || P.i!==0) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, s = P.s, zr = 10, ph = 110;
@@ -1457,27 +1513,27 @@ const Lab = (function(){
 
   /* ===== part 2: grating spectrometer ===== */
   const thN = (n, N, l) => { const sn = n*l*N*1e-6; return Math.abs(sn) < 1 ? Math.asin(sn)/DEG : null; };
-  function buildP2(){ const W = R.world, s = P.s;
+  function buildP2(){ const W = R.world, s = P.s, H2 = BY2 - TABLE_Y; if(R.kit) R.kit.dimTo = .38;
     const st = new THREE.Mesh(new THREE.CircleGeometry(2.05, 96), new THREE.MeshStandardMaterial({map:canvasTex(1024,1024,(x,w,h)=>{ const cx = w/2, cy = h/2, Rr = w/2;
-      x.fillStyle = '#F7F9FD'; x.beginPath(); x.arc(cx, cy, Rr, -Math.PI/2, Math.PI/2); x.fill(); x.strokeStyle = '#1C2236'; x.fillStyle = '#1C2236'; x.font = '700 24px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      for(let a=-90;a<=90;a++){ const c = Math.cos(a*DEG), sn = Math.sin(a*DEG), L = a%10 ? (a%5 ? .03 : .05) : .08; x.lineWidth = a%10 ? 1.5 : 3; x.beginPath(); x.moveTo(cx + Rr*c*.99, cy - Rr*sn*.99); x.lineTo(cx + Rr*(.99 - L)*c, cy - Rr*(.99 - L)*sn); x.stroke(); if(a%10===0) x.fillText(String(Math.abs(a)), cx + Rr*.85*c, cy - Rr*.85*sn); } }), transparent:true, roughness:.85}));
-    st.rotation.x = -Math.PI/2; st.position.y = TABLE_Y + .006; W.add(st);
-    W.add(at(cyl(.45,.48,.3, mat(0x5B6280), 40), 0, TABLE_Y + .15, 0));
-    const gr = new THREE.Group(); gr.add(box(.02,.34,.34, TRANS(0xBFE3FF,.6))); gr.add(at(box(.04,.04,.38, mat(0x2B3050)), 0,-.17,0)); gr.add(at(box(.04,.04,.38, mat(0x2B3050)), 0,.17,0)); gr.position.set(0, BY2, 0); W.add(gr);
+      x.fillStyle = '#CDD0CC'; x.beginPath(); x.arc(cx, cy, Rr, -Math.PI/2, Math.PI/2); x.fill(); x.fillStyle = '#B4B8B5'; x.beginPath(); x.arc(cx, cy, Rr*.76, -Math.PI/2, Math.PI/2); x.fill(); x.strokeStyle = '#15191E'; x.fillStyle = '#15191E'; x.font = '700 25px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      for(let a=-90;a<=90;a++){ const c = Math.cos(a*DEG), sn = Math.sin(a*DEG), L = a%10 ? (a%5 ? .03 : .05) : .08; x.lineWidth = a%10 ? 1.5 : 3; x.beginPath(); x.moveTo(cx + Rr*c*.99, cy - Rr*sn*.99); x.lineTo(cx + Rr*(.99 - L)*c, cy - Rr*(.99 - L)*sn); x.stroke(); if(a%10===0){ x.save(); x.translate(cx + Rr*.86*c, cy - Rr*.86*sn); x.rotate(Math.PI/2 - a*DEG); x.fillText(String(Math.abs(a)), 0, 0); x.restore(); } } }), transparent:true, roughness:.42, metalness:.35}));
+    st.material.map.anisotropy = 8; st.rotation.x = -Math.PI/2; st.position.y = TABLE_Y + .012; st.receiveShadow = true; W.add(st);
+    const bs = K.lathe([[0,0],[.52,0],[.52,.05],[.46,.08],[.2,.1],[.17,.16],[.4,.2],[.44,.21],[.44,.25],[0,.25]], K.std(0x30353B, {metalness:.5, roughness:.45}), 56); bs.position.y = TABLE_Y; W.add(K.shadow(bs)); const pt = K.cyl(.41,.41,.02, K.std(0x9BA2A9, {metalness:.85, roughness:.3}), 0, TABLE_Y + .26, 0, 48); pt.receiveShadow = true; W.add(pt);
+    const gr = new THREE.Group(), gf = K.std(0x1F2226, {roughness:.5, metalness:.3}); gr.add(box(.012,.3,.3, new THREE.MeshStandardMaterial({color:0xC9D9E6, transparent:true, opacity:.4, roughness:.04, metalness:.2, depthWrite:false}))); [-.17,.17].forEach(q=>{ gr.add(K.box(.036,.036,.376, gf, 0,q,0)); gr.add(K.box(.036,.376,.036, gf, 0,0,q)); }); for(let k=0;k<13;k++) gr.add(at(new THREE.Mesh(new THREE.BoxGeometry(.013,.29,.0016), new THREE.MeshBasicMaterial({color:0x5C7894, transparent:true, opacity:.4})), 0,0,-.14 + k*.0233)); gr.position.set(0, BY2, 0); W.add(gr);
     P.labels.push({obj:gr, dy:.35, text:()=>`เกรตติง ${P.s.N} เส้น/mm`});
-    const las = new THREE.Group(); las.add(box(.7,.16,.16, mat(0x2B3050))); las.position.set(-2.2, BY2, 0); W.add(las); W.add(post(-2.2, 0, BY2 - .08));
-    const col = cyl(.06,.06,1.0, METAL(), 14); col.rotation.z = Math.PI/2; col.position.set(-1.2, BY2, 0); W.add(col); W.add(post(-1.2, 0, BY2 - .06));
+    const las = K.laser(.72); las.position.set(-2.3, BY2, 0); W.add(las); W.add(post(-2.3, 0, H2));
+    const col = K.cyl(.07,.07,1.0, K.std(0x282C32, {metalness:.55, roughness:.4}), -1.2, BY2, 0, 32); col.rotation.z = Math.PI/2; W.add(K.shadow(col)); [-1.7,-1.0,-.7].forEach(x=>{ const r = K.cyl(.079,.079,.05, K.M.brass(), x, BY2, 0, 32); r.rotation.z = Math.PI/2; W.add(r); }); W.add(post(-1.2, 0, H2));
     P.labels.push({obj:las, dy:.3, text:()=>'เลเซอร์ปริศนา'});
-    W.add(at(cyl(.01,.01,.75, BM(s.my.h,.9), 6), -.4, BY2, 0)); W.children[W.children.length - 1].rotation.z = Math.PI/2;
-    P.rays = []; for(let n=-2;n<=2;n++){ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0,0,0), V(1.9,0,0)]), new THREE.LineBasicMaterial({color:s.my.h, transparent:true, opacity:n ? (Math.abs(n)===1 ? .55 : .35) : .85})); l.position.y = BY2; l.userData.n = n; W.add(l); P.rays.push(l); }
-    const tel = new THREE.Group(); tel.userData.id = 'tel';
-    tel.add(at(box(1.55,.04,.1, mat(0x8A93A8,{metalness:.5})), 1.25, .3, 0)); tel.add(at(cyl(.03,.03, BY2 - TABLE_Y - .3, METAL(), 8), 1.3, (BY2 - TABLE_Y + .3)/2, 0));
-    const tb = cyl(.075,.075,.8, mat(0x2B3050), 18); tb.rotation.z = Math.PI/2; tb.position.set(1.3, BY2 - TABLE_Y, 0); tel.add(tb);
-    const ep = cyl(.04,.04,.14, mat(0x111111), 12); ep.rotation.z = Math.PI/2; ep.position.set(1.77, BY2 - TABLE_Y, 0); tel.add(ep);
-    tel.add(at(box(.06,.012,.03, mat(0xE25555)), 2.02, .012, 0));
-    const hb = hitBox(1.2,.7,.6, (BY2 - TABLE_Y)/2 + .1); hb.position.x = 1.3; tel.add(hb);
+    const ib = K.beam(s.my.h, .7, .009); ib.rotation.z = Math.PI/2; ib.position.set(-.35, BY2, 0); W.add(ib); const ib2 = K.beam(s.my.h, .18, .009); ib2.rotation.z = Math.PI/2; ib2.position.set(-1.8, BY2, 0); W.add(ib2);
+    P.rays = []; for(let n=-2;n<=2;n++){ const l = new THREE.Group(), q = K.beam(s.my.h, 1.95, .0075, n ? (Math.abs(n)===1 ? .7 : .42) : .95); q.rotation.z = Math.PI/2; q.position.x = .975; l.add(q); l.position.y = BY2; l.userData.n = n; W.add(l); P.rays.push(l); }
+    const tel = new THREE.Group(), tm = K.std(0x282C32, {metalness:.55, roughness:.4}); tel.userData.id = 'tel';
+    tel.add(K.box(1.62,.045,.11, K.std(0x8D949C, {metalness:.85, roughness:.35}), 1.24,.3,0)); tel.add(K.cyl(.028,.028, H2 - .3, K.M.chrome(), 1.3, (H2 + .3)/2, 0));
+    const tb = K.cyl(.085,.085,.74, tm, 1.27, H2, 0, 36); tb.rotation.z = Math.PI/2; tel.add(tb); const ob = K.cyl(.1,.1,.09, K.M.brass(), .92, H2, 0, 36); ob.rotation.z = Math.PI/2; tel.add(ob); const r2 = K.cyl(.094,.094,.04, K.M.brass(), 1.58, H2, 0, 36); r2.rotation.z = Math.PI/2; tel.add(r2);
+    const dr = K.cyl(.06,.06,.2, K.M.chrome(), 1.72, H2, 0, 30); dr.rotation.z = Math.PI/2; tel.add(dr); const ep = K.cyl(.068,.055,.1, K.M.black(), 1.85, H2, 0, 30); ep.rotation.z = Math.PI/2; tel.add(ep);
+    const ar = new THREE.Mesh(new THREE.ConeGeometry(.035,.14,4), K.M.red()); ar.rotation.z = -Math.PI/2; ar.scale.z = .35; ar.position.set(1.86,.03,0); tel.add(ar); tel.add(K.box(.5,.012,.012, K.M.red(), 1.56,.03,0)); K.shadow(tel);
+    const hb = hitBox(1.2,.7,.6, H2/2 + .1); hb.position.x = 1.3; tel.add(hb);
     tel.position.set(0, TABLE_Y, 0); W.add(tel); P.tel = tel;
-    P.telTip = new THREE.Object3D(); P.telTip.position.set(1.3, BY2 - TABLE_Y, 0); tel.add(P.telTip);
+    P.telTip = new THREE.Object3D(); P.telTip.position.set(1.3, H2, 0); tel.add(P.telTip);
     P.labels.push({obj:P.telTip, dy:.28, text:()=>`กล้อง θ = ${P.s.th.toFixed(1)}°`});
     updP2();
   }
@@ -1506,25 +1562,26 @@ const Lab = (function(){
   /* ===== part 3: polarizers ===== */
   const Ia = a => Math.round(I0*Math.cos(a*DEG)**2);
   function polar(x, id, col){ const W = R.world, g = new THREE.Group(); if(id) g.userData.id = id; g.position.set(x, BY3, 0);
-    const rot = new THREE.Group(); const d = cyl(.33,.33,.02, TRANS(col,.5), 36); d.rotation.z = Math.PI/2; rot.add(d);
-    const rg = new THREE.Mesh(new THREE.TorusGeometry(.34,.025,8,40), mat(0x2B3050)); rg.rotation.y = Math.PI/2; rot.add(rg);
-    rot.add(at(box(.04,.6,.025, mat(0x1C2236)), -.02,0,0)); rot.add(at(box(.04,.6,.025, mat(0x1C2236)), .02,0,0)); rot.add(at(sph(.04, mat(0xE25555), 10), 0,.36,0));
-    g.add(rot); if(id) g.add(hitBox(.4,.9,.9,0)); W.add(g); W.add(post(x, 0, BY3 - .35)); g.userData.rot = rot; return g; }
-  function buildP3(){ const W = R.world;
-    const bulb = sph(.16, mat(0xFFF2B0,{emissive:0xFFD25E, emissiveIntensity:1}), 20); bulb.position.set(-2.6, BY3, 0); W.add(bulb); W.add(at(cyl(.08,.1,.14, METAL(), 14), -2.6, BY3 - .2, 0)); W.add(post(-2.6, 0, BY3 - .27));
-    P.labels.push({obj:bulb, dy:.35, text:()=>'หลอดไฟ (แสงไม่โพลาไรซ์)'});
-    P.p1 = polar(XP1, null, 0x8EA2F2); P.labels.push({obj:P.p1, dy:.55, text:()=>'โพลารอยด์ 1 (แกนตั้ง)'});
-    P.p2 = polar(XP2, 'pol', 0xB59AF2); P.labels.push({obj:P.p2, dy:.55, text:()=>`โพลารอยด์ 2 · θ = ${P.s.a}°`});
-    const mt = new THREE.Group(); mt.add(box(.36,.42,.4, mat(0x2B3050))); const sen = cyl(.1,.1,.06, mat(0x111111), 16); sen.rotation.z = Math.PI/2; sen.position.x = -.2; mt.add(sen);
-    P.mtex = canvasTex(320,140,()=>{}); const dm = new THREE.Mesh(new THREE.PlaneGeometry(.32,.14), new THREE.MeshBasicMaterial({map:P.mtex})); dm.position.set(0,.06,.201); mt.add(dm);
-    mt.position.set(XM, BY3, 0); W.add(mt); W.add(post(XM, 0, BY3 - .21)); P.labels.push({obj:mt, dy:.4, text:()=>'เครื่องวัดแสง'});
-    const seg = (a, b, op) => { const m = cyl(.07,.07, b - a, BM(0xFFE27A, op), 16); m.rotation.z = Math.PI/2; m.position.set((a + b)/2, BY3, 0); W.add(m); return m; };
-    seg(-2.44, XP1, .4); seg(XP1, XP2, .3); P.b3 = seg(XP2, XM - .23, .3);
+    const hold = K.std(0x24282D, {metalness:.5, roughness:.45}), ring = (r0, r1, w, m)=>{ const q = K.lathe([[r0,-w/2],[r1,-w/2],[r1,w/2],[r0,w/2],[r0,-w/2]], m, 64); q.rotation.z = Math.PI/2; return q; };
+    g.add(ring(.345,.43,.05, hold)); const sc = new THREE.Mesh(new THREE.RingGeometry(.35,.425,72), new THREE.MeshStandardMaterial({color:0xFFFFFF, roughness:.5, map:K.cv(512,512,(c)=>{ c.fillStyle = '#C9CCC8'; c.fillRect(0,0,512,512); c.translate(256,256); c.strokeStyle = '#14171B'; for(let a=0;a<360;a+=5){ c.save(); c.rotate(a*Math.PI/180); c.lineWidth = a%30 ? 2 : 4; c.beginPath(); c.moveTo(0,-250); c.lineTo(0, a%30 ? -238 : -226); c.stroke(); c.restore(); } })})); sc.rotation.y = -Math.PI/2; sc.position.x = -.027; g.add(sc);
+    const rot = new THREE.Group(); const d = K.cyl(.325,.325,.012, new THREE.MeshStandardMaterial({color:0x4F544E, transparent:true, opacity:.55, roughness:.08, metalness:.1, depthWrite:false}), 0,0,0, 56); d.rotation.z = Math.PI/2; rot.add(d); rot.add(ring(.318,.345,.07, K.std(0x9AA1A8, {metalness:.85, roughness:.32})));
+    for(let k=-4;k<=4;k++){ const z = k*.066, h = 2*Math.sqrt(Math.max(0,.31*.31 - z*z)); rot.add(at(new THREE.Mesh(new THREE.BoxGeometry(.014, h, .004), new THREE.MeshBasicMaterial({color:0xDDE2DA, transparent:true, opacity:k ? .16 : .6})), 0,0,z)); }
+    const pn = K.cyl(.016,.016,.15, K.M.chrome(), 0,.42,0, 14); rot.add(pn); rot.add(at(sph(.034, K.std(0xB3261E, {roughness:.35}), 18), 0,.5,0)); g.add(rot); if(id) g.add(hitBox(.4,1.0,.9,0)); K.shadow(g); W.add(g); W.add(post(x, 0, BY3 - TABLE_Y - .42)); g.userData.rot = rot; return g; }
+  function buildP3(){ const W = R.world; if(R.kit) R.kit.dimTo = .45;
+    const lp = new THREE.Group(), hs = K.std(0x23272C, {metalness:.45, roughness:.5}); const bd = K.cyl(.19,.19,.5, hs, -.02,0,0, 40); bd.rotation.z = Math.PI/2; lp.add(bd); for(let k=0;k<5;k++){ const r = K.cyl(.2,.2,.02, hs, -.2 + k*.05,0,0, 40); r.rotation.z = Math.PI/2; lp.add(r); } const sn = K.cyl(.15,.15,.1, K.std(0x8D949C, {metalness:.85, roughness:.32}), .27,0,0, 40); sn.rotation.z = Math.PI/2; lp.add(sn);
+    const ln = new THREE.Mesh(new THREE.SphereGeometry(.17, 32, 16, 0, Math.PI*2, 0, .9), new THREE.MeshBasicMaterial({color:0xFFF3CF})); ln.rotation.z = -Math.PI/2; ln.position.x = .22; lp.add(ln); lp.position.set(-2.75, BY3, 0); W.add(K.shadow(lp)); W.add(post(-2.75, 0, BY3 - TABLE_Y - .19)); W.add(K.lead([[-3.0,BY3,0],[-3.2,BY3 - .15,-.05],[-3.25,TABLE_Y + .1,-.4],[-3.1,TABLE_Y + .02,-1.2],[-2.6,TABLE_Y + .02,-2.6]], 0x202226));
+    P.labels.push({obj:lp, dy:.35, text:()=>'หลอดไฟ (แสงไม่โพลาไรซ์)'});
+    P.p1 = polar(XP1, null); P.labels.push({obj:P.p1, dy:.62, text:()=>'โพลารอยด์ 1 (แกนตั้ง)'});
+    P.p2 = polar(XP2, 'pol'); P.labels.push({obj:P.p2, dy:.62, text:()=>`โพลารอยด์ 2 · θ = ${P.s.a}°`});
+    const mt = new THREE.Group(); mt.add(K.box(.2,.62,.36, K.std(0x3A3F46, {roughness:.55}), .06,.03,0)); const sen = K.cyl(.13,.14,.07, K.std(0x23272C, {roughness:.5}), -.07,0,0, 36); sen.rotation.z = Math.PI/2; mt.add(sen); const dome = new THREE.Mesh(new THREE.SphereGeometry(.105, 28, 14, 0, Math.PI*2, 0, Math.PI/2), K.std(0xE9E7DE, {roughness:.6})); dome.rotation.z = Math.PI/2; dome.scale.y = .55; dome.position.x = -.1; mt.add(dome); P.dome = dome;
+    const pn = new THREE.Group(); pn.add(K.box(.44,.34,.06, K.std(0x3A3F46, {roughness:.55}))); P.mtex = K.lcd(.36,.15); P.mtex.position.set(0,.05,.032); pn.add(P.mtex); [[-.1,0x9E1B14],[0,0x6C737C],[.1,0x6C737C]].forEach(([x,c])=>{ const b = K.cyl(.024,.024,.02, K.std(c), x,-.1,.034, 18); b.rotation.x = Math.PI/2; pn.add(b); }); pn.position.set(.12,.5,.12); pn.rotation.x = -.2; pn.rotation.y = -.25; mt.add(pn);
+    mt.position.set(XM, BY3, 0); W.add(K.shadow(mt)); W.add(post(XM, 0, BY3 - TABLE_Y - .27)); P.labels.push({obj:mt, dy:.8, text:()=>'เครื่องวัดแสง'});
+    const seg = (a, b, op) => { const m = K.beam(0xFFE9B0, b - a, .1, op); m.children[2].visible = false; m.rotation.z = Math.PI/2; m.position.set((a + b)/2, BY3, 0); W.add(m); return m; };
+    seg(-2.4, XP1, .3); seg(XP1, XP2, .16); P.b3 = seg(XP2, XM - .12, .16);
     updP3();
   }
   function updP3(){ const s = P.s; if(!P.p2) return; P.p2.userData.rot.rotation.x = -s.a*DEG; const I = Ia(s.a);
-    P.b3.material.opacity = .02 + .3*I/I0; P.b3.visible = I > 2;
-    const c = P.mtex.userData.c.getContext('2d'); c.fillStyle = '#C8E6C9'; c.fillRect(0,0,320,140); c.fillStyle = '#1B3A20'; c.font = '700 64px monospace'; c.textAlign = 'center'; c.fillText(String(I), 140, 92); c.font = '700 30px sans-serif'; c.fillText('lux', 275, 92); P.mtex.needsUpdate = true; }
+    P.b3.userData.set(null, I/I0); P.b3.visible = I > 2; if(P.dome){ P.dome.material.emissive.setHex(0xFFDF9A); P.dome.material.emissiveIntensity = .55*I/I0; } K.lcdSet(P.mtex, String(I), 'lux'); }
   function setA(a){ const s = P.s; s.a = ((Math.round(a) % 180) + 180) % 180; const I = Ia(s.a), first = s.ir[s.a]===undefined; s.ir[s.a] = I; P.lastA = s.a;
     P.say = s.a===90 ? `แกนทั้งสองตั้งฉากกัน ความเข้มเหลือ ${I} lux มืดเกือบหมดครับ` : `θ = ${s.a}° เครื่องวัดอ่านได้ ${I} lux${first ? ' บันทึกลงตารางแล้ว' : ''}ครับ`; }
   function checkCalc(v){ const s = P.s, x = num(v); if(x===null){ P.warn = 'พิมพ์ความเข้มเป็นตัวเลข หน่วย lux'; return; }
@@ -1730,7 +1787,7 @@ if(x===null){ _w = 'พิมพ์ความเข้มเป็นตัว
   function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
   const v3 = new THREE.Vector3();
   function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
     box.querySelectorAll('[data-l]').forEach(el=>{
       const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
       if(!t || !l.obj.visible){ el.hidden = true; return; }
