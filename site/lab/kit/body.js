@@ -1,0 +1,7 @@
+/* anatomical meshes: BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International (simplified, recoloured) */
+(function(){ const T = window.THREE;
+  function parse(b){ const n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, r = {}; h.forEach(p=>{ const q = new Uint16Array(b, o + p.p, p.v*3), c = new Uint8Array(b, o + p.c, p.v*3), P = new Float32Array(p.v*3), C = new Float32Array(p.v*3); for(let i=0;i<p.v;i++) for(let k=0;k<3;k++){ P[3*i+k] = p.o[k] + q[3*i+k]*p.s; C[3*i+k] = Math.pow(c[3*i+k]/255, 2.2); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('color', new T.BufferAttribute(C, 3)); g.setIndex(new T.BufferAttribute(p.b ? new Uint32Array(b.slice(o + p.i, o + p.i + p.t*12)) : new Uint16Array(b.slice(o + p.i, o + p.i + p.t*6)), 1)); g.computeVertexNormals(); g.computeBoundingSphere(); r[p.n] = g; }); return r; }
+  const WET = {roughness:.42, metalness:0, clearcoat:.35, clearcoatRoughness:.35};
+  const mesh = (g, o)=>{ const m = new T.Mesh(g, new T.MeshPhysicalMaterial(Object.assign({vertexColors:true, color:0xffffff}, WET, o))); m.castShadow = m.receiveShadow = true; return m; };
+  const cache = {}; const load = u=>cache[u] || (cache[u] = fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(parse).catch(e=>{ delete cache[u]; throw e; }));
+  window.BodyKit = {parse, mesh, load}; })();
