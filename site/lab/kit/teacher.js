@@ -2,7 +2,7 @@
    To change the code run tools/lab-upgrade/setpin.py and replace KEY below. */
 (function(){
   if(window.teachGate) return;
-  const KEY = '31bc8abea49a3802', REM = 'ilab-teacher-key';
+  const KEY = 'f6a23b95e4859085', REM = 'ilab-teacher-key';
   const hash = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for(let r=0;r<4000;r++){ const t = s + (r%10); for(let i=0;i<t.length;i++){ const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761) >>> 0; b = Math.imul(b ^ c, 1597334677) >>> 0; } a = (a ^ (b >>> 13)) >>> 0; b = (b ^ (a >>> 16)) >>> 0; } return a.toString(16).padStart(8,'0') + b.toString(16).padStart(8,'0'); };
   const kept = () => { try{ return localStorage.getItem(REM)===KEY; }catch(e){ return false; } };
   window.teachKept = kept;
