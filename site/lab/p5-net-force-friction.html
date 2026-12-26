@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><script>window.__fbDL={save:async function(o){var n=o.filename||'download',t=/\.pdf$/i.test(n)?'application/pdf':/\.png$/i.test(n)?'image/png':'application/octet-stream',b=o.data instanceof Blob?o.data:new Blob([o.data],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}};</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script>window.__fbDL={save:async function(o){var n=o.filename||'download',t=/\.pdf$/i.test(n)?'application/pdf':/\.png$/i.test(n)?'image/png':'application/octet-stream',b=o.data instanceof Blob?o.data:new Blob([o.data],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}};</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="kit/teacher.js"></script>
+</head><body>
 <title>ParK_iLab แรงลัพธ์และแรงเสียดทาน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600&display=swap">
@@ -603,11 +604,11 @@ const QV0 = S && S.qv; S = Object.assign(fresh(), S);
   if(QV0!==2){ ['pre','post'].forEach(k=>{ S[k].a = S[k].a.map((x,i)=>x==null || !inv[i] ? x : inv[i].indexOf(x)); }); S.qv = 2; }
 })();
 let saveT;
-function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); }
+function save(){ if(TM) return; clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); }
 
 const ui = { noLabels:false, view:'home', q:0, part:0, preSent:false, confirmReset:false };
 
-const RV = !!CONF.review;
+let RV = !!CONF.review;
 const PRE_OK = () => S.pre.done || !!S.pre.skip, POST_ST = () => S.post.done || S.post.a.some(x=>x!=null);
 const PRE_LOCK = () => !S.pre.done && POST_ST();
 const GR = () => NOG ? PRE_OK() : S.guideRead;
@@ -622,20 +623,25 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
-function showNick(force){
+/* teacher quick check: everything open, nothing saved, nothing sent; lasts until this tab is closed */
+let TM = false;
+const tmFlag = v => { try{ if(v==null) return sessionStorage.getItem('ilab-teacher')==='1'; v ? sessionStorage.setItem('ilab-teacher','1') : sessionStorage.removeItem('ilab-teacher'); }catch(e){} return false; };
+function teachOn(){ TM = RV = true; window.__TM = 1; clearTimeout(saveT); tmFlag(1); S = Object.assign(fresh(), {nick:'ครู'}); if('stu' in S) S.stu = {name:'ครู'}; S.pre.skip = true; S.guideRead = true; S.pred = PARTS.map(p=>p.pred && p.pred.o ? p.pred.o[0] : 'ครู'); ui.whySeen = Object.fromEntries(PARTS.map((_,i)=>[i,1])); $('#nickModal').hidden = true; go('picker'); }
+function teachOff(){ tmFlag(0); location.reload(); }
+function showNick(force){ if(TM || tmFlag()){ teachOn(); return; }
   const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
   m.hidden = false;
   m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
     <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
     <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
     <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:flex-end;gap:8px">${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
+    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button>${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
   const inp = $('#nickIn');
   const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
     m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
     $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
     $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
+  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
   const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
   setTimeout(()=>inp.focus(), 60);
 }
@@ -644,6 +650,7 @@ function showNick(force){
 function renderRail(){
   $('#brandMascot').innerHTML = mascot('wink', 44);
   const nb = $('#nickBar'); nb.hidden = !S.nick; nb.innerHTML = S.nick ? `<span>สวัสดี <b>${esc(S.nick)}</b></span>` : '';
+  if(TM){ nb.innerHTML = '<span><b>โหมดครู</b><br><small>ไม่บันทึก ไม่ส่งคะแนน</small></span><button class="btn ghost sm" type="button" id="tmOff">ออก</button>'; $('#tmOff').onclick = teachOff; if(window.teachKept && teachKept()){ $('#tmOff').insertAdjacentHTML('beforebegin', '<button class="btn ghost sm" type="button" id="tmFg" style="margin-left:auto">เลิกจำเครื่องนี้</button>'); $('#tmFg').onclick = ()=>{ teachForget(); teachOff(); }; } } else if(S.nick){ nb.insertAdjacentHTML('beforeend', '<button class="btn ghost sm" type="button" id="tmOn" aria-label="ครู เข้าแล็บทันที">ครู</button>'); $('#tmOn').onclick = ()=>{ if(window.teachGate) teachGate(teachOn); }; }
   const viewStep = {pre:0, guide:1, picker:2, lab:2, sheet:3, post:4, result:4}[ui.view];
   $('#steps').innerHTML = `<div class="steps-label">ขั้นตอน</div>` + STEPS.map((l,i)=>{
     if(HIDE(i)) return '';

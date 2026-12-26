@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><script>window.__fbDL={save:async function(o){var n=o.filename||'download',t=/\.pdf$/i.test(n)?'application/pdf':/\.png$/i.test(n)?'image/png':'application/octet-stream',b=o.data instanceof Blob?o.data:new Blob([o.data],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}};</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script>window.__fbDL={save:async function(o){var n=o.filename||'download',t=/\.pdf$/i.test(n)?'application/pdf':/\.png$/i.test(n)?'image/png':'application/octet-stream',b=o.data instanceof Blob?o.data:new Blob([o.data],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}};</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="kit/teacher.js"></script>
+</head><body>
 <title>ParK_iLab ไฟฟ้าสถิต</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600&display=swap">
@@ -709,11 +710,11 @@ const QV0 = S && S.qv; S = Object.assign(fresh(), S);
 })();
 PARTS.forEach((_,i)=>['pre','post'].forEach(k=>{ const st = pqS(i)[k]; if(st.done) st.score = pScore(i, k); }));
 let saveT;
-function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); }
+function save(){ if(TM) return; clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); }
 
 const ui = { noLabels:false, view:'home', q:0, part:0, preSent:false, confirmReset:false };
 
-const RV = !!CONF.review;
+let RV = !!CONF.review;
 const PRE_OK = () => true, POST_ST = () => false, PRE_LOCK = () => false;
 const GR = () => true;
 const HIDE = i => false;
@@ -726,7 +727,12 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
-function showNick(force){
+/* teacher quick check: everything open, nothing saved, nothing sent; lasts until this tab is closed */
+let TM = false;
+const tmFlag = v => { try{ if(v==null) return sessionStorage.getItem('ilab-teacher')==='1'; v ? sessionStorage.setItem('ilab-teacher','1') : sessionStorage.removeItem('ilab-teacher'); }catch(e){} return false; };
+function teachOn(){ TM = RV = true; window.__TM = 1; clearTimeout(saveT); tmFlag(1); S = Object.assign(fresh(), {nick:'ครู'}); if('stu' in S) S.stu = {name:'ครู'}; S.pre.skip = true; S.guideRead = true; S.pred = PARTS.map(p=>p.pred && p.pred.o ? p.pred.o[0] : 'ครู'); ui.whySeen = Object.fromEntries(PARTS.map((_,i)=>[i,1])); $('#nickModal').hidden = true; go('picker'); }
+function teachOff(){ tmFlag(0); location.reload(); }
+function showNick(force){ if(TM || tmFlag()){ teachOn(); return; }
   const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
   m.hidden = false; const d = showNick.d || {g:'ม.5'};
   m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
@@ -736,7 +742,7 @@ function showNick(force){
       <label class="regl">ห้อง<input id="stRoom" type="number" inputmode="numeric" min="1" max="30" value="${esc(d.r||'')}" placeholder="เช่น 2"></label>
       <label class="regl">เลขที่<input id="stNo" type="number" inputmode="numeric" min="1" max="70" value="${esc(d.no||'')}" placeholder="เช่น 15"></label></div>
     <div id="regErr" class="note" style="color:#C0392B;min-height:1em"></div>
-    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" type="button" id="nickGo">ถัดไป ${ICON.arrow}</button></div></div>`;
+    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button><button class="btn" type="button" id="nickGo">ถัดไป ${ICON.arrow}</button></div></div>`;
   const val = () => ({n:$('#stName').value.trim().replace(/\s+/g,' ').slice(0,60), g:$('#stGrade').value, r:$('#stRoom').value.trim(), no:$('#stNo').value.trim()});
   const ok = ()=>{ const v = val(), er = $('#regErr');
     if(v.n.length < 2){ er.textContent = 'กรอกชื่อจริงและนามสกุล'; $('#stName').focus(); return; }
@@ -748,7 +754,7 @@ function showNick(force){
       <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
     $('#nickBack').addEventListener('click', ()=>showNick());
     $('#nickYes').addEventListener('click', ()=>{ S.stu = {name:v.n, grade:v.g, room:v.r, no:v.no}; S.nick = v.n.split(' ')[0]; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); S.t0 = S.t0 || Date.now(); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${S.nick}!`); }); };
-  $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
   setTimeout(()=>$('#stName').focus(), 60);
 }
 const stuTxt = () => S.stu ? `${S.stu.name} · ${S.stu.grade}/${S.stu.room} เลขที่ ${S.stu.no}` : (S.nick || '');
@@ -778,7 +784,7 @@ function payload(i){
   return o; }
 const sendSig = i => [pStage(i), S.labDone[i] ? 1 : 0, 'sc2'].join(',');
 const sendT = {};
-async function sendNow(i){
+async function sendNow(i){ if(TM) return;
   if(!S.stu || !S.uid || i==null) return; S.sent = S.sent || {}; const t = S.sent[i] = S.sent[i] || {};
   if(!CONF.send){ t.st = 'nourl'; return; }
   const body = JSON.stringify(payload(i)), sig = sendSig(i);
@@ -791,7 +797,7 @@ async function sendNow(i){
   catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
   t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
   save(); if(ui.view==='result' && ui.cp===i) render(); }
-function sendWatch(){ if(!S.stu) return; PARTS.forEach((p,i)=>{ if(pStage(i)===0) return; const t = (S.sent || {})[i] || {}; if(t.sig===sendSig(i) && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig(i) && (t.n || 0) >= 3) return; clearTimeout(sendT[i]); sendT[i] = setTimeout(()=>sendNow(i), 1500 + 3000*(t.n || 0)); }); }
+function sendWatch(){ if(TM) return; if(!S.stu) return; PARTS.forEach((p,i)=>{ if(pStage(i)===0) return; const t = (S.sent || {})[i] || {}; if(t.sig===sendSig(i) && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig(i) && (t.n || 0) >= 3) return; clearTimeout(sendT[i]); sendT[i] = setTimeout(()=>sendNow(i), 1500 + 3000*(t.n || 0)); }); }
 setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ Object.values(S.sent || {}).forEach(t=>{ if(t.st!=='ok') t.n = 0; }); sendWatch(); });
 function sendBox(i){ const t = (S.sent || {})[i] || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
   const msg = !CONF.send ? 'ระบบส่งผลยังไม่ได้ตั้งค่า' : t.st==='ok' ? `ส่งผล${PARTS[i].k}ให้ครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว (${at} น.) ถ้าหน้าต่างนั้นขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งผลให้ครู...' : t.err==='offline' ? 'ยังไม่ได้ส่ง ✗ อินเทอร์เน็ตหลุด ระบบจะส่งให้เองเมื่อเน็ตกลับมา หรือกดปุ่ม “ส่งผลให้ครู”' : 'ยังยืนยันไม่ได้ว่าผลถึงครู ✗ กดปุ่ม “ส่งผลให้ครู” ด้านขวา ระบบจะเปิดหน้าต่างใหม่เพื่อส่งผล';
@@ -812,6 +818,7 @@ function qMeta(){ const st = pqS(ui.cp)[ui.view], L = PQ(ui.cp); if(!st) return;
 function renderRail(){
   $('#brandMascot').innerHTML = mascot('wink', 44);
   const nb = $('#nickBar'); nb.hidden = !S.nick; nb.innerHTML = S.nick ? `<span>สวัสดี <b>${esc(S.nick)}</b>${S.stu ? `<br><small>${esc(S.stu.grade)}/${esc(S.stu.room)} เลขที่ ${esc(S.stu.no)}</small>` : ''}</span>` : '';
+  if(TM){ nb.innerHTML = '<span><b>โหมดครู</b><br><small>ไม่บันทึก ไม่ส่งคะแนน</small></span><button class="btn ghost sm" type="button" id="tmOff">ออก</button>'; $('#tmOff').onclick = teachOff; if(window.teachKept && teachKept()){ $('#tmOff').insertAdjacentHTML('beforebegin', '<button class="btn ghost sm" type="button" id="tmFg" style="margin-left:auto">เลิกจำเครื่องนี้</button>'); $('#tmFg').onclick = ()=>{ teachForget(); teachOff(); }; } } else if(S.nick){ nb.insertAdjacentHTML('beforeend', '<button class="btn ghost sm" type="button" id="tmOn" aria-label="ครู เข้าแล็บทันที">ครู</button>'); $('#tmOn').onclick = ()=>{ if(window.teachGate) teachGate(teachOn); }; }
   const cp = ui.cp, vs = {pre:0, lab:1, post:2, result:2}[ui.view];
   if(cp==null || ui.view==='home' || ui.view==='picker' || ui.view==='sheet'){
     const L = PARTS.map((p,i)=>i).filter(i=>UPART==null || i===UPART);
@@ -820,7 +827,7 @@ function renderRail(){
     const n = L.filter(i=>pStage(i)===3).length; $('#progBar').style.width = (n*100/L.length) + '%'; $('#progText').textContent = `เสร็จ ${n} จาก ${L.length} ตอน`;
   } else {
     const g = pStage(cp), lab = ['แบบทดสอบก่อนเรียน','ตัวแลป','แบบทดสอบหลังเรียน'];
-    $('#steps').innerHTML = `<div class="steps-label">${PARTS[cp].k} · ${esc(PARTS[cp].t)}</div>` + lab.map((l,k)=>{ const open = k===0 || (k===1 ? g >= 1 : g >= 2), d = g > k;
+    $('#steps').innerHTML = `<div class="steps-label">${PARTS[cp].k} · ${esc(PARTS[cp].t)}</div>` + lab.map((l,k)=>{ const open = TM || k===0 || (k===1 ? g >= 1 : g >= 2), d = g > k;
       return `<button type="button" class="step ${d ? 'done' : ''} ${vs===k ? 'current' : ''}" data-st="${k}" ${open ? '' : 'disabled'}><span class="dot">${d ? ICON.check : k + 1}</span><span class="lbl">${l}</span>${open ? '' : `<span style="color:var(--lock)">${ICON.lock}</span>`}</button>`; }).join('')
       + (UPART==null ? `<button type="button" class="step" data-home="1"><span class="dot">${ICON.back}</span><span class="lbl">เลือกตอนอื่น</span></button>` : '');
     $('#progBar').style.width = (Math.min(g, 3)*100/3) + '%'; $('#progText').textContent = `${PARTS[cp].k} เสร็จ ${Math.min(g, 3)} จาก 3 ขั้น`;
@@ -834,7 +841,7 @@ $('#steps').addEventListener('click', e=>{
   const k = +b.dataset.st, cp = ui.cp; if(cp==null) return;
   go(k===0 ? 'pre' : k===1 ? 'lab' : (pqS(cp).post.done ? 'result' : 'post'), {part:cp});
 });
-function openPart(i){ ui.cp = i; const g = pStage(i); go(g===0 ? 'pre' : g===1 ? 'lab' : g===2 ? 'post' : 'result', {part:i}); }
+function openPart(i){ ui.cp = i; const g = TM ? 1 : pStage(i); go(g===0 ? 'pre' : g===1 ? 'lab' : g===2 ? 'post' : 'result', {part:i}); }
 $('#brand').addEventListener('click', ()=>go('home'));
 if(PD){ const t = $('#teachSheet'); t.hidden = false; t.addEventListener('click', ()=>go('sheet')); }
 $('#nickBar').addEventListener('click', e=>{ if(e.target.closest('[data-nick]')) showNick(true); });

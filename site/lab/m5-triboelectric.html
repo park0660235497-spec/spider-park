@@ -97,6 +97,7 @@ body.full #app{height:100%}
 }
 @media (max-width:560px){ #camBtns{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none} #camBtns button{flex:none} .lineq span{display:none} header h1{font-size:14.5px} .mat{font-size:12px} }
 </style>
+<script src="kit/teacher.js"></script>
 </head>
 <body>
 <header>
@@ -632,8 +633,11 @@ document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElemen
 window.addEventListener('resize',()=>{ clearTimeout(window._rz); window._rz=setTimeout(()=>{resize();setCam(S.cam[S.part],true);},100); });
 
 /* ---------- nickname ---------- */
-function askNick(step,val){ const M=$('#modal'),bx=$('#mbox'); M.classList.add('show');
-  if(!step){ bx.innerHTML=`<img src="${img('wave')}" alt=""><h3>สวัสดีครับ ผมปาร์ตี้</h3><p>พิมพ์ชื่อเล่นก่อนเริ่มแล็บนะครับ</p><input id="nk" maxlength="20" placeholder="ชื่อเล่น" value="${esc(val||'')}"><button class="btn pri" id="nkGo" style="width:100%">ต่อไป</button>`;
+/* teacher quick check: nothing saved, nothing sent */
+function teachOn(){ window.__TM=1; try{sessionStorage.setItem('ilab-teacher','1')}catch(e){} save=()=>{}; S.nick='ครู'; $('#modal').classList.remove('show'); renderPanel(true); say('wave','โหมดครู ไม่บันทึกและไม่ส่งคะแนนครับ ปิดแท็บนี้เมื่อเลิกตรวจ'); }
+function askNick(step,val){ let tm=0; try{tm=sessionStorage.getItem('ilab-teacher')==='1'}catch(e){} if(tm&&!window.__TM) return teachOn(); const M=$('#modal'),bx=$('#mbox'); M.classList.add('show');
+  if(!step){ bx.innerHTML=`<img src="${img('wave')}" alt=""><h3>สวัสดีครับ ผมปาร์ตี้</h3><p>พิมพ์ชื่อเล่นก่อนเริ่มแล็บนะครับ</p><input id="nk" maxlength="20" placeholder="ชื่อเล่น" value="${esc(val||'')}"><button class="btn pri" id="nkGo" style="width:100%">ต่อไป</button><button class="btn" id="nkT" style="margin-top:8px">ครู</button>`;
+    $('#nkT').onclick=()=>{ if(window.teachGate) teachGate(teachOn); };
     const inp=$('#nk'); inp.focus(); const go=()=>{ const v=inp.value.trim(); if(v) askNick(1,v); }; $('#nkGo').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); }; }
   else { bx.innerHTML=`<img src="${img('shy')}" alt=""><h3>ชื่อเล่น "${esc(val)}" ใช่ไหมครับ</h3><p>บันทึกแล้วแก้ไขภายหลังไม่ได้นะครับ</p><div class="row" style="justify-content:center"><button class="btn" id="nkB">แก้ชื่อ</button><button class="btn pri" id="nkOk">ใช่ เริ่มเลย</button></div>`;
     $('#nkB').onclick=()=>askNick(0,val); $('#nkOk').onclick=()=>{ S.nick=val; save(); M.classList.remove('show'); say('wave','ยินดีต้อนรับครับ '+esc(val)+' วันนี้เราจะถูวัตถุ 10 ชนิด วัดประจุด้วยถังฟาราเดย์ แล้วหาลำดับการเกิดประจุกันครับ'); renderPanel(true); }; } }
