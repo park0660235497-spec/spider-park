@@ -427,6 +427,8 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
+<style>.calc[hidden]{display:none}.miss,.miss .mbtn{font-size:16.5px;line-height:1.5}.eqq{font-size:17px;line-height:1.5}.eqb{font-size:16.5px;min-height:50px}.eqwhy,.eqh{font-size:15.5px;line-height:1.55}.eqstep,.eqlock{font-size:15px}#pMiss h2,#pCtrl h2,#pRes h2{font-size:18px}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -482,115 +484,82 @@ function moodOf(mood, msg){
   return mood;
 }
 
-/* ---------- lab content: ป.3 แรงแม่เหล็ก ---------- */
-const CONF = {
-  title:'แรงแม่เหล็ก', short:'ป.3 แรงแม่เหล็ก', subject:'วิทยาศาสตร์ ป.3',
-  tags:['วิทยาศาสตร์ ป.3','แรงและการเคลื่อนที่','ห้องแลป 3 มิติ'],
-  sub:'ทดลองกับแม่เหล็กบนโต๊ะ 3 มิติ ลากแม่เหล็กไปหาวัตถุ ลองหันขั้วเข้าหากัน และหาว่าแรงแม่เหล็กส่งผ่านอะไรได้บ้าง',
-  key:'parkilab-p3-magnet-v1', file:'ParK_iLab-P3-magnet-worksheet.pdf',
-  hint:'ลากแม่เหล็กหรือวัตถุเพื่อย้าย · แตะแม่เหล็กเพื่อกลับขั้ว · ลากพื้นที่ว่างเพื่อหมุน',
-  observe:'ลากแม่เหล็กและวัตถุตามภารกิจ สังเกตว่าอะไรถูกดูด อะไรถูกผลัก และคลิปลอยหรือตก',
+/* ---------- lab content: ม.6 ฟิสิกส์ บทที่ 18 ฟิสิกส์นิวเคลียร์และอนุภาค ---------- */
+const CONF = {uni:true, resCard:'C', jr:true, senior:true, hs:true, send:'https://script.google.com/macros/s/AKfycbzikSz5G1vHksJ930PgTfCjj8UQRh4q4jCm4Z2dGH_9rlI327igHxsSuS1nQxDOSg33/exec',
+  title:'แรงแม่เหล็ก', short:'ป.3 วัตถุที่แม่เหล็กดูดได้ ขั้วแม่เหล็ก แรงดูดแรงผลัก และเข็มทิศ', subject:'วิทยาศาสตร์ ป.3',
+  tags:['วิทยาศาสตร์ ป.3','แม่เหล็ก','ห้องแลป 3 มิติ'],
+  sub:'ทดสอบของ 8 ชิ้น หาส่วนที่แรงที่สุด หันขั้วเข้าหากัน ทำคลิปลอยได้ และทำเข็มทิศ',
+  key:'parkilab-p3-magnet-v2', sheetLab:'แรงแม่เหล็ก ป.3', file:'ParK_iLab-P3-magnet-worksheet.pdf',
+  hint:'กดปุ่มด้านบนเพื่อทดลอง · ลากเพื่อหมุนดูรอบโต๊ะ',
+  observe:'สังเกตว่าสิ่งของขยับหรือไม่ และขยับไปทางใด',
   guide:[
-    {h:'จุดประสงค์', li:['ระบุวัตถุที่แม่เหล็กดูดได้และดูดไม่ได้ และบอกว่าวัตถุที่ถูกดูดทำจากวัสดุใด','ระบุขั้วแม่เหล็ก และอธิบายแรงดูดแรงผลักระหว่างขั้วแม่เหล็ก','อธิบายว่าแรงแม่เหล็กเป็นแรงไม่สัมผัส และระยะทางมีผลต่อแรงแม่เหล็ก']},
-    {h:'ใช้ห้องแลป 3 มิติอย่างไร', li:['<b>ลากแม่เหล็กหรือวัตถุ</b> เพื่อย้ายไปบนโต๊ะ วัตถุที่ถูกดูดจะวิ่งเข้าไปติดแม่เหล็กเอง','<b>แตะแม่เหล็ก</b> เพื่อกลับขั้ว (สีแดงคือขั้วเหนือ N สีน้ำเงินคือขั้วใต้ S)','ตอนที่ 3 <b>ลากแม่เหล็กขึ้นลง</b> เพื่อปรับระยะห่างจากคลิป','<b>ลากพื้นที่ว่าง</b> เพื่อหมุนมุมมอง ใช้นิ้วสองนิ้วหรือลูกกลิ้งเมาส์เพื่อซูม']},
+    {h:'จุดประสงค์', li:['บอกได้ว่าวัตถุใดถูกแม่เหล็กดูด','บอกได้ว่าขั้วใดดูดกัน ขั้วใดผลักกัน','อธิบายได้ว่าแรงแม่เหล็กเป็นแรงไม่สัมผัส','ใช้แม่เหล็กหาทิศได้']},
+    {h:'ใช้ห้องแลป 3 มิติอย่างไร', li:['แตะสิ่งของหรือกดปุ่มบนภาพ','กดดูใกล้ ๆ เพื่อดูให้ชัด','ถ้าติดให้แตะที่ชื่อภารกิจ']},
     'POE',
-    {h:'ข้อควรระวังเมื่อทดลองจริง', li:['อย่านำแม่เหล็กไปใกล้โทรศัพท์มือถือ บัตรที่มีแถบแม่เหล็ก หรือจอคอมพิวเตอร์','อย่าทำแม่เหล็กตกหรือกระแทกบ่อย ๆ แรงแม่เหล็กจะลดลง','เก็บแม่เหล็กเป็นคู่ โดยให้ขั้วต่างกันอยู่ติดกัน']}
+    {h:'ข้อควรระวังเมื่อทดลองจริง', li:['อย่านำแม่เหล็กเข้าใกล้โทรศัพท์หรือบัตร','ห้ามนำแม่เหล็กเข้าปาก','ระวังแม่เหล็กหนีบนิ้ว']}
   ]
 };
-
-const MAGC = {N:'#E25555', S:'#3B6FD8'};
-function magSVG(x, y, w, left){
-  const right = left==='N' ? 'S' : 'N', h = 26;
-  return `<rect x="${x}" y="${y}" width="${w/2}" height="${h}" fill="${MAGC[left]}"/><rect x="${x+w/2}" y="${y}" width="${w/2}" height="${h}" fill="${MAGC[right]}"/>
-  <text x="${x+w/4}" y="${y+18}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="sans-serif">${left}</text>
-  <text x="${x+3*w/4}" y="${y+18}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="sans-serif">${right}</text>`;
-}
-const clipSVG = (x,y,r=0) => `<rect x="${x}" y="${y}" width="9" height="20" rx="4.5" fill="none" stroke="#8A93AE" stroke-width="2.4" transform="rotate(${r} ${x+4} ${y+10})"/>`;
-function picPair(a, b, gap=20){
-  return `<svg width="100%" height="70" viewBox="0 0 200 70" aria-hidden="true" style="max-width:210px">${magSVG(8,22,84,a)}${magSVG(92+gap,22,84,b)}</svg>`;
-}
-const picMagEraser = `<svg width="100%" height="70" viewBox="0 0 200 70" aria-hidden="true" style="max-width:210px">${magSVG(8,22,84,'S')}<rect x="130" y="24" width="50" height="24" rx="5" fill="#F3F4F8" stroke="#C9CFDF"/><rect x="130" y="24" width="22" height="24" fill="#5B8DEF"/></svg>`;
-const figClips = `<svg width="100%" height="120" viewBox="0 0 260 120" aria-hidden="true" style="max-width:300px">${magSVG(50,30,160,'S')}
-  ${clipSVG(40,58,-20)}${clipSVG(52,60,10)}${clipSVG(30,52,-40)}${clipSVG(46,74,5)}${clipSVG(60,62,25)}
-  ${clipSVG(200,58,20)}${clipSVG(188,60,-10)}${clipSVG(212,52,40)}${clipSVG(196,74,-5)}${clipSVG(180,62,-25)}
-  ${clipSVG(126,58,0)}<text x="130" y="112" text-anchor="middle" font-size="13" fill="#5B6280" font-family="sans-serif">จุ่มแม่เหล็กลงในกองคลิป</text></svg>`;
-
 const QUIZ = [
-  {q:'วัตถุใดถูกแม่เหล็กดูด', o:['ตะปูเหล็ก','ยางลบ','ช้อนพลาสติก','ดินสอไม้'], a:0, why:'ตะปูทำจากเหล็ก แม่เหล็กดูดวัตถุที่ทำจากเหล็กได้ ส่วนยางลบ พลาสติก และไม้ แม่เหล็กดูดไม่ได้'},
-  {q:'วัตถุที่แม่เหล็กดูดได้ส่วนใหญ่ทำจากวัสดุใด', o:['ไม้','พลาสติก','เหล็ก','แก้ว'], a:2, why:'วัตถุที่แม่เหล็กดูดได้ส่วนใหญ่ทำจากเหล็ก'},
-  {q:'แม่เหล็กแท่งหนึ่งมีขั้วแม่เหล็กกี่ขั้ว', o:['1 ขั้ว คือขั้วเหนือ','2 ขั้ว คือขั้วเหนือและขั้วใต้','2 ขั้ว คือขั้วบวกและขั้วลบ','3 ขั้ว คือเหนือ กลาง และใต้'], a:1, why:'แม่เหล็กทุกแท่งมี 2 ขั้ว คือขั้วเหนือ (N) และขั้วใต้ (S)'},
-  {q:'จากภาพ แรงแม่เหล็กมีมากที่สุดบริเวณใด', fig:figClips, o:['ตรงกลางแท่ง','ปลายทั้งสองข้าง','ทุกส่วนเท่ากัน','ไม่มีแรงเลย'], a:1, why:'คลิปติดที่ปลายแม่เหล็กมากที่สุด แสดงว่าบริเวณขั้วแม่เหล็กมีแรงมากที่สุด'},
-  {q:'นำขั้วเหนือของแม่เหล็กแท่งหนึ่งเข้าใกล้ขั้วใต้ของอีกแท่ง จะเกิดอะไรขึ้น', o:['ดูดกัน','ผลักกัน','ไม่เกิดอะไรขึ้น','หมุนรอบตัวเอง'], a:0, why:'ขั้วต่างกันหันเข้าหากันจะดูดกัน'},
-  {q:'นำขั้วใต้ของแม่เหล็กแท่งหนึ่งเข้าใกล้ขั้วใต้ของอีกแท่ง จะเกิดอะไรขึ้น', o:['ดูดกัน','ผลักกัน','ติดกันแน่น','ไม่เกิดอะไรขึ้น'], a:1, why:'ขั้วเหมือนกันหันเข้าหากันจะผลักกัน'},
-  {q:'คู่ใดดูดกัน', pics:[picPair('S','S'), picPair('S','N'), picPair('N','S'), picMagEraser], labels:['ขั้วเหนือหันหาขั้วใต้','ขั้วเหนือหันหาขั้วเหนือ','ขั้วใต้หันหาขั้วใต้','แม่เหล็กกับยางลบ'], a:0, why:'ขั้วเหนือหันหาขั้วใต้ เป็นขั้วต่างกันจึงดูดกัน ส่วนยางลบแม่เหล็กดูดไม่ได้'},
-  {q:'แรงแม่เหล็กเป็น "แรงไม่สัมผัส" หมายความว่าอย่างไร', o:['ต้องจับแม่เหล็กไว้ตลอดเวลา','วัตถุต้องแตะแม่เหล็กก่อนจึงจะมีแรง','ดึงหรือผลักวัตถุได้โดยไม่ต้องสัมผัสกัน','ใช้ได้เฉพาะในน้ำ'], a:2, why:'แม่เหล็กดึงหรือผลักวัตถุได้แม้ไม่ได้แตะกัน จึงเป็นแรงไม่สัมผัส'},
-  {q:'เมื่อแม่เหล็กอยู่ห่างจากคลิปมากขึ้น แรงที่ดึงคลิปจะเป็นอย่างไร', o:['มากขึ้น','เท่าเดิม','น้อยลง','เปลี่ยนเป็นแรงผลัก'], a:2, why:'ยิ่งอยู่ห่าง แรงแม่เหล็กยิ่งน้อยลง ถ้าห่างมากพอคลิปจะตกลงมา'},
-  {q:'นำแผ่นใดมากั้นระหว่างแม่เหล็กกับคลิป แล้วคลิปตกลงมา', o:['กระดาษ','แผ่นพลาสติก','แผ่นไม้บาง','แผ่นเหล็ก'], a:3, why:'แรงแม่เหล็กส่งผ่านกระดาษ พลาสติก และไม้บางได้ แต่แผ่นเหล็กจะดึงแรงแม่เหล็กไว้เอง คลิปจึงตก'}
+  {q:'วัตถุใดถูกแม่เหล็กดูด', o:['ตะปูเหล็ก','ช้อนพลาสติก','ดินสอไม้','กระป๋องอะลูมิเนียม'], a:0, why:'แม่เหล็กดูดเหล็กได้'},
+  {q:'ข้อใดถูกต้องเกี่ยวกับโลหะ', o:['โลหะบางชนิดเท่านั้นที่แม่เหล็กดูด','แม่เหล็กดูดโลหะได้ทุกชนิดเสมอเลย','แม่เหล็กดูดโลหะไม่ได้เลย','แม่เหล็กดูดเฉพาะทองเหลือง'], a:0, why:'อะลูมิเนียมและทองเหลืองเป็นโลหะ แต่แม่เหล็กไม่ดูด'},
+  {q:'แม่เหล็กแท่งหนึ่งมีกี่ขั้ว', o:['2 ขั้ว','1 ขั้ว','3 ขั้ว','ไม่มีขั้ว'], a:0, why:'ขั้วเหนือ (N) และขั้วใต้ (S)'},
+  {q:'ส่วนใดของแท่งแม่เหล็กมีแรงมากที่สุด', o:['ปลายทั้งสองข้าง','ตรงกลางแท่ง','ปลายข้างเดียว','เท่ากันทั้งแท่ง'], a:0, why:'ขั้วอยู่ที่ปลาย คลิปจึงติดที่ปลายมากที่สุด'},
+  {q:'นำขั้วเหนือเข้าใกล้ขั้วใต้ จะเกิดอะไรขึ้น', o:['ดูดกัน','ผลักกัน','ไม่เกิดอะไร','ขั้วหายไป'], a:0, why:'ขั้วต่างกันดูดกัน'},
+  {q:'นำขั้วใต้เข้าใกล้ขั้วใต้ จะเกิดอะไรขึ้น', o:['ผลักกัน','ดูดกัน','ไม่เกิดอะไร','กลายเป็นขั้วเหนือ'], a:0, why:'ขั้วเหมือนกันผลักกัน'},
+  {q:'ทำไมแรงแม่เหล็กจึงเป็นแรงไม่สัมผัส', o:['ดึงวัตถุได้โดยไม่ต้องแตะ','มองไม่เห็นตัวแม่เหล็กเลย','ต้องแตะก่อนจึงจะดูดได้','เกิดเฉพาะเมื่อผลักด้วยมือ'], a:0, why:'คลิปลอยได้แม้ไม่แตะแม่เหล็ก'},
+  {q:'แม่เหล็กอยู่ไกลจากคลิปมากขึ้น แรงดึงเป็นอย่างไร', o:['น้อยลง','มากขึ้น','เท่าเดิม','เปลี่ยนเป็นแรงผลัก'], a:0, why:'ไกลพอคลิปก็จะตก'},
+  {q:'แม่เหล็กที่แขวนให้หมุนได้อิสระ จะหยุดในแนวใด', o:['เหนือและใต้','ตะวันออกและตะวันตก','ขึ้นและลง','แนวใดก็ได้'], a:0, why:'โลกมีสมบัติเหมือนแม่เหล็กขนาดใหญ่'},
+  {q:'เข็มทิศใช้ทำอะไร', o:['หาทิศ','วัดน้ำหนัก','วัดอุณหภูมิ','ดูเวลา'], a:0, why:'เข็มของเข็มทิศเป็นแม่เหล็ก ปลายหนึ่งชี้ทิศเหนือ'}
 ];
-
 const PARTS = [
-  {k:'ตอนที่ 1', t:'วัตถุใดที่แม่เหล็กดูดได้', d:'ลากแม่เหล็กไปทดสอบวัตถุ 8 ชิ้น แล้วแยกวัตถุลงถาด "ดูดได้" กับ "ดูดไม่ได้"', time:'ประมาณ 15 นาที', bg:'#EAF0FE',
-   pred:{q:'คิดว่าแม่เหล็กดูดช้อนพลาสติกได้ไหม', o:['ดูดได้','ดูดไม่ได้']},
-   miss:[['test','นำแม่เหล็กไปใกล้วัตถุให้ครบทั้ง 8 ชิ้น'],['sort','แยกวัตถุลงถาดให้ถูกทุกชิ้น']]},
-  {k:'ตอนที่ 2', t:'ขั้วแม่เหล็ก', d:'จุ่มแม่เหล็กลงในกองคลิป แล้วลองหันขั้วแม่เหล็กสองแท่งเข้าหากัน', time:'ประมาณ 15 นาที', bg:'#FFF4D6',
-   pred:{q:'ถ้านำขั้วเหนือหันเข้าหาขั้วเหนือ จะเกิดอะไรขึ้น', o:['ดูดกัน','ผลักกัน','ไม่เกิดอะไรขึ้น']},
-   miss:[['ends','นำแม่เหล็กไปจุ่มในกองคลิป ดูว่าคลิปติดตรงไหนมาก'],['attract','ทำให้แม่เหล็กสองแท่งดูดกัน'],['repelN','หันขั้วเหนือเข้าหาขั้วเหนือ'],['repelS','หันขั้วใต้เข้าหาขั้วใต้']]},
-  {k:'ตอนที่ 3', t:'แรงแม่เหล็กเป็นแรงไม่สัมผัส', d:'ปรับระยะห่างระหว่างแม่เหล็กกับคลิป และลองนำแผ่นวัสดุต่าง ๆ มากั้น', time:'ประมาณ 15 นาที', bg:'#E3F7EF',
-   pred:{q:'ถ้ามีกระดาษกั้นระหว่างแม่เหล็กกับคลิป แม่เหล็กยังดึงคลิปได้ไหม', o:['ได้','ไม่ได้']},
-   miss:[['float','ทำให้คลิปลอยขึ้นโดยไม่แตะแม่เหล็ก'],['drop','ยกแม่เหล็กให้ไกลจนคลิปตก'],['thru','กั้นด้วยวัสดุที่ไม่ใช่เหล็กให้ครบ 3 ชนิด'],['steel','ลองกั้นด้วยแผ่นเหล็ก']]}
+  {k:'ตอนที่ 1', t:'แม่เหล็กดูดอะไรได้บ้าง', d:'นำแม่เหล็กเข้าใกล้ของ 8 ชิ้น แล้วดูว่าชิ้นใดถูกดูด', time:'ประมาณ 10 นาที', bg:'#FBDDE3',
+   pred:{q:'แม่เหล็กดูดกระป๋องน้ำอัดลมอะลูมิเนียมได้ไหม', o:['ไม่ได้','ได้','ได้เฉพาะตอนเปียก'], a:0}, why:{why:'โรงงานรีไซเคิลใช้แม่เหล็กแยกเหล็กออกจากขยะ', find:'วัตถุใดถูกแม่เหล็กดูด และทำจากอะไร', how:'แม่เหล็กดูดเหล็ก แต่ไม่ดูดพลาสติก ไม้ อะลูมิเนียม และทองเหลือง', steps:['เลือกสิ่งของ','นำแม่เหล็กเข้าใกล้','ดูว่าถูกดูดไหม','ทำครบ 8 ชิ้น']}, refl:{q:'ทำไมตู้เย็นติดแม่เหล็กได้ แต่กระจกติดไม่ได้', o:['ประตูตู้เย็นทำจากเหล็ก','ตู้เย็นมีความเย็นข้างใน','กระจกหนักเกินไป'], a:0, why:'แม่เหล็กดูดเหล็ก แต่ไม่ดูดแก้ว'},
+   miss:[['t8','ทดสอบครบ 8 ชิ้น'],['sum','สรุปวัตถุที่แม่เหล็กดูด']]},
+  {k:'ตอนที่ 2', t:'ส่วนไหนแรงที่สุด', d:'จุ่มแม่เหล็กลงในกองคลิป 3 ตำแหน่ง แล้วนับคลิปที่ติดขึ้นมา', time:'ประมาณ 8 นาที', bg:'#E1E7FD',
+   pred:{q:'คลิปจะติดที่ส่วนใดของแม่เหล็กมากที่สุด', o:['ปลายทั้งสองข้าง','ตรงกลาง','เท่ากันทุกส่วน'], a:0}, why:{why:'ที่เก็บเข็มหมุดใช้ปลายแม่เหล็กดูดเข็ม จึงติดได้มาก', find:'แรงแม่เหล็กมากที่สุดที่ใด', how:'ขั้วแม่เหล็กอยู่ใกล้ปลายทั้งสองข้าง', steps:['เลือกส่วน','จุ่มลงในกองคลิป','นับคลิป','เปรียบเทียบ']}, refl:{q:'ถ้าหักแม่เหล็กเป็น 2 ท่อน แต่ละท่อนมีกี่ขั้ว', o:['2 ขั้ว','1 ขั้ว','ไม่มีขั้ว'], a:0, why:'ทุกท่อนยังมีทั้งขั้วเหนือและขั้วใต้'},
+   miss:[['d3','จุ่มครบ 3 ส่วน'],['n','เปรียบเทียบจำนวนคลิป'],['sum','สรุปส่วนที่แรงที่สุด']]},
+  {k:'ตอนที่ 3', t:'ดูดหรือผลัก', d:'หันขั้วแม่เหล็กบนรถ 2 คันเข้าหากัน ลองให้ครบ 4 แบบ', time:'ประมาณ 8 นาที', bg:'#FFF1CC',
+   pred:{q:'หันขั้วเหนือเข้าหาขั้วเหนือ จะเกิดอะไร', o:['ผลักกัน','ดูดกัน','อยู่นิ่ง'], a:0}, why:{why:'รถไฟแม่เหล็กลอยเหนือรางได้ด้วยแรงแม่เหล็ก', find:'ขั้วแบบใดดูดกัน แบบใดผลักกัน', how:'ขั้วต่างกันดูดกัน ขั้วเหมือนกันผลักกัน', steps:['เลือกขั้วของรถแต่ละคัน','ปล่อยรถ','ดูทิศที่รถเคลื่อนที่','ทำครบ 4 แบบ']}, refl:{q:'มีแม่เหล็กไม่มีสีบอกขั้ว จะรู้ขั้วได้อย่างไร', o:['นำไปใกล้แม่เหล็กที่รู้ขั้วแล้ว','ดูจากน้ำหนักของแต่ละปลาย','แตะดูว่าปลายใดร้อนกว่า'], a:0, why:'ปลายที่ผลักกับขั้วเหนือก็คือขั้วเหนือ'},
+   miss:[['p4','ทดลองครบ 4 แบบ'],['sum','สรุปแรงระหว่างขั้ว']]},
+  {k:'ตอนที่ 4', t:'คลิปลอยได้', d:'ยกแม่เหล็กให้ห่างจากคลิป แล้วลองใช้แผ่นต่าง ๆ มากั้น', time:'ประมาณ 10 นาที', bg:'#DDF2E6',
+   pred:{q:'เมื่อแม่เหล็กอยู่ไกลขึ้น คลิปที่ลอยจะเป็นอย่างไร', o:['ตกลงมา','ลอยสูงขึ้น','ลอยเท่าเดิม'], a:0}, why:{why:'ประตูตู้เย็นปิดสนิทเองได้ เพราะแม่เหล็กดึงโดยไม่ต้องแตะก่อน', find:'ระยะห่างและแผ่นกั้นมีผลต่อแรงแม่เหล็กอย่างไร', how:'ยิ่งไกลแรงยิ่งน้อย แรงแม่เหล็กผ่านกระดาษ พลาสติก และไม้บาง ๆ ได้', steps:['เริ่มที่ 1 cm','เพิ่มระยะห่าง','หาจุดที่คลิปตก','ใส่แผ่นกั้น']}, refl:{q:'คลิปตกลงในแก้วน้ำ จะเก็บอย่างไรไม่ให้มือเปียก', o:['ใช้แม่เหล็กลากจากข้างนอกแก้ว','ใช้พัดลมเป่าให้คลิปลอยขึ้นมาเอง','ใช้ดินสอไม้จิ้มให้ติดขึ้นมา'], a:0, why:'แรงแม่เหล็กผ่านแก้วและน้ำได้'},
+   miss:[['d4','ทดลองครบ 4 ระยะ'],['b4','กั้นด้วยแผ่นครบ 4 ชนิด'],['sum','สรุปแรงไม่สัมผัส']]},
+  {k:'ตอนที่ 5', t:'เข็มทิศจากแม่เหล็ก', d:'หมุนแม่เหล็กที่แขวนไว้ แล้วดูว่าหยุดที่ทิศใด', time:'ประมาณ 7 นาที', bg:'#DDE9FD',
+   pred:{q:'แม่เหล็กที่แขวนไว้จะหยุดหันไปทางใด', o:['เหนือและใต้','ออกและตก','ทางใดก็ได้'], a:0}, why:{why:'คนเดินเรือใช้เข็มทิศหาทาง เมื่อมองไม่เห็นฝั่ง', find:'แม่เหล็กที่หมุนอิสระหยุดในแนวใด', how:'โลกมีสมบัติเหมือนแม่เหล็กยักษ์ จึงดึงให้แม่เหล็กหันเหนือใต้', steps:['หมุนแม่เหล็ก','รอให้หยุด','ดูทิศ','ทำ 3 ครั้ง']}, refl:{q:'วางเข็มทิศใกล้แม่เหล็กแท่งใหญ่ เข็มจะเป็นอย่างไร', o:['ชี้ผิดทิศ','ชี้ทิศเหนือเหมือนเดิม','หมุนเร็วตลอดเวลา'], a:0, why:'แม่เหล็กที่อยู่ใกล้ดึงเข็มแรงกว่าโลก'},
+   miss:[['s3','หมุนแม่เหล็ก 3 ครั้ง'],['dir','บอกทิศจากเข็มทิศ'],['sum','สรุปเรื่องเข็มทิศ']]}
 ];
 const PART_ART = [
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true">${magSVG(20,20,90,'S')}<rect x="130" y="60" width="50" height="8" rx="4" fill="#8A93AE"/><circle cx="132" cy="64" r="7" fill="#8A93AE"/><rect x="30" y="72" width="40" height="18" rx="4" fill="#F3F4F8" stroke="#C9CFDF"/><rect x="30" y="72" width="16" height="18" fill="#5B8DEF"/><ellipse cx="100" cy="86" rx="16" ry="9" fill="#7ED6B5"/></svg>`,
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true">${magSVG(10,40,84,'S')}${magSVG(106,40,84,'N')}<path d="M98 30 L90 22 M102 30 L110 22" stroke="#1E2340" stroke-width="3" stroke-linecap="round"/></svg>`,
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><g transform="rotate(90 100 30)">${magSVG(70,17,60,'S')}</g><line x1="100" y1="96" x2="100" y2="74" stroke="#5B6280" stroke-width="2"/>${clipSVG(95,58)}<rect x="60" y="52" width="80" height="3" fill="#C9A27A"/><rect x="40" y="96" width="120" height="6" rx="3" fill="#C9CFDF"/></svg>`
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="34" y="16" width="66" height="26" fill="#D9322B"/><rect x="100" y="16" width="66" height="26" fill="#2F6BD8"/><text x="50" y="36" font-size="20" font-weight="700" fill="#fff">N</text><text x="136" y="36" font-size="20" font-weight="700" fill="#fff">S</text><g stroke="#6B7580" stroke-width="6" stroke-linecap="round"><path d="M44 62 V96 M36 62 H52"/></g><path d="M80 66 V92 Q80 100 88 100 Q96 100 96 92 V70" stroke="#6B7580" stroke-width="4" fill="none"/><rect x="118" y="64" width="22" height="36" rx="4" fill="#C9D2DA"/><rect x="120" y="72" width="18" height="16" fill="#E0483B"/><path d="M158 100 L170 64 L176 66 L164 102 Z" fill="#F2B632"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="34" width="70" height="28" fill="#D9322B"/><rect x="100" y="34" width="70" height="28" fill="#2F6BD8"/><text x="58" y="55" font-size="20" font-weight="700" fill="#fff">N</text><text x="130" y="55" font-size="20" font-weight="700" fill="#fff">S</text><g stroke="#59636E" stroke-width="4" stroke-linecap="round"><path d="M34 64 L24 90 M42 66 L40 98 M52 66 L58 94 M28 34 L12 22 M26 50 L8 54 M166 64 L178 90 M158 66 L160 98 M148 66 L142 94 M172 34 L188 22 M174 50 L192 54 M100 66 V76"/></g></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><g><rect x="14" y="44" width="34" height="22" fill="#2F6BD8"/><rect x="48" y="44" width="34" height="22" fill="#D9322B"/><rect x="118" y="44" width="34" height="22" fill="#2F6BD8"/><rect x="152" y="44" width="34" height="22" fill="#D9322B"/></g><path d="M86 34 H112 M104 26 L112 34 L104 42" stroke="#24282D" stroke-width="0"/><path d="M90 55 H110 M96 48 L90 55 L96 62 M104 48 L110 55 L104 62" stroke="#24282D" stroke-width="4" fill="none"/><g fill="#24282D"><circle cx="30" cy="74" r="8"/><circle cx="66" cy="74" r="8"/><circle cx="134" cy="74" r="8"/><circle cx="170" cy="74" r="8"/></g><rect x="6" y="82" width="188" height="6" fill="#8A5A34"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="66" y="8" width="34" height="22" fill="#2F6BD8"/><rect x="100" y="8" width="34" height="22" fill="#D9322B"/><path d="M108 46 L96 64 Q92 70 98 72 Q104 74 108 66 L118 50" stroke="#59636E" stroke-width="4" fill="none"/><path d="M102 72 Q96 88 100 104" stroke="#B0563A" stroke-width="3" fill="none"/><rect x="60" y="100" width="80" height="8" rx="3" fill="#8A5A34"/><path d="M150 32 V46 M145 38 L150 32 L155 38 M145 42 L150 46 L155 42" stroke="#24282D" stroke-width="3" fill="none"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="56" r="48" fill="#F7F3E4" stroke="#B0883C" stroke-width="7"/><path d="M100 20 L110 56 H90 Z" fill="#D9322B"/><path d="M100 92 L90 56 H110 Z" fill="#2F6BD8"/><circle cx="100" cy="56" r="5" fill="#24282D"/><text x="94" y="20" font-size="0">N</text></svg>`
 ];
-
-const P3_OBJECTS = [
-  ['nail','ตะปูเหล็ก',true], ['spoon','ช้อนพลาสติก',false], ['clip','คลิปหนีบกระดาษ (เหล็ก)',true], ['eraser','ยางลบ',false],
-  ['nut','น็อตเหล็ก',true], ['pencil','ดินสอไม้',false], ['can','กระป๋องอะลูมิเนียม',false], ['marble','ลูกแก้ว',false]
-];
+const DTS = '.....................................................';
 const SHEET = [
-  {title:'ตอนที่ 1 วัตถุใดที่แม่เหล็กดูดได้', cols:['วัตถุ','ผลการทดสอบ'], rows:P3_OBJECTS.map(o=>['p1_'+o[0], o[1], ['ดูดได้','ดูดไม่ได้']]), concl:'p1s', cq:'วัตถุที่แม่เหล็กดูดได้ทำจากวัสดุใด'},
-  {title:'ตอนที่ 2 ขั้วแม่เหล็ก', cols:['สิ่งที่ทำ','ผลที่สังเกตได้'], rows:[
-    ['p2a','จุ่มแม่เหล็กลงในกองคลิป คลิปติดมากที่สุดบริเวณ',['ปลายแท่ง','กลางแท่ง']],
-    ['p2b','หันขั้วเหนือเข้าหาขั้วใต้',['ดูดกัน','ผลักกัน']],
-    ['p2c','หันขั้วเหนือเข้าหาขั้วเหนือ',['ดูดกัน','ผลักกัน']],
-    ['p2d','หันขั้วใต้เข้าหาขั้วใต้',['ดูดกัน','ผลักกัน']]], concl:'p2s', cq:'ขั้วแม่เหล็กที่เหมือนกันและต่างกัน เมื่อหันเข้าหากันเป็นอย่างไร'},
-  {title:'ตอนที่ 3 แรงแม่เหล็กเป็นแรงไม่สัมผัส', cols:['สิ่งที่ทำ','คลิป'], rows:[
-    ['p3a','ระยะห่าง 1 เซนติเมตร',['ลอย','ตก']], ['p3b','ระยะห่าง 3 เซนติเมตร',['ลอย','ตก']],
-    ['p3c','ระยะห่าง 5 เซนติเมตร',['ลอย','ตก']], ['p3d','ระยะห่าง 7 เซนติเมตร',['ลอย','ตก']],
-    ['p3e','ระยะ 2 ซม. กั้นด้วยกระดาษ',['ลอย','ตก']], ['p3f','ระยะ 2 ซม. กั้นด้วยแผ่นพลาสติก',['ลอย','ตก']],
-    ['p3g','ระยะ 2 ซม. กั้นด้วยแผ่นไม้บาง',['ลอย','ตก']], ['p3h','ระยะ 2 ซม. กั้นด้วยแผ่นเหล็ก',['ลอย','ตก']]], concl:'p3s', cq:'ระยะห่าง และวัสดุที่นำมากั้น มีผลต่อแรงแม่เหล็กอย่างไร'}
+  {title:'ตอนที่ 1 แม่เหล็กดูดอะไรได้บ้าง', cols:['สิ่งของ','ถูกดูดหรือไม่'], rows:[['a1','ตะปู',DTS],['a2','คลิป',DTS],['a3','ฝาขวด',DTS],['a4','กระป๋องอะลูมิเนียม',DTS],['a5','กุญแจทองเหลือง',DTS],['a6','ช้อนพลาสติก',DTS],['a7','ดินสอไม้',DTS],['a8','น็อตเหล็ก',DTS]], concl:'as', cq:'วัตถุที่แม่เหล็กดูดทำจากอะไร'},
+  {title:'ตอนที่ 2 ส่วนไหนแรงที่สุด', cols:['ส่วนของแม่เหล็ก','จำนวนคลิป'], rows:[['b1','ขั้วเหนือ (N)',DTS],['b2','ตรงกลาง',DTS],['b3','ขั้วใต้ (S)',DTS]], concl:'bs', cq:'วาดภาพแม่เหล็กและคลิปที่ติดอยู่'},
+  {title:'ตอนที่ 3 ดูดหรือผลัก', cols:['ขั้วที่หันเข้าหากัน','ผล'], rows:[['c1','N กับ N',DTS],['c2','N กับ S',DTS],['c3','S กับ N',DTS],['c4','S กับ S',DTS]], concl:'cs', cq:'ขั้วแบบใดดูดกัน แบบใดผลักกัน'},
+  {title:'ตอนที่ 4 คลิปลอยได้', cols:['ระยะห่างหรือแผ่นกั้น','คลิปลอยหรือตก'], rows:[['d1','1 cm และ 2 cm',DTS],['d2','3 cm และ 4 cm',DTS],['d3','กระดาษ พลาสติก ไม้',DTS],['d4','แผ่นเหล็ก',DTS]], concl:'ds', cq:'ทำไมจึงเรียกแรงแม่เหล็กว่าแรงไม่สัมผัส'},
+  {title:'ตอนที่ 5 เข็มทิศจากแม่เหล็ก', cols:['ครั้งที่','ขั้วเหนือชี้ไปทิศใด'], rows:[['e1','1',DTS],['e2','2',DTS],['e3','3',DTS]], concl:'es', cq:'ใช้เข็มทิศที่บ้าน ประตูบ้านหันไปทิศใด'}
 ];
-const GUIDE = [{"test": ["#stage", "ลากแม่เหล็กไปใกล้วัตถุทีละชิ้น ให้ครบ 8 ชิ้นครับ", ["ลากแม่เหล็กไปใกล้วัตถุ", "ดูว่าดูดติดไหม", "กด “แกะของออก” แล้วลองชิ้นต่อไป"], ""], "sort": ["#stage", "ลากวัตถุลงถาด “ดูดติด” หรือ “ไม่ดูดติด” ให้ถูกทุกชิ้นครับ", [], ""]}, {"ends": ["#stage", "ลากแม่เหล็กไปจุ่มในกองคลิป แล้วดูว่าคลิปติดตรงไหนมากครับ", [], ""], "attract": ["flip:m2", "ลากแม่เหล็กเข้าหารถ ถ้าผลักกันให้กด “กลับขั้ว” ครับ", [], ""], "repelN": ["flip:m2", "หันขั้วเหนือ (N) เข้าหาขั้วเหนือ แล้วลากเข้าใกล้ครับ", [], ""], "repelS": ["flip:m2", "หันขั้วใต้ (S) เข้าหาขั้วใต้ แล้วลากเข้าใกล้ครับ", [], ""]}, {"float": ["d-", "กดปุ่ม − ให้แม่เหล็กลงมาใกล้คลิป จนคลิปลอยขึ้นครับ", [], ""], "drop": ["d+", "กดปุ่ม + ยกแม่เหล็กขึ้นไกล ๆ จนคลิปตกครับ", [], ""], "thru": ["[data-v^=\"bar:\"]", "เลือกแผ่นกั้นที่ไม่ใช่เหล็กให้ครบ 3 ชนิด แล้วดูว่าคลิปยังลอยไหมครับ", [], ""], "steel": ["[data-v^=\"bar:\"]", "เลือกแผ่นกั้นเป็นแผ่นเหล็ก แล้วดูคลิปครับ", [], ""]}];
+const GUIDE = [
+  {t8:['[data-v^="ob:"]','กดชื่อสิ่งของให้ครบ 8 ชิ้น แม่เหล็กจะเข้าไปใกล้เองครับ',[],''], sum:['#fill','ดูผลในตารางครับ',[],'ทดสอบให้ครบก่อนครับ']},
+  {d3:['[data-v^="dp:"]','กดจุ่มให้ครบ 3 ส่วนครับ',[],''], n:['#n_n','ลบจำนวนคลิปครับ',[],'จุ่มให้ครบก่อนครับ'], sum:['#fill','ดูจำนวนในตารางครับ',[],'จุ่มให้ครบก่อนครับ']},
+  {p4:['[data-v="go"]','กดกลับขั้วรถ แล้วกดปล่อยรถ ทำครบ 4 แบบครับ',[],''], sum:['#fill','ดูผลในตารางครับ',[],'ทดลองให้ครบก่อนครับ']},
+  {d4:['[data-v^="up:"]','กด + เพิ่มระยะห่างทีละ 1 cm ครับ',[],''], b4:['[data-v^="br:"]','ใส่แผ่นกั้นให้ครบ 4 ชนิดครับ',[],'ทดลองระยะห่างให้ครบก่อนครับ'], sum:['#fill','ดูผลในตารางครับ',[],'ทดลองให้ครบก่อนครับ']},
+  {s3:['[data-v="sp"]','กดหมุน แล้วรอให้แม่เหล็กหยุด ทำ 3 ครั้งครับ',[],''], dir:['[data-v^="di:"]','เด็กหันหน้าไปทางขั้วเหนือ (สีแดง) ตอบว่ามือขวาชี้ทิศใดครับ',[],'หมุนให้ครบ 3 ครั้งก่อนครับ'], sum:['#fill','ดูผลในตารางครับ',[],'ทดลองให้ครบก่อนครับ']}
+];
+const CMAP = {intro:'', nodes:[], edges:[], chips:[], done:''};
 const ENDQ = [
- [{k:'nail', q:'{n}นำแม่เหล็กไปใกล้ตะปูเหล็ก ตะปูเป็นอย่างไร', o:[['no','ไม่ขยับ อยู่ที่เดิม'],['yes','ถูกแม่เหล็กดูดติด'],['push','ถูกผลักออกไปไกล']], a:'yes',
-   h:['ลองลากแม่เหล็กไปใกล้ตะปูอีกครั้ง','ตะปูทำจากเหล็ก'], why:'แม่เหล็กดูดวัตถุที่ทำจากเหล็กได้'},
-  {k:'can', q:'{n}ลองกระป๋องอะลูมิเนียม แม่เหล็กดูดได้ไหม', o:[['yes','ดูดได้ เพราะเป็นโลหะ'],['no','ดูดไม่ได้ เพราะไม่ใช่เหล็ก'],['half','ดูดได้ครึ่งกระป๋อง']], a:'no',
-   h:['ดูว่ากระป๋องอยู่ในถาดไหนตอนแยกถูกต้อง','โลหะบางชนิดแม่เหล็กดูดไม่ได้ ต้องเป็นเหล็กเท่านั้น'], why:'อะลูมิเนียมเป็นโลหะแต่ไม่ใช่เหล็ก แม่เหล็กจึงดูดไม่ได้'},
-  {k:'group', q:'ข้อใดแม่เหล็กดูดได้ทั้งหมด', o:[['a','ช้อนพลาสติก ยางลบ'],['b','ตะปู คลิป น็อตเหล็ก'],['c','ดินสอไม้ กระป๋อง']], a:'b',
-   h:['ดูถาด "ดูดได้" มีอะไรบ้าง','ทุกชิ้นในข้อที่ถูกต้องทำจากเหล็ก'], why:'ตะปู คลิป และน็อตทำจากเหล็ก แม่เหล็กจึงดูดได้ทั้งหมด'},
-  {k:'made', q:'{n}สรุปได้ว่าวัตถุที่แม่เหล็กดูดได้ทำจากอะไร', o:[['plastic','พลาสติก'],['iron','เหล็ก'],['wood','ไม้']], a:'iron',
-   h:['วัตถุในถาด "ดูดได้" ทำจากวัสดุเดียวกันหรือเปล่า','ตะปู คลิป น็อต ทำจากอะไร'], why:'แม่เหล็กดูดวัตถุที่ทำจากเหล็ก'}],
- [{k:'end', q:'{n}จุ่มแม่เหล็กลงในกองคลิป คลิปติดมากที่สุดตรงไหน', o:[['mid','กลางแท่งแม่เหล็ก'],['ends','ปลายทั้งสองข้าง'],['none','ไม่ติดเลยสักตัว']], a:'ends',
-   h:['ดูภาพคลิปที่ติดแม่เหล็กอีกครั้ง','บริเวณที่ดูดได้แรงที่สุดเรียกว่าขั้วแม่เหล็ก'], why:'ขั้วแม่เหล็กอยู่ที่ปลายทั้งสองข้าง จึงดูดคลิปได้มากที่สุด'},
-  {k:'ns', q:'{n}หันขั้วเหนือเข้าหาขั้วใต้ แม่เหล็กสองแท่งเป็นอย่างไร', o:[['att','ดูดกัน'],['rep','ผลักกัน'],['none','ไม่เกิดอะไร']], a:'att',
-   h:['ลองหันขั้วต่างกันเข้าหากันอีกครั้ง','ขั้วต่างกัน คือ เหนือ กับ ใต้'], why:'ขั้วต่างกันดูดกัน'},
-  {k:'nn', q:'ถ้า{n}หันขั้วเหนือเข้าหาขั้วเหนือ จะเกิดอะไรขึ้น', o:[['att','ดูดกันติดแน่น'],['rep','ผลักกันออก'],['none','ไม่เกิดอะไรเลย']], a:'rep',
-   h:['ลองหันขั้วเหนือเข้าหาขั้วเหนือในแลป','ขั้วที่เหมือนกันหันเข้าหากัน'], why:'ขั้วเหมือนกันผลักกัน'},
-  {k:'rule', q:'ข้อใดสรุปเรื่องขั้วแม่เหล็กได้ถูกต้อง', o:[['a','ขั้วเหมือนกันดูดกัน ขั้วต่างกันผลักกัน'],['b','ขั้วเหมือนกันผลักกัน ขั้วต่างกันดูดกัน'],['c','ทุกขั้วดูดกันเสมอ ไม่ว่าจะหันอย่างไร']], a:'b',
-   h:['เหนือกับเหนือเป็นอย่างไร เหนือกับใต้เป็นอย่างไร','เหมือนกัน = ผลัก ต่างกัน = ดูด'], why:'ขั้วแม่เหล็กเหมือนกันผลักกัน ขั้วต่างกันดูดกัน'}],
- [{k:'float', q:'{n}ทำให้คลิปลอยได้โดยไม่แตะแม่เหล็ก แสดงว่าแรงแม่เหล็กเป็นแรงแบบใด', o:[['con','แรงสัมผัส'],['non','แรงไม่สัมผัส'],['grav','แรงโน้มถ่วง']], a:'non',
-   h:['คลิปกับแม่เหล็กแตะกันไหมตอนคลิปลอย','แรงที่กระทำได้แม้ไม่แตะกัน'], why:'แม่เหล็กดึงคลิปได้โดยไม่ต้องสัมผัส จึงเป็นแรงไม่สัมผัส'},
-  {k:'far', q:'{n}ยกแม่เหล็กให้ห่างจากคลิปมากขึ้นเรื่อย ๆ เกิดอะไรขึ้น', o:[['up','คลิปลอยสูงขึ้น'],['fall','คลิปตกลงมา'],['same','คลิปลอยเหมือนเดิม']], a:'fall',
-   h:['ดูตารางผลที่ระยะ 1, 3, 5, 7 เซนติเมตร','ยิ่งห่าง แรงแม่เหล็กยิ่งน้อยลง'], why:'ยิ่งห่างแรงแม่เหล็กยิ่งน้อย เมื่อห่างมากพอ คลิปจึงตก'},
-  {k:'paper', q:'{n}นำกระดาษมากั้นระหว่างแม่เหล็กกับคลิป คลิปเป็นอย่างไร', o:[['float','ยังลอยอยู่'],['fall','ตกลงทันที'],['stick','ติดกับกระดาษ']], a:'float',
-   h:['ลองกั้นด้วยกระดาษ พลาสติก และไม้','วัสดุที่ไม่ใช่เหล็กกั้นแรงแม่เหล็กได้ไหม'], why:'แรงแม่เหล็กผ่านกระดาษได้ คลิปจึงยังลอยอยู่'},
-  {k:'iron', q:'เมื่อ{n}นำแผ่นเหล็กมากั้น คลิปเป็นอย่างไร', o:[['float','ยังลอยเหมือนเดิม'],['fall','ตกลงมา'],['higher','ลอยสูงขึ้นกว่าเดิม']], a:'fall',
-   h:['ลองกั้นด้วยแผ่นเหล็กในแลป','แผ่นเหล็กถูกแม่เหล็กดูดไว้เอง'], why:'แผ่นเหล็กถูกแม่เหล็กดูดไว้และกั้นแรงไม่ให้ถึงคลิป คลิปจึงตก'}]
+ [{k:'x', q:'ทำตะปูเหล็กและเศษไม้หกรวมกัน จะแยกอย่างไรให้เร็วที่สุด', o:[['m','ใช้แม่เหล็ก'],['h','หยิบทีละชิ้น'],['w','เทน้ำใส่']], a:'m', h:['ของสองอย่างต่างกันตรงไหน','แม่เหล็กดูดอะไร'], r:[['a','แม่เหล็กดูดเหล็ก ไม่ดูดไม้'],['b','แม่เหล็กดูดไม้ ไม่ดูดเหล็ก'],['c','แม่เหล็กดูดทั้งไม้และเหล็ก']], ra:'a', hr:['ดูผลของดินสอไม้','ดูผลของตะปู'], why:'แม่เหล็กดูดเฉพาะตะปูเหล็ก เศษไม้จึงถูกทิ้งไว้'}],
+ [{k:'x', q:'อยากเก็บคลิปที่หกให้ได้มากในครั้งเดียว ควรใช้ส่วนใดของแม่เหล็ก', o:[['e','ปลายแท่ง'],['c','กลางแท่ง'],['a','ส่วนใดก็เหมือนกัน']], a:'e', h:['ดูจำนวนคลิปในตาราง','ขั้วอยู่ที่ใด'], r:[['p','เป็นขั้ว แรงแม่เหล็กมากที่สุด'],['w','เป็นส่วนที่กว้างที่สุดของแท่ง'],['h','เป็นส่วนที่หนักที่สุดของแท่ง']], ra:'p', hr:['N และ S อยู่ที่ใด','ตรงกลางติดคลิปน้อย'], why:'ขั้วอยู่ที่ปลาย แรงแม่เหล็กจึงมากที่สุดที่นั่น'}],
+ [{k:'x', q:'รถแม่เหล็กสองคันผลักกัน อยากให้ดูดกันต้องทำอย่างไร', o:[['f','กลับหัวรถคันเดียว'],['b','กลับหัวรถทั้งสองคัน'],['n','เข็นให้เร็วขึ้น']], a:'f', h:['ตอนนี้ขั้วที่หันหากันเหมือนหรือต่าง','ต้องทำให้ขั้วต่างกัน'], r:[['d','ขั้วที่หันหากันจะต่างกัน'],['s','ขั้วที่หันหากันจะเหมือนกัน'],['z','ขั้วแม่เหล็กจะหายไปหมด']], ra:'d', hr:['ขั้วต่างกันทำอะไรกัน','ถ้ากลับสองคัน ขั้วก็ยังเหมือนกัน'], why:'กลับคันเดียวทำให้ขั้วที่หันหากันต่างกัน จึงดูดกัน'}],
+ [{k:'x', q:'ติดกระดาษบนตู้เย็นด้วยแม่เหล็ก กระดาษ 1 แผ่นติดแน่น แต่ 30 แผ่นหลุด เพราะอะไร', o:[['f','แม่เหล็กอยู่ห่างตู้มากขึ้น'],['c','กระดาษกันแรงแม่เหล็กไว้หมด'],['h','ตู้เย็นร้อนขึ้น']], a:'f', h:['กระดาษ 30 แผ่นหนาแค่ไหน','ดูผลเมื่อเพิ่มระยะห่าง'], r:[['l','ยิ่งห่าง แรงแม่เหล็กยิ่งน้อย'],['m','ยิ่งห่าง แรงแม่เหล็กยิ่งมาก'],['s','ระยะห่างไม่มีผลต่อแรงเลย']], ra:'l', hr:['คลิปตกที่ระยะใด','1 cm กับ 4 cm ต่างกันอย่างไร'], why:'กระดาษหลายแผ่นทำให้แม่เหล็กห่างจากเหล็ก แรงดึงจึงน้อยลง'}],
+ [{k:'x', q:'หลงทางในป่า เข็มทิศชี้ทิศเหนือไปข้างหน้า บ้านอยู่ทิศตะวันออก ต้องเดินไปทางใด', o:[['r','ขวา'],['l','ซ้าย'],['b','ข้างหลัง']], a:'r', h:['หันหน้าไปทางเหนือ ข้างหลังคือทิศใด','ตะวันออกอยู่ด้านใดของตัวเรา'], r:[['e','หันหน้าไปเหนือ ขวามือคือตะวันออก'],['w','หันหน้าไปเหนือ ขวามือคือตะวันตก'],['s','หันหน้าไปเหนือ ขวามือคือทิศใต้']], ra:'e', hr:['ดูป้ายทิศบนโต๊ะ','เหนือ ออก ใต้ ตก เรียงตามเข็มนาฬิกา'], why:'หันหน้าไปทางเหนือ ขวามือเป็นทิศตะวันออก'}]
 ];
 
-const PD = !CONF.uni && /ป\.\d|ม\.1(?!\d)/.test(CONF.subject || ''), NOG = CONF.uni || PD, MD = !!CONF.uni && !!CONF.resCard, MDC = CONF.resCard==='C';
+const PD = !CONF.uni && /ป\.\d|ม\.1(?!\d)/.test(CONF.subject || ''), NOG = CONF.uni || PD, MD = !!CONF.uni && !!CONF.resCard, MDC = CONF.resCard==='C', JR = !!CONF.jr, UR = !!CONF.uni && !JR;
 const STEPS = ['แบบทดสอบก่อนเรียน','คู่มือการทำกิจกรรม','ตัวแลป', CONF.uni ? 'สรุปและทบทวน' : 'ใบกิจกรรมบันทึกผล','แบบทดสอบหลังเรียน'];
 const STEP_VIEW = ['pre','guide','picker','sheet','post'];
 
@@ -601,11 +570,14 @@ const fresh = () => ({
   qv:2, pre:{a:Array(NQ).fill(null), done:false, score:null},
   guideRead:false, labDone:PARTS.map(()=>false), pred:PARTS.map(()=>null),
   nick:'', miss:Object.fromEntries(PARTS.map((_,i)=>[i,{}])), sheet:{}, sheetDone:false,
-  post:{a:Array(NQ).fill(null), done:false, score:null}
+  post:{a:Array(NQ).fill(null), done:false, score:null},
+  stu:null, uid:'', tm:{}, sent:{}
 });
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
 const QV0 = S && S.qv; S = Object.assign(fresh(), S);
+if(S.nick && !S.stu) S.stu = {name:S.nick}; /* learners who started before scores were sent */
+if(S.stu && !S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 /* repair answer arrays (a fast double tap once wrote past the last question) */
 ['pre','post'].forEach(k=>{ const a = (S[k] && Array.isArray(S[k].a)) ? S[k].a : []; S[k].a = Array.from({length:NQ}, (_,i)=>a[i]==null ? null : a[i]); });
 /* balanced, stable option order: the correct choice lands on ก ข ค ง equally often (same order for every learner) */
@@ -627,9 +599,9 @@ let RV = !!CONF.review;
 const PRE_OK = () => S.pre.done || !!S.pre.skip, POST_ST = () => S.post.done || S.post.a.some(x=>x!=null);
 const PRE_LOCK = () => !S.pre.done && POST_ST();
 const GR = () => NOG ? PRE_OK() : S.guideRead;
-const unlocked = i => RV || [!PRE_LOCK(), PRE_OK(), GR(), CONF.uni ? S.labDone.every(Boolean) : true, CONF.uni ? revDone() : S.labDone.every(Boolean)][i];
-const HIDE = i => (NOG && i===1) || (PD && i===3);
-const doneStep = i => [PRE_OK(), GR(), S.labDone.every(Boolean), CONF.uni ? revDone() : (PD || S.sheetDone), S.post.done][i];
+const unlocked = i => RV || [!PRE_LOCK(), PRE_OK(), GR(), UR ? S.labDone.every(Boolean) : true, UR ? revDone() : S.labDone.every(Boolean)][i];
+const HIDE = i => (NOG && i===1) || ((PD || JR) && i===3);
+const doneStep = i => [PRE_OK(), GR(), S.labDone.every(Boolean), UR ? revDone() : (PD || JR || S.sheetDone), S.post.done][i];
 const partOpen = i => RV || GR();
 const curStep = () => { for(let i=0;i<5;i++){ if(!doneStep(i)) return i; } return 4; };
 
@@ -638,28 +610,73 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
+/* nickname length = Thai consonants (ก–ฮ) + Latin letters/digits; vowels and tone marks are not counted */
+const nickLen = t => (String(t).match(/[\u0E01-\u0E2Ea-zA-Z0-9]/g) || []).length;
 /* teacher quick check: everything open, nothing saved, nothing sent; lasts until this tab is closed */
 let TM = false;
 const tmFlag = v => { try{ if(v==null) return sessionStorage.getItem('ilab-teacher')==='1'; v ? sessionStorage.setItem('ilab-teacher','1') : sessionStorage.removeItem('ilab-teacher'); }catch(e){} return false; };
 function teachOn(){ TM = RV = true; window.__TM = 1; clearTimeout(saveT); tmFlag(1); S = Object.assign(fresh(), {nick:'ครู'}); if('stu' in S) S.stu = {name:'ครู'}; S.pre.skip = true; S.guideRead = true; S.pred = PARTS.map(p=>p.pred && p.pred.o ? p.pred.o[0] : 'ครู'); ui.whySeen = Object.fromEntries(PARTS.map((_,i)=>[i,1])); $('#nickModal').hidden = true; go('picker'); }
 function teachOff(){ tmFlag(0); location.reload(); }
 function showNick(force){ if(TM || tmFlag()){ teachOn(); return; }
-  const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
-    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
-    <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
-    <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button>${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
-  const inp = $('#nickIn');
-  const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
-    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
-    $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
-    $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
-  const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
-  setTimeout(()=>inp.focus(), 60);
+  const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
+  m.hidden = false; const d = showNick.d || {k:S.nick && nickLen(S.nick) <= 5 ? S.nick : ''};
+  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',88)}<div><h2 id="nickH" style="font-size:22px">สวัสดีครับ ผมชื่อ "ปาร์ตี้"</h2><div class="note">พิมพ์ชื่อเล่นของเรา แล้วเริ่มกันเลย</div></div></div>
+    <label for="nickIn" style="font-weight:600">ชื่อเล่น</label><input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(d.k)}" placeholder="เช่น ปาร์ค">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button><button class="btn" type="button" id="nickGo">ต่อไป ${ICON.arrow}</button></div></div>`;
+  const ni = $('#nickIn');
+  ni.addEventListener('input', ()=>{ let v = ni.value.replace(/\s+/g,''); while(nickLen(v) > 5) v = v.slice(0, -1); if(v !== ni.value) ni.value = v; });
+  const ok = ()=>{ const v = {k:ni.value.trim().replace(/\s+/g,'')};
+    if(!v.k){ ni.focus(); toast('พิมพ์ชื่อเล่นก่อนนะครับ'); return; }
+    if(nickLen(v.k) > 5){ ni.focus(); toast('ชื่อเล่นยาวได้ไม่เกิน 5 พยัญชนะนะครับ'); return; }
+    showNick.d = v;
+    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:20px">ข้อมูลถูกต้องไหมครับ?</h2><div class="note">ยืนยันแล้วแก้ไขไม่ได้ ตรวจให้ดีก่อนนะครับ</div></div></div>
+      <div class="regsum" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px"><span class="note">ชื่อเล่น</span><b>${esc(v.k)}</b></div>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
+    $('#nickBack').addEventListener('click', ()=>showNick());
+    $('#nickYes').addEventListener('click', ()=>{ S.nick = v.k; S.stu = {name:v.k}; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v.k}!`); }); };
+  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  setTimeout(()=>ni.focus(), 60);
 }
+const stuTxt = () => S.stu ? S.stu.name : (S.nick || '');
+
+/* ---------- time on task + sending a summary row to the teacher's Google Sheet ---------- */
+setInterval(()=>{ if(document.hidden || !S.stu) return; const v = ui.view==='lab' ? 'lab' : ui.view==='pre' ? 'pre' : (ui.view==='post' || ui.view==='result') ? 'post' : null; if(!v) return; S.tm = S.tm || {}; S.tm[v] = (S.tm[v] || 0) + 5; save(); }, 5000);
+const sStage = () => S.post.done ? 3 : S.labDone.every(Boolean) ? 2 : S.pre.done ? 1 : 0;
+function payload(){
+  const st = S.stu || {}, min = x => Math.round((x || 0)/6)/10, tm = S.tm || {}, pre = S.pre, post = S.post;
+  const o = {uid:S.uid, attempt:1, sent_at:new Date().toLocaleString('th-TH'), stage:['เริ่ม','ก่อนเรียน','แล็บครบ','หลังเรียน'][sStage()],
+    lab:CONF.sheetLab, name:st.name || '',
+    pre_score:pre.done ? pre.score : '', post_score:post.done ? post.score : '', max_score:NQ,
+    gain:pre.done && post.done && pre.score < NQ ? Math.round((post.score - pre.score)/(NQ - pre.score)*100)/100 : '',
+    parts_done:S.labDone.filter(Boolean).length + '/' + PARTS.length};
+  PARTS.forEach((p,i)=>{ const m = S.miss[i] || {}; o['p' + (i + 1)] = p.miss.filter(x=>m[x[0]]).length + '/' + p.miss.length; });
+  let ew = 0; PARTS.forEach((_,i)=>{ const es = (S.eq || {})[i] || {w:{}, wr:{}}; Object.values(es.w || {}).forEach(n=>ew += n || 0); Object.values(es.wr || {}).forEach(n=>ew += n || 0); }); o.endq_wrong = ew;
+  ['pre','post'].forEach(k=>{ const q = S[k]; QUIZ.forEach((it,j)=>{ o[`${k}_${j+1}`] = q.done ? (q.a[j]===it.a ? 1 : 0) : ''; }); });
+  ['pre','lab','post'].forEach(k=>{ o['min_' + k] = min(tm[k]); });
+  o._open = []; o._models = {}; o._items = QUIZ.map(it=>String(it.q));
+  return o; }
+const sendSig = () => [sStage(), S.labDone.filter(Boolean).length].join(',');
+let sendT = null;
+async function sendNow(){ if(TM) return;
+  if(!S.stu || !S.uid) return; const t = S.sent = S.sent || {};
+  if(!CONF.send){ t.st = 'nourl'; return; }
+  const body = JSON.stringify(payload()), sig = sendSig();
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result') render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'}); const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
+  save(); if(ui.view==='result') render(); }
+function sendWatch(){ if(TM) return; if(!S.stu || sStage()===0) return; const t = S.sent || {}; if(t.sig===sendSig() && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig() && (t.n || 0) >= 3) return; clearTimeout(sendT); sendT = setTimeout(sendNow, 1500 + 3000*(t.n || 0)); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ if(S.sent && S.sent.st!=='ok') S.sent.n = 0; sendWatch(); });
+function sendWin(){ const d = payload(); delete d._models; delete d._items; const b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const w = window.open(CONF.send + '?d=' + b, '_blank'); const t = S.sent = S.sent || {}; t.st = w ? 'win' : 'fail'; t.at = Date.now(); t.sig = sendSig(); save(); render(); if(!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วกดอีกครั้ง'); }
+function sendBox(){ if(TM) return ''; if(!S.stu) return ''; const t = S.sent || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+  const msg = t.st==='ok' ? `ส่งคะแนนให้คุณครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว ถ้าขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งคะแนนให้คุณครู...' : t.err==='offline' ? 'ยังไม่มีอินเทอร์เน็ต จะส่งให้อัตโนมัติเมื่อต่อเน็ตได้' : t.st ? 'ส่งคะแนนไม่สำเร็จ กดปุ่มส่งอีกครั้ง' : 'คะแนนจะส่งให้คุณครูอัตโนมัติ';
+  const btn = (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin">ส่งคะแนนให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend">ส่งอีกครั้ง</button>`;
+  return `<section class="card pad row spread" style="gap:10px;${t.st==='ok' ? 'background:var(--ok-soft)' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 
 /* ---------- rail ---------- */
 function renderRail(){
@@ -685,7 +702,7 @@ $('#steps').addEventListener('click', e=>{
   go(i===4 && S.post.done ? 'result' : STEP_VIEW[i]);
 });
 $('#brand').addEventListener('click', ()=>go('home'));
-if(PD){ const t = $('#teachSheet'); t.hidden = false; t.addEventListener('click', ()=>go('sheet')); }
+if(PD || JR){ const t = $('#teachSheet'); t.hidden = false; t.addEventListener('click', ()=>go('sheet')); }
 $('#nickBar').addEventListener('click', e=>{ if(e.target.closest('[data-nick]')) showNick(true); });
 $('#resetAll').addEventListener('click', ()=>{
   if(!ui.confirmReset){ ui.confirmReset = true; renderRail(); setTimeout(()=>{ ui.confirmReset=false; renderRail(); }, 4000); return; }
@@ -695,7 +712,7 @@ $('#resetAll').addEventListener('click', ()=>{
 /* ---------- router ---------- */
 function go(view, opt={}){
   if(view==='pre' && PRE_LOCK()){ toast('เริ่มทำแบบทดสอบหลังเรียนแล้ว ย้อนไปทำก่อนเรียนไม่ได้'); return; }
-  if(view==='sheet' && CONF.uni && !RV && !unlocked(3)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast('ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ')); if(ui.view==='lab') return; view = 'picker'; }
+  if(view==='sheet' && UR && !RV && !unlocked(3)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast('ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ')); if(ui.view==='lab') return; view = 'picker'; }
   if((view==='post' || view==='result') && !RV && !unlocked(4)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast(left.length ? 'ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ') : 'ทำขั้นสรุปและทบทวนให้ครบก่อน'); if(ui.view==='lab') return; view = left.length ? 'picker' : 'sheet'; }
   if(ui.view==='lab' && view!=='lab') Lab.stop();
   ui.view = view; Object.assign(ui, opt);
@@ -716,6 +733,8 @@ function render(){
 document.getElementById('main').addEventListener('click', e=>{
   const a = e.target.closest('[data-act]'); if(!a || a.disabled) return;
   const act = a.dataset.act, v = a.dataset.v;
+  if(act==='resend'){ if(S.sent) S.sent.n = 0; sendNow(); return; }
+  if(act==='sendwin'){ sendWin(); return; }
   if(act==='go') go(v);
   if(act==='part') go('lab', {part:+v});
   if(act==='ans'){ const st = S[ui.view], q0 = Math.min(NQ - 1, Math.max(0, ui.q)); ui.q = q0; st.a[q0] = +v; st.a.length = NQ; save(); if(q0<NQ-1) { setTimeout(()=>{ if(ui.q===q0){ ui.q = q0 + 1; render(); } }, 180); } render(); }
@@ -765,7 +784,7 @@ function vHome(){
     [HS ? `สวัสดีครับ ${esc(S.nick||'')} ผมปาร์ตี้ จะช่วยดูแลการทดลองในแล็บนี้` : SR ? `สวัสดี ${esc(S.nick||'')} พี่ปาร์ตี้จะเป็นพี่เลี้ยงในแลปนี้` : `สวัสดี ${esc(S.nick||'')}! เราชื่อ "ปาร์ตี้"`, SR ? `เริ่มจากแบบทดสอบก่อนเรียน ${NQ} ข้อ ยังไม่เฉลย ตอบตามความเข้าใจตอนนี้ แล้วเทียบกับหลังเรียน` : `ก่อนเข้าห้องแลป มาลองทำแบบทดสอบสั้น ๆ ${NQ} ข้อกันก่อนนะ ข้อนี้ยังไม่เฉลย ตอบตามที่คิดได้เลย`,'เริ่มแบบทดสอบก่อนเรียน','pre'],
     [SR ? `${esc(S.nick||'')} ทำแบบทดสอบเสร็จแล้ว` : `${esc(S.nick||'')} ทำแบบทดสอบเสร็จแล้ว เก่งมาก!`,'ต่อไปอ่านคู่มือสั้น ๆ ว่าในห้องแลปต้องทำอะไรบ้าง','อ่านคู่มือการทำกิจกรรม','guide'],
     [`พร้อมเข้าห้องแลปแล้ว ${esc(S.nick||'')}!`,'เลือกทำตอนไหนก่อนก็ได้ ทำภารกิจครบทุกตอนแล้วแบบทดสอบหลังเรียนจะเปิด','เข้าห้องแลป','picker'],
-    CONF.uni ? [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ต่อไปต่อผังมโนทัศน์ ทบทวนคำทำนาย แล้วรับการ์ดสรุปผล','สรุปและทบทวน','sheet'] :
+    UR ? [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ต่อไปต่อผังมโนทัศน์ ทบทวนคำทำนาย แล้วรับการ์ดสรุปผล','สรุปและทบทวน','sheet'] :
     [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ดาวน์โหลดใบกิจกรรมไปปริ้น เขียนผลและสรุปลงกระดาษ แล้วไปทำแบบทดสอบหลังเรียนได้เลย','เปิดใบกิจกรรม','sheet'],
     [S.post.done?`${esc(S.nick||'')} ทำครบทุกขั้นตอนแล้ว!`:`เหลืออีกขั้นเดียว ${esc(S.nick||'')}!`, S.post.done?'ดูคะแนนก่อนเรียนเทียบกับหลังเรียนได้ที่หน้าผลคะแนน':'มาทำแบบทดสอบหลังเรียน แล้วดูว่าเราเข้าใจมากขึ้นแค่ไหน', S.post.done?'ดูผลคะแนน':'เริ่มแบบทดสอบหลังเรียน', S.post.done?'result':'post']
   ][c];
@@ -788,7 +807,7 @@ function vPicker(){
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">ขั้นที่ 3</span></div><h1 class="h1">เลือกตอนการทดลอง</h1>
     <p class="sub">เลือกทำตอนไหนก่อนก็ได้ ทำภารกิจทุกตอนให้ครบ แบบทดสอบหลังเรียนจะเปิด</p></header>
     ${partCards(true)}
-    ${S.labDone.every(Boolean)?`<div class="card pad mascot-row">${mascot('love',80)}<div class="say"><b>${esc(nk('ทดลองครบทั้ง ' + PARTS.length + ' ตอนแล้ว!'))}</b><span>${CONF.uni ? 'ต่อไปสรุปและทบทวน แล้วไปทำแบบทดสอบหลังเรียน' : 'เขียนผลลงใบกิจกรรม แล้วไปทำแบบทดสอบหลังเรียนกัน'}</span></div><div class="row">${CONF.uni ? `<button class="btn ok" type="button" data-act="go" data-v="sheet">สรุปและทบทวน ${ICON.arrow}</button>` : `<button class="btn ghost" type="button" data-act="go" data-v="sheet">${ICON.dl} ใบกิจกรรม</button><button class="btn ok" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>`}</div></div>`:''}
+    ${S.labDone.every(Boolean)?`<div class="card pad mascot-row">${mascot('love',80)}<div class="say"><b>${esc(nk('ทดลองครบทั้ง ' + PARTS.length + ' ตอนแล้ว!'))}</b><span>${UR ? 'ต่อไปสรุปและทบทวน แล้วไปทำแบบทดสอบหลังเรียน' : 'เขียนผลลงใบกิจกรรม แล้วไปทำแบบทดสอบหลังเรียนกัน'}</span></div><div class="row">${CONF.uni ? `<button class="btn ok" type="button" data-act="go" data-v="sheet">สรุปและทบทวน ${ICON.arrow}</button>` : `<button class="btn ghost" type="button" data-act="go" data-v="sheet">${ICON.dl} ใบกิจกรรม</button><button class="btn ok" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>`}</div></div>`:''}
   </div>`;
 }
 
@@ -871,7 +890,7 @@ function resPop(lab, t, cls){ const st = $('#stage'); if(!st) return; let d = $(
   d.innerHTML = `${lab ? `<span class="l">${esc(lab)}</span>` : ''}<span class="${cls}">${esc(t)}</span>`; d.classList.remove('show'); void d.offsetWidth; d.classList.add('show');
   const r = $('#pRes'); if(r){ r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); } }
 function nextPartBtn(i){ const n = PARTS.length; for(let d = 1; d < n; d++){ const j = (i + d) % n; if(!S.labDone[j]) return `<button class="btn ok" type="button" data-act="part" data-v="${j}">ไป${PARTS[j].k} ${ICON.arrow}</button>`; } return lastBtn(); }
-function lastBtn(){ const all = S.labDone.every(Boolean); return all ? `<button class="btn ok" type="button" data-act="go" data-v="${CONF.uni ? 'sheet' : 'post'}">${CONF.uni ? 'สรุปและทบทวน' : 'แบบทดสอบหลังเรียน'} ${ICON.arrow}</button>` : `<button class="btn ok" type="button" data-act="go" data-v="picker">เลือกทำตอนที่เหลือ ${ICON.arrow}</button>`; }
+function lastBtn(){ const all = S.labDone.every(Boolean); return all ? `<button class="btn ok" type="button" data-act="go" data-v="${UR ? 'sheet' : 'post'}">${UR ? 'สรุปและทบทวน' : 'แบบทดสอบหลังเรียน'} ${ICON.arrow}</button>` : `<button class="btn ok" type="button" data-act="go" data-v="picker">เลือกทำตอนที่เหลือ ${ICON.arrow}</button>`; }
 /* ---- end-of-part questions (primary) ---- */
 const EQ = i => (typeof ENDQ!=='undefined' && ENDQ && ENDQ[i]) || [];
 function eqSt(i){ S.eq = S.eq || {}; const st = S.eq[i] = S.eq[i] || {a:{}, w:{}}; st.r = st.r || {}; st.wr = st.wr || {}; return st; }
@@ -1094,7 +1113,7 @@ function helpRender(){ const el = $('#helper'); if(!el) return; const d = HELP.d
   el.innerHTML = `<div class="row spread"><b>💡 ${d.title}</b><button type="button" class="linkbtn" data-act="help" data-k="close">ปิด</button></div>
     <div class="hdots">${d.steps.map((s,j)=>`<span class="${j < HELP.k ? 'ok' : j===HELP.k ? 'on' : ''}">${j + 1}</span>`).join('')}</div>
     <div class="hst"><div class="ht">${st.h}</div><div>${st.body || ''}</div>
-    ${st.keys ? `<div class="kseq">${st.keys.map(k=>`<span>${(KL[k] || [k])[0]}</span>`).join('')}</div><button type="button" class="btn ghost sm" data-act="help" data-k="blink">✨ ให้ปุ่มกะพริบบนเครื่องคิดเลข</button>` : ''}
+    ${st.keys && !JR ? `<div class="kseq">${st.keys.map(k=>`<span>${(KL[k] || [k])[0]}</span>`).join('')}</div><button type="button" class="btn ghost sm" data-act="help" data-k="blink">✨ ให้ปุ่มกะพริบบนเครื่องคิดเลข</button>` : ''}
     ${st.ans!==undefined ? `<div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:8px"><input id="hin" inputmode="decimal" placeholder="${st.ph || 'คำตอบของขั้นนี้'}" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid #D6DCEA;border-radius:10px;font:inherit;font-size:15px"><button type="button" class="btn sm" data-act="help" data-k="check">ตรวจ</button></div>` : ''}
     ${HELP.msg ? `<div class="hmsg">${HELP.msg}</div>` : ''}</div>
     <div class="row spread" style="margin-top:8px">${HELP.k ? '<button type="button" class="btn ghost sm" data-act="help" data-k="prev">◀ ย้อน</button>' : '<span></span>'}
@@ -1141,7 +1160,7 @@ ${CONF.uni ? `          <button class="ibtn" type="button" data-act="whyopen" ar
         ${PD || MD ? `<div class="box pres${MD ? ' md' : ''}${MDC ? ' c' + (ui.resOpen ? '' : ' shut') : ui.resMini ? ' mini' : ''}" id="pRes" aria-live="polite"></div>` : ''}${MDC ? `<div class="reschip" id="resChip"${ui.resOpen ? ' hidden' : ''}></div>` : ''}
         <div id="stageOverlay"></div>
       </section>${PD ? '<div class="pdbar"><div class="box pdock" id="pCtrl"></div></div></div>' : ''}
-      ${CONF.uni ? `<aside class="panel"><div id="panel" style="display:flex;flex-direction:column;gap:14px;min-width:0" aria-label="แผงปรับค่า"></div><div id="helper" hidden></div><div class="calc${CALC.open ? '' : ' shut'}" id="calc">${calcHTML()}</div></aside>${whyModal(p)}` : '<aside class="panel" id="panel" aria-label="แผงปรับค่า"></aside>'}
+      ${CONF.uni ? `<aside class="panel"><div id="panel" style="display:flex;flex-direction:column;gap:14px;min-width:0" aria-label="แผงปรับค่า"></div><div id="helper" hidden></div><div${JR ? ' hidden' : ''} class="calc${CALC.open ? '' : ' shut'}" id="calc">${calcHTML()}</div></aside>${whyModal(p)}` : '<aside class="panel" id="panel" aria-label="แผงปรับค่า"></aside>'}
     </div>
   </div>`;
 }
@@ -1150,15 +1169,15 @@ ${CONF.uni ? `          <button class="ibtn" type="button" data-act="whyopen" ar
 const BOXC = '<span style="display:inline-block;width:15px;height:15px;border:1.6px solid #1E2340;border-radius:3px;margin-right:6px;vertical-align:-2px"></span>';
 const DOT = '<div style="height:30px;border-bottom:1.6px dotted #8A93AE"></div>';
 function sheetPages(){
-  const n = SHEET.length, name = PD ? '' : esc(S.nick || '');
+  const n = SHEET.length, name = (PD || JR) ? '' : esc(S.nick || '');
   return SHEET.map((s,si)=>{
-    const rows = s.rows.length, drawH = Math.max(110, 400 - rows*40 - (CONF.uni && S.concl && S.concl[si] ? 30 + 22*S.concl[si].length : 0));
+    const rows = s.rows.length, drawH = Math.max(110, 400 - rows*40 - (UR && S.concl && S.concl[si] ? 30 + 22*S.concl[si].length : 0));
     const cell = 'padding:9px 10px;border:1.2px solid #C9D2E6;font-size:14.5px;vertical-align:middle';
     return `<div style="width:794px;height:1123px;box-sizing:border-box;padding:40px 50px 30px;background:#fff;color:#1E2340;font-family:Anuphan,'Noto Sans Thai',sans-serif;font-size:15px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #3B6FD8;padding-bottom:10px">
         <div><div style="font-family:Mitr,sans-serif;font-size:13px;color:#3B6FD8">ParK_iLab · ${CONF.subject}</div>
         <div style="font-family:Mitr,sans-serif;font-size:${si?19:24}px;font-weight:600">ใบกิจกรรม: ${CONF.title}</div></div>
-        ${PD ? `<div style="font-size:14px;text-align:right;line-height:2.1">ชื่อ ...................................................<br>ชั้น ................ เลขที่ ......... วันที่ ....................</div>` : `<div style="font-size:14px;text-align:right;line-height:1.9">ชื่อเล่น <b style="font-family:Mitr,sans-serif;font-size:17px;border-bottom:1.6px dotted #8A93AE;padding:0 12px">${name || '&nbsp;'.repeat(24)}</b><br>วันที่ ..............................</div>`}
+        ${(PD || JR) ? `<div style="font-size:14px;text-align:right;line-height:2.1">ชื่อ ...................................................<br>ชั้น ................ เลขที่ ......... วันที่ ....................</div>` : `<div style="font-size:14px;text-align:right;line-height:1.9">ชื่อเล่น <b style="font-family:Mitr,sans-serif;font-size:17px;border-bottom:1.6px dotted #8A93AE;padding:0 12px">${name || '&nbsp;'.repeat(24)}</b><br>วันที่ ..............................</div>`}
       </div>
       <div style="font-family:Mitr,sans-serif;font-size:19px;font-weight:500;color:#2A54AE">${s.title}</div>
       <div><div style="font-weight:600">1. คำทำนายของฉัน</div><div style="font-size:14px;color:#3D4466">${esc(PARTS[si].pred.q)}</div>${DOT}${DOT}</div>
@@ -1166,20 +1185,20 @@ function sheetPages(){
         <table style="width:100%;border-collapse:collapse"><tr><th style="${cell};background:#EEF3FC;text-align:left;width:46%">${s.cols[0]}</th><th style="${cell};background:#EEF3FC;text-align:left">${s.cols[1]}</th></tr>
         ${s.rows.map(r=>`<tr><td style="${cell}">${r[1]}</td><td style="${cell};line-height:1.9">${Array.isArray(r[2]) ? r[2].map(o=>`<span style="display:inline-block;margin-right:14px;white-space:nowrap">${BOXC}${o}</span>`).join('') : r[2]}</td></tr>`).join('')}</table></div>
       <div><div style="font-weight:600;margin-bottom:6px">3. วาดภาพสิ่งที่สังเกตเห็น</div><div style="height:${drawH}px;border:1.6px dashed #9CB0D8;border-radius:10px"></div></div>
-      ${CONF.uni && S.concl && S.concl[si] ? `<div style="border:1.4px solid #9FD6BE;background:#F2FBF6;border-radius:10px;padding:8px 12px;font-size:13.5px"><div style="font-weight:600;color:#1D6B4F">ข้อสรุปจากหลักฐานในห้องแลป (ระบบบันทึกให้)</div>${S.concl[si].map(x=>`<div>• ${x}</div>`).join('')}</div>` : ''}
+      ${UR && S.concl && S.concl[si] ? `<div style="border:1.4px solid #9FD6BE;background:#F2FBF6;border-radius:10px;padding:8px 12px;font-size:13.5px"><div style="font-weight:600;color:#1D6B4F">ข้อสรุปจากหลักฐานในห้องแลป (ระบบบันทึกให้)</div>${S.concl[si].map(x=>`<div>• ${x}</div>`).join('')}</div>` : ''}
       <div><div style="font-weight:600">4. สรุปผล</div><div style="font-size:14px;color:#3D4466">${esc(s.cq)}</div>${DOT}${DOT}${DOT}</div>
       <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:#8A93AE"><span>ห้องแลปโดย ปาร์คณัฐพล</span><span>หน้า ${si+1} / ${n}</span></div>
     </div>`;
   });
 }
 function vSheet(){
-  if(CONF.uni) return vReview();
+  if(UR) return vReview();
   return `<div class="wrap" style="max-width:980px">
-    <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">${PD ? 'สำหรับครู' : 'ขั้นที่ 4'}</span></div><h1 class="h1">ใบกิจกรรมบันทึกผล</h1>${PD ? '<p class="sub" style="margin:0">ไม่บังคับ ครูเลือกได้ว่าจะปริ้นแจกนักเรียนหรือไม่ ใบกิจกรรมมีช่องว่างให้นักเรียนเขียนชื่อเอง</p>' : ''}
-      ${PD ? '' : `<p class="sub">ดาวน์โหลดไปปริ้นใส่กระดาษ A4 แล้วเขียนคำทำนาย บันทึกผล วาดภาพ และสรุปผลด้วยลายมือของตัวเอง เปิดได้ตั้งแต่ยังไม่เริ่มทดลอง</p>`}</header>
-    <section class="card pad row spread"><div><h2 style="font-size:20px">${PD ? 'ใบกิจกรรม ' + esc(CONF.short) : 'ใบกิจกรรมของ ' + esc(S.nick || '-')}</h2><div class="note">กระดาษ A4 จำนวน ${SHEET.length} หน้า${S.sheetDone ? ' · ดาวน์โหลดแล้ว' : ''}</div></div>
+    <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">${(PD || JR) ? 'สำหรับครู' : 'ขั้นที่ 4'}</span></div><h1 class="h1">ใบกิจกรรมบันทึกผล</h1>${(PD || JR) ? '<p class="sub" style="margin:0">ไม่บังคับ ครูเลือกได้ว่าจะปริ้นแจกนักเรียนหรือไม่ ใบกิจกรรมมีช่องว่างให้นักเรียนเขียนชื่อเอง</p>' : ''}
+      ${(PD || JR) ? '' : `<p class="sub">ดาวน์โหลดไปปริ้นใส่กระดาษ A4 แล้วเขียนคำทำนาย บันทึกผล วาดภาพ และสรุปผลด้วยลายมือของตัวเอง เปิดได้ตั้งแต่ยังไม่เริ่มทดลอง</p>`}</header>
+    <section class="card pad row spread"><div><h2 style="font-size:20px">${(PD || JR) ? 'ใบกิจกรรม ' + esc(CONF.short) : 'ใบกิจกรรมของ ' + esc(S.nick || '-')}</h2><div class="note">กระดาษ A4 จำนวน ${SHEET.length} หน้า${S.sheetDone ? ' · ดาวน์โหลดแล้ว' : ''}</div></div>
       <div class="row"><button class="btn" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลด PDF ไปปริ้น</button>
-      ${!PD && S.labDone.every(Boolean) ? `<button class="btn ghost" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>` : ''}</div></section>
+      ${!PD && !JR && S.labDone.every(Boolean) ? `<button class="btn ghost" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>` : ''}</div></section>
     <div class="papers-wrap"><div class="papers">${sheetPages().map(p=>`<div class="paper">${p}</div>`).join('')}</div></div>
   </div>`;
 }
@@ -1262,13 +1281,14 @@ function vResult(){
   const line = hi ? (diff>0 ? `ได้ ${post} คะแนน เพิ่มขึ้น ${diff} คะแนน ${SR ? 'ทำได้ดีมาก รักษามาตรฐานนี้ไว้' : 'เก่งมาก สู้ ๆ ต่อไปนะ!'}` : `ได้ ${post} คะแนน ${SR ? 'ทำได้ดีมาก' : 'เก่งมาก!'}`) : mid ? `ได้ ${post} คะแนน ${SR ? 'ผ่านเกณฑ์ครึ่งหนึ่งแล้ว ทบทวนเฉลยข้อที่ผิดให้เข้าใจเหตุผล' : 'เกือบแล้ว! ลองอ่านเฉลยข้อที่ผิดดูนะ'}` : `ได้ ${post} คะแนน ${SR ? 'ยังต่ำกว่าเกณฑ์ อ่านเฉลยแล้วกลับไปทดลองซ้ำในตอนที่ยังไม่เข้าใจ' : 'ไม่เป็นไรนะ ลองอ่านเฉลยแล้วกลับไปทดลองอีกครั้ง'}`;
   return `<div class="wrap" style="max-width:980px">
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag g">ทำครบทุกขั้นตอน</span></div><h1 class="h1">ผลคะแนน</h1></header>
+    ${sendBox()}
     <section class="card pad mascot-row">${mascot(hi?(post===NQ?'sparkle':'cool'):mid?'sweat':'tired',110)}<div class="say"><b>${esc(nk(line))}</b><span>เทียบคะแนนก่อนเรียนกับหลังเรียนของเรา</span></div></section>
     <div class="score-row">
       <div class="score"><span class="note">ก่อนเรียน</span><span class="big">${NOPRE ? '<small>ไม่ได้ทำ</small>' : `${pre}<small> / ${NQ}</small>`}</span><div class="bar"><i style="width:${NOPRE ? 0 : pre/NQ*100}%;background:#9CB5EA"></i></div></div>
       <div class="score" style="background:var(--ok-soft)"><span class="note" style="color:#1D6B4F">หลังเรียน</span><span class="big">${post}<small> / ${NQ}</small></span><div class="bar"><i style="width:${post/NQ*100}%;background:var(--ok)"></i></div></div>
     </div>
     <section class="card pad gsec"><div class="row spread"><h2>เฉลยแบบทดสอบหลังเรียน</h2>
-      ${CONF.uni ? '<button class="btn ghost sm" type="button" data-act="go" data-v="sheet">ดูการ์ดสรุปผล</button>' : `<button class="btn ghost sm" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลดใบกิจกรรม</button>`}</div>
+      ${UR ? '<button class="btn ghost sm" type="button" data-act="go" data-v="sheet">ดูการ์ดสรุปผล</button>' : `<button class="btn ghost sm" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลดใบกิจกรรม</button>`}</div>
       <div class="rev">${QUIZ.map((it,i)=>{
         const me = S.post.a[i], ok = me===it.a;
         const name = j => it.labels ? it.labels[j] : it.o[j];
@@ -1306,7 +1326,7 @@ async function makePdf(btn){
   btn.disabled = false; btn.innerHTML = label;
 }
 
-/* ================= 3D LAB: แรงแม่เหล็ก ================= */
+/* ================= 3D LAB: ฟิสิกส์นิวเคลียร์และอนุภาค ================= */
 const Lab = (function(){
   if(!window.THREE || !THREE.OrbitControls) return {
     mount(){ const box = $('#stage'); if(box) box.innerHTML = `<div class="overlay"><div class="card"><h2>โหลดห้องแลป 3 มิติไม่สำเร็จ</h2><p class="note" style="margin:0">ตรวจสอบอินเทอร์เน็ต แล้วรีเฟรชหน้านี้อีกครั้ง</p></div></div>`; const p = $('#panel'); if(p) p.innerHTML = ''; },
@@ -1314,17 +1334,31 @@ const Lab = (function(){
   };
   let R = null, P = null;
   const TABLE_Y = 0.15;
+  const V = (x,y,z) => new THREE.Vector3(x,y,z), UP = V(0,1,0);
   const CAMS = [
-    {pos:new THREE.Vector3(0, 6.4, 7.2), tgt:new THREE.Vector3(0, .3, .1)},
-    {pos:new THREE.Vector3(0, 6.2, 7.2), tgt:new THREE.Vector3(0, .3, 0)},
-    {pos:new THREE.Vector3(2.6, 3.4, 6.4), tgt:new THREE.Vector3(0, 1.75, 0)}
+    {pos:V(0,2.2,3.3), tgt:V(0,.42,0)},
+    {pos:V(0,1.8,3.3), tgt:V(0,.62,0)},
+    {pos:V(0,1.8,3.4), tgt:V(0,.4,0)},
+    {pos:V(0,1.5,3.4), tgt:V(0,.72,0)},
+    {pos:V(0,2.4,3.0), tgt:V(0,.52,0)}
   ];
-  const V = (x,y,z) => new THREE.Vector3(x,y,z);
   function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
   const METAL = () => mat(0xB9C0CE, {metalness:.8, roughness:.3});
-  function shadowAll(g){ g.traverse(m=>{ if(m.isMesh){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
-  function cyl(rt,rb,h,m,seg=24){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg), m); }
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
+  function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
+  function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
+  function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
+  function textPlane(text, color, w, h, flat=true){
+    const tex = canvasTex(512, Math.round(512*h/w), (x, cw, ch)=>{
+      x.fillStyle = color; x.beginPath(); x.roundRect ? x.roundRect(4,4,cw-8,ch-8,24) : x.rect(4,4,cw-8,ch-8); x.fill();
+      x.fillStyle = '#fff'; x.font = `600 ${Math.round(ch*.42)}px Mitr, Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, cw/2, ch/2+4);
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({map:tex, roughness:.8, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4}));
+    if(flat) m.rotation.x = -Math.PI/2; return m;
+  }
 
   function initR(){
     if(R) return true;
@@ -1333,435 +1367,426 @@ const Lab = (function(){
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
       renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       const scene = new THREE.Scene(); scene.background = new THREE.Color(0xEDF1FA);
-      const camera = new THREE.PerspectiveCamera(40, 1, 0.3, 60);
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.3, 60);
       const controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = .08;
-      controls.minDistance = 3.5; controls.maxDistance = 15; controls.maxPolarAngle = 1.42; controls.minPolarAngle = .2;
+      controls.minDistance = 3; controls.maxDistance = 15; controls.maxPolarAngle = 1.45; controls.minPolarAngle = .15;
       scene.add(new THREE.HemisphereLight(0xffffff, 0xC9D3EC, .85));
-      const sun = new THREE.DirectionalLight(0xffffff, .9); sun.position.set(4, 9, 6); sun.castShadow = true;
+      const sun = new THREE.DirectionalLight(0xffffff, .85); sun.position.set(4, 9, 6); sun.castShadow = true;
       sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera, {left:-6,right:6,top:6,bottom:-5}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = .02;
       scene.add(sun);
       const top = box(9.4,.3,5.6, mat(0xA88762,{roughness:.75, polygonOffset:true, polygonOffsetFactor:4, polygonOffsetUnits:8})); top.receiveShadow = true; scene.add(top);
       scene.add(box(9.5,.1,5.7, mat(0x6E5034), 0, -.2, 0));
-      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 580; const cx = cv.getContext('2d');
-      const wg = cx.createLinearGradient(0,0,0,580); wg.addColorStop(0,'#A88762'); wg.addColorStop(1,'#9C7A55'); cx.fillStyle = wg; cx.fillRect(0,0,1024,580);
+      const tex = canvasTex(1024, 580, (cx)=>{
+        const wg = cx.createLinearGradient(0,0,0,580); wg.addColorStop(0,'#A88762'); wg.addColorStop(1,'#9C7A55'); cx.fillStyle = wg; cx.fillRect(0,0,1024,580);
         let sd = 7; const rnd = ()=>{ sd = (sd*9301+49297)%233280; return sd/233280; };
         for(let y=-20;y<600;y+=11){ cx.strokeStyle = `rgba(70,45,20,${(.10+rnd()*.18).toFixed(3)})`; cx.lineWidth = 3+rnd()*5; cx.beginPath(); const ph = rnd()*6; cx.moveTo(0,y); for(let x=0;x<=1024;x+=16) cx.lineTo(x, y+Math.sin(x/170+ph)*7+Math.sin(x/53+ph*2)*2); cx.stroke(); }
         for(let k=0;k<2;k++){ const kx = 80+rnd()*860, ky = 40+rnd()*500; cx.strokeStyle = 'rgba(70,45,20,.13)'; cx.lineWidth = 2; for(let r=6;r<30;r+=8){ cx.beginPath(); cx.ellipse(kx,ky,r*2.4,r*.7,0,0,Math.PI*2); cx.stroke(); } }
         for(let k=1;k<6;k++){ cx.fillStyle = 'rgba(60,38,15,.35)'; cx.fillRect(0,k*96.6,1024,1.5); }
         cx.fillStyle = 'rgba(255,245,230,.45)'; cx.font = '600 22px sans-serif'; cx.fillText('ParK_iLab · ปาร์คณัฐพล', 24, 556);
-      const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+      });
       const mp = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 4.9), new THREE.MeshStandardMaterial({map:tex, roughness:.85, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}));
       mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
-      const comps = new THREE.Group(); scene.add(comps);
-      const misc = new THREE.Group(); scene.add(misc);
-      R = {renderer, scene, camera, controls, comps, misc, raycaster:new THREE.Raycaster(), plane:new THREE.Plane(V(0,1,0), -TABLE_Y), active:false, ro:null};
+      const world = new THREE.Group(); scene.add(world);
+      R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
   }
-  const texCache = {};
-  function sign(ch, color, size=.26){
-    const key = ch+color; if(!texCache[key]){
-      const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
-      x.fillStyle = '#fff'; x.beginPath(); x.arc(32,32,28,0,Math.PI*2); x.fill(); x.strokeStyle = color; x.lineWidth = 5; x.stroke();
-      x.fillStyle = color; x.font = '700 38px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 32, 34);
-      texCache[key] = new THREE.CanvasTexture(c);
-    }
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({map:texCache[key]})); s.scale.set(size,size,size); return s;
-  }
-  function textPlane(text, color, w, h){
-    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512*h/w); const x = c.getContext('2d');
-    x.fillStyle = color; x.beginPath(); x.roundRect ? x.roundRect(4,4,c.width-8,c.height-8,24) : x.rect(4,4,c.width-8,c.height-8); x.fill();
-    x.fillStyle = '#fff'; x.font = `600 ${Math.round(c.height*.5)}px Mitr, Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, c.width/2, c.height/2+4);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c), roughness:.8, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4}));
-    m.rotation.x = -Math.PI/2; return m;
-  }
 
-  /* ----- builders ----- */
-  function magnetMesh(){
-    const g = new THREE.Group();
-    g.add(box(.72,.24,.32, mat(0xE25555,{roughness:.4}), .36, .12, 0));
-    g.add(box(.72,.24,.32, mat(0x3B6FD8,{roughness:.4}), -.36, .12, 0));
-    const n = sign('N','#E25555'); n.position.set(.36,.42,0); g.add(n);
-    const s = sign('S','#3B6FD8'); s.position.set(-.36,.42,0); g.add(s);
-    g.userData.ends = {N:V(.74,.12,0), S:V(-.74,.12,0)};
-    return shadowAll(g);
+  /* ----- shared equipment ----- */
+  function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
+    const g = new THREE.Group(); g.userData.id = id;
+    const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
+    const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
+    const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
+    Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
-  function makeMagnet(){ const g = new THREE.Group(); const m = magnetMesh(); g.add(m); g.userData.mag = m; g.userData.labelY = .8; return g; }
-  function clipMesh(scale=1){
-    const pts = [V(-.24,0,-.055),V(.2,0,-.055),V(.25,0,0),V(.2,0,.055),V(-.17,0,.055),V(-.21,0,.015),V(-.17,0,-.02),V(.14,0,-.02)].map(p=>p.multiplyScalar(scale));
-    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, .013*scale, 6), METAL());
-    m.castShadow = true; return m;
+  function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
+  function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
+    const g = new THREE.Group(); g.userData.id = id;
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
+    Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
-  function makeObj(type){
-    const g = new THREE.Group(); let size = .15;
-    const steel = mat(0x9AA3B5, {metalness:.8, roughness:.3});
-    if(type==='nail'){ const s = cyl(.035,.035,.8,steel,12); s.rotation.z = Math.PI/2; s.position.y = .05; g.add(s);
-      const h = cyl(.09,.09,.03,steel); h.rotation.z = Math.PI/2; h.position.set(-.41,.05,0); g.add(h);
-      const t = new THREE.Mesh(new THREE.ConeGeometry(.035,.12,12), steel); t.rotation.z = -Math.PI/2; t.position.set(.46,.05,0); g.add(t); size = .1; }
-    if(type==='clip'){ const c = clipMesh(1.3); c.position.y = .03; g.add(c); size = .1; }
-    if(type==='nut'){ const n = cyl(.15,.15,.1,steel,6); n.position.y = .05; g.add(n); const h = cyl(.07,.07,.104,mat(0x4A5166),20); h.position.y = .05; g.add(h); size = .12; }
-    if(type==='spoon'){ const b = new THREE.Mesh(new THREE.SphereGeometry(.2,24,16), mat(0x7ED6B5,{roughness:.35})); b.scale.set(1,.3,.75); b.position.set(.3,.06,0); g.add(b);
-      g.add(box(.6,.04,.08, mat(0x7ED6B5,{roughness:.35}), -.18,.05,0)); }
-    if(type==='eraser'){ g.add(box(.42,.16,.22, mat(0xF3F4F8,{roughness:.9}), 0,.08,0)); g.add(box(.2,.17,.23, mat(0x5B8DEF), .1,.085,0)); }
-    if(type==='pencil'){ const s = cyl(.05,.05,.8,mat(0xFFC94D,{roughness:.5}),6); s.rotation.z = Math.PI/2; s.position.y = .05; g.add(s);
-      const t = new THREE.Mesh(new THREE.ConeGeometry(.05,.14,6), mat(0xE8C9A0)); t.rotation.z = -Math.PI/2; t.position.set(.47,.05,0); g.add(t);
-      const e = cyl(.05,.05,.08,mat(0xFF8FB1),6); e.rotation.z = Math.PI/2; e.position.set(-.44,.05,0); g.add(e); }
-    if(type==='can'){ const c = cyl(.2,.2,.5,mat(0xD7DCE5,{metalness:.6, roughness:.35}),32); c.position.y = .25; g.add(c);
-      const b = cyl(.203,.203,.2,mat(0xE25555),32); b.position.y = .25; g.add(b); size = .22; }
-    if(type==='marble'){ const s = new THREE.Mesh(new THREE.SphereGeometry(.13,24,16), new THREE.MeshStandardMaterial({color:0x6EA8FF, transparent:true, opacity:.8, roughness:.05})); s.position.y = .13; g.add(s); size = .14; }
-    g.userData.size = size;
-    return shadowAll(g);
-  }
-  function makeTray(label, color, hex){
-    const g = new THREE.Group(), w = 2.5, d = 1.5;
-    g.add(box(w,.05,d, mat(hex,{roughness:.8}), 0,.025,0));
-    const rim = mat(color);
-    g.add(box(w,.14,.05, rim, 0,.07, d/2)); g.add(box(w,.14,.05, rim, 0,.07,-d/2));
-    g.add(box(.05,.14,d, rim, w/2,.07,0)); g.add(box(.05,.14,d, rim,-w/2,.07,0));
-    const t = textPlane(label, '#'+color.toString(16).padStart(6,'0'), 1.7, .42); t.position.set(0,.01,d/2+.32); g.add(t);
-    g.userData.fixed = true; g.userData.w = w; g.userData.d = d;
-    return shadowAll(g);
-  }
-
-  /* ----- part setup ----- */
-  const defaults = i => [{}, {}, {d:6, barrier:'none'}][i];
-  const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} return s; };
-  const fresh = i => ({i, s:restoreS(i), c:{}, objs:[], clips:[], labels:[], celebrate:false, dirty:false, m1v:0, inter:null, clipFrom:null});
-  function place(g, id, x, z){ g.position.set(x, TABLE_Y, z); g.userData.id = id; R.comps.add(g); P.c[id] = g; return g; }
-  function clearAll(){
-    [R.comps, R.misc].forEach(gr=>{ while(gr.children.length) gr.remove(gr.children[0]); });
-  }
-  function build(){
-    clearAll(); P.c = {}; P.objs = []; P.clips = []; P.labels = [];
-    const cam = CAMS[P.i]; R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt);
-    if(P.i===0){
-      const tY = makeTray('ดูดได้', 0x2FA57A, 0xE3F7EF); tY.position.set(-2.75, TABLE_Y, -1.25); R.misc.add(tY); P.trayY = tY;
-      const tN = makeTray('ดูดไม่ได้', 0xD9534F, 0xFDE8E8); tN.position.set(2.75, TABLE_Y, -1.25); R.misc.add(tN); P.trayN = tN;
-      const m = place(makeMagnet(), 'mag', 0, 1.6); P.labels.push({obj:m, dy:.8, text:()=>'แม่เหล็ก'});
-      P3_OBJECTS.forEach((o,k)=>{
-        const g = place(makeObj(o[0]), o[0], -3.5 + k*1.0, .3);
-        g.rotation.y = (k%3-1)*.4;
-        Object.assign(g.userData, {name:o[1], magnetic:o[2], home:g.position.clone(), homeRot:g.rotation.y, stuck:null, cool:0, jit:(Math.random()-.5)*.36});
-        P.objs.push(g); P.labels.push({obj:g, dy:.5, text:()=>o[1].replace(' (เหล็ก)','')});
-      });
-    } else if(P.i===1){
-      R.misc.add(box(8,.03,.8, mat(0xC9D3E8,{roughness:.7}), 0, TABLE_Y+.015, .9));
-      const cart = new THREE.Group();
-      cart.add(box(1.7,.12,.56, mat(0xB8C2D8), 0,.2,0));
-      [[-.6,.3],[.6,.3],[-.6,-.3],[.6,-.3]].forEach(([x,z])=>{ const w = cyl(.1,.1,.06,mat(0x2B3050),20); w.rotation.x = Math.PI/2; w.position.set(x,.1,z); cart.add(w); });
-      const m1 = magnetMesh(); m1.position.y = .26; cart.add(m1); cart.userData.mag = m1; cart.userData.axis = 'x';
-      shadowAll(cart);
-      place(cart, 'm1', 1.2, .9); P.labels.push({obj:cart, dy:1.0, text:()=>'แม่เหล็กบนรถ'});
-      const m2 = place(makeMagnet(), 'm2', -1.6, .9); P.labels.push({obj:m2, dy:.8, text:()=>'แม่เหล็ก (ลากได้)'});
-      P.pile = V(2.3, TABLE_Y, -1.4);
-      const plate = cyl(.75,.75,.03,mat(0xE6E9F2),32); plate.position.set(P.pile.x, TABLE_Y+.015, P.pile.z); R.misc.add(plate);
-      for(let k=0;k<12;k++){
-        const c = clipMesh(.9); const a = k*2.4, r = .1 + (k%4)*.13;
-        c.position.set(P.pile.x + Math.cos(a)*r, TABLE_Y+.04+(k%3)*.012, P.pile.z + Math.sin(a)*r); c.rotation.y = a*1.7;
-        c.userData.home = {p:c.position.clone(), r:c.rotation.y}; R.misc.add(c); P.clips.push(c);
-      }
-      P.labels.push({obj:plate, dy:.35, text:()=>'กองคลิป'});
-    } else {
-      const stand = new THREE.Group();
-      stand.add(box(1.6,.12,1.1, mat(0x3A4060), 0,.06,0));
-      const rod = cyl(.05,.05,4.4, METAL()); rod.position.set(-.7,2.2,0); stand.add(rod);
-      shadowAll(stand); stand.position.set(0, TABLE_Y, 0); R.misc.add(stand);
-      P.A = V(0, TABLE_Y+.12, 0);                      // thread anchor
-      P.T = 1.15; P.yTop = P.A.y + P.T + .3;           // top of the clip when it floats
-      const anchor = cyl(.05,.05,.04, METAL()); anchor.position.copy(P.A); R.misc.add(anchor);
-      const mg = new THREE.Group(); const mm = magnetMesh(); mm.rotation.z = Math.PI/2; mm.position.set(.12,.74,0); mg.add(mm);   // S end at the bottom
-      mg.userData.lift = true; place(mg, 'magv', 0, 0); P.labels.push({obj:mg, dy:1.75, text:()=>'แม่เหล็ก (ลากขึ้นลงได้)'});
-      P.arm = box(.72,.07,.08, METAL()); R.misc.add(P.arm);
-      const clip = clipMesh(1.5); clip.rotation.z = Math.PI/2; const cg = new THREE.Group(); clip.position.y = .15; cg.add(clip); R.misc.add(cg); P.clip = cg; P.clipY = P.A.y + .02;
-      P.labels.push({obj:cg, dy:-.25, text:()=>'คลิป'});
-      P.thread = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P.A, P.A]), new THREE.LineBasicMaterial({color:0x5B6280})); R.misc.add(P.thread);
-      // ruler: 0–10 cm from the top of the floating clip
-      const rc = document.createElement('canvas'); rc.width = 96; rc.height = 1024; const rx = rc.getContext('2d');
-      rx.fillStyle = '#FFF4D6'; rx.fillRect(0,0,96,1024); rx.strokeStyle = '#7A5A00'; rx.fillStyle = '#7A5A00'; rx.font = '600 30px sans-serif';
-      for(let k=0;k<=100;k++){ const y = 1024 - k*10.24; rx.lineWidth = k%10===0?4:2; rx.beginPath(); rx.moveTo(0,y); rx.lineTo(k%10===0?44:k%5===0?32:20,y); rx.stroke(); if(k%10===0 && k>0) rx.fillText(String(k/10), 52, y+10); }
-      const ruler = new THREE.Mesh(new THREE.PlaneGeometry(.26, 1.3), new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(rc), roughness:.7, side:THREE.DoubleSide}));
-      ruler.position.set(.42, P.yTop + .65, .1); R.misc.add(ruler);
-      P.sheet = box(1.1,.025,.95, mat(0xffffff)); P.sheet.castShadow = true; R.misc.add(P.sheet);
-      P.sheetArm = box(.6,.04,.04, METAL()); R.misc.add(P.sheetArm);
-      P.gapLabel = {obj:ruler, dy:.8, text:()=>`ระยะห่าง ${fmt(P.s.d)} ซม.`}; P.labels.push(P.gapLabel);
-      layoutP3(true);
-    }
-    labelsDOM();
-    refresh();
-  }
-  const fmt = d => (Math.round(d*2)/2).toString();
-  const CM = .13;
-  const MATS = {paper:['กระดาษ',0xFFFFFF,{}], plastic:['แผ่นพลาสติก',0x9CC8FF,{transparent:true, opacity:.55}], wood:['แผ่นไม้บาง',0xC9A27A,{}], steel:['แผ่นเหล็ก',0x9AA3B5,{metalness:.8, roughness:.3}]};
-  function p3Attracted(){ return P.s.barrier!=='steel' && P.s.d <= 4.01; }
-  function layoutP3(){
-    const s = P.s, gap = s.d*CM, mb = P.yTop + gap, mg = P.c.magv;
-    mg.position.y = mb;
-    P.arm.position.set(-.35, mb + 1.5, 0);
-    if(s.barrier==='none'){ P.sheet.visible = false; P.sheetArm.visible = false; }
-    else {
-      const [,c,o] = MATS[s.barrier]; P.sheet.material = mat(c, o); P.sheet.visible = true; P.sheetArm.visible = true;
-      const y = P.yTop + gap/2; P.sheet.position.set(0, y, 0); P.sheetArm.position.set(-.55, y, 0);
-    }
-  }
-
-  /* ----- labels ----- */
-  function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
-  const v3 = new THREE.Vector3();
-  function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
-    box.querySelectorAll('[data-l]').forEach(el=>{
-      const l = P.labels[+el.dataset.l]; if(!l) return;
-      l.obj.getWorldPosition(v3); v3.y += l.dy; v3.project(R.camera);
-      el.style.transform = `translate(${(v3.x*.5+.5)*w}px, ${(-v3.y*.5+.5)*h}px) translate(-50%,-100%)`;
-      el.hidden = v3.z > 1; const t = l.text(); if(el.textContent !== t) el.textContent = t;
+  function setHot(g, on){ g.userData.plate.material.emissiveIntensity = on ? .6 : 0; g.userData.led.material.emissiveIntensity = on ? 1.2 : 0; g.userData.knob.rotation.z = on ? -1.2 : 0; }
+  const HOT_TOP = .26;
+  function makeSteam(n){ const arr = []; for(let k=0;k<n;k++){ const m = sph(.11, TRANS(0xFFFFFF, 0), 10); m.visible = false; m.userData.t = k/n*2; R.world.add(m); arr.push(m); } return arr; }
+  function runSteam(arr, src, on, dt, top){
+    arr.forEach(m=>{
+      const u = m.userData; u.t += dt;
+      if(u.live === undefined) u.live = on;
+      if(u.t > 2){ u.t -= 2; u.live = on; }
+      if(!u.live){ m.visible = false; return; }
+      const f = u.t/2; m.visible = true;
+      m.position.set(src.x + Math.sin(u.t*3 + u.phase)*.12*f, src.y + top + f*1.6, src.z + Math.cos(u.t*2 + u.phase)*.1*f);
+      m.scale.setScalar(.6 + f*1.4); m.material.opacity = .45*(1-f);
     });
   }
+  function at(o, x, y, z){ o.position.set(x, y, z); return o; }
+  const HITM = new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false});
+  function hitBox(w,h,d,y){ const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), HITM); m.position.y = y; return m; }
+  function scr(v){ const r = R.renderer.domElement.getBoundingClientRect(); const p = v.clone().project(R.camera); return {x:r.left + (p.x*.5+.5)*r.width, y:r.top + (-p.y*.5+.5)*r.height}; }
+  const num = v => { const x = parseFloat(String(v||'').replace(',', '.')); return isFinite(x) ? x : null; };
+  function hint(arr){ let t, n = 0; do{ t = arr[Math.floor(Math.random()*arr.length)]; n++; } while(arr.length > 1 && t===P.lastHint && n < 9); P.lastHint = t; return t; }
+  const rel = (a, b, r) => Math.abs(a - b) <= Math.abs(b)*r + 1e-9, pick1 = a => a[Math.floor(Math.random()*a.length)];
+  function lcd(w, h){ const t = canvasTex(320,128,()=>{}); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:t})); m.userData.t = t; return m; }
+  function lcdSet(m, txt, unit){ LabKit.lcdSet(m, txt, unit); }
+  const WY = TABLE_Y + .03;
+  const KT = LabKit;
+  function meter(x, z, col, letter, id){ const g = KT.dmm(letter); if(id) g.userData.id = id; g.scale.setScalar(1.12); g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
+  function wire(pts, col){ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p=>V(p[0], WY, p[1]))), new THREE.LineBasicMaterial({color:col || 0x2B3050})); R.world.add(l);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V(p[0], WY, p[1])), false, 'catmullrom', 0), pts.length*12, .012, 6, false), mat(col || 0x2B3050)); R.world.add(tube); return tube; }
+  function flow(pts, n){ const ps = pts.map(p=>V(p[0], WY + .02, p[1])), cum = [0]; for(let k=1;k<ps.length;k++) cum.push(cum[k-1] + ps[k].distanceTo(ps[k-1])); const L = cum[cum.length - 1];
+    const dots = Array.from({length:n}, (_,k)=>{ const d = sph(.022, mat(0xC9941A,{emissive:0xF2994A, emissiveIntensity:.8}), 8); d.userData.u = k/n; R.world.add(d); return d; });
+    const f = {ps, cum, L, dots, I:0}; P.flows.push(f); return f; }
+  function runFlows(dt){ (P.flows || []).forEach(f=>{ const sp = Math.min(1.2, f.I*1.6); f.dots.forEach(d=>{ d.visible = f.I > 1e-4; d.userData.u = (d.userData.u + sp*dt/f.L) % 1; const s = d.userData.u*f.L; let k = 1; while(k < f.cum.length - 1 && f.cum[k] < s) k++; const a = f.ps[k-1], b = f.ps[k], t = (s - f.cum[k-1])/Math.max(1e-6, f.cum[k] - f.cum[k-1]); d.position.lerpVectors(a, b, Math.min(1, t)); }); }); }
+  function resistor(x, z, alongZ, id){ const g = new THREE.Group(); if(id) g.userData.id = id; const b = cyl(.06,.06,.36, mat(0xD9B98A), 16); b.rotation.x = Math.PI/2; g.add(b);
+    [-.1,-.04,.02,.1].forEach((o,k)=>{ const r = cyl(.062,.062,.025, mat([0x8B4513,0x111111,0xE25555,0xD8B04A][k]), 16); r.rotation.x = Math.PI/2; r.position.z = o; g.add(r); });
+    const l = cyl(.008,.008,.6, METAL(), 6); l.rotation.x = Math.PI/2; g.add(l); g.add(hitBox(.3,.3,.6,0)); g.position.set(x, WY + .06, z); if(!alongZ) g.rotation.y = Math.PI/2; R.world.add(g); return g; }
+  function plot(cv, series, xmax, ymax, xl, yl){ if(!cv) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, L = 90, B = 64, T = 16, Rr = 16, pw = w - L - Rr, ph = h - B - T;
+    x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.strokeStyle = '#E3E8F2'; x.lineWidth = 1; for(let k=0;k<=5;k++){ const px = L + pw*k/5, py = T + ph*k/5; x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + ph); x.moveTo(L, py); x.lineTo(L + pw, py); x.stroke(); }
+    x.strokeStyle = '#1C2236'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, T); x.lineTo(L, T + ph); x.lineTo(L + pw, T + ph); x.stroke();
+    x.fillStyle = '#1C2236'; x.font = '600 24px sans-serif'; x.textAlign = 'center'; for(let k=0;k<=5;k++) x.fillText(+(xmax*k/5).toFixed(2) + '', L + pw*k/5, T + ph + 28); x.fillText(xl, L + pw/2, h - 4);
+    x.textAlign = 'right'; for(let k=0;k<=5;k++) x.fillText(+(ymax*k/5).toFixed(2) + '', L - 6, T + ph - ph*k/5 + 8); x.save(); x.translate(20, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore();
+    const X = v => L + pw*v/xmax, Y = v => T + ph - ph*v/ymax;
+    series.forEach(sr=>{ x.fillStyle = sr.col; x.strokeStyle = sr.col; x.lineWidth = 2.5; if(sr.line){ x.beginPath(); x.moveTo(X(sr.line[0][0]), Y(sr.line[0][1])); x.lineTo(X(sr.line[1][0]), Y(sr.line[1][1])); x.stroke(); } sr.pts.forEach(p=>{ x.beginPath(); x.arc(X(p[0]), Y(p[1]), 9, 0, 7); x.fill(); }); }); }
 
-  /* ----- physics per frame ----- */
-  function endsOf(magMesh){ magMesh.updateMatrixWorld(true); return {N:magMesh.localToWorld(magMesh.userData.ends.N.clone()), S:magMesh.localToWorld(magMesh.userData.ends.S.clone())}; }
-  const flat = (a,b) => Math.hypot(a.x-b.x, a.z-b.z);
-  function inTray(o, t){ return Math.abs(o.position.x - t.position.x) < t.userData.w/2 && Math.abs(o.position.z - t.position.z) < t.userData.d/2; }
-  function stepP1(dt){
-    const m = P.c.mag, E = endsOf(m.userData.mag), m0 = m.position, mis = S.miss[0];
-    P.objs.forEach(o=>{
-      const u = o.userData; if(u.stuck) return;
-      const dN = flat(o.position, E.N), dS = flat(o.position, E.S), dmin = Math.min(dN, dS);
-      if(!u.tested && (dmin < 1.15 || flat(o.position, m0) < 1.2)){ u.tested = true; P.dirty = true; }
-      if(drag && drag.g===o) return;
-      if(u.cool>0){ u.cool -= dt; return; }
-      if(u.magnetic && dmin < 1.05){
-        const pole = dN < dS ? 'N' : 'S', end = E[pole];
-        const out = end.clone().sub(m0); out.y = 0; out.normalize();
-        const perp = V(-out.z, 0, out.x);
-        const target = end.clone().addScaledVector(out, u.size).addScaledVector(perp, u.jit); target.y = TABLE_Y;
-        o.position.lerp(target, Math.min(1, dt*7));
-        if(o.position.distanceTo(target) < .05){ m.attach(o); u.stuck = m; P.dirty = true; }
-      }
-    });
-    if(P.objs.every(o=>o.userData.tested)) mis.test = 1;
-  }
-  function releaseAll(){
-    P.objs.forEach(o=>{ const u = o.userData; if(!u.stuck) return; R.comps.attach(o); o.position.copy(u.home); o.rotation.set(0,u.homeRot,0); u.stuck = null; u.cool = 1; });
-    refresh();
-  }
-  function sortState(){
-    let placed = 0, wrong = 0;
-    P.objs.forEach(o=>{ const u = o.userData; if(u.stuck) return; const y = inTray(o, P.trayY), n = inTray(o, P.trayN); if(y||n){ placed++; if((y && !u.magnetic) || (n && u.magnetic)) wrong++; } });
-    return {placed, wrong};
-  }
-  function stepP2(dt){
-    const cart = P.c.m1, m2 = P.c.m2, A = endsOf(cart.userData.mag), B = endsOf(m2.userData.mag), mis = S.miss[1];
-    let best = null;
-    ['N','S'].forEach(p=>['N','S'].forEach(q=>{ const d = flat(A[p], B[q]); if(!best || d < best.d) best = {d, p, q}; }));
-    const prev = P.inter; P.inter = null;
-    if(best && best.d < 1.7){
-      const same = best.p===best.q, dx = B[best.q].x - A[best.p].x;
-      P.inter = same ? 'repel' : 'attract'; P.pair = best.p+best.q;
-      if(!(drag && drag.g===cart)){
-        if(!same && best.d < .07){ P.m1v = 0; mis.attract = 1; }
-        else { const F = 2.4/(best.d*best.d + .15); P.m1v += (same ? -1 : 1) * Math.sign(dx||1) * F * dt; }
-      }
-      if(same && Math.abs(P.m1v) > .35){ if(P.pair==='NN') mis.repelN = 1; if(P.pair==='SS') mis.repelS = 1; }
-    }
-    if(!(drag && drag.g===cart)){
-      P.m1v *= Math.max(0, 1 - 2.8*dt); cart.position.x += P.m1v*dt;
-      if(cart.position.x < -3.4 || cart.position.x > 3.4){ cart.position.x = Math.max(-3.4, Math.min(3.4, cart.position.x)); P.m1v = 0; }
-    }
-    if(prev !== P.inter) P.dirty = true;
-    // clip pile
-    if(!P.clipFrom){
-      const near = [cart.userData.mag, m2.userData.mag].find(mm=>{ const c = new THREE.Vector3(); mm.getWorldPosition(c); return flat(c, P.pile) < .8; });
-      if(!near) P.pileArmed = true;
-      else if(P.pileArmed !== false) attachClips(near);
-    }
-  }
-  function attachClips(mm){
-    P.clipFrom = mm; S.miss[1].ends = 1; P.dirty = true;
-    P.clips.forEach((c,k)=>{
-      const where = k<5 ? 'N' : k<10 ? 'S' : 'mid';
-      mm.attach(c);
-      const j = (k%5), sx = where==='N' ? 1 : -1;
-      if(where==='mid') c.position.set(.05, .02, .18);
-      else c.position.set(sx*(.78 + (j%2)*.12), .12 - (j%3)*.06, -.18 + j*.09);
-      c.rotation.set((j-2)*.4, j*.9, where==='mid'?0:sx*(.6+j*.15));
-    });
-  }
-  function returnClips(){
-    P.clips.forEach(c=>{ R.misc.attach(c); c.position.copy(c.userData.home.p); c.rotation.set(0, c.userData.home.r, 0); });
-    P.clipFrom = null; P.pileArmed = false; refresh();
-  }
-  function stepP3(dt){
-    const up = p3Attracted();
-    const target = up ? P.yTop - .3 : P.A.y + .02;
-    P.clipY += (target - P.clipY) * Math.min(1, dt*6);
-    P.clip.position.set(up ? 0 : .35*(1 - (P.clipY - P.A.y)/(P.yTop - .3 - P.A.y)), P.clipY, 0);
-    P.clip.rotation.z = up ? 0 : -Math.PI/2*(1 - (P.clipY - P.A.y)/(P.yTop - .3 - P.A.y));
-    const cb = new THREE.Vector3(); P.clip.localToWorld(cb.set(0,0,0));
-    P.thread.geometry.setFromPoints([P.A, cb]);
-  }
+  function plot2(cv, series, x0, x1, y0, y1, xl, yl){ if(!cv) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, L = 90, B = 64, T = 16, Rr = 18, pw = w - L - Rr, ph = h - B - T;
+    const X = v => L + pw*(v - x0)/(x1 - x0), Y = v => T + ph - ph*(v - y0)/(y1 - y0);
+    x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.strokeStyle = '#E3E8F2'; x.lineWidth = 1; for(let k=0;k<=5;k++){ const px = L + pw*k/5, py = T + ph*k/5; x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + ph); x.moveTo(L, py); x.lineTo(L + pw, py); x.stroke(); }
+    x.strokeStyle = '#1C2236'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, T); x.lineTo(L, T + ph); x.lineTo(L + pw, T + ph); x.stroke();
+    if(x0 < 0 && x1 > 0){ x.strokeStyle = '#8A93A8'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(X(0), T); x.lineTo(X(0), T + ph); x.stroke(); x.setLineDash([]); }
+    if(y0 < 0 && y1 > 0){ x.strokeStyle = '#8A93A8'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(L, Y(0)); x.lineTo(L + pw, Y(0)); x.stroke(); x.setLineDash([]); }
+    x.fillStyle = '#1C2236'; x.font = '600 24px sans-serif'; x.textAlign = 'center'; for(let k=0;k<=5;k++) x.fillText(String(Math.round(x0 + (x1 - x0)*k/5)), L + pw*k/5, T + ph + 28); x.fillText(xl, L + pw/2, h - 4);
+    x.textAlign = 'right'; for(let k=0;k<=5;k++) x.fillText(String(Math.round(y0 + (y1 - y0)*k/5)), L - 6, T + ph - ph*k/5 + 8); x.save(); x.translate(20, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore();
+    x.save(); x.beginPath(); x.rect(L, T, pw, ph); x.clip();
+    series.forEach(sr=>{ x.fillStyle = sr.col; x.strokeStyle = sr.col; x.lineWidth = 3; if(sr.line){ x.setLineDash(sr.dash ? [8,6] : []); x.beginPath(); x.moveTo(X(sr.line[0][0]), Y(sr.line[0][1])); x.lineTo(X(sr.line[1][0]), Y(sr.line[1][1])); x.stroke(); x.setLineDash([]); }
+      if(sr.path){ x.beginPath(); sr.pts.forEach((p,k)=>k ? x.lineTo(X(p[0]), Y(p[1])) : x.moveTo(X(p[0]), Y(p[1]))); x.stroke(); } else sr.pts.forEach(p=>{ x.beginPath(); x.arc(X(p[0]), Y(p[1]), 8, 0, 7); x.fill(); }); }); x.restore(); }
+  function makeGauge(x, y, z, max, unit){ const g = new THREE.Group(); g.add(at(cyl(.2,.2,.08, mat(0x2C3035), 32), 0,0,0)); g.children[0].rotation.x = Math.PI/2;
+    const face = new THREE.Mesh(new THREE.CircleGeometry(.18, 40), new THREE.MeshBasicMaterial({map:canvasTex(256,256,(c,w,h)=>{ c.fillStyle = '#FFFDF5'; c.fillRect(0,0,w,h); c.strokeStyle = '#1C2236'; c.fillStyle = '#1C2236'; c.font = '700 20px sans-serif'; c.textAlign = 'center'; const cx = 128, cy = 128;
+      for(let k=0;k<=10;k++){ const a = (-135 + 27*k)*Math.PI/180, r1 = 112, r2 = k%2 ? 100 : 92; c.lineWidth = k%2 ? 2 : 4; c.beginPath(); c.moveTo(cx + r1*Math.sin(a), cy - r1*Math.cos(a)); c.lineTo(cx + r2*Math.sin(a), cy - r2*Math.cos(a)); c.stroke(); if(k%2===0) c.fillText(String(max*k/10), cx + 72*Math.sin(a), cy - 72*Math.cos(a) + 7); }
+      c.font = '600 18px sans-serif'; c.fillText(unit, cx, cy + 60); })}));
+    face.position.z = .041; g.add(face); const nd = new THREE.Group(); nd.add(at(box(.008,.15,.004, mat(0xB52A20)), 0,.07,0)); nd.add(at(cyl(.015,.015,.01, mat(0x1B1E22), 12), 0,0,0)); nd.children[1].rotation.x = Math.PI/2; nd.position.z = .045; g.add(nd); g.userData.nd = nd; g.userData.max = max;
+    g.position.set(x, y, z); R.world.add(g); return g; }
+  function setGauge(g, v){ g.userData.nd.rotation.z = -(-135 + 270*Math.max(0, Math.min(1, v/g.userData.max)))*Math.PI/180; }
+  function gas(n, inside){ const arr = []; for(let k=0;k<n;k++){ const m = sph(.022, mat(0xB52A20,{emissive:0x7A1010, emissiveIntensity:.3}), 8); const p = inside(true); m.position.copy(p); const d = V(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize(); m.userData.v = d; R.world.add(m); arr.push(m); } return arr; }
+  function runGas(arr, sp, dt, bounce){ arr.forEach(m=>{ m.position.addScaledVector(m.userData.v, sp*dt); bounce(m); }); }
 
-  /* ----- state + missions ----- */
+  const VOC = [[['Magnet','แม่เหล็ก'],['Iron','เหล็ก'],['Wood','ไม้'],['Plastic','พลาสติก']],[['North pole','ขั้วเหนือ'],['South pole','ขั้วใต้'],['Paper clip','คลิป']],[['Attract','ดูด'],['Repel','ผลัก']],[['Force','แรง'],['Distance','ระยะห่าง'],['Float','ลอย']],[['Compass','เข็มทิศ'],['North','เหนือ'],['South','ใต้'],['East','ตะวันออก'],['West','ตะวันตก']]];
+  const OB = [['ตะปู','เหล็ก',1],['คลิป','เหล็ก',1],['ฝาขวด','เหล็ก',1],['น็อต','เหล็ก',1],['กระป๋อง','อะลูมิเนียม',0],['กุญแจ','ทองเหลือง',0],['ช้อน','พลาสติก',0],['ดินสอ','ไม้',0]];
+  const PZ = [[-1.05,-.38],[-.38,-.38],[.32,-.38],[1.02,-.38],[-1.05,.42],[-.38,.42],[.32,.42],[1.02,.42]];
+  const DP = [['ขั้วเหนือ (N)',9],['ตรงกลาง',2],['ขั้วใต้ (S)',9]], PO = ['NN','NS','SN','SS'], BR = ['กระดาษ','พลาสติก','ไม้','เหล็ก'];
+  const DEF = [ ()=>({k:-1, r:{}}), ()=>({k:-1, r:{}}), ()=>({a:1, b:1, r:{}}), ()=>({d:1, b:-1, r:{}, q:{}}), ()=>({n:0, dir:0}) ];
+  const FILL = {
+    ob:{t:'แม่เหล็กดูดอะไร', rows:[['a','วัตถุที่ถูกดูดทำจาก',['เหล็ก','พลาสติก','ไม้'],0,'ดูช่องทำจาก'], ['b','กระป๋องอะลูมิเนียม',['ถูกดูด','ไม่ถูกดูด'],1,'ดูตาราง'], ['c','แม่เหล็กดูดโลหะ',['ทุกชนิด','บางชนิด'],1,'ทองเหลืองเป็นโลหะเหมือนกัน']]},
+    dp:{t:'ส่วนที่แรงที่สุด', rows:[['a','คลิปติดมากที่',['ปลายแท่ง','กลางแท่ง'],0,'ดูจำนวนคลิป'], ['b','ปลายทั้งสองข้างเรียกว่า',['ขั้วแม่เหล็ก','แกนแม่เหล็ก'],0,'มี N และ S'], ['c','แรงที่ขั้วเหนือกับขั้วใต้',['เท่ากัน','ไม่เท่ากัน'],0,'เทียบจำนวนคลิป']]},
+    po:{t:'แรงระหว่างขั้ว', rows:[['a','ขั้วเหมือนกัน',['ดูดกัน','ผลักกัน'],1,'ดู N กับ N'], ['b','ขั้วต่างกัน',['ดูดกัน','ผลักกัน'],0,'ดู N กับ S'], ['c','S กับ S',['ดูดกัน','ผลักกัน'],1,'ขั้วเหมือนหรือต่าง']]},
+    fl:{t:'แรงไม่สัมผัส', rows:[['a','แม่เหล็กดึงคลิปโดย',['ไม่ต้องแตะ','ต้องแตะก่อน'],0,'คลิปลอยอยู่กลางอากาศ'], ['b','ระยะห่างมากขึ้น แรง',['มากขึ้น','น้อยลง'],1,'คลิปตกที่ 3 cm'], ['c','แรงแม่เหล็กผ่านกระดาษ',['ได้','ไม่ได้'],0,'ดูผลของแผ่นกั้น'], ['d','แผ่นเหล็กทำให้คลิป',['ลอยต่อ','ตกลงมา'],1,'แผ่นเหล็กดึงแรงแม่เหล็กไว้']]},
+    cp:{t:'เข็มทิศ', rows:[['a','ขั้วเหนือของแม่เหล็กชี้ไปทาง',['ทิศเหนือ','ทิศตะวันออก'],0,'ดูตาราง'], ['b','หมุน 3 ครั้ง หยุดที่',['เดิมทุกครั้ง','คนละที่ทุกครั้ง'],0,'ดูตาราง'], ['c','เข็มของเข็มทิศคือ',['แม่เหล็ก','ไม้'],0,'จึงหันเหนือใต้เอง']]}
+  };
+  const NUM = {
+    n:{t:'ที่ขั้วเหนือมีคลิปมากกว่าตรงกลางกี่ตัว', f:'จำนวนที่ขั้วเหนือ − จำนวนตรงกลาง', ph:'เช่น 5', ans:()=>7, tol:.1, when:()=>[0,1,2].every(k=>P.s.r[k]), show:()=>'9 − 2 = 7 ตัว', tips:['ดูตาราง แล้วเอา 9 ลบ 2 ครับ']}
+  };
+  const txt = (w, h, t, o) => { o = o || {}; return KT.plane(w, h, KT.cv(Math.round(256*w/h), 256, (c, W, H)=>{ c.clearRect(0,0,W,H); if(o.bg){ c.fillStyle = o.bg; c.fillRect(0,0,W,H); } c.fillStyle = o.c || '#fff'; c.font = `700 ${o.s || 190}px Anuphan, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, W/2, H/2 + 8, W*.94); })); };
+  const flat = (m, x, y, z) => { m.rotation.x = -Math.PI/2; m.position.set(x, y, z); return m; };
+  const GLO = KT.cv(128,128,(c)=>{ const q = c.createRadialGradient(64,64,3,64,64,63); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.3,'rgba(255,255,255,.4)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0,0,128,128); });
+  const glowS = (col, s) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({map:GLO, color:col, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false})); p.scale.setScalar(s); return p; };
+  const wireT = (pts, r, m) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .12), Math.max(20, pts.length*10), r, 10, false), m);
+  function easel(x, w, h, draw){ const g = new THREE.Group(), c = KT.cv(900, Math.round(900*h/w), ()=>{}); g.add(KT.box(w + .09, h + .09, .04, KT.woodM(0x6E4630,.8,.4), 0,0,-.024)); g.add(new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:c}))); [-.36,.36].forEach(q=>g.add(KT.box(.05,h + .3,.05, KT.woodM(0x6E4630,.2,.6), q*w,-.12,-.07))); g.position.set(x, TY + h/2 + .2, -1.12); g.rotation.x = -.1; add(KT.shadow(g)); const re = ()=>{ const k = c.userData.c.getContext('2d'); k.setTransform(1,0,0,1,0,0); k.fillStyle = '#16233A'; k.fillRect(0,0,900,c.userData.c.height); k.lineCap = k.lineJoin = 'round'; k.strokeStyle = k.fillStyle = '#EAF1FB'; k.lineWidth = 6; draw(k, 900, c.userData.c.height); c.needsUpdate = true; }; re(); return re; }
+  const TX = (c, t, x, y, o) => { o = o || {}; c.fillStyle = o.c || '#FFD984'; c.font = `600 ${o.s || 40}px Anuphan, sans-serif`; c.textAlign = o.a || 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+  const TY = TABLE_Y, TAU = Math.PI*2;
+  const hs = n => { const q = Math.sin(n*127.1)*43758.5453; return q - Math.floor(q); };
+  const at3 = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+  const clay = (c, o) => new THREE.MeshPhysicalMaterial(Object.assign({color:c, roughness:.42, clearcoat:.35, clearcoatRoughness:.35}, o || {}));
+  const blob = (sx, sy, sz, m, x, y, z) => { const q = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), m); q.scale.set(sx, sy, sz); q.position.set(x || 0, y || 0, z || 0); return q; };
+  const vtube = (pts, r, m, n) => { const c = new THREE.CatmullRomCurve3(pts), N = n || 80, g = new THREE.TubeGeometry(c, N, 1, 18), q = g.attributes.position; for(let i=0;i<=N;i++){ const o = c.getPointAt(i/N), k = r(i/N); for(let j=0;j<=18;j++){ const a = i*19 + j; q.setXYZ(a, o.x + (q.getX(a) - o.x)*k, o.y + (q.getY(a) - o.y)*k, o.z + (q.getZ(a) - o.z)*k); } } g.computeVertexNormals(); return new THREE.Mesh(g, m); };
+  const grains = (n, r, col, sz) => { const g = new THREE.BoxGeometry(sz, sz, sz), m = new THREE.InstancedMesh(g, new THREE.MeshPhysicalMaterial({color:col, roughness:.35, clearcoat:.3}), n), o = new THREE.Object3D(); for(let k=0;k<n;k++){ const q = r*Math.sqrt(hs(k + 1)), a = hs(k + 900)*6.283, pile = 1 - Math.pow(q/r, 1.4); o.position.set(q*Math.cos(a), sz*.6 + hs(k + 300)*pile, q*Math.sin(a)); o.rotation.set(hs(k + 5)*6, hs(k + 9)*6, 0); o.scale.setScalar(.6 + hs(k + 77)*.8); o.updateMatrix(); m.setMatrixAt(k, o.matrix); } m.castShadow = m.receiveShadow = true; return m; };
+  const tagP = (w, h, t, bg, c) => KT.plane(w, h, KT.cv(512, Math.round(512*h/w), (x, W, H)=>{ x.fillStyle = bg || '#FBF7EA'; x.fillRect(0,0,W,H); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 6; x.strokeRect(6,6,W - 12,H - 12); x.fillStyle = c || '#1E2340'; x.font = `700 ${Math.round(H*.5)}px Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, W/2, H*.53, W*.9); }));
+  /* liquid-in-glass thermometer of length L showing T on a -10 to 110 scale */
+  const setTm = (g, L, T) => { const h = L*.86*clamp((T + 10)/120, 0, 1) + .03; g.userData.col.scale.y = h; g.userData.col.position.y = -L*.46 + h/2; };
+  /* stand behind (x,z) holding a rod that ends at (x, y, 0) */
+  const hold = (x, y, h, dx) => { const st = KT.stand(h, {w:.36, d:.36}); st.position.set(x + dx, TY, -.5); add(KT.shadow(st)); const b = KT.bosshead(); b.position.set(x + dx, TY + y, -.5); add(b); const a = V(x + dx, TY + y, -.5), e = V(x, TY + y, -.03), m = KT.cyl(.011,.011,a.distanceTo(e), KT.M.chrome(), 0,0,0, 14); m.position.copy(a).lerp(e, .5); m.quaternion.setFromUnitVectors(UP, e.clone().sub(a).normalize()); add(KT.shadow(m)); const c = new THREE.Mesh(new THREE.TorusGeometry(.028,.007,10,26), KT.M.steel()); c.rotation.x = Math.PI/2; c.position.set(x, TY + y, 0); add(c); };
+  /* ===== scenery shared by the primary labs ===== */
+  const puffT = () => R.pt0 || (R.pt0 = KT.cv(128,128,(c)=>{ const q = c.createRadialGradient(58,52,4,64,64,62); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.45,'rgba(255,255,255,.72)'); q.addColorStop(.8,'rgba(255,255,255,.18)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.clearRect(0,0,128,128); c.fillStyle = q; c.fillRect(0,0,128,128); }));
+  const puff = (g, x, y, z, s, col, op, sy) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({map:puffT(), color:col==null ? 0xffffff : col, transparent:true, opacity:op==null ? .85 : op, depthWrite:false})); m.position.set(x,y,z); m.scale.set(s, s*(sy || 1), 1); g.add(m); return m; };
+  const mixC = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), t).getHex();
+  const grassT = (rx, ry, base) => { const t = KT.cv(256,256,(c)=>{ c.fillStyle = base || '#7FA85A'; c.fillRect(0,0,256,256); for(let k=0;k<1800;k++){ c.strokeStyle = k%2 ? 'rgba(48,84,28,.32)' : 'rgba(186,212,126,.32)'; const x = hs(k)*256, y = hs(k*3)*256; c.beginPath(); c.moveTo(x,y); c.lineTo(x + 2,y - 6); c.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return KT.std(0xffffff, {map:t, roughness:1}); };
+  /* rounded lump with leaf-like bumps and darker underside */
+  const lump = (r, c1, c2, sd, sq) => { const g = new THREE.SphereGeometry(1, 34, 24), a = g.attributes.position, cl = [], A = new THREE.Color(c1), B = new THREE.Color(c2), v = new THREE.Vector3(); for(let i=0;i<a.count;i++){ v.fromBufferAttribute(a, i).normalize(); const n = Math.sin(v.x*7 + sd)*Math.sin(v.y*8 + sd*2)*Math.sin(v.z*7 + sd*3), f = Math.sin(v.x*23 + sd)*Math.sin(v.y*25)*Math.sin(v.z*22 + sd); const k = 1 + .13*n + .07*f; a.setXYZ(i, v.x*k*r, v.y*k*r*(sq || 1), v.z*k*r); const C = A.clone().lerp(B, clamp(.5 - v.y*.5 - f*.5, 0, 1)); cl.push(C.r, C.g, C.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); g.computeVertexNormals(); return new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors:true, roughness:.9})); };
+  const BARK = () => R.bark || (R.bark = KT.std(0x6E4A2C, {roughness:.95}));
+  /* broadleaf tree about 1 unit tall at s = 1 */
+  const treeM = (s, sd, c1, c2) => { const g = new THREE.Group(); sd = sd || 1; g.add(vtube([V(0,0,0),V(.02,.2,.01),V(0,.45,0),V(.01,.68,0)], u=>.075 - .045*u + .03*Math.pow(1 - u, 6), BARK(), 24)); [[.16,.62,.05],[-.17,.6,-.04]].forEach(([x,y,z])=>g.add(vtube([V(0,.36,0),V(x*.5,.48,z*.5),V(x,y,z)], u=>.03 - .016*u, BARK(), 14))); [[0,.86,0,.27],[.2,.7,.06,.21],[-.2,.69,.03,.22],[.03,.68,.19,.2],[-.02,.7,-.19,.21],[.12,.92,-.08,.17],[-.13,.9,.08,.17]].forEach(([x,y,z,r],k)=>g.add(at3(lump(r, c1 || 0x6FAE4A, c2 || 0x2F6228, sd*3.1 + k*1.7, .88), x,y,z))); g.scale.setScalar(s); return KT.shadow(g); };
+  const pineM = (s, c) => { const g = new THREE.Group(); g.add(KT.cyl(.03,.045,.3, BARK(), 0,.15,0, 12)); [[.27,.36,.34],[.22,.34,.54],[.16,.3,.73],[.1,.24,.9]].forEach(([r,h,y],k)=>{ const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,22,3), KT.std(c || 0x3A7034, {roughness:.95})); const a = m.geometry.attributes.position; for(let i=0;i<a.count;i++){ const q = 1 + .12*Math.sin(i*2.3 + k); if(a.getY(i) < h*.4) a.setXYZ(i, a.getX(i)*q, a.getY(i), a.getZ(i)*q); } m.geometry.computeVertexNormals(); m.position.y = y; g.add(m); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* small house, about .5 wide at s = 1 */
+  const houseM = (s, wall, roof) => { const g = new THREE.Group(), w = KT.std(wall || 0xF2DDB4, {roughness:.9}), rf = KT.std(roof || 0xB8463A, {roughness:.8}); g.add(at(KT.box(.5,.3,.36, w), 0,.15,0)); const sh = new THREE.Shape(); sh.moveTo(-.25,0); sh.lineTo(.25,0); sh.lineTo(0,.2); sh.closePath(); const gb = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:.36, bevelEnabled:false}), w); gb.position.set(0,.3,-.18); g.add(gb); [-1,1].forEach(q=>{ const r = KT.box(.37,.025,.46, rf); r.position.set(q*.145,.4,0); r.rotation.z = -q*.675; g.add(r); }); g.add(at(KT.box(.09,.19,.012, KT.std(0x7A4E30)), -.1,.095,.183)); [[.1,.17,.183,0],[.251,.17,0,1],[-.251,.17,0,1]].forEach(([x,y,z,r])=>{ const f = KT.box(.12,.11,.012, KT.std(0xFFFFFF)), q = KT.box(.095,.085,.016, new THREE.MeshPhysicalMaterial({color:0x7FB6DC, roughness:.1, clearcoat:1})); [f,q].forEach(m=>{ m.position.set(x,y,z); if(r) m.rotation.y = Math.PI/2; g.add(m); }); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* car facing +x, about .5 long at s = 1; userData.w = wheels */
+  const carM = (s, col) => { const g = new THREE.Group(), pt = new THREE.MeshPhysicalMaterial({color:col || 0xD8483B, roughness:.25, clearcoat:1, clearcoatRoughness:.08}), gl = new THREE.MeshPhysicalMaterial({color:0x22303E, roughness:.05, clearcoat:1}); const ex = (P0, d, m, z) => { const sh = new THREE.Shape(); P0.forEach((p,k)=>k ? sh.lineTo(p[0],p[1]) : sh.moveTo(p[0],p[1])); const e = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:d, bevelEnabled:true, bevelSize:.012, bevelThickness:.012, bevelSegments:3}), m); e.position.z = z; g.add(e); }; ex([[-.25,.055],[.25,.055],[.255,.1],[.235,.13],[.12,.148],[-.2,.152],[-.255,.14],[-.26,.09]], .2, pt, -.1); ex([[-.185,.15],[.115,.148],[.045,.225],[-.13,.228]], .165, gl, -.0825); ex([[-.12,.226],[.035,.224],[.025,.238],[-.105,.24]], .15, pt, -.075); [[-.055,.004]].forEach(([x])=>[-1,1].forEach(q=>g.add(at(KT.box(.016,.075,.006, pt), x,.188,q*.093)))); g.userData.w = [[-.15,1],[.15,1],[-.15,-1],[.15,-1]].map(([x,q])=>{ const w = new THREE.Group(); const t = KT.cyl(.05,.05,.04, KT.std(0x1B1D20, {roughness:.9}), 0,0,0, 26), h = KT.cyl(.028,.028,.043, KT.std(0xC5CBD1, {metalness:.8, roughness:.3}), 0,0,0, 6); t.rotation.x = h.rotation.x = Math.PI/2; w.add(t); w.add(h); w.position.set(x,.052,q*.1); g.add(w); return w; }); [-1,1].forEach(q=>{ g.add(blob(.008,.014,.02, new THREE.MeshStandardMaterial({color:0xFFF7D8, emissive:0xFFE9A0, emissiveIntensity:.5}), .264,.112,q*.072)); g.add(blob(.007,.014,.02, new THREE.MeshStandardMaterial({color:0xC21C1C, emissive:0x8A0F0F, emissiveIntensity:.5}), -.27,.118,q*.075)); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* wax candle: height h; userData.set(on 0..1), tick(t) */
+  const candleM = (h, col) => { const g = new THREE.Group(); g.add(turn([[0,0],[.075,0],[.075,h - .01],[.066,h + .004],[.05,h - .006],[0,h - .012]], new THREE.MeshPhysicalMaterial({color:col || 0xF6F0E0, roughness:.45, clearcoat:.4}), 40)); [[.4,.1],[2.2,.16],[4.3,.07]].forEach(([a,l])=>g.add(blob(.013,l*.5,.013, new THREE.MeshPhysicalMaterial({color:col || 0xF6F0E0, roughness:.4, clearcoat:.4}), .074*Math.cos(a),h - l*.48,.074*Math.sin(a)))); g.add(KT.cyl(.005,.005,.045, KT.std(0x2A2420), 0,h + .012,0, 8)); const f = new THREE.Group(), sh = (r, H, c, o) => { const p = []; for(let k=0;k<=16;k++){ const t = k/16; p.push([r*Math.sin(Math.PI*Math.pow(t,.58))*(1 - t*.3), H*t]); } p[16][0] = 0; const m = turn(p, new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false}), 24); m.renderOrder = 9; return m; }; f.add(sh(.036,.19,0xFF7A1E,.62)); f.add(sh(.026,.14,0xFFD040,.85)); f.add(sh(.016,.06,0xFFF6D0,.9)); f.position.y = h + .02; g.add(f); const li = new THREE.PointLight(0xFFA550, 0, 1.8); li.position.y = h + .14; g.add(li); let on = 0; g.userData.set = v => { on = v; f.visible = v > .02; li.intensity = .8*v; }; g.userData.tick = t => { if(!f.visible) return; const k = (1 + .06*Math.sin(t*15) + .04*Math.sin(t*27)); f.scale.set(.55 + .45*on, k*(.3 + .7*on), .55 + .45*on); f.rotation.z = .04*Math.sin(t*6); }; g.userData.set(0); KT.shadow(g); li.castShadow = false; f.children.forEach(m=>m.castShadow = false); return g; };
+  const letT = (t, c) => KT.cv(128,128,(x)=>{ x.fillStyle = c; x.fillRect(0,0,128,128); x.fillStyle = '#fff'; x.font = '700 92px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t,64,70); });
+  /* bar magnet along x: N (red) on the +x side */
+  const magM = (L, h, d) => { const g = new THREE.Group(); [['N','#CF2A24',1],['S','#2A62CC',-1]].forEach(([t,c,q])=>{ const b = KT.box(L/2,h,d, new THREE.MeshPhysicalMaterial({color:c, roughness:.32, clearcoat:.7})); b.position.x = q*L/4; g.add(b); [[0,0,d/2 + .001,0,0],[0,h/2 + .001,0,-Math.PI/2,0],[0,0,-d/2 - .001,0,Math.PI]].forEach(([x,y,z,rx,ry])=>{ const s = Math.min(h, d)*.86, p = new THREE.Mesh(new THREE.PlaneGeometry(s,s), new THREE.MeshStandardMaterial({map:letT(t,c), roughness:.4})); p.position.set(q*L*.36,y,z); p.rotation.x = rx; p.rotation.y = ry; g.add(p); }); }); return KT.shadow(g); };
+  const STL = () => KT.std(0xB4BCC4, {metalness:.88, roughness:.3});
+  /* wire paper clip lying in xy plane, length .16 */
+  const clipM = (s, c) => { const p = [[.02,-.05],[.02,.045],[0,.065],[-.02,.045],[-.02,-.06],[.002,-.082],[.03,-.06],[.03,.055],[.004,.085],[-.028,.055],[-.028,-.02]].map(q=>V(q[0]*s,q[1]*s,0)); const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'centripetal'), 90, .0052*s, 8), c || STL()); m.castShadow = true; return m; };
+  /* leather football of radius r */
+  const footM = r => { if(!R.ftx){ const f = (1 + Math.sqrt(5))/2, P5 = [], H6 = [], n = v => v.normalize(); [[0,1,f],[0,1,-f],[0,-1,f],[0,-1,-f]].forEach(([a,b,c])=>{ P5.push(n(V(a,b,c)), n(V(b,c,a)), n(V(c,a,b))); }); for(let i=0;i<12;i++) for(let j=i + 1;j<12;j++) for(let k=j + 1;k<12;k++) if(P5[i].distanceTo(P5[j]) < 1.06 && P5[j].distanceTo(P5[k]) < 1.06 && P5[i].distanceTo(P5[k]) < 1.06) H6.push(n(P5[i].clone().add(P5[j]).add(P5[k]))); const all = P5.map(v=>[v,1]).concat(H6.map(v=>[v,0])); R.ftx = KT.cv(512,256,(c)=>{ const im = c.createImageData(512,256); for(let y=0;y<256;y++) for(let x=0;x<512;x++){ const th = Math.PI*(y + .5)/256, ph = TAU*(x + .5)/512, vx = -Math.cos(ph)*Math.sin(th), vy = Math.cos(th), vz = Math.sin(ph)*Math.sin(th); let a = -9, b = -9, p = 0; for(const [v,q] of all){ const d = v.x*vx + v.y*vy + v.z*vz - q*.026; if(d > a){ b = a; a = d; p = q; } else if(d > b) b = d; } const e = a - b < .016, k = p ? (e ? 60 : 26) : e ? 120 : 244, i = (y*512 + x)*4; im.data[i] = im.data[i + 1] = im.data[i + 2] = k; im.data[i + 3] = 255; } c.putImageData(im,0,0); }); } const m = new THREE.Mesh(new THREE.SphereGeometry(r,48,32), new THREE.MeshPhysicalMaterial({map:R.ftx, roughness:.4, clearcoat:.35})); m.castShadow = true; return m; };
+  /* ===== part 1: eight objects ===== */
+  function buildP1(){ add(KT.shadow(KT.box(2.95,.06,1.75, KT.woodM(0x6E4226,1.2,.6), 0, TY + .03, 0))); add(KT.box(2.8,.012,1.6, KT.std(0x2F5D4A, {roughness:.95}), 0, TY + .064, 0)); const Y = TY + .07; const mk = [
+      ()=>{ const g = new THREE.Group(); g.add(KT.cyl(.016,.016,.36, STL(), 0,0,0, 18)); const c = new THREE.Mesh(new THREE.ConeGeometry(.016,.05,18), STL()); c.position.y = -.205; c.rotation.x = Math.PI; g.add(c); g.add(KT.cyl(.045,.045,.012, STL(), 0,.186,0, 26)); g.rotation.z = Math.PI/2; const w = new THREE.Group(); w.add(g); w.userData.y = .045; return w; },
+      ()=>{ const w = new THREE.Group(), c = clipM(2.1); c.rotation.x = -Math.PI/2; c.rotation.z = 1.2; w.add(c); w.userData.y = .014; return w; },
+      ()=>{ const w = new THREE.Group(), sh = new THREE.Shape(); for(let k=0;k<=84;k++){ const a = k/84*TAU, r = .13 + .009*Math.cos(a*21); k ? sh.lineTo(r*Math.cos(a), r*Math.sin(a)) : sh.moveTo(r,0); } const e = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:.04, bevelEnabled:true, bevelSize:.012, bevelThickness:.014, bevelSegments:4}), STL()); e.rotation.x = -Math.PI/2; w.add(e); w.add(KT.cyl(.112,.112,.004, new THREE.MeshPhysicalMaterial({color:0xD8322B, roughness:.3, clearcoat:1}), 0,.056,0, 50)); w.userData.y = .014; return w; },
+      ()=>{ const w = new THREE.Group(), sh = new THREE.Shape(); for(let k=0;k<6;k++){ const a = k*Math.PI/3; k ? sh.lineTo(.12*Math.cos(a), .12*Math.sin(a)) : sh.moveTo(.12,0); } const h = new THREE.Path(); h.absarc(0,0,.062,0,TAU); sh.holes.push(h); const e = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:.075, bevelEnabled:true, bevelSize:.008, bevelThickness:.008, bevelSegments:3, curveSegments:30}), STL()); e.rotation.x = -Math.PI/2; w.add(e); [0,1,2,3].forEach(k=>{ const t = new THREE.Mesh(new THREE.TorusGeometry(.06,.005,8,40), KT.std(0x7D858D, {metalness:.8, roughness:.4})); t.rotation.x = Math.PI/2; t.position.y = .012 + k*.018; w.add(t); }); w.userData.y = .01; return w; },
+      ()=>{ const w = new THREE.Group(); const al = KT.std(0xD5DADF, {metalness:.85, roughness:.25}); w.add(turn([[0,.012],[.085,.012],[.1,0],[.13,.035],[.13,.4],[.105,.44],[.108,.452],[.098,.452],[.094,.44],[0,.436]], al, 60)); const bd = new THREE.Mesh(new THREE.CylinderGeometry(.1312,.1312,.33,60,1,true), new THREE.MeshPhysicalMaterial({roughness:.25, metalness:.3, clearcoat:.8, map:KT.cv(1024,256,(c)=>{ const g = c.createLinearGradient(0,0,0,256); g.addColorStop(0,'#1E8FD0'); g.addColorStop(1,'#0C4F9E'); c.fillStyle = g; c.fillRect(0,0,1024,256); [0,512].forEach(o=>{ c.fillStyle = '#fff'; c.beginPath(); c.ellipse(o + 256,128,190,82,-.12,0,7); c.fill(); c.fillStyle = '#0C4F9E'; c.font = '700 92px Mitr, Anuphan, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('น้ำส้ม', o + 256, 134); }); })})); bd.position.y = .218; bd.rotation.y = -1.57; w.add(bd); const tb = new THREE.Mesh(new THREE.TorusGeometry(.024,.006,8,24), al); tb.rotation.x = Math.PI/2; tb.scale.y = 1.5; tb.position.set(0,.445,.02); w.add(tb); w.userData.y = 0; return w; },
+      ()=>{ const w = new THREE.Group(), br = KT.std(0xD0A23C, {metalness:.88, roughness:.28}), sh = new THREE.Shape(); sh.absarc(-.12,0,.075,0,TAU); const h = new THREE.Path(); h.absarc(-.145,0,.026,0,TAU); sh.holes.push(h); const o = {depth:.016, bevelEnabled:true, bevelSize:.004, bevelThickness:.004, bevelSegments:2, curveSegments:30}; const a = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, o), br); w.add(a); const s2 = new THREE.Shape(); [[-.055,.03],[.19,.03],[.21,.012],[.19,-.012],[.17,-.002],[.15,-.03],[.13,-.008],[.105,-.034],[.08,-.012],[.05,-.03],[-.055,-.03]].forEach((p,k)=>k ? s2.lineTo(p[0],p[1]) : s2.moveTo(p[0],p[1])); w.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s2, o), br)); w.children.forEach(m=>m.rotation.x = -Math.PI/2); w.userData.y = .006; return w; },
+      ()=>{ const w = new THREE.Group(), pl = new THREE.MeshPhysicalMaterial({color:0xF27BA5, roughness:.25, clearcoat:.8, side:THREE.DoubleSide}); const b = new THREE.Mesh(new THREE.SphereGeometry(1,40,20,0,TAU,Math.PI/2,Math.PI/2), pl); b.scale.set(.1,.045,.072); b.position.set(-.16,.055,0); w.add(b); const sh = new THREE.Shape(); sh.moveTo(-.07,.018); sh.quadraticCurveTo(.05,.01,.2,.026); sh.quadraticCurveTo(.232,0,.2,-.026); sh.quadraticCurveTo(.05,-.01,-.07,-.018); const e = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:.01, bevelEnabled:true, bevelSize:.004, bevelThickness:.004, curveSegments:20}), pl); e.rotation.x = -Math.PI/2; e.position.y = .046; e.rotation.y = 0; w.add(e); w.userData.y = 0; return w; },
+      ()=>{ const w = new THREE.Group(), g = new THREE.Group(); g.add(KT.cyl(.026,.026,.34, KT.std(0xF2B01E, {roughness:.4}), 0,0,0, 6)); const c = new THREE.Mesh(new THREE.ConeGeometry(.026,.07,6), KT.std(0xE8C795, {roughness:.9})); c.position.y = .205; g.add(c); const t = new THREE.Mesh(new THREE.ConeGeometry(.0085,.023,12), KT.std(0x24262A)); t.position.y = .229; g.add(t); g.add(KT.cyl(.027,.027,.035, KT.std(0xC6CBD0, {metalness:.8, roughness:.3}), 0,-.185,0, 24)); g.add(KT.cyl(.025,.025,.04, KT.std(0xE77A8C, {roughness:.8}), 0,-.22,0, 24)); g.rotation.z = -Math.PI/2; w.add(g); w.userData.y = .026; return w; }];
+    P.o1 = mk.map((f,k)=>{ const g = f(); g.userData.id = 'ob:' + k; g.userData.b = V(PZ[k][0], Y + g.userData.y, PZ[k][1]); g.position.copy(g.userData.b); hitAt(g,'ob:' + k,.5,.4,.5,0,.1,0); add(KT.shadow(g)); LB(pt(null, PZ[k][0], Y + (k===4 ? .52 : .16), PZ[k][1]), 0, ()=>OB[k][0] + (P.s.r[k] ? (OB[k][2] ? ' ✓ ดูด' : ' ✗ ไม่ดูด') : '')); return g; }); P.mg1 = new THREE.Group(); const b = magM(.62,.15,.15); b.rotation.z = Math.PI/2; b.position.y = .31; P.mg1.add(b); add(P.mg1); P.u1 = 9; P.mg1.position.set(0, TY + 1.0, 0); step1(.0001); }
+  function step1(dt){ const s = P.s; if(!P.o1) return; P.u1 += dt; const u = P.u1, k = s.k, q = k < 0 ? 0 : u < 1 ? ez(u) : u < 2.4 ? 1 : 1 - ez((u - 2.4)/.8); const top = k===4 ? .46 : .1, o = k >= 0 ? P.o1[k].userData.b : V(0,0,0), lift = k >= 0 && OB[k][2] && u > .95 ? 1 : 0; const my = k < 0 ? TY + .75 : o.y + top + .02 + .55*(1 - q) + (lift ? .32*ez((u - 1.15)/.6)*(u < 2.4 ? 1 : 1) : 0); const tx = k < 0 ? 0 : o.x, tz = k < 0 ? 0 : o.z; const m = P.mg1.position; m.x += (tx - m.x)*Math.min(1, dt*7); m.z += (tz - m.z)*Math.min(1, dt*7); m.y += (my - m.y)*Math.min(1, dt*9); P.o1.forEach((g,i)=>{ const b = g.userData.b; let y = b.y; if(i===k && lift && u < 3) y = Math.max(b.y, m.y - top + .0); g.position.y += (y - g.position.y)*Math.min(1, dt*(y > g.position.y ? 30 : 12)); }); if(k >= 0 && u > 1.7 && !s.r[k]){ s.r[k] = 1; P.say = `${OB[k][0]}ทำจาก${OB[k][1]} แม่เหล็ก${OB[k][2] ? 'ดูดได้' : 'ดูดไม่ได้'}ครับ`; P.dirty = true; } }
+
+  /* ===== part 2: dipping the magnet into clips ===== */
+  function buildP2(){ const tr = turn([[0,0],[.78,0],[.86,.03],[.9,.13],[.92,.13],[.88,.02],[.8,-.0]], new THREE.MeshPhysicalMaterial({color:0x3FA38C, roughness:.35, clearcoat:.5, side:THREE.DoubleSide}), 80); tr.scale.z = .62; tr.position.set(0, TY + .005, .05); add(KT.shadow(tr)); for(let k=0;k<74;k++){ const c = clipM(1.05); const r = .66*Math.sqrt(hs(k*3)), a = hs(k*7)*TAU; c.position.set(r*Math.cos(a), TY + .03 + .09*hs(k*5)*(1 - r/.9), .05 + r*.6*Math.sin(a)); c.rotation.set(-Math.PI/2 + (hs(k) - .5)*.7, (hs(k*2) - .5)*.6, hs(k*11)*6); add(c); } P.m2 = new THREE.Group(); P.b2 = magM(1.1,.2,.2); P.m2.add(P.b2); add(P.m2); P.k2 = [0,1,2].map(j=>{ const n = DP[j][1], g = new THREE.Group(), x = [.5,0,-.5][j]; for(let k=0;k<n;k++){ const c = clipM(1.05), a = n===2 ? -1.3 + k*2.6 : -2.2 + k*.55; const nx = j===1 ? 0 : (j===0 ? 1 : -1), h = new THREE.Group(); if(j===1){ h.position.set(-.05 + k*.1, -.1, 0); c.position.y = -.075; c.rotation.z = (k - .5)*.5; h.add(c); } else if(k < 5){ h.position.set(nx*.55, -.07 + (k%2)*.05, -.08 + k*.04); c.position.y = -.07; h.rotation.z = nx*(.35 + k*.26); h.add(c); } else { h.position.set(nx*(.5 - (k - 5)*.05), -.1, -.06 + (k - 5)*.04); c.position.y = -.075; h.rotation.z = nx*(.18 - (k - 5)*.12); h.add(c); } g.add(h); } g.visible = false; P.m2.add(g); return g; }); LB(pt(P.m2,0,.18,0), 0, ()=>P.s.k < 0 ? 'แม่เหล็กแท่ง' : P.s.r[P.s.k] ? `${DP[P.s.k][0]} ${DP[P.s.k][1]} ตัว` : DP[P.s.k][0]); P.u2 = 9; step2(.0001); }
+  function step2(dt){ const s = P.s; if(!P.m2) return; P.u2 += dt; const k = s.k, u = P.u2, q = k < 0 ? 0 : u < 1 ? ez(u) : u < 1.7 ? 1 : 1 - ez((u - 1.7)/1); const R2 = k===0 ? -1.15 : k===2 ? 1.15 : 0; const tilt = k < 0 ? 0 : u < 1.7 ? ez(u/.8) : 1 - ez((u - 2)/1); P.m2.rotation.z = R2*tilt; const lo = k===1 ? .27 : .62; P.m2.position.set(k < 0 ? 0 : 0, TY + 1.02 - (1.02 - lo)*q, .05); P.k2.forEach((g,j)=>{ g.visible = j===k && u > 1.3; }); if(k >= 0 && u > 2.8 && !s.r[k]){ s.r[k] = 1; P.say = `${DP[k][0]} มีคลิปติดขึ้นมา ${DP[k][1]} ตัวครับ`; P.dirty = true; } }
+
+  /* ===== part 3: magnet cars ===== */
+  function buildP3(){ add(KT.shadow(KT.box(3.0,.05,.62, KT.woodM(0xC49A62,1.4,.2), 0, TY + .025, 0))); [-1,1].forEach(q=>{ add(KT.shadow(KT.box(3.0,.035,.03, KT.woodM(0x7A4E30,1.4,.05), 0, TY + .065, q*.3))); add(KT.shadow(KT.box(.05,.16,.62, KT.woodM(0x7A4E30,.1,.3), q*1.48, TY + .13, 0))); }); P.c3 = [0,1].map(i=>{ const g = new THREE.Group(); const ch = KT.box(.66,.06,.28, new THREE.MeshPhysicalMaterial({color:i ? 0x3FA06A : 0xF29A2E, roughness:.35, clearcoat:.6}), 0,.115,0); g.add(ch); g.userData.w = [[-.22,1],[.22,1],[-.22,-1],[.22,-1]].map(([x,q])=>{ const w = new THREE.Group(), t = KT.cyl(.068,.068,.045, KT.std(0x1C1E22, {roughness:.85}), 0,0,0, 30), h = KT.cyl(.035,.035,.048, KT.std(0xC5CBD1, {metalness:.8, roughness:.3}), 0,0,0, 5); t.rotation.x = h.rotation.x = Math.PI/2; w.add(t); w.add(h); w.position.set(x,.068,q*.165); g.add(w); return w; }); const m = magM(.6,.16,.16); m.position.y = .225; g.add(m); g.userData.m = m; g.userData.x = i ? .95 : -.95; g.position.set(g.userData.x, TY + .05, 0); add(KT.shadow(g)); LB(g, .4, ()=>`รถคันที่ ${i + 1}`); return g; }); P.ar = [arrow(0x1FA05A,.022), arrow(0x1FA05A,.022)]; P.ar.forEach(a=>add(a)); P.a3 = null; P.rt = [0,0]; step3(.0001); }
+  function step3(dt){ const s = P.s; if(!P.c3) return; const L = s.a ? 'N' : 'S', Q = s.b ? 'N' : 'S'; [s.a ? 0 : Math.PI, s.b ? Math.PI : 0].forEach((t,i)=>{ P.rt[i] += (t - P.rt[i])*Math.min(1, dt*7); P.c3[i].userData.m.rotation.y = P.rt[i]; }); const at = L!==Q, a = P.a3; let x = .95, f = 0; if(a){ a.u += dt; const u = a.u; if(at){ x = u < .7 ? .95 - .3*ez(u/.7) : Math.max(.335, .65 - .55*Math.pow(u - .7, 2)*2.2); f = u > .7 && x > .34 ? 1 : 0; } else { x = u < .7 ? .95 - .5*ez(u/.7) : Math.min(1.12, .45 + .67*(1 - Math.exp(-(u - .7)*2.2))); f = u > .7 && x < 1.0 ? -1 : 0; } if(u > 2.6 && !a.d){ a.d = 1; s.r[L + Q] = 1; P.hl = PO.indexOf(L + Q); P.say = `${L} กับ ${Q} ${at ? 'ดูดกัน' : 'ผลักกัน'}ครับ`; P.dirty = true; } } P.c3.forEach((g,i)=>{ const nx = (i ? 1 : -1)*x, v = nx - g.position.x; if(Math.abs(v) > 1e-5){ g.position.x += clamp(v, -dt*3, dt*3); g.userData.w.forEach(w=>w.rotation.z -= clamp(v, -dt*3, dt*3)/.068); } P.ar[i].userData.set(V(g.position.x, TY + .56, .0), V(f*(i ? -1 : 1)*.34, 0, 0)); }); }
+
+  /* ===== part 4: the floating clip ===== */
+  const CU = .085;
+  function buildP4(){ const st = KT.stand(1.65, {w:.5, d:.42}); st.position.set(-1.0, TY, -.05); add(KT.shadow(st)); P.arm = new THREE.Group(); const r = KT.cyl(.018,.018,1.06, KT.M.chrome(), -.47,0,-.05, 16); r.rotation.z = Math.PI/2; P.arm.add(r); const bh = KT.box(.1,.1,.1, KT.std(0x3E444B, {metalness:.5, roughness:.5}), -1.0,0,-.05); P.arm.add(bh); P.arm.add(KT.box(.16,.06,.22, KT.std(0x3E444B, {metalness:.5, roughness:.5}), 0,.0,0)); const m = magM(.66,.15,.15); m.position.y = -.1; P.arm.add(m); add(KT.shadow(P.arm)); add(KT.shadow(KT.box(.9,.05,.6, KT.woodM(0x7A4E30,.6,.4), .12, TY + .025, 0))); add(KT.shadow(KT.cyl(.03,.03,.03, KT.M.brass(), 0, TY + .065, 0, 24))); P.cp = new THREE.Group(); P.cp.add(clipM(1.5, KT.std(0x2F7BD8, {metalness:.6, roughness:.3}))); add(P.cp); P.th = new THREE.Mesh(new THREE.BufferGeometry(), KT.std(0xD8322B, {roughness:.9})); add(P.th); const rl = KT.box(.1,1.4,.012, new THREE.MeshStandardMaterial({roughness:.6, map:KT.cv(80,1120,(c)=>{ c.fillStyle = '#F6E7B2'; c.fillRect(0,0,80,1120); })}), 0,0,0); P.rg = new THREE.Group(); [0,1,2,3,4,5].forEach(k=>{ const t = KT.box(.07,.005,.006, KT.std(0x1E2340), .035,-k*CU,0); P.rg.add(t); if(k){ const n = tagP(.09,.06,String(k),'#F6E7B2'); n.position.set(.12,-k*CU,.002); P.rg.add(n); } }); P.rg.add(KT.box(.2,.52,.006, KT.std(0xF6E7B2, {roughness:.7}), .08,-.215,-.006)); add(P.rg); P.br = BR.map((n,k)=>{ const g = new THREE.Group(), th = [.006,.012,.018,.012][k], mt = [KT.std(0xFFFDF4, {roughness:.95}), new THREE.MeshPhysicalMaterial({color:0x49B5D9, transparent:true, opacity:.6, roughness:.1, clearcoat:1}), KT.woodM(0xC49A62,.4,.3), KT.std(0x8E969E, {metalness:.85, roughness:.35})][k]; g.add(KT.box(.62,th,.46, mt, .1,0,.02)); g.visible = false; add(KT.shadow(g)); return g; }); P.gap = P.s.d; P.fy = 1; P.vy = 0; P.bz = 1; P.ht = 0; LB(P.cp, .16, ()=>P.up4 ? 'คลิปลอยอยู่' : 'คลิปตก'); step4(.0001); }
+  function step4(dt){ const s = P.s; if(!P.cp) return; P.gap += clamp(s.d - P.gap, -dt*2.4, dt*2.4); const top = TY + .88, can = s.d <= 2 && P.gap < 2.6 && s.b!==3; P.up4 = can; P.arm.position.set(0, top + .125 + P.gap*CU + .175, 0); const face = top + .125 + P.gap*CU; P.rg.position.set(.38, face, .08); if(can) P.fy += (1 - P.fy)*Math.min(1, dt*6); else P.fy = Math.max(0, P.fy - dt*(1.2 + (1 - P.fy)*5)); const f = P.fy, sw = f > .9 ? .012*Math.sin(P.tt*2.3) : 0, y0 = TY + .08, cy = y0 + .1 + (top - y0 - .1)*f; P.cp.position.set(sw + (1 - f)*.2, f > .06 ? cy : TY + .065, (1 - f)*.12); P.cp.rotation.set(f < .1 ? -Math.PI/2 : 0, .5, f < .5 ? .9*(1 - f*2) : 0); const a = V(0, y0, 0), b = V(P.cp.position.x, P.cp.position.y - .12*Math.min(1, f*2), P.cp.position.z), sl = (1 - f); P.th.geometry.dispose(); P.th.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, V(b.x*.4 - .22*sl, a.y + (b.y - a.y)*.45 + .0, .12*sl), b]), 24, .004, 6); P.br.forEach((g,k)=>{ g.visible = s.b===k; g.position.set(0, top + .125 + (P.gap*CU)*.5, 0); }); P.ht += dt; if(P.ht > 1 && Math.abs(P.gap - s.d) < .02){ if(s.b < 0){ if(!s.r[s.d]){ s.r[s.d] = 1; P.say = `ห่าง ${s.d} cm ${can ? 'คลิปยังลอย' : 'คลิปตกลงมา'}ครับ`; P.dirty = true; } } else if(s.d===2 && !s.q[s.b]){ s.q[s.b] = 1; P.say = `กั้นด้วย${BR[s.b]} ${can ? 'คลิปยังลอย' : 'คลิปตกลงมา'}ครับ`; P.dirty = true; } } }
+
+  /* ===== part 5: hanging magnet and compass ===== */
+  function buildP5(){ const bd = KT.cyl(.92,.95,.05, KT.woodM(0x6E4226,1,1), 0, TY + .025, 0, 90); add(KT.shadow(bd)); const fc = new THREE.Mesh(new THREE.CircleGeometry(.88,90), new THREE.MeshStandardMaterial({roughness:.8, map:KT.cv(1024,1024,(c)=>{ c.fillStyle = '#F4EBD0'; c.fillRect(0,0,1024,1024); c.strokeStyle = '#5A4220'; c.lineWidth = 6; c.beginPath(); c.arc(512,512,480,0,7); c.stroke(); for(let k=0;k<72;k++){ const a = k*Math.PI/36, r = k%9===0 ? 430 : 456; c.lineWidth = k%9===0 ? 7 : 3; c.beginPath(); c.moveTo(512 + r*Math.cos(a),512 + r*Math.sin(a)); c.lineTo(512 + 480*Math.cos(a),512 + 480*Math.sin(a)); c.stroke(); } c.fillStyle = '#C9A24A'; for(let k=0;k<8;k++){ const a = k*Math.PI/4 - Math.PI/2, L = k%2 ? 190 : 300; c.beginPath(); c.moveTo(512 + L*Math.cos(a),512 + L*Math.sin(a)); c.lineTo(512 + 60*Math.cos(a + .5),512 + 60*Math.sin(a + .5)); c.lineTo(512 + 60*Math.cos(a - .5),512 + 60*Math.sin(a - .5)); c.fill(); } c.font = '700 84px Mitr, Anuphan, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#C8241E'; c.fillText('เหนือ',512,130); c.fillStyle = '#1E2340'; c.fillText('ใต้',512,900); c.save(); c.translate(870,512); c.font = '700 66px Mitr, Anuphan, sans-serif'; c.fillText('ออก',0,0); c.restore(); c.font = '700 66px Mitr, Anuphan, sans-serif'; c.fillText('ตก',160,512); })})); fc.rotation.x = -Math.PI/2; fc.position.y = TY + .052; fc.receiveShadow = true; add(fc); const ht = 1.35; [-1,1].forEach(q=>add(KT.shadow(KT.cyl(.022,.022,ht, KT.M.chrome(), q*1.02, TY + ht/2, 0, 18)))); [-1,1].forEach(q=>add(KT.shadow(KT.box(.2,.04,.34, KT.std(0x3E444B, {metalness:.5, roughness:.5}), q*1.05, TY + .02, 0)))); const br = KT.cyl(.02,.02,2.08, KT.M.chrome(), 0, TY + ht, 0, 18); br.rotation.z = Math.PI/2; add(KT.shadow(br)); P.h5 = new THREE.Group(); P.h5.position.set(0, TY + .3, 0); const m = magM(.74,.12,.14); P.h5.add(m); const sl = new THREE.Mesh(new THREE.TorusGeometry(.12,.008,8,40), KT.std(0xC0392B, {roughness:.9})); sl.rotation.y = Math.PI/2; sl.scale.y = .95; P.h5.add(sl); add(P.h5); add(KT.cyl(.005,.005,ht - .42, KT.std(0xC0392B, {roughness:.9}), 0, TY + .42 + (ht - .42)/2, 0, 8)); P.cs = new THREE.Group(); P.cs.position.set(1.12, TY, .78); P.cs.add(turn([[0,0],[.2,0],[.21,.01],[.21,.055],[.19,.055],[.185,.02],[0,.02]], KT.M.brass(), 60)); const f2 = new THREE.Mesh(new THREE.CircleGeometry(.184,50), new THREE.MeshStandardMaterial({map:KT.cv(256,256,(c)=>{ c.fillStyle = '#FBF7EA'; c.fillRect(0,0,256,256); c.font = '700 44px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#C8241E'; c.fillText('N',128,32); c.fillStyle = '#1E2340'; c.fillText('S',128,226); c.fillText('E',226,130); c.fillText('W',30,130); })})); f2.rotation.x = -Math.PI/2; f2.position.y = .023; P.cs.add(f2); P.nd = new THREE.Group(); [[0xD8322B,-1],[0x2A62CC,1]].forEach(([c,q])=>{ const n = new THREE.Mesh(new THREE.ConeGeometry(.018,.13,4), KT.std(c, {roughness:.4})); n.rotation.x = q*Math.PI/2; n.position.set(0,.036,q*.065); P.nd.add(n); }); P.cs.add(P.nd); add(KT.shadow(P.cs)); LB(P.cs, .16, ()=>'เข็มทิศ'); LB(pt(P.h5,.5,.14,0), 0, ()=>'ขั้วเหนือ N'); P.an = Math.PI/2; P.w5 = 0; P.sp5 = 0; step5(.0001); }
+  function step5(dt){ const s = P.s; if(!P.h5) return; const e = Math.sin(P.an - Math.PI/2); P.w5 += (-3.2*e - .62*P.w5)*dt; P.an += P.w5*dt; P.h5.rotation.y = P.an; P.nd.rotation.y = .04*Math.sin(P.tt*3)*Math.exp(-((P.tt*.2) % 3)); if(P.sp5){ P.sp5 += dt; if(P.sp5 > 2 && Math.abs(P.w5) < .06 && Math.abs(e) < .03){ P.sp5 = 0; s.n += 1; P.say = `ครั้งที่ ${s.n} ขั้วเหนือชี้ทิศเหนือครับ`; P.dirty = true; } } }
+
+  const NEAR = [()=>{ const k = Math.max(0, P.s.k); return [V(PZ[k][0], TY + .3, PZ[k][1]), 1.35, .5]; }, ()=>[V(0, TY + .62, .05), 1.75, .3], ()=>[V(0, TY + .25, 0), 1.9, .5], ()=>[V(.1, TY + .92, 0), 1.35, .1], ()=>[V(0, TY + .2, 0), 1.9, 1.35]];
+  const BUILD = [buildP1, buildP2, buildP3, buildP4, buildP5], STEP = [step1, step2, step3, step4, step5], SYNC = [null, null, null, null, null];
+  const CHECK = [
+    (s, set)=>{ set('t8', OB.every((_,k)=>s.r[k])); set('sum', s.fok.ob); },
+    (s, set)=>{ set('d3', [0,1,2].every(k=>s.r[k])); set('n', s.nok.n); set('sum', s.fok.dp); },
+    (s, set)=>{ set('p4', PO.every(k=>s.r[k])); set('sum', s.fok.po); },
+    (s, set)=>{ set('d4', [1,2,3,4].every(k=>s.r[k])); set('b4', [0,1,2,3].every(k=>s.q[k])); set('sum', s.fok.fl); },
+    (s, set)=>{ set('s3', s.n >= 3); set('dir', s.dir); set('sum', s.fok.cp); }
+  ];
+  const SAY = [{end:'แม่เหล็กดูดเหล็กครับ'}, {end:'ขั้วแม่เหล็กอยู่ที่ปลายทั้งสองข้างครับ'}, {end:'ขั้วเหมือนกันผลัก ขั้วต่างกันดูดครับ'}, {end:'แรงแม่เหล็กดึงได้โดยไม่ต้องแตะครับ'}, {end:'แม่เหล็กช่วยบอกทิศได้ครับ'}];
+  const VIEW = [
+    (s, m)=>({sig:[m.t8], res:`<h2>ผลการทดสอบ</h2>` + TBL(['สิ่งของ','ทำจาก','ผล'], OB.map((o,k)=>[o[0], s.r[k] ? o[1] : '–', s.r[k] ? (o[2] ? 'ดูด ✓' : 'ไม่ดูด') : '–']), s.k), ctrls:m.t8 || s.fok.ob ? FILLB('ob') : FORM('แตะสิ่งของบนถาดก็ได้'), dk:OB.map((o,k)=>DB('ob:' + k, (s.r[k] ? '✓ ' : '') + o[0], s.k===k)).join('')}),
+    (s, m)=>({sig:[m.d3], res:`<h2>จำนวนคลิปที่ติด</h2>` + TBL(['ส่วนของแม่เหล็ก','คลิป (ตัว)'], DP.map((d,k)=>[d[0], s.r[k] ? d[1] : '–']), s.k), ctrls:NUMB('n') + (m.d3 && s.nok.n || s.fok.dp ? FILLB('dp') : FORM('จุ่มทีละส่วน แล้วนับคลิป')), dk:PILL('จุ่มด้วย') + DP.map((d,k)=>DB('dp:' + k, (s.r[k] ? '✓ ' : '') + d[0], s.k===k)).join('')}),
+    (s, m)=>({sig:[m.p4], res:`<h2>ขั้วที่หันเข้าหากัน</h2>` + TBL(['คันที่ 1','คันที่ 2','ผล'], PO.map(p=>[p[0], p[1], s.r[p] ? (p[0]===p[1] ? 'ผลักกัน' : 'ดูดกัน') : '–']), P.hl), ctrls:m.p4 || s.fok.po ? FILLB('po') : FORM('สีแดง N = ขั้วเหนือ<br>สีน้ำเงิน S = ขั้วใต้'), dk:DB('fa','🔄 กลับคันที่ 1') + DB('fb','🔄 กลับคันที่ 2') + PILL(`${s.a ? 'N' : 'S'} กับ ${s.b ? 'N' : 'S'}`) + DB('go','▶ ปล่อยรถ',0,1)}),
+    (s, m)=>({sig:[m.d4, m.b4], res:`<h2>คลิปลอยหรือตก</h2>` + TBL(['ระยะห่าง','ผล'], [1,2,3,4].map(k=>[k + ' cm', s.r[k] ? (k <= 2 ? 'ลอย' : 'ตก') : '–']), s.b < 0 ? s.d - 1 : -1) + '<div style="height:10px"></div>' + TBL(['แผ่นกั้น (ห่าง 2 cm)','ผล'], BR.map((b,k)=>[b, s.q[k] ? (k < 3 ? 'ลอย' : 'ตก') : '–']), s.b), ctrls:m.d4 && m.b4 || s.fok.fl ? FILLB('fl') : FORM('ระยะห่างวัดจากคลิปถึงแม่เหล็ก'), dk:(s.b < 0 ? STEP2('up','ห่าง', s.d + ' cm') : '') + (m.d4 ? PILL('แผ่นกั้น') + BR.map((b,k)=>DB('br:' + k, (s.q[k] ? '✓ ' : '') + b, s.b===k)).join('') + (s.b >= 0 ? DB('br:-1','เอาออก') : '') : '')}),
+    (s, m)=>({sig:[m.s3, m.dir], res:`<h2>แม่เหล็กหยุดที่ใด</h2>` + TBL(['ครั้งที่','ขั้วเหนือชี้ไปทาง'], [1,2,3].map(k=>[k, s.n >= k ? 'ทิศเหนือ' : '–']), s.n - 1), ctrls:m.s3 && m.dir || s.fok.cp ? FILLB('cp') : FORM('เทียบทิศของแม่เหล็กกับเข็มทิศ'), dk:DB('sp', P.sp5 ? '⏳ รอให้หยุด' : '🔄 หมุนแม่เหล็ก', !!P.sp5, !P.sp5) + (m.s3 && !s.dir ? PILL('หันหน้าไปทางเหนือ ขวามือคือทิศใด') + ['ตะวันออก','ตะวันตก','ใต้'].map((t,k)=>DB('di:' + k, t, 0, 1)).join('') : '')})
+  ];
+  function ACT(v, s){ const n = parseInt(v.split(':')[1], 10);
+    if(v.startsWith('ob:')) act(()=>{ s.k = n; P.u1 = 0; if(P.nr) zoomIn(); }); else if(v.startsWith('dp:')) act(()=>{ s.k = n; P.u2 = 0; });
+    else if(v==='fa') act(()=>{ s.a = s.a ? 0 : 1; P.a3 = null; }); else if(v==='fb') act(()=>{ s.b = s.b ? 0 : 1; P.a3 = null; }); else if(v==='go') act(()=>{ P.a3 = {u:0}; });
+    else if(v.startsWith('up:')) act(()=>{ s.d = clamp(s.d + n, 1, 4); P.ht = 0; }); else if(v.startsWith('br:')) act(()=>{ s.b = n; s.d = 2; P.ht = 0; });
+    else if(v==='sp') act(()=>{ if(!P.sp5){ P.sp5 = .01; P.w5 = 9 + 4*Math.random(); } }); else if(v.startsWith('di:')) act(()=>{ if(n===0){ s.dir = 1; P.say = 'ถูกต้องครับ หันหน้าไปเหนือ ขวามือคือตะวันออก'; toast('ถูกต้อง'); } else { s.wrong++; P.warn = 'ดูป้ายทิศบนแผ่นวงกลมอีกครั้งครับ'; } });
+  }
+  function TAP(id){ if(/^ob:/.test(id)) action(id); }
+
+  /* ================= shared engine for the junior-secondary labs ================= */
+  const rnd = (a, b) => a + Math.random()*(b - a), rint = (a, b) => Math.round(rnd(a, b)), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ez = u => { u = clamp(u, 0, 1); return u*u*(3 - 2*u); };
+  const defaults = i => Object.assign({wrong:0, ans:{}, f:{}, fok:{}, fbad:{}, nok:{}, nw:{}, seen:{}}, DEF[i]());
+  const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} if(typeof WAKE==='function') WAKE(i, s); return s; };
+  const fresh = i => ({i, s:restoreS(i), labels:[], celebrate:false, dirty:false, ctrlSig:'', warn:null, tt:0, load:0, drags:[]});
+  function clearWorld(){ while(R.world.children.length) R.world.remove(R.world.children[0]); }
+  const KEEP = ['i','s','celebrate','ctrlSig','warn','say','tt','mg','lastHint','hl','nr'];
+  function rebuild(){ clearWorld(); if(R.kit) R.kit.dimTo = 0; Object.keys(P).forEach(k=>{ if(!KEEP.includes(k)) delete P[k]; }); P.labels = []; P.drags = []; P.dots = []; P.load = 0; BUILD[P.i](); labelsDOM(); }
+  function camOf(){ const c = CAMS[P.i]; return typeof c==='function' ? c(P.s) : c; }
+  function build(){ P.ctrlSig = ''; aim(); rebuild(); sync(); refresh(); }
+  /* optional close-up view: NEAR[part]() -> [target, distance, height] */
+  const nearOf = () => typeof NEAR!=='undefined' && NEAR[P.i] ? NEAR[P.i](P.s) : null;
+  function zoomIn(){ const [t, d, h] = nearOf(); P.nr = true; R.controls.minDistance = .6; const el = R.renderer.domElement, k = el.clientWidth < el.clientHeight*1.1 ? .82 : 1; R.controls.target.copy(t); R.camera.position.set(t.x, t.y + h*k, t.z + Math.sqrt(Math.max(.01, d*d - h*h))*k); }
+  function aim(){ P.nr = false; R.controls.minDistance = 3; const cam = camOf(); R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt); }
+  const fit = (c, a, b) => c.geometry.setFromPoints([a, b]);
+  const add = o => { R.world.add(o); return o; };
+  const LB = (o, dy, text) => { P.labels.push({obj:o, dy, text}); };
+  const pt = (g, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); (g || R.world).add(o); return o; };
+  function hitAt(g, id, w, h, d, x=0, y=0, z=0){ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), HITM); m.position.set(x, y, z); m.userData.id = id; g.add(m); return m; }
+  function plate(w, title, size){ return KT.plane(w, w*.1, KT.cv(640, 64, (c)=>{ c.fillStyle = '#C9A55A'; c.fillRect(0,0,640,64); c.fillStyle = '#2B1D0C'; c.font = `600 ${size || 38}px Anuphan, Mitr, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(title, 320, 34, 610); })); }
+  function plinth(x, z, w, d, rod, title){ const g = new THREE.Group(); g.add(at(KT.box(w, .09, d, KT.woodM(0x7A4E30, .5, .2)), 0,.045,0)); if(rod) g.add(at(KT.cyl(.02,.02,rod, KT.M.chrome()), 0,.09 + rod/2,-d*.22)); if(title){ const p = plate(Math.min(w*.7, .55), title); p.position.set(0,.045,d/2 + .002); g.add(p); } KT.shadow(g); g.position.set(x, TABLE_Y, z); add(g); return g; }
+  const curve = (pts, t) => new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3 ? p : V(p[0],p[1],p[2])), false, t || 'centripetal');
+  function glassTube(pts, r, m){ return new THREE.Mesh(new THREE.TubeGeometry(curve(pts), pts.length*14, r, 18, false), m || KT.glass(.5)); }
+  const DOTM = c => new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:.35, roughness:.35});
+  const GLASSM = (op, c) => new THREE.MeshPhysicalMaterial({color:c || 0xBFD4DA, transparent:true, opacity:op, roughness:.05, clearcoat:1, depthWrite:false, side:THREE.DoubleSide});
+  const LIQ = (c, op) => new THREE.MeshPhysicalMaterial({color:c, transparent:true, opacity:op, roughness:.08, clearcoat:.5});
+  const turn = (pts, m, s) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0], p[1])), s || 56), m);
+  function stream(par, pts, n, col, r, sp){ const c = curve(pts), m = DOTM(col), g = new THREE.SphereGeometry(r, 14, 10), f = {c, sp:sp || .2, on:true, d:Array.from({length:n}, (_,k)=>{ const q = new THREE.Mesh(g, m); q.userData = {u:k/n, o:V(rnd(-1,1), rnd(-1,1), rnd(-1,1)).multiplyScalar(r*.8)}; par.add(q); return q; })}; P.dots.push(f); return f; }
+  function runStreams(dt){ P.dots.forEach(f=>f.d.forEach(q=>{ q.visible = f.on; if(!f.on) return; const u = q.userData; u.u = (u.u + dt*f.sp) % 1; f.c.getPoint(u.u, q.position); q.position.add(u.o); })); }
+  /* plain aluminium dynamics rail, running surface at y = +.013 */
+  function rail1(L, y, z){ const al = KT.std(0xB4BAC1, {metalness:.82, roughness:.36}), dk = KT.std(0x2A2E33, {roughness:.6}), t = new THREE.Group(); t.add(KT.box(L,.035,.42, al, 0,-.005,0)); t.add(KT.box(L,.03,.14, al, 0,-.036,0)); [-.2,.2].forEach(q=>t.add(KT.box(L,.05,.02, al, 0,.02,q))); [-.125,.125].forEach(q=>t.add(at(new THREE.Mesh(new THREE.BoxGeometry(L,.0012,.05), dk), 0,.0131,q))); KT.shadow(t); t.position.set(0, y, z); add(t); return t; }
+  /* weight hanger with n one-newton slotted masses; hook at y = 0 */
+  function hanger(){ const g = new THREE.Group(), st = KT.M.steel(); g.add(KT.cyl(.006,.006,.42, st, 0,-.21,0, 12)); g.add(KT.cyl(.062,.062,.014, st, 0,-.42,0, 30)); g.userData.m = Array.from({length:6}, (_,k)=>{ const m = KT.slotted(.072, .04, true); m.position.y = -.41 + k*.042; m.rotation.y = k*1.1; g.add(m); return m; }); g.userData.set = n=>g.userData.m.forEach((m,k)=>m.visible = k < n); return KT.shadow(g); }
+  /* force / displacement arrow with a round shaft; set(origin, vector) */
+  function arrow(col, r){ r = r || .022; const g = new THREE.Group(), m = DOTM(col), a = KT.cyl(r, r, 1, m, 0,0,0, 20), h = new THREE.Mesh(new THREE.ConeGeometry(r*2.6, r*6, 24), m); g.add(a); g.add(h); g.userData.set = (o, v) => { const L = v.length(); g.visible = L > .012; if(!g.visible) return; const hl = Math.min(r*6, L*.6); g.position.copy(o); g.quaternion.setFromUnitVectors(UP, v.clone().normalize()); a.scale.y = Math.max(.001, L - hl); a.position.y = (L - hl)/2; h.scale.setScalar(hl/(r*6)); h.position.y = L - hl/2; }; a.castShadow = h.castShadow = true; return g; }
+  /* tubular spring balance hanging or lying along its own -y axis: ring at the top (0,0,0), hook tip at (0,-LEN-ext,0) */
+  function springScale(max, o){ o = o || {}; const g = new THREE.Group(), L = .5, tr = .046, cap = KT.std(o.col || 0xC8401F, {roughness:.4}); const ring = new THREE.Mesh(new THREE.TorusGeometry(.026, .005, 10, 26), KT.M.steel()); ring.position.y = -.026; g.add(ring); g.add(KT.cyl(tr*1.12, tr*1.12, .05, cap, 0,-.075,0, 30)); g.add(KT.cyl(tr*1.1, tr*1.1, .03, cap, 0,-.1 - L,0, 30));
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(tr, tr, L, 30, 1, true), GLASSM(.32)); body.position.y = -.1 - L/2; body.renderOrder = 6; g.add(body);
+    const face = new THREE.Mesh(new THREE.CylinderGeometry(tr*1.015, tr*1.015, L*.96, 24, 1, true, -.62, 1.24), new THREE.MeshStandardMaterial({transparent:true, roughness:.6, side:THREE.DoubleSide, map:KT.cv(200, 1200, (c, w, h)=>{ c.clearRect(0,0,w,h); c.fillStyle = 'rgba(250,249,244,.93)'; c.fillRect(0,0,52,h); c.fillRect(w - 88,0,88,h); c.fillStyle = '#14171C'; const n = o.div || max, sub = 5; for(let k=0;k<=n*sub;k++){ const y = 40 + (h - 80)*k/(n*sub), M = k%sub===0; c.fillRect(0, y - 2, M ? 52 : 28, 4); c.fillRect(w - 88, y - 2, M ? 30 : 18, 4); if(M && (n <= 10 || (k/sub)%2===0)){ c.font = '700 44px sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(+(max*k/(n*sub)).toFixed(1), w - 4, y); } } c.font = '700 40px sans-serif'; c.textAlign = 'left'; c.fillText('N', 6, 22); })})); face.position.y = -.1 - L/2; face.renderOrder = 7; g.add(face);
+    const N = 220, sg = new THREE.BufferGeometry(), sp = new THREE.Mesh(sg, KT.std(0xB9C1C8, {metalness:.9, roughness:.28})); g.add(sp); const ind = KT.cyl(tr*.9, tr*.9, .012, KT.std(0xD6261A, {roughness:.35}), 0,0,0, 26); g.add(ind); const rod = KT.cyl(.006,.006,1, KT.M.steel(), 0,0,0, 12); g.add(rod); const hk = new THREE.Mesh(new THREE.TorusGeometry(.022, .005, 10, 28, Math.PI*1.45), KT.M.steel()); hk.rotation.z = Math.PI*.78; g.add(hk);
+    const y0 = -.1 - L*.02 - 40/1200*L*.96, span = L*.96*(1 - 80/1200); g.userData.max = max; g.userData.F = -1; g.userData.set = F => { F = clamp(F, 0, max*1.02); if(Math.abs(F - g.userData.F) < 1e-4) return; g.userData.F = F; const yi = y0 - span*F/max; ind.position.y = yi; const pts = [], top = -.1, len = top - yi; for(let k=0;k<=N;k++){ const a = k/N*Math.PI*2*13; pts.push(V(Math.cos(a)*tr*.52, top - len*k/N, Math.sin(a)*tr*.52)); } sp.geometry.dispose(); sp.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, .0035, 6, false); const y1 = -.1 - L - .1 - span*F/max; rod.scale.y = yi - y1; rod.position.y = (yi + y1)/2; hk.position.y = y1 - .021; g.userData.tip = y1 - .043; }; g.userData.set(0); KT.shadow(g); body.castShadow = face.castShadow = false; return g; }
+  /* top-pan electronic balance; pan centre at (0,.17,0) */
+  function balance(w, title){ w = w || .62; const g = new THREE.Group(), sh = KT.std(0xE1E3E0, {roughness:.5}); g.add(KT.extr([[-w*.5,.03],[w*.62,.03],[w*.62,.055],[w*.42,.115],[-w*.5,.115]], w*.92, sh, .012)); g.children[0].rotation.y = -Math.PI/2; [[-.4,-.36],[.4,-.36],[-.4,.44],[.4,.44]].forEach(([a,b])=>g.add(KT.cyl(.022,.026,.03, KT.std(0x24282D), a*w,.015,b*w, 18))); g.add(KT.cyl(.03,.04,.03, KT.M.steel(), 0,.13,-.04*w, 26)); g.add(at(turn([[0,0],[w*.36,0],[w*.375,.006],[w*.37,.014],[0,.014]], KT.std(0xC9CED2, {metalness:.9, roughness:.24}), 64), 0,.148,-.04*w)); const pn = new THREE.Group(); pn.position.set(0,.086,w*.528); pn.rotation.x = -1.02; const bz = KT.box(w*.8, .13, .012, KT.std(0x23272C, {roughness:.4})); pn.add(bz); const d = lcd(w*.52, .095); d.position.set(-.04*w,0,.008); pn.add(d); [.29,.36].forEach((x,k)=>pn.add(at(KT.cyl(.018,.018,.008, KT.std(k ? 0x3D7BD1 : 0xC8472F), 0,0,0, 18), x*w,0,.008))); pn.children.slice(-2).forEach(b=>b.rotation.x = Math.PI/2); g.add(pn); KT.shadow(g); g.userData.d = d; g.userData.top = .163; g.userData.pz = -.04*w; g.userData.set = (v, dp) => lcdSet(d, v==null ? '0.0' : v.toFixed(dp==null ? 1 : dp), 'g'); return g; }
+  /* spirit lamp; .userData.set(on), .userData.tick(t) */
+  function lamp(){ const g = new THREE.Group(); const gl = turn([[0,0],[.13,0],[.16,.03],[.165,.09],[.13,.15],[.06,.18],[.052,.2]], GLASSM(.34), 56); gl.renderOrder = 6; g.add(gl); g.add(turn([[0,.012],[.125,.012],[.152,.035],[.156,.085],[.15,.1],[0,.1]], LIQ(0x7FA8D8, .5), 56)); g.add(KT.cyl(.062,.062,.05, KT.M.brass(), 0,.215,0, 40)); g.add(KT.cyl(.03,.036,.05, KT.M.brass(), 0,.255,0, 30)); g.add(KT.cyl(.018,.018,.06, KT.std(0xE8E0CC, {roughness:1}), 0,.3,0, 16)); KT.shadow(g); gl.castShadow = false;
+    const f = new THREE.Group(), sh = (r, h, c, o) => { const p = []; for(let k=0;k<=16;k++){ const t = k/16; p.push([r*Math.sin(Math.PI*Math.pow(t, .62))*(1 - t*.35), h*t]); } p[16][0] = 0; const m = turn(p, new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false, blending:THREE.AdditiveBlending}), 28); m.renderOrder = 8; return m; }; f.add(sh(.058,.27,0xFF8A2A,.55)); f.add(sh(.042,.19,0xFFD25A,.7)); f.add(sh(.034,.09,0x4A8CFF,.8)); f.position.y = .3; f.visible = false; g.add(f); const li = new THREE.PointLight(0xFF9A40, 0, 1.6); li.position.y = .42; g.add(li);
+    g.userData.set = on => { f.visible = !!on; li.intensity = on ? .7 : 0; }; g.userData.tick = t => { if(!f.visible) return; const k = 1 + .07*Math.sin(t*17) + .05*Math.sin(t*29); f.scale.set(1 + .04*Math.sin(t*23), k, 1 + .04*Math.cos(t*19)); f.rotation.z = .035*Math.sin(t*7); }; return g; }
+  /* iron tripod with ceramic-centred gauze, top at y = h */
+  function tripod(h, r){ const g = new THREE.Group(), m = KT.std(0x3A3F45, {metalness:.75, roughness:.5}); const ri = new THREE.Mesh(new THREE.TorusGeometry(r, .014, 10, 56), m); ri.rotation.x = Math.PI/2; ri.position.y = h - .02; g.add(ri); [0,1,2].forEach(k=>{ const a = k*2.094 + .52, l = KT.cyl(.013,.013,h, m, 0,0,0, 12), x = Math.cos(a), z = Math.sin(a); l.position.set(x*(r + .03), (h - .02)/2, z*(r + .03)); l.rotation.set(-z*.09, 0, x*.09); g.add(l); }); const gz = new THREE.Mesh(new THREE.BoxGeometry(r*2.1, .006, r*2.1), new THREE.MeshStandardMaterial({roughness:.85, metalness:.2, map:KT.cv(256,256,(c)=>{ c.fillStyle = '#7C8287'; c.fillRect(0,0,256,256); c.strokeStyle = '#4A4F54'; c.lineWidth = 2; for(let k=0;k<256;k+=8){ c.beginPath(); c.moveTo(k,0); c.lineTo(k,256); c.moveTo(0,k); c.lineTo(256,k); c.stroke(); } c.fillStyle = '#E4DFD3'; c.beginPath(); c.arc(128,128,82,0,7); c.fill(); })})); gz.position.y = h - .003; g.add(gz); return KT.shadow(g); }
+  /* soft rising vapour made of sprites: tick(dt, on, origin, spread) */
+  function vapour(n, col){ const t = KT.cv(64,64,(c)=>{ const q = c.createRadialGradient(32,32,2,32,32,31); q.addColorStop(0,'rgba(255,255,255,.9)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.clearRect(0,0,64,64); c.fillStyle = q; c.fillRect(0,0,64,64); }); const g = new THREE.Group(), a = Array.from({length:n}, (_,k)=>{ const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, color:col || 0xffffff, transparent:true, opacity:0, depthWrite:false})); s.renderOrder = 10; s.userData = {u:k/n, a:k*2.4, live:false}; g.add(s); return s; }); add(g); g.userData.tick = (dt, on, o, w, h) => a.forEach(s=>{ const u = s.userData; u.u += dt*.42; if(u.u >= 1){ u.u -= 1; u.live = on; } if(!u.live){ s.material.opacity = 0; return; } const f = u.u; s.position.set(o.x + Math.cos(u.a)*(w || .1)*(.5 + f*1.2), o.y + f*(h || .7), o.z + Math.sin(u.a)*(w || .1)*(.5 + f*1.2)); const k = .12 + f*.3; s.scale.set(k, k, 1); s.material.opacity = .34*Math.sin(Math.PI*Math.min(1, f*1.05)); }); return g; }
+  /* rising bubbles inside a liquid: tick(dt, on) */
+  function bubbles(par, n, r, y0, y1){ const g = new THREE.SphereGeometry(.012, 12, 8), m = new THREE.MeshPhysicalMaterial({color:0xffffff, transparent:true, opacity:.6, roughness:.05}), a = Array.from({length:n}, (_,k)=>{ const q = new THREE.Mesh(g, m); q.visible = false; q.userData = {u:Math.random(), a:k*2.4, r:r*Math.sqrt((k + .5)/n)}; par.add(q); return q; }); return {y1, tick:function(dt, on){ a.forEach(q=>{ const u = q.userData; u.u += dt*(1 + (u.r*7)%1); if(u.u >= 1){ u.u = 0; q.visible = on; } if(!q.visible) return; q.position.set(Math.cos(u.a)*u.r, y0 + (this.y1 - y0)*u.u, Math.sin(u.a)*u.r); q.scale.setScalar(.5 + u.u); }); }}; }
+  /* line graph into #pc: pts [[x,y]] */
+  function graph(c, series, x1, y1, xl, yl){ plot2(c, series, 0, x1, 0, y1, xl, yl); }
+  /* conical flask / test tube outlines used by several labs */
+  function tube(h, r, col, op, lv){ const g = new THREE.Group(), gl = turn([[0,0],[r*.55,.008],[r*.9,r*.45],[r,r],[r,h],[r*1.14,h + .012]], KT.glass(.3), 44); gl.renderOrder = 6; g.add(gl); if(col!=null){ const m = LIQ(col, op); const lq = turn([[0,.008],[r*.5,.014],[r*.82,r*.48],[r*.93,r],[r*.93,h*lv],[0,h*lv]], m, 44); g.add(lq); g.userData.liq = lq; g.userData.lm = m; } return g; }
+
+  /* ----- answers ----- */
+  const OKA = PARTS.map(()=>({})), SOLS = {};
+  Object.entries(NUM).forEach(([k,n])=>{ SOLS[k] = {id:'n_' + k, f:()=>n.when() ? 'ถูกต้องครับ ' + n.show() : null}; });
+  function answer(){}
+  function checkNum(id, v){ const s = P.s, N = NUM[id], x = num(v); if(!N.when()){ P.warn = 'ทำการทดลองให้มีข้อมูลในตารางก่อนครับ'; return; } if(x===null){ P.warn = 'พิมพ์ตัวเลขคำตอบก่อนครับ'; return; } const t = N.ans(), tol = N.tol!=null ? N.tol : Math.abs(t)*(N.rel || .03);
+    if(Math.abs(x - t) <= tol + 1e-9){ s.nok[id] = 1; P.say = `ถูกต้องครับ ${N.show()}`; toast('ถูกต้อง'); return; }
+    s.wrong += 1; s.nw[id] = (s.nw[id] || 0) + 1; if(s.nw[id] >= 3){ P.warn = `ดูวิธีทำครับ ${N.show()} พิมพ์ค่านี้แล้วกดตรวจอีกครั้ง`; return; } P.warn = (N.wrong && N.wrong(x)) || hint(N.tips); }
+  function fillCheck(id){ const s = P.s, F = FILL[id], a = s.f[id] || {}; const bl = F.rows.filter(r=>a[r[0]]==null); if(bl.length){ P.warn = `ยังไม่ได้เลือกช่อง ${bl[0][1]} ครับ`; return; } const bad = F.rows.filter(r=>a[r[0]]!==r[3]); s.fbad[id] = bad.map(r=>r[0]); if(!bad.length){ s.fok[id] = 1; P.say = F.ok || 'ถูกทุกช่องครับ'; toast('ถูกต้อง'); } else { s.wrong += 1; P.warn = `${bad[0][1]} ยังไม่ถูกครับ ${bad[0][4]}`; } }
+
+  function sync(){ if(SYNC[P.i]) SYNC[P.i](); }
+  /* ----- missions ----- */
+  function check(){ const m = S.miss[P.i]; let ch = false; const set = (k, c) => { if(c && !m[k]){ m[k] = 1; ch = true; } }; CHECK[P.i](P.s, set); return ch; }
   function refresh(){
-    const s = P.s, m = S.miss[P.i];
-    if(P.i===2){
-      layoutP3();
-      const up = p3Attracted();
-      if(up && s.barrier==='none') m.float = 1;
-      if(m.float && !up && s.barrier==='none' && s.d > 4) m.drop = 1;
-      if(up && ['paper','plastic','wood'].includes(s.barrier)){ m.mats = m.mats || {}; m.mats[s.barrier] = 1; if(Object.keys(m.mats).length >= 3) m.thru = 1; }
-      if(s.barrier==='steel' && s.d <= 4) m.steel = 1;
-    }
-    if(P.i===0){ const st = sortState(); if(st.placed===P.objs.length && !st.wrong) m.sort = 1; }
-    const all = PARTS[P.i].miss.every(x=>m[x[0]]);
-    if(all && eqDone(P.i) && !S.labDone[P.i]){ S.labDone[P.i] = true; P.celebrate = true; toast(P.i<2 ? `${PARTS[P.i].k}เสร็จแล้ว! ปลดล็อก${PARTS[P.i+1].k}` : 'ทดลองครบทุกตอนแล้ว! ปลดล็อกแบบทดสอบหลังเรียน'); renderRail(); }
+    check();
+    const m = S.miss[P.i];
+    if(PARTS[P.i].miss.every(x=>m[x[0]]) && eqDone(P.i) && !S.labDone[P.i]){ S.labDone[P.i] = true; P.celebrate = true; toast(P.i < PARTS.length - 1 ? `${PARTS[P.i].k}เสร็จแล้ว` : 'ทดลองครบทุกตอนแล้ว ปลดล็อกแบบทดสอบหลังเรียน'); renderRail(); }
     try { S.ps = S.ps || {}; S.ps[P.i] = JSON.parse(JSON.stringify(P.s)); } catch(e){}
     save(); refreshUI();
   }
   function mascotSay(){ if(P && P.mg && Date.now() - P.mg.t < 15000 && P.mg.t > (window.__mgClr || 0)) return ['think', P.mg.msg];
     const s = P.s, m = S.miss[P.i];
-    if(S.labDone[P.i] && P.celebrate) return ['yay', P.i<2 ? `ภารกิจครบแล้ว! คำทำนายของเราตรงกับผลไหม? กดปุ่ม "ไป${PARTS[P.i+1].k}" ได้เลย` : 'เก่งมาก! ทดลองครบทั้ง 3 ตอนแล้ว ไปทำแบบทดสอบหลังเรียนกัน'];
-    if(P.i===0){
-      const t = P.objs.filter(o=>o.userData.tested).length, stuck = P.objs.filter(o=>o.userData.stuck).length, st = sortState();
-      if(!t) return ['think','ลากแม่เหล็กไปใกล้วัตถุแต่ละชิ้นดูสิ ชิ้นไหนวิ่งเข้ามาติดแม่เหล็กบ้าง?'];
-      if(!m.test) return [stuck?'wow':'happy', `ทดสอบไปแล้ว ${t} จาก 8 ชิ้น ${stuck?'มีของติดแม่เหล็กอยู่ '+stuck+' ชิ้น ':''}ลองชิ้นที่เหลือต่อนะ`];
-      if(stuck) return ['think','ทดสอบครบแล้ว! กดปุ่ม "แกะของออกจากแม่เหล็ก" แล้วลากวัตถุแต่ละชิ้นลงถาดให้ถูก'];
-      if(st.placed < 8) return ['happy',`ลากวัตถุลงถาด "ดูดได้" หรือ "ดูดไม่ได้" แล้ว ${st.placed} จาก 8 ชิ้น`];
-      if(st.wrong) return ['think',`มีวัตถุอยู่ผิดถาด ${st.wrong} ชิ้น ลองนำแม่เหล็กไปทดสอบอีกครั้งนะ`];
-      return ['yay','แยกถูกทุกชิ้นเลย! วัตถุที่ถูกดูดทำจากเหล็กทั้งหมด'];
-    }
-    if(P.i===1){
-      if(!m.ends) return ['think','ลากแม่เหล็กไปวางบนกองคลิปดูสิ คลิปติดตรงไหนมากที่สุด?'];
-      if(P.inter==='attract') return ['wow','ขั้วต่างกันหันเข้าหากัน รถถูกดึงเข้ามาติดเลย! เรียกว่า "ดูดกัน"'];
-      if(P.inter==='repel') return ['wow', P.pair==='NN' ? 'ขั้วเหนือเจอขั้วเหนือ รถวิ่งหนี! เรียกว่า "ผลักกัน"' : 'ขั้วใต้เจอขั้วใต้ รถก็วิ่งหนีเหมือนกัน "ผลักกัน"'];
-      if(!m.attract || !m.repelN || !m.repelS) return ['think', P.clipFrom ? 'คลิปติดที่ปลายแม่เหล็กมาก แสดงว่าแรงมากที่ขั้ว! กด "เก็บคลิปคืนกอง" แล้วลากแม่เหล็กเข้าหารถดูสิ แตะแม่เหล็กเพื่อกลับขั้วได้' : 'ลากแม่เหล็กเข้าหาแม่เหล็กบนรถ แตะแม่เหล็กเพื่อกลับขั้ว แล้วดูว่ารถวิ่งเข้าหาหรือวิ่งหนี'];
-      return ['happy','ขั้วเหมือนกันผลักกัน ขั้วต่างกันดูดกัน'];
-    }
-    const up = p3Attracted();
-    if(s.barrier==='steel') return ['wow','แผ่นเหล็กกั้นไว้ คลิปตกเลย! เพราะแรงแม่เหล็กไปดูดแผ่นเหล็กแทน'];
-    if(s.barrier!=='none') return [up?'wow':'think', up ? `มี${MATS[s.barrier][0]}กั้นอยู่ คลิปก็ยังลอย! แรงแม่เหล็กส่งผ่าน${MATS[s.barrier][0]}ได้` : 'คลิปตก ลองลดระยะให้ใกล้ขึ้นดูสิ'];
-    if(!m.float) return ['think','ลากแม่เหล็กลงมาให้ใกล้คลิป หรือกดปุ่ม − ดูสิ คลิปจะลอยขึ้นไหม?'];
-    if(up) return ['wow',`คลิปลอยอยู่ทั้งที่ไม่ได้แตะแม่เหล็ก! นี่คือแรงไม่สัมผัส ระยะตอนนี้ ${fmt(s.d)} ซม.${m.drop?'':' ลองยกแม่เหล็กให้สูงขึ้นดูสิ'}`];
-    return ['think',`ระยะ ${fmt(s.d)} ซม. ไกลเกินไป คลิปตกลงมา แรงแม่เหล็กน้อยลงเมื่ออยู่ไกล ลองเลือกแผ่นวัสดุมากั้นดูบ้าง`];
+    if(P.warn) return [s.wrong >= 3 ? 'cry' : 'shock', P.warn];
+    if(S.labDone[P.i] && P.celebrate) return ['yay', P.i < PARTS.length - 1 ? `ครบทุกภารกิจแล้วครับ ไป${PARTS[P.i+1].k}กันต่อ` : 'ทำครบทุกตอนแล้วครับ ไปทำแบบทดสอบหลังเรียนได้เลย'];
+    if(P.say) return ['wow', P.say];
+    const nx = PARTS[P.i].miss.find(x=>!m[x[0]]), t = nx ? (typeof SAY[P.i][nx[0]]==='function' ? SAY[P.i][nx[0]](s) : SAY[P.i][nx[0]] || (mgGet(P.i, nx[0]) || [])[1]) : SAY[P.i].end; return [S.labDone[P.i] ? 'yay' : 'think', t || ''];
   }
+  function dock(html){ const st = $('#stage'); if(!st) return; let d = $('#dock'); if(!d){ d = document.createElement('div'); d.id = 'dock'; d.style.cssText = 'position:absolute;top:10px;left:10px;right:64px;z-index:4;display:flex;flex-wrap:wrap;gap:7px;align-items:center'; st.appendChild(d); }
+    if(d.dataset.h !== html){ d.innerHTML = html; d.dataset.h = html; } const hn = $('.hint', st); if(hn) hn.style.display = html ? 'none' : ''; }
+  const DB = (v, t, on, main) => `<button class="btn ${main ? 'ok' : on ? '' : 'ghost'} sm" style="min-height:42px;padding:0 14px;font-size:15.5px${main ? ';font-weight:600' : ''}" type="button" data-act="lab" data-v="${v}">${t}</button>`;
+  const PILL = t => `<span class="status on" style="background:#fff;color:#1E2340;font-size:14.5px">${t}</span>`;
+  /* − value + stepper */
+  const STEP2 = (v, t, val) => `<span style="display:inline-flex;align-items:center;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,30,60,.16);overflow:hidden">${`<button type="button" class="btn ghost sm" style="min-height:42px;min-width:42px;padding:0;font-size:20px;border:0;box-shadow:none;border-radius:0" data-act="lab" data-v="${v}:-1" aria-label="ลด${t}">−</button>`}<span style="padding:0 6px;font-size:15px;color:#1E2340;white-space:nowrap">${t} <b>${val}</b></span>${`<button type="button" class="btn ghost sm" style="min-height:42px;min-width:42px;padding:0;font-size:20px;border:0;box-shadow:none;border-radius:0" data-act="lab" data-v="${v}:1" aria-label="เพิ่ม${t}">+</button>`}</span>`;
+  const B = (v, t, on) => `<button class="btn ${on ? '' : 'ghost'} sm" type="button" style="font-size:15.5px;min-height:42px" data-act="lab" data-v="${v}">${t}</button>`;
+  const FORM = t => `<div style="background:#EEF3FF;border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.6">${t}</div>`;
+  /* results table; hl = index of the newest row */
+  const TBL = (cols, rows, hl) => `<div style="display:grid;grid-template-columns:repeat(${cols.length},auto);gap:6px 12px;font-size:15.5px;align-items:center">${cols.map(c=>`<b>${c}</b>`).join('')}${rows.map((r,k)=>r.map(c=>`<span${k===hl ? ' style="color:#2E6BE6;font-weight:700"' : ''}>${c}</span>`).join('')).join('')}</div>`;
+  const NUMB = id => { const s = P.s, N = NUM[id]; if(!N.when()) return ''; if(s.nok[id]) return `<div style="margin-top:10px"><h2>${typeof N.t==='function' ? N.t() : N.t}</h2><span class="status on" style="font-size:15px">✓ ${N.show()}</span></div>`; return `<div style="margin-top:10px"><h2>${typeof N.t==='function' ? N.t() : N.t}</h2>${N.f ? `<div style="font-size:15.5px;margin:4px 0 8px">${N.f}</div>` : ''}<div class="row" style="gap:6px;flex-wrap:nowrap"><input id="n_${id}" inputmode="decimal" placeholder="${N.ph}" aria-label="${N.ph}" style="flex:1;min-width:0;padding:10px 12px;border:1.5px solid #D6DCEA;border-radius:10px;font:inherit;font-size:16px">${B('n:' + id, 'ตรวจ', true)}${B('help:' + id, '💡', false)}</div></div>`; };
+  const FILLB = id => { const s = P.s, F = FILL[id], a = s.f[id] || {}, bad = s.fbad[id] || [], ok = s.fok[id]; return `<div id="${ok ? 'fd_' + id : 'fill'}" style="margin-top:10px"><h2>${F.t}</h2>${F.rows.map(r=>`<div style="padding:9px 0;border-top:1px solid #E3E8F2${bad.includes(r[0]) && !ok ? ';box-shadow:inset 4px 0 0 #E25555;padding-left:12px' : ''}"><div style="font-size:16px;font-weight:600;margin-bottom:6px">${r[1]}</div><div style="display:flex;flex-wrap:wrap;gap:7px">${r[2].map((o,k)=>ok ? (k===r[3] ? `<span class="status on" style="font-size:15px">✓ ${o}</span>` : '') : `<button type="button" class="btn ${a[r[0]]===k ? '' : 'ghost'} sm" aria-pressed="${a[r[0]]===k}" style="flex:1 1 auto;min-height:44px;font-size:15.5px" data-act="lab" data-v="f:${id}:${r[0]}:${k}">${o}</button>`).join('')}</div></div>`).join('')}${ok ? '' : `<div style="margin-top:8px">${B('fchk:' + id, 'ตรวจคำตอบ', true)}</div>`}</div>`; };
+  /* tap-to-hear English words for the primary labs: VOC[part] = [[en, th], ...] */
+  const VOCB = L => `<div style="margin-top:12px;padding-top:10px;border-top:1px solid #E3E8F2"><h2>คำศัพท์ แตะเพื่อฟังเสียง</h2><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">${L.map(([e,t])=>`<button type="button" class="btn ghost sm" style="min-height:44px;font-size:15.5px" data-act="lab" data-v="en:${e}">🔊 <b>${e}</b>&nbsp;${t}</button>`).join('')}</div></div>`;
+  function sayEn(w){ try { const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .8; const q = speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)); if(q.length) u.voice = q.find(x=>/en-US/i.test(x.lang)) || q[0]; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(_){ toast('อุปกรณ์นี้อ่านออกเสียงไม่ได้'); } }
+  const CV = (key, h) => `<canvas id="pc" width="600" height="${h || 300}" data-k="${key}" style="width:100%;height:auto;display:block;margin-bottom:8px"></canvas>`;
   function refreshUI(){
     if(!P || !$('#panel')) return;
     const s = P.s, m = S.miss[P.i], part = PARTS[P.i];
     const [mood, msg] = mascotSay();
     $('#bubbleMascot').innerHTML = mascot(moodOf(mood, msg), 80); $('#bubbleMsg').textContent = nk(msg);
-    const ov = $('#stageOverlay');
-    ov.innerHTML = S.pred[P.i] ? '' : `<div class="overlay"><div class="card">
-      <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',64)}<div><div class="note">${S.nick?esc(S.nick)+' ':''}ลองทำนายก่อนทดลองนะ</div><h2 style="font-size:20px">${part.pred.q}</h2></div></div>
+    const ov = $('#stageOverlay'), pH = S.pred[P.i] ? '' : `<div class="overlay"><div class="card">
+      <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',72)}<div><div class="note">${S.nick?esc(S.nick)+' ':''}ลองทำนายก่อนทดลองครับ</div><h2 style="font-size:20px">${part.pred.q}</h2></div></div>
       <div class="chips" role="radiogroup" aria-label="คำทำนาย">${part.pred.o.map(o=>`<button type="button" role="radio" class="chip" aria-checked="false" data-act="pred" data-o="${esc(o)}">${o}</button>`).join('')}</div>
-      <div class="note">ไม่มีถูกหรือผิด ตอบตามที่คิดได้เลย แล้วเข้าไปทดลองดูว่าจริงไหม</div></div></div>`;
-    let ctrls = '', result = '';
-    if(P.i===0){
-      const t = P.objs.filter(o=>o.userData.tested).length, st = sortState(), stuck = P.objs.filter(o=>o.userData.stuck);
-      ctrls = `<button class="btn ghost sm" type="button" data-act="lab" data-v="release" ${stuck.length?'':'disabled'}>แกะของออกจากแม่เหล็ก</button>
-        <div class="note">ลากแม่เหล็กไปหาวัตถุ หรือลากวัตถุไปหาแม่เหล็กก็ได้ แล้วลากวัตถุลงถาด</div>`;
-      result = `<div class="meter"><div class="top"><span>ทดสอบแล้ว</span><b>${t} / 8 ชิ้น</b></div><div class="bar"><i style="width:${t/8*100}%"></i></div></div>
-        <div class="meter"><div class="top"><span>วางลงถาดแล้ว</span><b>${st.placed} / 8 ชิ้น</b></div><div class="bar"><i style="width:${st.placed/8*100}%;background:var(--mint)"></i></div></div>
-        ${stuck.length?`<div class="note">ติดแม่เหล็กอยู่: ${stuck.map(o=>o.userData.name.replace(' (เหล็ก)','')).join(', ')}</div>`:''}
-        ${st.placed===8 ? (st.wrong?`<span class="status off">ผิดถาด ${st.wrong} ชิ้น</span>`:'<span class="status on">แยกถูกทุกชิ้น</span>') : ''}`;
-    } else if(P.i===1){
-      ctrls = `<div class="row" style="gap:8px"><button class="btn ghost sm" type="button" data-act="lab" data-v="flip:m2">กลับขั้วแม่เหล็กที่ลากได้</button>
-        <button class="btn ghost sm" type="button" data-act="lab" data-v="flip:m1">กลับขั้วแม่เหล็กบนรถ</button>
-        <button class="btn ghost sm" type="button" data-act="lab" data-v="clips" ${P.clipFrom?'':'disabled'}>เก็บคลิปคืนกอง</button></div>`;
-      const facing = P.inter ? `${P.pair[0]==='N'?'เหนือ':'ใต้'} หันหา ${P.pair[1]==='N'?'เหนือ':'ใต้'}` : '';
-      result = P.inter==='attract' ? `<span class="status on">ดูดกัน</span><div class="note">ขั้วที่หันเข้าหากัน: ${facing}</div>` :
-        P.inter==='repel' ? `<span class="status off">ผลักกัน</span><div class="note">ขั้วที่หันเข้าหากัน: ${facing}</div>` :
-        `<span class="status" style="background:var(--lock-bg);color:var(--muted)">อยู่ห่างกันเกินไป</span>`;
-      if(P.clipFrom) result += `<div class="note">คลิปติดที่ปลายแม่เหล็กข้างละ 5 ตัว ตรงกลาง 1 ตัว</div>`;
-    } else {
-      const up = p3Attracted();
-      ctrls = `<div class="ctl"><span class="n">ระยะห่าง</span><div class="stepper">
-          <button class="ibtn" type="button" data-act="lab" data-v="d-" aria-label="ลดระยะห่าง" ${s.d<=(s.barrier==='none'?1:2)?'disabled':''}>−</button>
-          <span class="v">${fmt(s.d)} <small>ซม.</small></span>
-          <button class="ibtn" type="button" data-act="lab" data-v="d+" aria-label="เพิ่มระยะห่าง" ${s.d>=8?'disabled':''}>+</button></div></div>
-        <div class="n" style="font-size:15px;color:var(--ink2)">แผ่นที่นำมากั้น</div>
-        <div class="chips" role="radiogroup" aria-label="แผ่นที่นำมากั้น">${[['none','ไม่มี'],...Object.entries(MATS).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" role="radio" class="chip" aria-checked="${s.barrier===k}" data-act="lab" data-v="bar:${k}">${l}</button>`).join('')}</div>`;
-      result = `${up?'<span class="status on">คลิปลอย</span>':'<span class="status off">คลิปตก</span>'}<div class="note">ระยะห่างระหว่างแม่เหล็กกับคลิป ${fmt(s.d)} เซนติเมตร${s.barrier!=='none'?' · กั้นด้วย'+MATS[s.barrier][0]:''}</div>`;
-    }
-    const done = S.labDone[P.i];
-    const nextBtn = done ? nextPartBtn(P.i) : '';
-    if(!$('#pMiss', $('#panel'))) $('#panel').innerHTML = `<div class="box" id="pMiss"></div>`;
-    setHTML('#pMiss', missBox(P.i, part, k=>!!(m[k]), nextBtn));
-    setHTML('#pRes', `<h2>ผลที่เห็น</h2>${result}`);
-    setHTML('#pCtrl', `<h2>ปรับค่า</h2>${ctrls}`);
+      <div class="note">เลือกตามที่คิด แล้วตรวจสอบด้วยการทดลอง</div></div></div>`;
+    if(ov.dataset.h !== pH){ ov.innerHTML = pH; ov.dataset.h = pH; }
+    const panel = $('#panel');
+    if(!$('#pCtrl', panel)) panel.innerHTML = `<div class="box" id="pMiss"></div>${$('#pRes') ? '' : '<div class="box" id="pRes"></div>'}<div class="box" id="pCtrl"></div>`;
+    const u = VIEW[P.i](s, m), sig = JSON.stringify([s.f, s.fok, s.fbad, s.nok, u.sig || 0]);
+    dock((P.load > 0 ? PILL('⏳ กำลังโหลดแบบจำลอง') : '') + (u.dk || '') + (nearOf() ? DB('near', P.nr ? '↩ ภาพรวม' : '🔍 ดูใกล้ ๆ', P.nr) : ''));
+    if(u.res && typeof VOC!=='undefined' && VOC[P.i]) u.res += VOCB(VOC[P.i]);
+    if(u.res){ const r = $('#pRes'); if(r.dataset.h !== u.res){ r.innerHTML = u.res; r.dataset.h = u.res; const c = $('#pc'); if(c && u.plot) u.plot(c); } }
+    if(sig !== P.ctrlSig || !$('#pCtrl').innerHTML){ $('#pCtrl').innerHTML = u.ctrls || ''; P.ctrlSig = sig; }
+    setHTML('#pMiss', missBox(P.i, part, k=>!!(m[k]), S.labDone[P.i] ? nextPartBtn(P.i) : ''));
+  }
+  /* bar chart: items [[label, value|null, colour]] */
+  function bars(c, items, mx, yl, dp){ const x = c.getContext('2d'), w = c.width, h = c.height, L = 78, Bt = 44, T = 20, pw = w - L - 12, ph = h - T - Bt; x.fillStyle = '#fff'; x.fillRect(0,0,w,h); x.font = '600 20px Anuphan, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; for(let k=0;k<=4;k++){ const v = mx*k/4, y = T + ph - ph*k/4; x.strokeStyle = '#E3E8F2'; x.beginPath(); x.moveTo(L, y); x.lineTo(L + pw, y); x.stroke(); x.fillStyle = '#5B6280'; x.fillText(+v.toFixed(2), L - 8, y); } x.save(); x.translate(16, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore(); const n = items.length, bw = Math.min(76, pw/n*.6);
+    items.forEach(([lb, v, col],k)=>{ const cx = L + pw*(k + .5)/n; x.fillStyle = '#1E2340'; x.textAlign = 'center'; x.fillText(lb, cx, h - 20, pw/n - 6); if(v==null) return; const H = ph*clamp(v/mx, 0, 1); x.fillStyle = col || '#4F86D9'; x.fillRect(cx - bw/2, T + ph - H, bw, H); x.fillStyle = '#1E2340'; x.fillText(v.toFixed(dp || 0), cx, T + ph - H - 12); }); }
+
+  /* ----- actions ----- */
+  function act(fn){ P.warn = null; P.say = null; fn(); sync(); refresh(); }
+  const val = id => { const e = $('#' + id); return e ? e.value : ''; };
+  function action(v){
+    if(typeof v==='string' && v.startsWith('mg:')){ const id = v.slice(3), g = mgGet(P.i, id), dn = !!(S.miss[P.i] && S.miss[P.i][id]); P.warn = null; P.say = dn ? 'ภารกิจนี้ทำเสร็จแล้วครับ ✓' : (g ? g[1] : null); P.mg = P.say ? {msg:P.say, t:Date.now()} : null; refresh(); if(!dn && !mgFlash(g)){ const alt = g && g[3] ? g[3] : ''; if(alt){ P.say = alt; P.mg = {msg:alt, t:Date.now()}; refresh(); } } return; }
+    if(P) P.mg = null;
+    if(typeof v==='string' && v.startsWith('help:')){ const a = v.slice(5), so = SOLS[a], d = so && so.f() ? autoHelp('ตัวช่วยคำนวณทีละขั้น', NUM[a].f || NUM[a].tips[0], so.f()) : null; P.warn = null; if(!d){ P.warn = 'ทำการทดลองให้มีข้อมูลในตารางก่อน แล้วค่อยกด 💡 ครับ'; refresh(); return; } helpOpen(d); return; }
+    if(!P) return; const s = P.s;
+    if(v.startsWith('en:')){ sayEn(v.slice(3)); return; }
+    if(v==='camL') camRotate(-Math.PI/7); else if(v==='camR') camRotate(Math.PI/7);
+    else if(v==='zin') camZoom(.82); else if(v==='zout') camZoom(1.2);
+    else if(v==='camReset'){ aim(); refreshUI(); } else if(v==='near'){ if(P.nr) aim(); else zoomIn(); refreshUI(); }
+    else if(v==='resetPart'){ if(S.ps) delete S.ps[P.i]; P = fresh(P.i); build(); }
+    else if(v.startsWith('f:')) act(()=>{ const [,id,r,k] = v.split(':'); (s.f[id] = s.f[id] || {})[r] = +k; s.fbad[id] = (s.fbad[id] || []).filter(x=>x!==r); });
+    else if(v.startsWith('fchk:')) act(()=>fillCheck(v.slice(5)));
+    else if(v.startsWith('fauto:')) act(()=>{ const id = v.slice(6); s.f[id] = {}; FILL[id].rows.forEach(r=>s.f[id][r[0]] = r[3]); fillCheck(id); });
+    else if(v.startsWith('n:')) act(()=>{ const [,id,a] = v.split(':'); checkNum(id, a==='auto' ? String(NUM[id].ans()) : a!=null ? a : val('n_' + id)); });
+    else if(v==='fast') act(()=>{ for(let k=0;k<1200;k++) if(STEP[P.i]) STEP[P.i](.05); });
+    else ACT(v, s);
   }
 
-  /* ----- pointer ----- */
-  let drag = null; const ndc = new THREE.Vector2(), hit = new THREE.Vector3();
+  /* ----- pointer: P.drags = [{o:()=>object, near:px, start(e,d), move(e,d), end(d)}] ; TAP(id) for short taps ----- */
+  let drag = null; const ndc = new THREE.Vector2(), _pl = new THREE.Plane();
   function pick(e){ const r = R.renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); R.raycaster.setFromCamera(ndc, R.camera); }
+  function planeAt(e, n, p){ pick(e); _pl.setFromNormalAndCoplanarPoint(n, p); return R.raycaster.ray.intersectPlane(_pl, new THREE.Vector3()); }
   function rootOf(o){ while(o && !o.userData.id) o = o.parent; return o; }
+  const shown = o => { while(o){ if(!o.visible) return false; o = o.parent; } return true; };
   function bindPointer(){
     const el = R.renderer.domElement;
-    el.addEventListener('pointerdown', e=>{
-      if(!P || drag) return; pick(e);
-      const h = R.raycaster.intersectObjects(R.comps.children, true).find(x=>!x.object.isSprite || true);
-      if(!h) return; const g = rootOf(h.object); if(!g) return;
-      e.stopImmediatePropagation(); e.preventDefault();
-      if(g.userData.lift) drag = {type:'lift', g, y:e.clientY, d0:P.s.d, x:e.clientX, moved:false, id:e.pointerId};
-      else {
-        R.raycaster.ray.intersectPlane(R.plane, hit);
-        const wp = new THREE.Vector3(); g.getWorldPosition(wp);
-        drag = {type:'move', g, off:wp.clone().sub(hit), x:e.clientX, y:e.clientY, moved:false, id:e.pointerId};
-      }
-      el.classList.add('dragging'); R.controls.enabled = false; try{ el.setPointerCapture(e.pointerId); }catch(_){}
-    }, {capture:true});
-    el.addEventListener('pointermove', e=>{
-      if(!drag || e.pointerId!==drag.id) return;
-      if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y) > 6) drag.moved = true;
-      if(!drag.moved) return;
-      if(drag.type==='lift'){
-        const min = P.s.barrier==='none' ? 1 : 2;
-        const d = Math.max(min, Math.min(8, drag.d0 + (drag.y - e.clientY)*0.03));
-        const snap = Math.round(d*2)/2; if(snap !== P.s.d){ P.s.d = snap; refresh(); }
-        return;
-      }
-      pick(e); if(!R.raycaster.ray.intersectPlane(R.plane, hit)) return;
-      const g = drag.g, u = g.userData;
-      if(u.stuck){ R.comps.attach(g); u.stuck = null; g.position.y = TABLE_Y; P.dirty = true; }
-      const p = hit.add(drag.off);
-      g.position.x = Math.max(-4, Math.min(4, p.x));
-      if(u.axis!=='x') g.position.z = Math.max(-2.2, Math.min(2.2, p.z));
-      if(P.i===1 && g.userData.id==='m1') P.m1v = 0;
-    });
-    const end = e=>{
-      if(!drag || e.pointerId!==drag.id) return;
-      const d = drag; drag = null; el.classList.remove('dragging'); R.controls.enabled = true;
-      if(!d.moved) tap(d.g.userData.id);
-      else refresh();
-    };
+    el.addEventListener('pointerdown', e=>{ if(!P) return; pick(e); let best = null, bd = 1e9;
+      (P.drags || []).forEach(g=>{ const o = g.o(); if(!o || !shown(o) || (g.on && !g.on())) return; const h = R.raycaster.intersectObject(o, true)[0]; const p = scr(o.getWorldPosition(V(0,0,0)).add(g.off || V(0,0,0))), q = Math.hypot(e.clientX - p.x, e.clientY - p.y), sc = h ? h.distance*.01 : q < (g.near || 44) ? 100 + q : 1e9; if(sc < bd){ bd = sc; best = g; } });
+      if(best){ e.stopImmediatePropagation(); R.controls.enabled = false; try{ el.setPointerCapture(e.pointerId); }catch(_){} drag = {k:'d', g:best, x:e.clientX, y:e.clientY, pid:e.pointerId, t:Date.now()}; P.warn = P.say = null; if(best.start) best.start(e, drag); return; }
+      drag = {k:'tap', x:e.clientX, y:e.clientY, pid:e.pointerId, t:Date.now()}; }, {capture:true});
+    el.addEventListener('pointermove', e=>{ if(!drag || drag.k!=='d' || e.pointerId!==drag.pid) return; if(Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.mv = 1; if(drag.mv) drag.g.move(e, drag); });
+    const end = e=>{ if(!drag || e.pointerId!==drag.pid) return; const d = drag; drag = null; R.controls.enabled = true; if(d.k==='d'){ if(!d.mv && d.g.tap){ d.g.tap(); return; } if(d.g.end) d.g.end(d); sync(); refresh(); return; } if(e.type==='pointercancel' || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || Date.now() - d.t > 700) return;
+      pick(e); const f = R.raycaster.intersectObjects(R.world.children, true).filter(x=>shown(x.object)).map(x=>rootOf(x.object)).find(Boolean); if(f && typeof TAP==='function') TAP(f.userData.id, P.s); };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-  }
-  function flip(id){
-    const g = P.c[id]; if(!g) return; const mm = g.userData.mag || g;
-    mm.rotation.y += Math.PI; refresh();
-  }
-  function tap(id){
-    if(id==='mag' || id==='m1' || id==='m2') flip(id);
   }
 
   /* ----- loop ----- */
-  let last = 0;
+  let last = 0, uiT = 0;
   function tick(t){
     if(!R.active) return;
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (t-last)/1000 || 0); last = t;
     R.controls.update();
     if(P){
-      if(P.i===0) stepP1(dt);
-      if(P.i===1) stepP2(dt);
-      if(P.i===2) stepP3(dt);
+      P.tt += dt; if(STEP[P.i]) STEP[P.i](dt);
+      uiT += dt; if(uiT > .3){ uiT = 0; if(check()) refresh(); else if(!(document.activeElement && document.activeElement.tagName==='INPUT')) refreshUI(); }
       if(P.dirty){ P.dirty = false; refresh(); }
       placeLabels();
     }
     R.renderer.render(R.scene, R.camera);
   }
+
+  /* ----- labels ----- */
+  function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
+  const v3 = new THREE.Vector3();
+  function placeLabels(){
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
+    box.querySelectorAll('[data-l]').forEach(el=>{
+      const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
+      if(!t || !l.obj.visible){ el.hidden = true; return; }
+      l.obj.getWorldPosition(v3); v3.y += l.dy; v3.project(R.camera);
+      el.style.transform = `translate(${(v3.x*.5+.5)*w}px, ${(-v3.y*.5+.5)*h}px) translate(-50%,-100%)`;
+      el.hidden = v3.z > 1; if(el.textContent !== t) el.textContent = t;
+    });
+  }
   function resize(){ const box = $('#stage'); if(!box || !R) return; const w = box.clientWidth, h = box.clientHeight; if(!w || !h) return; R.renderer.setSize(w, h, false); R.camera.aspect = w/h; { const f0 = R.camera.userData.f0 || (R.camera.userData.f0 = R.camera.fov), a = w/h; R.camera.fov = a < 1.25 ? Math.min(80, 2*Math.atan(Math.tan(f0*Math.PI/360)*1.25/a)*180/Math.PI) : f0; } R.camera.updateProjectionMatrix(); }
-  function camRotate(a){ const off = R.camera.position.clone().sub(R.controls.target); off.applyAxisAngle(V(0,1,0), a); R.camera.position.copy(R.controls.target).add(off); }
+  function camRotate(a){ const off = R.camera.position.clone().sub(R.controls.target); off.applyAxisAngle(UP, a); R.camera.position.copy(R.controls.target).add(off); }
   function camZoom(f){ const off = R.camera.position.clone().sub(R.controls.target); off.setLength(Math.max(R.controls.minDistance, Math.min(R.controls.maxDistance, off.length()*f))); R.camera.position.copy(R.controls.target).add(off); }
 
   return {
@@ -1770,26 +1795,13 @@ const Lab = (function(){
       if(!initR()){ box.innerHTML = `<div class="overlay"><div class="card"><h2>เปิดห้องแลป 3 มิติไม่ได้</h2><p class="note" style="margin:0">อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับกราฟิก 3 มิติ ลองเปิดด้วย Chrome หรือ Safari รุ่นใหม่ หรือรีเฟรชหน้าอีกครั้ง</p></div></div>`; return; }
       box.prepend(R.renderer.domElement);
       if(!P || P.i!==i){ P = fresh(i); build(); }
-      else { P.celebrate = false; labelsDOM(); refreshUI(); }
+      else { P.celebrate = false; P.ctrlSig = ''; labelsDOM(); refreshUI(); }
       if(R.ro) R.ro.disconnect(); R.ro = new ResizeObserver(resize); R.ro.observe(box); resize();
       if(!R.active){ R.active = true; requestAnimationFrame(tick); }
     },
     stop(){ if(R){ R.active = false; if(R.ro) R.ro.disconnect(); } },
-    refreshUI,
-    action(v){
-    if(typeof v==='string' && v.startsWith('mg:')){ const id = v.slice(3), g = mgGet(P.i, id), dn = !!(S.miss[P.i] && S.miss[P.i][id]); P.warn = null; P.say = dn ? 'ภารกิจนี้ทำเสร็จแล้วครับ ✓' : (g ? g[1] : null); P.mg = P.say ? {msg:P.say, t:Date.now()} : null; refresh(); if(!dn && !mgFlash(g)){ const nx = (PARTS[P.i].miss.find(x=>!(S.miss[P.i] && S.miss[P.i][x[0]])) || [])[0]; const alt = g && g[3] ? g[3] : (g && nx && nx!==id ? g[1] + ' (ทำข้อที่มี ▶ ทำต่อ ให้เสร็จก่อนนะครับ)' : ''); if(alt){ P.say = alt; P.mg = {msg:alt, t:Date.now()}; refresh(); } } return; }
-    if(P) P.mg = null;
-      if(!P) return; const s = P.s;
-      if(v==='camL') camRotate(-Math.PI/7); else if(v==='camR') camRotate(Math.PI/7);
-      else if(v==='zin') camZoom(.82); else if(v==='zout') camZoom(1.2);
-      else if(v==='camReset'){ R.camera.position.copy(CAMS[P.i].pos); R.controls.target.copy(CAMS[P.i].tgt); }
-      else if(v==='resetPart'){ if(S.ps) delete S.ps[P.i]; P = fresh(P.i); build(); }
-      else if(v==='release') releaseAll();
-      else if(v==='clips') returnClips();
-      else if(v.startsWith('flip:')) flip(v.slice(5));
-      else if(v==='d+' || v==='d-'){ const min = s.barrier==='none' ? 1 : 2; s.d = Math.max(min, Math.min(8, Math.round(s.d) + (v==='d+'?1:-1))); refresh(); }
-      else if(v.startsWith('bar:')){ s.barrier = v.slice(4); if(s.barrier!=='none' && s.d < 2) s.d = 2; refresh(); }
-    }
+    refreshUI(){ if(P){ P.ctrlSig = ''; refreshUI(); } },
+    action
   };
 })();
 

@@ -427,6 +427,8 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
+<style>.calc[hidden]{display:none}.miss,.miss .mbtn{font-size:16.5px;line-height:1.5}.eqq{font-size:17px;line-height:1.5}.eqb{font-size:16.5px;min-height:50px}.eqwhy,.eqh{font-size:15.5px;line-height:1.55}.eqstep,.eqlock{font-size:15px}#pMiss h2,#pCtrl h2,#pRes h2{font-size:18px}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -482,100 +484,82 @@ function moodOf(mood, msg){
   return mood;
 }
 
-/* ---------- lab content: ป.3 พลังงานไฟฟ้า ---------- */
-const CONF = {
-  title:'พลังงานไฟฟ้า', short:'ป.3 พลังงานไฟฟ้า', subject:'วิทยาศาสตร์ ป.3',
-  tags:['วิทยาศาสตร์ ป.3','พลังงาน','ห้องแลป 3 มิติ'],
-  sub:'หมุนเครื่องกำเนิดไฟฟ้าให้หลอดไฟสว่าง ผลิตไฟฟ้าจากน้ำ ลม แสงอาทิตย์ และเชื้อเพลิงให้เมือง แล้วช่วยบ้านหลังหนึ่งใช้ไฟอย่างประหยัดและปลอดภัย',
-  key:'parkilab-p3-power-v1', file:'ParK_iLab-P3-power-worksheet.pdf',
-  hint:'ลากด้ามหมุนเป็นวงกลม · แตะสิ่งของเพื่อเปิดปิด · ลากก้อนเมฆ · ลากพื้นที่ว่างเพื่อหมุนมุมมอง',
-  observe:'ทดลองตามภารกิจ สังเกตความสว่างของหลอดไฟ กังหันที่หมุน บ้านที่ไฟติด และตัวเลขการใช้ไฟฟ้า',
+/* ---------- lab content: ม.6 ฟิสิกส์ บทที่ 18 ฟิสิกส์นิวเคลียร์และอนุภาค ---------- */
+const CONF = {uni:true, resCard:'C', jr:true, senior:true, hs:true, send:'https://script.google.com/macros/s/AKfycbzikSz5G1vHksJ930PgTfCjj8UQRh4q4jCm4Z2dGH_9rlI327igHxsSuS1nQxDOSg33/exec',
+  title:'พลังงานไฟฟ้า', short:'ป.3 เครื่องกำเนิดไฟฟ้า เซลล์สุริยะ โรงไฟฟ้า การประหยัดและความปลอดภัย', subject:'วิทยาศาสตร์ ป.3',
+  tags:['วิทยาศาสตร์ ป.3','ไฟฟ้า','ห้องแลป 3 มิติ'],
+  sub:'หมุนเครื่องกำเนิดไฟฟ้า ส่องแผงโซลาร์ เปิดโรงไฟฟ้า 4 แบบ วัดไฟของเครื่องใช้ และแก้จุดอันตราย',
+  key:'parkilab-p3-electric-v2', sheetLab:'พลังงานไฟฟ้า ป.3', file:'ParK_iLab-P3-electric-worksheet.pdf',
+  hint:'กดปุ่มด้านบนเพื่อทดลอง · ลากเพื่อหมุนดูรอบโต๊ะ',
+  observe:'สังเกตความสว่างของหลอดไฟและตัวเลขบนมิเตอร์',
   guide:[
-    {h:'จุดประสงค์', li:['บรรยายการทำงานของเครื่องกำเนิดไฟฟ้า','ระบุแหล่งพลังงานที่ใช้ผลิตไฟฟ้า และบอกได้ว่าแหล่งใดใช้แล้วหมดไป แหล่งใดหมุนเวียนได้','เสนอวิธีใช้ไฟฟ้าอย่างประหยัดและปลอดภัย']},
-    {h:'ใช้ห้องแลป 3 มิติอย่างไร', li:['ตอนที่ 1 <b>ลากด้ามหมุนเป็นวงกลม</b> รอบแกนของเครื่องกำเนิดไฟฟ้า ยิ่งหมุนเร็ว หลอดยิ่งสว่าง','ตอนที่ 2 <b>แตะประตูเขื่อน</b> <b>แตะโรงไฟฟ้า</b> <b>ลากก้อนเมฆ</b> ออกจากดวงอาทิตย์ และปรับแรงลมในแผงด้านขวา','ตอนที่ 3 <b>แตะเครื่องใช้ไฟฟ้า</b> เพื่อเปิดปิด <b>แตะตู้เย็น</b> เพื่อปิดประตู และ<b>แตะจุดที่มีป้ายเตือนสีแดง</b> เพื่อแก้ไข','<b>ลากพื้นที่ว่าง</b> เพื่อหมุนมุมมอง ใช้นิ้วสองนิ้วหรือลูกกลิ้งเมาส์เพื่อซูม']},
+    {h:'จุดประสงค์', li:['บอกการทำงานของเครื่องกำเนิดไฟฟ้า','แยกแหล่งพลังงานที่ใช้แล้วหมดและไม่หมด','เปรียบเทียบไฟที่เครื่องใช้แต่ละชนิดใช้','ใช้ไฟฟ้าอย่างประหยัดและปลอดภัย']},
+    {h:'ใช้ห้องแลป 3 มิติอย่างไร', li:['กดปุ่มบนภาพเพื่อเลือกหรือเปลี่ยนค่า','กดดูใกล้ ๆ เพื่ออ่านมิเตอร์','ถ้าติดให้แตะที่ชื่อภารกิจ']},
     'POE',
-    {h:'ข้อควรระวังเรื่องไฟฟ้า', li:['ห้ามใช้มือเปียกจับปลั๊กหรือสวิตช์ไฟ','ถอดปลั๊กโดยจับที่ตัวปลั๊ก ไม่ดึงที่สายไฟ','ถ้าพบสายไฟชำรุด อย่าจับ และรีบบอกผู้ใหญ่']}
+    {h:'ข้อควรระวังเมื่อทดลองจริง', li:['ห้ามทดลองกับไฟบ้าน','ห้ามแหย่สิ่งของเข้าเต้ารับ','มือเปียกห้ามจับสวิตช์หรือปลั๊ก']}
   ]
 };
-
-const pic = {
-  dam:`<svg width="100%" height="90" viewBox="0 0 160 90" aria-hidden="true" style="max-width:180px"><rect x="10" y="20" width="60" height="60" fill="#7FB8F5"/><path d="M70 10 L90 10 L100 82 L70 82 Z" fill="#9AA3B5"/><path d="M96 70 q20 0 30 12" stroke="#7FB8F5" stroke-width="6" fill="none"/></svg>`,
-  wind:`<svg width="100%" height="90" viewBox="0 0 160 90" aria-hidden="true" style="max-width:180px"><rect x="77" y="30" width="6" height="58" fill="#C9CFDF"/><circle cx="80" cy="30" r="5" fill="#8A93AE"/><path d="M80 30 L80 4 M80 30 L57 43 M80 30 L103 43" stroke="#8A93AE" stroke-width="5" stroke-linecap="round"/></svg>`,
-  solar:`<svg width="100%" height="90" viewBox="0 0 160 90" aria-hidden="true" style="max-width:180px"><circle cx="128" cy="20" r="12" fill="#FFC94D"/><path d="M30 70 L60 40 L120 40 L90 70 Z" fill="#2E4E9E"/><path d="M45 55 L105 55 M75 40 L60 70 M105 40 L90 70" stroke="#9CC8FF" stroke-width="2"/><rect x="72" y="70" width="6" height="16" fill="#8A93AE"/></svg>`,
-  coal:`<svg width="100%" height="90" viewBox="0 0 160 90" aria-hidden="true" style="max-width:180px"><rect x="30" y="44" width="80" height="40" fill="#9AA3B5"/><rect x="88" y="14" width="12" height="32" fill="#7A809A"/><circle cx="96" cy="8" r="8" fill="#B8B1A3"/><rect x="40" y="60" width="16" height="24" fill="#2B3050"/><circle cx="48" cy="70" r="5" fill="#FF8A3D"/></svg>`
-};
-
 const QUIZ = [
-  {q:'เครื่องกำเนิดไฟฟ้าแบบมือหมุน เปลี่ยนพลังงานใดเป็นพลังงานไฟฟ้า', o:['พลังงานจากการหมุน','พลังงานเสียง','พลังงานแสง','พลังงานความร้อน'], a:0, why:'เมื่อหมุนด้ามจับ แม่เหล็กภายในหมุน พลังงานจากการหมุนจึงเปลี่ยนเป็นพลังงานไฟฟ้า'},
-  {q:'ภายในเครื่องกำเนิดไฟฟ้า ต้องมีอะไรหมุนอยู่ใกล้ขดลวด', o:['แม่เหล็ก','หลอดไฟ','ถ่านไฟฉาย','ก้อนหิน'], a:0, why:'เมื่อแม่เหล็กหมุนอยู่ใกล้ขดลวด จะทำให้เกิดไฟฟ้าในขดลวด'},
-  {q:'หมุนเครื่องกำเนิดไฟฟ้าเร็วขึ้น หลอดไฟจะเป็นอย่างไร', o:['สว่างน้อยลง','สว่างมากขึ้น','ดับ','เปลี่ยนสี'], a:1, why:'ยิ่งหมุนเร็ว ไฟฟ้าที่ผลิตได้ยิ่งมาก หลอดไฟจึงสว่างมากขึ้น'},
-  {q:'เขื่อนผลิตไฟฟ้าโดยใช้พลังงานจากอะไร', o:['ลม','น้ำ','แสงอาทิตย์','ถ่านหิน'], a:1, why:'น้ำที่ไหลจากเขื่อนไปหมุนกังหัน ทำให้เครื่องกำเนิดไฟฟ้าหมุน'},
-  {q:'ข้อใดเป็นแหล่งพลังงานที่ใช้แล้วหมดไป', o:['ลม','แสงอาทิตย์','น้ำ','ถ่านหิน'], a:3, why:'ถ่านหินใช้แล้วหมดไป ต้องใช้เวลานานมากกว่าจะเกิดขึ้นใหม่ ส่วนลม แสงอาทิตย์ และน้ำหมุนเวียนได้'},
-  {q:'ภาพใดผลิตไฟฟ้าจากพลังงานแสงอาทิตย์', pics:[pic.dam, pic.wind, pic.solar, pic.coal], labels:['เขื่อน','กังหันลม','แผงโซลาร์เซลล์','โรงไฟฟ้าถ่านหิน'], a:2, why:'แผงโซลาร์เซลล์เปลี่ยนแสงอาทิตย์เป็นไฟฟ้า'},
-  {q:'ข้อใดเป็นการใช้ไฟฟ้าอย่างประหยัด', o:['เปิดไฟทิ้งไว้ตอนออกจากห้อง','เปิดตู้เย็นค้างไว้นาน ๆ ตอนหยิบของ','ปิดไฟและปิดเครื่องใช้ไฟฟ้าเมื่อไม่ใช้','เปิดพัดลมทิ้งไว้ตอนไม่มีคนอยู่'], a:2, why:'ปิดไฟและเครื่องใช้ไฟฟ้าเมื่อไม่ใช้ ช่วยประหยัดไฟ'},
-  {q:'ควรตั้งอุณหภูมิเครื่องปรับอากาศประมาณเท่าใดเพื่อช่วยประหยัดไฟ', o:['16 องศาเซลเซียส','18 องศาเซลเซียส','20 องศาเซลเซียส','26 องศาเซลเซียส'], a:3, why:'ตั้งเครื่องปรับอากาศที่ประมาณ 26 องศาเซลเซียส เครื่องทำงานน้อยลง จึงใช้ไฟน้อยลง'},
-  {q:'ข้อใดเป็นการใช้ไฟฟ้าอย่างปลอดภัย', o:['ดึงสายไฟเพื่อถอดปลั๊ก','จับที่ตัวปลั๊กเมื่อถอดปลั๊ก','ใช้มือเปียกเสียบปลั๊ก','เสียบปลั๊กพ่วงหลายเครื่องจนเต็ม'], a:1, why:'ถอดปลั๊กโดยจับที่ตัวปลั๊ก สายไฟจะไม่ชำรุด ปลอดภัยกว่า'},
-  {q:'ถ้าพบสายไฟชำรุดมีทองแดงโผล่ ควรทำอย่างไร', o:['ใช้มือจับดูว่าชำรุดมากไหม','เอาเทปใสพันแล้วใช้ต่อ','ไม่จับ และรีบบอกผู้ใหญ่','ถอดปลั๊กด้วยมือที่เปียก'], a:2, why:'สายไฟชำรุดอาจทำให้ไฟดูดได้ ไม่ควรจับ และให้ผู้ใหญ่ซ่อมหรือเปลี่ยน'}
+  {q:'หมุนเครื่องกำเนิดไฟฟ้าเร็วขึ้น หลอดไฟเป็นอย่างไร', o:['สว่างขึ้น','มืดลง','สว่างเท่าเดิม','เปลี่ยนเป็นสีเขียว'], a:0, why:'หมุนเร็ว ผลิตไฟฟ้าได้มากขึ้น'},
+  {q:'ในเครื่องกำเนิดไฟฟ้ามีอะไรหมุนใกล้ขดลวด', o:['แม่เหล็ก','พลาสติก','ไม้','กระดาษ'], a:0, why:'แม่เหล็กกับขดลวดที่เคลื่อนที่ผ่านกันทำให้เกิดไฟฟ้า'},
+  {q:'แผงโซลาร์เซลล์ผลิตไฟฟ้าจากอะไร', o:['แสงอาทิตย์','เสียงของลม','น้ำฝน','แรงลม'], a:0, why:'แผงเปลี่ยนแสงเป็นไฟฟ้า'},
+  {q:'เอามือบังแผงโซลาร์เซลล์ จะเกิดอะไรขึ้น', o:['ผลิตไฟฟ้าได้น้อยลง','ผลิตไฟฟ้าได้มากขึ้น','ผลิตได้เท่าเดิม','แผงเปลี่ยนเป็นแม่เหล็ก'], a:0, why:'แสงที่ตกบนแผงน้อยลง'},
+  {q:'เขื่อนผลิตไฟฟ้าโดยใช้สิ่งใด', o:['น้ำที่ไหลลงมา','แสงแดด','ถ่านหิน','ความเย็นของน้ำ'], a:0, why:'น้ำไหลไปหมุนกังหัน'},
+  {q:'ข้อใดเป็นแหล่งพลังงานที่ใช้แล้วหมดไป', o:['ถ่านหิน','ลม','แสงอาทิตย์','น้ำไหล'], a:0, why:'ถ่านหินใช้เวลาหลายล้านปีจึงเกิดขึ้นใหม่'},
+  {q:'เครื่องใช้ใดใช้ไฟมากที่สุด', o:['เตารีด','หลอด LED','พัดลม','โทรทัศน์'], a:0, why:'เครื่องใช้ที่ให้ความร้อนใช้ไฟมาก'},
+  {q:'ข้อใดช่วยประหยัดไฟฟ้า', o:['ปิดไฟเมื่อออกจากห้อง','เปิดตู้เย็นทิ้งไว้','เปิดพัดลมให้โต๊ะที่ว่าง','รีดผ้าทีละตัวทุกวัน'], a:0, why:'ไม่ใช้ก็ปิด'},
+  {q:'พบสายไฟขาดเห็นทองแดง ควรทำอย่างไร', o:['ไม่แตะ แล้วบอกผู้ใหญ่','ใช้มือจับดูว่ามีไฟไหม','ใช้ผ้าเปียกพันไว้ก่อน','ดึงสายไฟออกมาเล่น'], a:0, why:'แตะสายไฟอาจถูกไฟดูด'},
+  {q:'มือเปียกอยู่ ควรทำอย่างไรก่อนเสียบปลั๊ก', o:['เช็ดมือให้แห้ง','เสียบได้เลย','ใช้มือเดียวเสียบ','เสียบให้เร็วขึ้น'], a:0, why:'น้ำทำให้ไฟฟ้าผ่านตัวเราได้ง่าย'}
 ];
-
 const PARTS = [
-  {k:'ตอนที่ 1', t:'เครื่องกำเนิดไฟฟ้า', d:'ลากด้ามหมุนเครื่องกำเนิดไฟฟ้า ดูแม่เหล็กหมุนในขดลวด และหลอดไฟที่สว่างขึ้น', time:'ประมาณ 10 นาที', bg:'#FFF4D6',
-   pred:{q:'ถ้าหมุนเครื่องกำเนิดไฟฟ้าเร็วขึ้น หลอดไฟจะเป็นอย่างไร', o:['สว่างขึ้น','หรี่ลง','เท่าเดิม']},
-   miss:[['light','หมุนให้หลอดไฟสว่าง'],['bright','หมุนเร็วให้หลอดไฟสว่างมาก'],['stop','หยุดหมุน แล้วดูหลอดไฟ']]},
-  {k:'ตอนที่ 2', t:'แหล่งพลังงานผลิตไฟฟ้า', d:'ผลิตไฟฟ้าจากเขื่อน กังหันลม แผงโซลาร์เซลล์ และโรงไฟฟ้าเชื้อเพลิง ให้บ้านในเมืองไฟติด', time:'ประมาณ 15 นาที', bg:'#EAF0FE',
-   pred:{q:'คิดว่ากังหันลมผลิตไฟฟ้าได้เมื่อใด', o:['เมื่อมีลมพัด','เมื่อมีแสงแดด','ได้ทุกเวลา']},
-   miss:[['water','ผลิตไฟฟ้าจากเขื่อน'],['wind','ผลิตไฟฟ้าจากกังหันลม'],['solar','ผลิตไฟฟ้าจากแผงโซลาร์เซลล์'],['fuel','ผลิตไฟฟ้าจากโรงไฟฟ้าเชื้อเพลิง'],['town','ทำให้บ้านทั้ง 6 หลังไฟติด']]},
-  {k:'ตอนที่ 3', t:'ใช้ไฟฟ้าอย่างประหยัดและปลอดภัย', d:'ช่วยบ้านลดการใช้ไฟ และแก้จุดอันตรายเกี่ยวกับไฟฟ้า', time:'ประมาณ 15 นาที', bg:'#E3F7EF',
-   pred:{q:'ตั้งเครื่องปรับอากาศ 26 องศา เทียบกับ 20 องศา แบบใดใช้ไฟน้อยกว่า', o:['26 องศา','20 องศา','เท่ากัน']},
-   miss:[['empty','ปิดเครื่องใช้ไฟฟ้าในห้องนอนที่ไม่มีคน'],['fridge','ปิดประตูตู้เย็น'],['ac','ตั้งเครื่องปรับอากาศ 26 องศา'],['safety','แก้จุดอันตรายให้ครบ 3 จุด']]}
+  {k:'ตอนที่ 1', t:'หมุนให้เกิดไฟฟ้า', d:'หมุนเครื่องกำเนิดไฟฟ้า 3 ความเร็ว แล้วดูหลอดไฟ', time:'ประมาณ 8 นาที', bg:'#FFF1CC',
+   pred:{q:'หมุนเร็วขึ้น หลอดไฟจะเป็นอย่างไร', o:['สว่างขึ้น','มืดลง','เท่าเดิม'], a:0}, why:{why:'ไฟฉายมือหมุนใช้ได้แม้ไม่มีถ่าน', find:'ความเร็วที่หมุนมีผลต่อไฟฟ้าอย่างไร', how:'หมุนแม่เหล็กใกล้ขดลวด ทำให้เกิดไฟฟ้า', steps:['เลือกความเร็ว','ดูหลอดไฟ','อ่านมิเตอร์','เทียบ 3 ความเร็ว']}, refl:{q:'พลังงานจากมือเปลี่ยนเป็นอะไรในท้ายที่สุด', o:['แสงและความร้อนที่หลอดไฟ','น้ำที่ไหลออกมาจากหลอดไฟ','อาหารที่ให้พลังงานกับมือ'], a:0, why:'การเคลื่อนที่ → ไฟฟ้า → แสงและความร้อน'},
+   miss:[['g3','หมุนครบ 3 ความเร็ว'],['st','หยุดหมุนแล้วดูหลอดไฟ'],['sum','สรุปการเกิดไฟฟ้า']]},
+  {k:'ตอนที่ 2', t:'ไฟฟ้าจากแสง', d:'เลื่อนโคมไฟและบังแผงโซลาร์เซลล์ แล้วอ่านมิเตอร์', time:'ประมาณ 8 นาที', bg:'#DDE9FD',
+   pred:{q:'โคมไฟอยู่ใกล้แผงมากขึ้น จะได้ไฟฟ้าเป็นอย่างไร', o:['มากขึ้น','น้อยลง','เท่าเดิม'], a:0}, why:{why:'ดาวเทียมและเครื่องคิดเลขใช้แผงโซลาร์เซลล์', find:'แสงมากหรือน้อยมีผลต่อไฟฟ้าอย่างไร', how:'แสงตกบนแผงมาก ผลิตไฟฟ้าได้มาก', steps:['เลื่อนโคมไฟ','อ่านมิเตอร์','บังแผง','เปรียบเทียบ']}, refl:{q:'ทำไมบ้านที่ใช้แผงโซลาร์เซลล์ต้องมีแบตเตอรี่', o:['เก็บไฟไว้ใช้ตอนกลางคืน','ทำให้แผงได้รับแสงมากขึ้น','ทำให้ดวงอาทิตย์อยู่นานขึ้น'], a:0, why:'กลางคืนไม่มีแสงแดด แผงจึงไม่ผลิตไฟฟ้า'},
+   miss:[['d3','ทดลองครบ 3 ระยะ'],['cv','บังแผงแล้วดูผล'],['sum','สรุปไฟฟ้าจากแสง']]},
+  {k:'ตอนที่ 3', t:'โรงไฟฟ้า 4 แบบ', d:'เปิดโรงไฟฟ้าให้เมืองสว่าง แล้วแยกแหล่งพลังงาน', time:'ประมาณ 10 นาที', bg:'#DDF0D2',
+   pred:{q:'แหล่งพลังงานใดใช้แล้วหมดไป', o:['ถ่านหิน','ลม','แสงอาทิตย์'], a:0}, why:{why:'ถ้าใช้แต่ถ่านหิน วันหนึ่งจะหมด และเกิดควันมาก', find:'โรงไฟฟ้าแต่ละแบบใช้อะไร และใช้แล้วหมดไหม', how:'น้ำ ลม และแดดมีมาใหม่เรื่อย ๆ ส่วนถ่านหินมีจำกัด', steps:['เปิดทีละแห่ง','ดูว่าใช้พลังงานใด','ตอบว่าหมดหรือไม่หมด','ดูเมืองสว่าง']}, refl:{q:'ทำไมควรมีโรงไฟฟ้าหลายแบบ', o:['บางวันไม่มีลมหรือไม่มีแดด','ทำให้หลอดไฟเปลี่ยนสีได้หลายสี','ทำให้น้ำในเขื่อนเย็นลง'], a:0, why:'ใช้แหล่งอื่นช่วยเมื่อแหล่งหนึ่งผลิตไม่ได้'},
+   miss:[['p4','เปิดครบ 4 แห่ง'],['c4','แยกแหล่งพลังงานครบ 4 แห่ง'],['sum','สรุปแหล่งพลังงาน']]},
+  {k:'ตอนที่ 4', t:'เครื่องใช้ใดกินไฟมาก', d:'เสียบเครื่องใช้ 5 อย่างกับมิเตอร์ แล้วเปรียบเทียบ', time:'ประมาณ 10 นาที', bg:'#FDE3D3',
+   pred:{q:'เครื่องใช้ใดใช้ไฟมากที่สุด', o:['เตารีด','โทรทัศน์','พัดลม'], a:0}, why:{why:'รู้ว่าอะไรใช้ไฟมาก จะช่วยพ่อแม่ลดค่าไฟได้', find:'เครื่องใช้แต่ละชนิดใช้ไฟกี่วัตต์', how:'ตัวเลขวัตต์ (W) มาก แปลว่าใช้ไฟมาก', steps:['เลือกเครื่องใช้','เสียบปลั๊ก','อ่านวัตต์','เรียงลำดับ']}, refl:{q:'รีดผ้าอย่างไรจึงประหยัดไฟ', o:['รีดครั้งละหลายตัว','รีดวันละตัวทุกวัน','เปิดเตารีดทิ้งไว้'], a:0, why:'เตารีดใช้ไฟมากตอนเริ่มร้อน รีดรวมกันจึงประหยัดกว่า'},
+   miss:[['w5','วัดครบ 5 อย่าง'],['n','รวมจำนวนวัตต์'],['sum','สรุปการประหยัดไฟ']]},
+  {k:'ตอนที่ 5', t:'บ้านปลอดภัย', d:'หาจุดอันตราย 4 จุด แล้วเลือกวิธีแก้ที่ถูกต้อง', time:'ประมาณ 8 นาที', bg:'#FBDDE3',
+   pred:{q:'มือเปียกจับสวิตช์ไฟได้ไหม', o:['ไม่ได้','ได้','ได้ถ้าใช้มือเดียว'], a:0}, why:{why:'ไฟฟ้าดูดทำให้บาดเจ็บหรือเสียชีวิตได้', find:'จุดใดอันตราย และแก้อย่างไร', how:'น้ำและโลหะนำไฟฟ้าได้ ต้องอยู่ห่างจากไฟฟ้า', steps:['แตะจุดอันตราย','คิดว่าอันตรายอย่างไร','เลือกวิธีแก้','ทำครบ 4 จุด']}, refl:{q:'เห็นคนถูกไฟดูด ควรทำอย่างไรเป็นอย่างแรก', o:['ไม่แตะตัว แล้วเรียกผู้ใหญ่ตัดไฟ','รีบจับมือดึงตัวเขาออกมาทันที','เทน้ำใส่ตัวเขาเพื่อให้ไฟดับลง'], a:0, why:'ถ้าแตะตัวเขา เราจะถูกไฟดูดด้วย'},
+   miss:[['h4','แก้จุดอันตรายครบ 4 จุด'],['sum','สรุปความปลอดภัย']]}
 ];
 const PART_ART = [
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="40" width="70" height="56" rx="6" fill="#DCEBFB" stroke="#9CC8FF"/><rect x="40" y="62" width="30" height="12" fill="#E25555"/><rect x="40" y="62" width="15" height="12" fill="#3B6FD8"/><path d="M90 68 h22 v-24" stroke="#5B6280" stroke-width="4" fill="none"/><circle cx="112" cy="40" r="5" fill="#2B3050"/><path d="M120 80 q30 -30 50 -10" stroke="#5B6280" stroke-width="2" fill="none"/><circle cx="170" cy="50" r="16" fill="#FFE066"/></svg>`,
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="0" y="90" width="200" height="20" fill="#9CCB86"/><rect x="40" y="40" width="5" height="50" fill="#C9CFDF"/><path d="M42 40 L42 18 M42 40 L22 52 M42 40 L62 52" stroke="#8A93AE" stroke-width="4"/><path d="M110 88 L130 66 L180 66 L160 88Z" fill="#2E4E9E"/><circle cx="170" cy="22" r="10" fill="#FFC94D"/><rect x="80" y="70" width="18" height="20" fill="#FFF4D6"/><rect x="85" y="76" width="7" height="7" fill="#FFE066"/></svg>`,
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="10" y="20" width="180" height="80" fill="#FFF8EC"/><rect x="20" y="40" width="40" height="56" rx="4" fill="#DCE3F0"/><rect x="80" y="30" width="44" height="14" rx="3" fill="#FFFFFF" stroke="#C9CFDF"/><text x="102" y="41" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#1F8A63">26°</text><rect x="130" y="70" width="40" height="10" rx="3" fill="#F3F4F8" stroke="#C9CFDF"/><path d="M150 60 l5 8 h-10z" fill="#E25555"/></svg>`
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="22" y="48" width="70" height="44" rx="6" fill="#2F6BD8"/><path d="M22 66 H8 V40" stroke="#59636E" stroke-width="6" fill="none"/><circle cx="8" cy="34" r="8" fill="#D8322B"/><path d="M92 62 H128 M92 80 H128" stroke="#24282D" stroke-width="4"/><circle cx="148" cy="48" r="26" fill="#FFE27A" stroke="#E0A81E" stroke-width="4"/><rect x="136" y="72" width="24" height="20" fill="#9AA6B4"/><path d="M148 8 V0 M178 20 L186 12 M118 20 L110 12 M184 48 H196" stroke="#F2A32E" stroke-width="5"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><circle cx="38" cy="30" r="19" fill="#FFC93A"/><path d="M60 46 L82 62 M48 56 L60 78" stroke="#FFC93A" stroke-width="6" stroke-linecap="round"/><path d="M86 92 L108 44 H186 L172 92 Z" fill="#1F3F78" stroke="#C9D2DA" stroke-width="4"/><path d="M116 92 L132 44 M144 92 L158 44 M96 70 H180" stroke="#8FB4E8" stroke-width="2.5"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect y="90" width="200" height="20" fill="#7FA85A"/><path d="M52 92 V34" stroke="#E9EEF3" stroke-width="7"/><g stroke="#C9D2DA" stroke-width="7" stroke-linecap="round"><path d="M52 34 V6 M52 34 L28 48 M52 34 L76 48"/></g><path d="M104 92 V56 H172 V92 Z" fill="#9AA6B4"/><rect x="112" y="28" width="14" height="30" fill="#C65A45"/><g fill="#7A7A7A"><circle cx="122" cy="18" r="8"/><circle cx="136" cy="12" r="10"/></g></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><path d="M20 78 Q24 38 74 38 H92 V78 Z" fill="#3E7BD1"/><path d="M42 38 Q44 20 78 22 L84 38" stroke="#24282D" stroke-width="7" fill="none"/><rect x="14" y="78" width="82" height="9" fill="#C9D2DA"/><rect x="118" y="30" width="66" height="48" rx="6" fill="#2A2E34"/><rect x="126" y="38" width="50" height="24" fill="#CFE0B8"/><text x="131" y="57" font-size="18" font-weight="700" fill="#1E2340">1200</text><path d="M96 82 Q110 98 118 66" stroke="#24282D" stroke-width="4" fill="none"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><path d="M100 10 L176 96 H24 Z" fill="#FFD23A" stroke="#24282D" stroke-width="6" stroke-linejoin="round"/><path d="M106 34 L86 66 H100 L92 88 L118 56 H103 Z" fill="#24282D"/></svg>`
 ];
-
-const SRC4 = ['พลังงานน้ำ','พลังงานลม','พลังงานแสงอาทิตย์','เชื้อเพลิง เช่น ถ่านหิน'];
+const DTS = '.....................................................';
 const SHEET = [
-  {title:'ตอนที่ 1 เครื่องกำเนิดไฟฟ้า', cols:['สิ่งที่ทำ','หลอดไฟ'], rows:[
-    ['p1a','หมุนช้า ๆ',['ไม่สว่าง','สว่างน้อย','สว่างมาก']], ['p1b','หมุนเร็ว ๆ',['ไม่สว่าง','สว่างน้อย','สว่างมาก']],
-    ['p1c','หยุดหมุน',['ไม่สว่าง','สว่างน้อย','สว่างมาก']], ['p1d','สิ่งที่หมุนอยู่ในเครื่องกำเนิดไฟฟ้า',['แม่เหล็ก','หลอดไฟ','ถ่านไฟฉาย']]], concl:'p1s', cq:'เครื่องกำเนิดไฟฟ้าทำให้เกิดไฟฟ้าได้อย่างไร'},
-  {title:'ตอนที่ 2 แหล่งพลังงานผลิตไฟฟ้า', cols:['แหล่งผลิตไฟฟ้า','ใช้พลังงานจาก'], rows:[
-    ['p2a','เขื่อน',SRC4], ['p2b','กังหันลม',SRC4], ['p2c','แผงโซลาร์เซลล์',SRC4], ['p2d','โรงไฟฟ้าที่มีปล่องควัน',SRC4],
-    ['p2e','แหล่งพลังงานที่ใช้แล้วหมดไปและเกิดควัน',['น้ำ','ลม','แสงอาทิตย์','ถ่านหิน']]], concl:'p2s', cq:'แหล่งพลังงานใดใช้แล้วไม่หมดและไม่ทำให้เกิดควัน ควรใช้มากขึ้นเพราะอะไร'},
-  {title:'ตอนที่ 3 ใช้ไฟฟ้าอย่างประหยัดและปลอดภัย', cols:['สถานการณ์','ผลหรือสิ่งที่ควรทำ'], rows:[
-    ['p3a','เครื่องใช้ไฟฟ้าในห้องที่ไม่มีคน ควร',['ปิด','เปิดทิ้งไว้']], ['p3b','เปิดประตูตู้เย็นค้างไว้ ใช้ไฟ',['มากขึ้น','น้อยลง']],
-    ['p3c','ตั้งเครื่องปรับอากาศ 26 องศา เทียบกับ 20 องศา ใช้ไฟ',['น้อยกว่า','มากกว่า']], ['p3d','เสียบปลั๊กพ่วงหลายเครื่องจนเต็ม',['อันตราย','ปลอดภัย']]], concl:'p3s', cq:'ที่บ้านของฉัน จะใช้ไฟฟ้าอย่างประหยัดและปลอดภัยได้อย่างไร'}
+  {title:'ตอนที่ 1 หมุนให้เกิดไฟฟ้า', cols:['ความเร็วที่หมุน','ความสว่าง / ไฟฟ้า (V)'], rows:[['a1','ช้า',DTS],['a2','ปานกลาง',DTS],['a3','เร็ว',DTS],['a4','หยุด',DTS]], concl:'as', cq:'เครื่องกำเนิดไฟฟ้าทำงานอย่างไร'},
+  {title:'ตอนที่ 2 ไฟฟ้าจากแสง', cols:['ระยะของโคมไฟ','ไฟฟ้า (V)'], rows:[['b1','ใกล้',DTS],['b2','กลาง',DTS],['b3','ไกล',DTS],['b4','ใกล้และบังแผง',DTS]], concl:'bs', cq:'ควรติดแผงโซลาร์เซลล์ที่ใดของบ้าน'},
+  {title:'ตอนที่ 3 โรงไฟฟ้า 4 แบบ', cols:['โรงไฟฟ้า','ใช้แล้วหมดหรือไม่หมด'], rows:[['c1','เขื่อน',DTS],['c2','กังหันลม',DTS],['c3','แผงโซลาร์เซลล์',DTS],['c4','ถ่านหิน',DTS]], concl:'cs', cq:'ถ้าสร้างโรงไฟฟ้าในจังหวัดของเรา จะเลือกแบบใด เพราะอะไร'},
+  {title:'ตอนที่ 4 เครื่องใช้ใดกินไฟมาก', cols:['เครื่องใช้','กำลังไฟ (W)'], rows:[['d1','หลอด LED',DTS],['d2','พัดลม',DTS],['d3','โทรทัศน์',DTS],['d4','หม้อหุงข้าว',DTS],['d5','เตารีด',DTS]], concl:'ds', cq:'บอกวิธีประหยัดไฟที่บ้าน 3 ข้อ'},
+  {title:'ตอนที่ 5 บ้านปลอดภัย', cols:['จุดอันตราย','วิธีแก้'], rows:[['e1','มือเปียก',DTS],['e2','ปลั๊กพ่วงเสียบเต็ม',DTS],['e3','สายไฟขาด',DTS],['e4','เล่นว่าวใกล้เสาไฟ',DTS]], concl:'es', cq:'วาดป้ายเตือนอันตรายจากไฟฟ้า 1 ป้าย'}
 ];
-const GUIDE = [{"light": ["slow", "กด “หมุนช้า” หรือหมุนที่มือหมุนครับ", [], ""], "bright": ["fast", "กด “หมุนเร็ว” ให้หลอดไฟสว่างมากครับ", [], ""], "stop": ["halt", "กด “หยุดหมุน” แล้วดูหลอดไฟครับ", [], ""]}, {"water": ["t:gate", "เปิดสวิตช์ “เปิดประตูน้ำเขื่อน” ครับ", [], ""], "wind": ["w+", "กดปุ่ม + เพิ่มแรงลมให้กังหันหมุนครับ", [], ""], "solar": ["cloud", "ย้ายเมฆออก ให้แดดส่องแผงโซลาร์เซลล์ครับ", [], ""], "fuel": ["t:burn", "เปิดสวิตช์ “เผาถ่านหินในโรงไฟฟ้า” ครับ", [], ""], "town": ["#pRes", "เปิดแหล่งผลิตไฟฟ้าหลายแบบพร้อมกัน จนบ้านไฟติดครบ 6 หลังครับ", [], ""]}, {"empty": ["#stage", "แตะไฟ พัดลม และคอมพิวเตอร์ในห้องนอนที่ไม่มีคนเพื่อปิดครับ", [], ""], "fridge": ["t:door", "ปิดสวิตช์ “ประตูตู้เย็นเปิดค้าง” ครับ", [], ""], "ac": ["temp+", "กดปุ่ม + ตั้งเครื่องปรับอากาศให้ได้ 26 องศาครับ", [], ""], "safety": ["#stage", "แตะจุดอันตรายในบ้านให้ครบ 3 จุดเพื่อแก้ไขครับ", ["ปลั๊กพ่วงเสียบเกิน", "สายไฟชำรุด", "มือเปียกใกล้ปลั๊ก"], ""]}];
+const GUIDE = [
+  {g3:['[data-v^="sp:"]','กดหมุนช้า ปานกลาง และเร็วครับ',[],''], st:['[data-v="sp:0"]','กดหยุด แล้วดูหลอดไฟครับ',[],''], sum:['#fill','ดูผลในตารางครับ',[],'ทดลองให้ครบก่อนครับ']},
+  {d3:['[data-v^="ds:"]','เลือกระยะโคมไฟให้ครบ 3 ระยะครับ',[],''], cv:['[data-v="cv"]','กดบังแผงครับ',[],''], sum:['#fill','ดูผลในตารางครับ',[],'ทดลองให้ครบก่อนครับ']},
+  {p4:['[data-v^="pw:"]','กดเปิดโรงไฟฟ้าให้ครบ 4 แห่งครับ',[],''], c4:['[data-v^="re:"]','ตอบว่าใช้แล้วหมดหรือไม่หมดครับ',[],''], sum:['#fill','ดูผลในตารางครับ',[],'ทำให้ครบก่อนครับ']},
+  {w5:['[data-v^="ap:"]','กดเสียบเครื่องใช้ให้ครบ 5 อย่างครับ',[],''], n:['#n_n','บวกวัตต์ของพัดลมกับโทรทัศน์ครับ',[],'วัดให้ครบก่อนครับ'], sum:['#fill','ดูวัตต์ในตารางครับ',[],'วัดให้ครบก่อนครับ']},
+  {h4:['[data-v^="hz:"]','เลือกจุดอันตราย แล้วเลือกวิธีแก้ครับ',[],''], sum:['#fill','ดูวิธีแก้ในตารางครับ',[],'แก้ให้ครบก่อนครับ']}
+];
+const CMAP = {intro:'', nodes:[], edges:[], chips:[], done:''};
 const ENDQ = [
- [{k:'spin', q:'{n}หมุนด้ามเครื่องกำเนิดไฟฟ้า สิ่งใดหมุนอยู่ในขดลวด', o:[['mag','แม่เหล็ก'],['bulb','หลอดไฟ'],['batt','ถ่านไฟฉาย']], a:'mag',
-   h:['ดูภาพในเครื่องกำเนิดไฟฟ้าขณะหมุน','สิ่งที่หมุนอยู่กลางขดลวดทองแดง'], why:'แม่เหล็กหมุนในขดลวด ทำให้เกิดไฟฟ้า'},
-  {k:'fast', q:'ถ้า{n}หมุนเร็วขึ้น หลอดไฟจะเป็นอย่างไร', o:[['dim','สว่างน้อยลง'],['bright','สว่างมากขึ้น'],['off','ดับลง']], a:'bright',
-   h:['ลองหมุนช้า ๆ แล้วหมุนเร็ว ๆ เทียบความสว่าง','ดูแถบความสว่างในการ์ดผล'], why:'หมุนเร็วขึ้นเกิดไฟฟ้ามากขึ้น หลอดไฟจึงสว่างมากขึ้น'},
-  {k:'stop', q:'{n}หยุดหมุน หลอดไฟเป็นอย่างไร', o:[['on','สว่างเหมือนเดิม'],['off','ไม่สว่าง'],['more','สว่างมากขึ้น']], a:'off',
-   h:['ลองหยุดหมุนแล้วดูหลอดไฟ','ไฟฟ้าเกิดขึ้นเฉพาะตอนที่แม่เหล็กหมุน'], why:'เมื่อหยุดหมุน แม่เหล็กไม่หมุน จึงไม่เกิดไฟฟ้า หลอดไฟดับ'}],
- [{k:'dam', q:'เขื่อนผลิตไฟฟ้าจากพลังงานใด', o:[['water','พลังงานน้ำ'],['wind','พลังงานลม'],['sun','พลังงานแสงอาทิตย์']], a:'water',
-   h:['ดูสิ่งที่ไหลผ่านกังหันในเขื่อน','น้ำไหลแรงไปหมุนกังหัน'], why:'เขื่อนใช้น้ำที่ไหลแรงหมุนกังหัน เพื่อผลิตไฟฟ้า'},
-  {k:'turbine', q:'{n}เปิดกังหันลม กังหันหมุนได้เพราะอะไร', o:[['water','น้ำไหลผ่าน'],['wind','ลมพัด'],['coal','เผาถ่านหิน']], a:'wind',
-   h:['กังหันลมตั้งอยู่บนเนินที่มีอะไรพัดผ่าน','ชื่อของมันบอกคำตอบอยู่แล้ว'], why:'ลมพัดใบกังหันให้หมุน แล้วเครื่องกำเนิดไฟฟ้าจึงผลิตไฟฟ้า'},
-  {k:'solar', q:'แผงโซลาร์เซลล์ของ{n}ผลิตไฟฟ้าจากพลังงานใด', o:[['sun','พลังงานแสงอาทิตย์'],['wind','พลังงานลมพัด'],['coal','พลังงานจากถ่านหิน']], a:'sun',
-   h:['แผงโซลาร์เซลล์หันหน้าไปหาอะไร','ตอนกลางคืนแผงนี้ผลิตไฟฟ้าไม่ได้'], why:'แผงโซลาร์เซลล์เปลี่ยนแสงอาทิตย์เป็นไฟฟ้า'},
-  {k:'clean', q:'แหล่งพลังงานใดผลิตไฟฟ้าแล้วมีควัน', o:[['wind','กังหันลม'],['solar','แผงโซลาร์เซลล์'],['fuel','โรงไฟฟ้าเชื้อเพลิง']], a:'fuel',
-   h:['ดูว่าที่ไหนมีปล่องควัน','โรงไฟฟ้าที่เผาถ่านหินหรือแก๊ส'], why:'โรงไฟฟ้าเชื้อเพลิงเผาเชื้อเพลิง จึงเกิดควันและมลพิษ'},
-  {k:'endless', q:'ข้อใดเป็นพลังงานที่ใช้แล้วไม่หมด', o:[['a','ลม และแสงอาทิตย์'],['b','ถ่านหิน และน้ำมัน'],['c','แก๊สธรรมชาติ และถ่านหิน']], a:'a',
-   h:['ลมพัดและแดดออกทุกวัน แต่ถ่านหินขุดแล้วหมดไป','เชื้อเพลิงที่ต้องขุดขึ้นมาจะหมดได้'], why:'ลมและแสงอาทิตย์มีตามธรรมชาติตลอด ใช้แล้วไม่หมดและไม่เกิดควัน'}],
- [{k:'room', q:'{n}เห็นห้องที่ไม่มีคน แต่เปิดไฟและพัดลมทิ้งไว้ ควรทำอย่างไร', o:[['off','ปิดเครื่องใช้ไฟฟ้า'],['leave','เปิดทิ้งไว้แบบนั้น'],['more','เปิดเครื่องเพิ่มอีก']], a:'off',
-   h:['ไม่มีคนใช้ แต่ไฟยังเดินอยู่','ปิดเมื่อไม่ใช้ช่วยประหยัดไฟ'], why:'ปิดเครื่องใช้ไฟฟ้าเมื่อไม่ใช้ ช่วยประหยัดไฟฟ้า'},
-  {k:'fridge', q:'ถ้าเปิดประตูตู้เย็นค้างไว้ จะใช้ไฟอย่างไร', o:[['more','ใช้ไฟมากขึ้น'],['less','ใช้ไฟน้อยลง'],['same','ใช้ไฟเท่าเดิม']], a:'more',
-   h:['ตอนประตูเปิด ความเย็นออกไปข้างนอก ตู้เย็นต้องทำงานหนักขึ้นไหม','ดูมิเตอร์ไฟฟ้าตอนเปิดประตูตู้เย็น'], why:'ความเย็นรั่วออก ตู้เย็นต้องทำงานหนักขึ้น จึงใช้ไฟมากขึ้น'},
-  {k:'air', q:'{n}ควรตั้งเครื่องปรับอากาศที่กี่องศา จึงประหยัดไฟ', o:[['20','20 องศา'],['26','26 องศา'],['16','16 องศา']], a:'26',
-   h:['ลองตั้งอุณหภูมิต่าง ๆ แล้วดูมิเตอร์ไฟฟ้า','ยิ่งตั้งเย็นมาก ยิ่งใช้ไฟมาก'], why:'ตั้งที่ 26 องศา เครื่องทำงานน้อยกว่า จึงประหยัดไฟ'},
-  {k:'safe', q:'ข้อใดเป็นการใช้ไฟฟ้าอย่างปลอดภัย', o:[['a','เสียบปลั๊กพ่วงหลายเครื่องจนเต็ม'],['b','จับปลั๊กไฟตอนมือเปียกน้ำ'],['c','ดึงที่ตัวปลั๊ก ไม่ดึงที่สายไฟ']], a:'c',
-   h:['นึกถึงจุดอันตรายทั้ง 3 จุดที่แก้ในแลป','น้ำนำไฟฟ้าได้ และปลั๊กพ่วงที่เสียบเต็มอาจร้อนจนไหม้'], why:'ดึงที่ตัวปลั๊กช่วยไม่ให้สายไฟขาดหรือชำรุด เป็นการใช้ไฟฟ้าอย่างปลอดภัย'}]
+ [{k:'x', q:'กังหันลมหยุดหมุนในวันที่ไม่มีลม หลอดไฟที่ต่อกับกังหันจะเป็นอย่างไร', o:[['o','ดับ'],['b','สว่างขึ้น'],['s','สว่างเท่าเดิม']], a:'o', h:['หยุดหมุนไดนาโมแล้วเกิดอะไร','ในกังหันลมก็มีเครื่องกำเนิดไฟฟ้า'], r:[['n','ไม่มีการหมุน จึงไม่เกิดไฟฟ้า'],['h','หยุดหมุนทำให้ไฟฟ้าเก็บไว้มาก'],['w','ลมพัดเปลวไฟในหลอดให้ดับลง']], ra:'n', hr:['ดูแถวหยุดหมุน','แม่เหล็กต้องเคลื่อนที่ใกล้ขดลวด'], why:'ต้องมีการหมุนจึงผลิตไฟฟ้าได้ หยุดหมุนหลอดไฟจึงดับ'}],
+ [{k:'x', q:'แผงโซลาร์เซลล์บนหลังคามีใบไม้และฝุ่นเต็ม ควรทำอย่างไร', o:[['c','ทำความสะอาด'],['m','ปล่อยไว้อย่างนั้น'],['p','ทาสีทับ']], a:'c', h:['บังแผงแล้วไฟฟ้าเป็นอย่างไร','ใบไม้ทำหน้าที่เหมือนอะไร'], r:[['l','แสงตกบนแผงได้มากขึ้น'],['w','แผงมีน้ำหนักเบาจึงไม่พัง'],['h','แผงร้อนขึ้นจึงสว่างกว่า']], ra:'l', hr:['ดูแถวที่บังแผง','แผงต้องใช้อะไร'], why:'ฝุ่นและใบไม้บังแสง ทำความสะอาดแล้วจึงผลิตไฟฟ้าได้มากขึ้น'}],
+ [{k:'x', q:'หมู่บ้านบนเขามีลมแรงทั้งปี ควรเลือกโรงไฟฟ้าแบบใด', o:[['w','กังหันลม'],['c','ถ่านหิน'],['d','เขื่อน']], a:'w', h:['หมู่บ้านมีอะไรมาก','เลือกแหล่งที่ไม่หมด'], r:[['r','มีลมมากและใช้แล้วไม่หมด'],['s','มีควันมากและใช้แล้วหมด'],['n','ไม่มีลมแต่มีน้ำไหลแรง']], ra:'r', hr:['อ่านโจทย์อีกครั้ง','ลมเป็นพลังงานแบบใด'], why:'ลมแรงทั้งปีและใช้แล้วไม่หมด กังหันลมจึงเหมาะ'}],
+ [{k:'x', q:'เปิดหม้อหุงข้าว 1 ใบ ใช้ไฟพอ ๆ กับเปิดหลอด LED ประมาณกี่หลอด (600 W กับ 10 W)', o:[['6','60 หลอด'],['1','6 หลอด'],['0','10 หลอด']], a:'6', h:['10 W กี่ครั้งจึงได้ 600 W','600 ÷ 10'], r:[['h','หม้อหุงข้าวต้องทำความร้อน'],['l','หม้อหุงข้าวต้องให้แสงสว่าง'],['s','หม้อหุงข้าวต้องทำเสียงดัง']], ra:'h', hr:['เตารีดก็ใช้ไฟมากเหมือนกัน','เครื่องใช้สองอย่างนี้เหมือนกันตรงไหน'], why:'600 ÷ 10 = 60 หลอด เครื่องใช้ที่ทำความร้อนใช้ไฟมาก'}],
+ [{k:'x', q:'น้ำท่วมถึงเต้ารับในบ้าน ควรทำอย่างไร', o:[['c','ให้ผู้ใหญ่ตัดไฟทั้งบ้าน'],['w','เดินลุยน้ำไปถอดปลั๊ก'],['p','เปิดพัดลมเป่าน้ำ']], a:'c', h:['น้ำนำไฟฟ้าได้ไหม','ยืนในน้ำแล้วไฟรั่ว จะเป็นอย่างไร'], r:[['r','ไฟอาจรั่วมาตามน้ำถึงตัวเรา'],['d','น้ำทำให้ไฟฟ้าหายไปทั้งหมด'],['h','น้ำทำให้ห้องอุ่นขึ้นมากกว่า']], ra:'r', hr:['มือเปียกอันตรายเพราะอะไร','น้ำอยู่รอบตัวเรา'], why:'น้ำนำไฟฟ้ามาถึงตัวเราได้ ต้องตัดไฟก่อนและไม่ลงไปในน้ำ'}]
 ];
 
-const PD = !CONF.uni && /ป\.\d|ม\.1(?!\d)/.test(CONF.subject || ''), NOG = CONF.uni || PD, MD = !!CONF.uni && !!CONF.resCard, MDC = CONF.resCard==='C';
+const PD = !CONF.uni && /ป\.\d|ม\.1(?!\d)/.test(CONF.subject || ''), NOG = CONF.uni || PD, MD = !!CONF.uni && !!CONF.resCard, MDC = CONF.resCard==='C', JR = !!CONF.jr, UR = !!CONF.uni && !JR;
 const STEPS = ['แบบทดสอบก่อนเรียน','คู่มือการทำกิจกรรม','ตัวแลป', CONF.uni ? 'สรุปและทบทวน' : 'ใบกิจกรรมบันทึกผล','แบบทดสอบหลังเรียน'];
 const STEP_VIEW = ['pre','guide','picker','sheet','post'];
 
@@ -586,11 +570,14 @@ const fresh = () => ({
   qv:2, pre:{a:Array(NQ).fill(null), done:false, score:null},
   guideRead:false, labDone:PARTS.map(()=>false), pred:PARTS.map(()=>null),
   nick:'', miss:Object.fromEntries(PARTS.map((_,i)=>[i,{}])), sheet:{}, sheetDone:false,
-  post:{a:Array(NQ).fill(null), done:false, score:null}
+  post:{a:Array(NQ).fill(null), done:false, score:null},
+  stu:null, uid:'', tm:{}, sent:{}
 });
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
 const QV0 = S && S.qv; S = Object.assign(fresh(), S);
+if(S.nick && !S.stu) S.stu = {name:S.nick}; /* learners who started before scores were sent */
+if(S.stu && !S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 /* repair answer arrays (a fast double tap once wrote past the last question) */
 ['pre','post'].forEach(k=>{ const a = (S[k] && Array.isArray(S[k].a)) ? S[k].a : []; S[k].a = Array.from({length:NQ}, (_,i)=>a[i]==null ? null : a[i]); });
 /* balanced, stable option order: the correct choice lands on ก ข ค ง equally often (same order for every learner) */
@@ -612,9 +599,9 @@ let RV = !!CONF.review;
 const PRE_OK = () => S.pre.done || !!S.pre.skip, POST_ST = () => S.post.done || S.post.a.some(x=>x!=null);
 const PRE_LOCK = () => !S.pre.done && POST_ST();
 const GR = () => NOG ? PRE_OK() : S.guideRead;
-const unlocked = i => RV || [!PRE_LOCK(), PRE_OK(), GR(), CONF.uni ? S.labDone.every(Boolean) : true, CONF.uni ? revDone() : S.labDone.every(Boolean)][i];
-const HIDE = i => (NOG && i===1) || (PD && i===3);
-const doneStep = i => [PRE_OK(), GR(), S.labDone.every(Boolean), CONF.uni ? revDone() : (PD || S.sheetDone), S.post.done][i];
+const unlocked = i => RV || [!PRE_LOCK(), PRE_OK(), GR(), UR ? S.labDone.every(Boolean) : true, UR ? revDone() : S.labDone.every(Boolean)][i];
+const HIDE = i => (NOG && i===1) || ((PD || JR) && i===3);
+const doneStep = i => [PRE_OK(), GR(), S.labDone.every(Boolean), UR ? revDone() : (PD || JR || S.sheetDone), S.post.done][i];
 const partOpen = i => RV || GR();
 const curStep = () => { for(let i=0;i<5;i++){ if(!doneStep(i)) return i; } return 4; };
 
@@ -623,28 +610,73 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
+/* nickname length = Thai consonants (ก–ฮ) + Latin letters/digits; vowels and tone marks are not counted */
+const nickLen = t => (String(t).match(/[\u0E01-\u0E2Ea-zA-Z0-9]/g) || []).length;
 /* teacher quick check: everything open, nothing saved, nothing sent; lasts until this tab is closed */
 let TM = false;
 const tmFlag = v => { try{ if(v==null) return sessionStorage.getItem('ilab-teacher')==='1'; v ? sessionStorage.setItem('ilab-teacher','1') : sessionStorage.removeItem('ilab-teacher'); }catch(e){} return false; };
 function teachOn(){ TM = RV = true; window.__TM = 1; clearTimeout(saveT); tmFlag(1); S = Object.assign(fresh(), {nick:'ครู'}); if('stu' in S) S.stu = {name:'ครู'}; S.pre.skip = true; S.guideRead = true; S.pred = PARTS.map(p=>p.pred && p.pred.o ? p.pred.o[0] : 'ครู'); ui.whySeen = Object.fromEntries(PARTS.map((_,i)=>[i,1])); $('#nickModal').hidden = true; go('picker'); }
 function teachOff(){ tmFlag(0); location.reload(); }
 function showNick(force){ if(TM || tmFlag()){ teachOn(); return; }
-  const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
-    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
-    <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
-    <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button>${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
-  const inp = $('#nickIn');
-  const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
-    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
-    $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
-    $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
-  const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
-  setTimeout(()=>inp.focus(), 60);
+  const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
+  m.hidden = false; const d = showNick.d || {k:S.nick && nickLen(S.nick) <= 5 ? S.nick : ''};
+  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',88)}<div><h2 id="nickH" style="font-size:22px">สวัสดีครับ ผมชื่อ "ปาร์ตี้"</h2><div class="note">พิมพ์ชื่อเล่นของเรา แล้วเริ่มกันเลย</div></div></div>
+    <label for="nickIn" style="font-weight:600">ชื่อเล่น</label><input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(d.k)}" placeholder="เช่น ปาร์ค">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button><button class="btn" type="button" id="nickGo">ต่อไป ${ICON.arrow}</button></div></div>`;
+  const ni = $('#nickIn');
+  ni.addEventListener('input', ()=>{ let v = ni.value.replace(/\s+/g,''); while(nickLen(v) > 5) v = v.slice(0, -1); if(v !== ni.value) ni.value = v; });
+  const ok = ()=>{ const v = {k:ni.value.trim().replace(/\s+/g,'')};
+    if(!v.k){ ni.focus(); toast('พิมพ์ชื่อเล่นก่อนนะครับ'); return; }
+    if(nickLen(v.k) > 5){ ni.focus(); toast('ชื่อเล่นยาวได้ไม่เกิน 5 พยัญชนะนะครับ'); return; }
+    showNick.d = v;
+    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:20px">ข้อมูลถูกต้องไหมครับ?</h2><div class="note">ยืนยันแล้วแก้ไขไม่ได้ ตรวจให้ดีก่อนนะครับ</div></div></div>
+      <div class="regsum" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px"><span class="note">ชื่อเล่น</span><b>${esc(v.k)}</b></div>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
+    $('#nickBack').addEventListener('click', ()=>showNick());
+    $('#nickYes').addEventListener('click', ()=>{ S.nick = v.k; S.stu = {name:v.k}; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v.k}!`); }); };
+  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  setTimeout(()=>ni.focus(), 60);
 }
+const stuTxt = () => S.stu ? S.stu.name : (S.nick || '');
+
+/* ---------- time on task + sending a summary row to the teacher's Google Sheet ---------- */
+setInterval(()=>{ if(document.hidden || !S.stu) return; const v = ui.view==='lab' ? 'lab' : ui.view==='pre' ? 'pre' : (ui.view==='post' || ui.view==='result') ? 'post' : null; if(!v) return; S.tm = S.tm || {}; S.tm[v] = (S.tm[v] || 0) + 5; save(); }, 5000);
+const sStage = () => S.post.done ? 3 : S.labDone.every(Boolean) ? 2 : S.pre.done ? 1 : 0;
+function payload(){
+  const st = S.stu || {}, min = x => Math.round((x || 0)/6)/10, tm = S.tm || {}, pre = S.pre, post = S.post;
+  const o = {uid:S.uid, attempt:1, sent_at:new Date().toLocaleString('th-TH'), stage:['เริ่ม','ก่อนเรียน','แล็บครบ','หลังเรียน'][sStage()],
+    lab:CONF.sheetLab, name:st.name || '',
+    pre_score:pre.done ? pre.score : '', post_score:post.done ? post.score : '', max_score:NQ,
+    gain:pre.done && post.done && pre.score < NQ ? Math.round((post.score - pre.score)/(NQ - pre.score)*100)/100 : '',
+    parts_done:S.labDone.filter(Boolean).length + '/' + PARTS.length};
+  PARTS.forEach((p,i)=>{ const m = S.miss[i] || {}; o['p' + (i + 1)] = p.miss.filter(x=>m[x[0]]).length + '/' + p.miss.length; });
+  let ew = 0; PARTS.forEach((_,i)=>{ const es = (S.eq || {})[i] || {w:{}, wr:{}}; Object.values(es.w || {}).forEach(n=>ew += n || 0); Object.values(es.wr || {}).forEach(n=>ew += n || 0); }); o.endq_wrong = ew;
+  ['pre','post'].forEach(k=>{ const q = S[k]; QUIZ.forEach((it,j)=>{ o[`${k}_${j+1}`] = q.done ? (q.a[j]===it.a ? 1 : 0) : ''; }); });
+  ['pre','lab','post'].forEach(k=>{ o['min_' + k] = min(tm[k]); });
+  o._open = []; o._models = {}; o._items = QUIZ.map(it=>String(it.q));
+  return o; }
+const sendSig = () => [sStage(), S.labDone.filter(Boolean).length].join(',');
+let sendT = null;
+async function sendNow(){ if(TM) return;
+  if(!S.stu || !S.uid) return; const t = S.sent = S.sent || {};
+  if(!CONF.send){ t.st = 'nourl'; return; }
+  const body = JSON.stringify(payload()), sig = sendSig();
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result') render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'}); const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
+  save(); if(ui.view==='result') render(); }
+function sendWatch(){ if(TM) return; if(!S.stu || sStage()===0) return; const t = S.sent || {}; if(t.sig===sendSig() && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig() && (t.n || 0) >= 3) return; clearTimeout(sendT); sendT = setTimeout(sendNow, 1500 + 3000*(t.n || 0)); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ if(S.sent && S.sent.st!=='ok') S.sent.n = 0; sendWatch(); });
+function sendWin(){ const d = payload(); delete d._models; delete d._items; const b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const w = window.open(CONF.send + '?d=' + b, '_blank'); const t = S.sent = S.sent || {}; t.st = w ? 'win' : 'fail'; t.at = Date.now(); t.sig = sendSig(); save(); render(); if(!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วกดอีกครั้ง'); }
+function sendBox(){ if(TM) return ''; if(!S.stu) return ''; const t = S.sent || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+  const msg = t.st==='ok' ? `ส่งคะแนนให้คุณครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว ถ้าขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งคะแนนให้คุณครู...' : t.err==='offline' ? 'ยังไม่มีอินเทอร์เน็ต จะส่งให้อัตโนมัติเมื่อต่อเน็ตได้' : t.st ? 'ส่งคะแนนไม่สำเร็จ กดปุ่มส่งอีกครั้ง' : 'คะแนนจะส่งให้คุณครูอัตโนมัติ';
+  const btn = (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin">ส่งคะแนนให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend">ส่งอีกครั้ง</button>`;
+  return `<section class="card pad row spread" style="gap:10px;${t.st==='ok' ? 'background:var(--ok-soft)' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 
 /* ---------- rail ---------- */
 function renderRail(){
@@ -670,7 +702,7 @@ $('#steps').addEventListener('click', e=>{
   go(i===4 && S.post.done ? 'result' : STEP_VIEW[i]);
 });
 $('#brand').addEventListener('click', ()=>go('home'));
-if(PD){ const t = $('#teachSheet'); t.hidden = false; t.addEventListener('click', ()=>go('sheet')); }
+if(PD || JR){ const t = $('#teachSheet'); t.hidden = false; t.addEventListener('click', ()=>go('sheet')); }
 $('#nickBar').addEventListener('click', e=>{ if(e.target.closest('[data-nick]')) showNick(true); });
 $('#resetAll').addEventListener('click', ()=>{
   if(!ui.confirmReset){ ui.confirmReset = true; renderRail(); setTimeout(()=>{ ui.confirmReset=false; renderRail(); }, 4000); return; }
@@ -680,7 +712,7 @@ $('#resetAll').addEventListener('click', ()=>{
 /* ---------- router ---------- */
 function go(view, opt={}){
   if(view==='pre' && PRE_LOCK()){ toast('เริ่มทำแบบทดสอบหลังเรียนแล้ว ย้อนไปทำก่อนเรียนไม่ได้'); return; }
-  if(view==='sheet' && CONF.uni && !RV && !unlocked(3)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast('ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ')); if(ui.view==='lab') return; view = 'picker'; }
+  if(view==='sheet' && UR && !RV && !unlocked(3)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast('ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ')); if(ui.view==='lab') return; view = 'picker'; }
   if((view==='post' || view==='result') && !RV && !unlocked(4)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast(left.length ? 'ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ') : 'ทำขั้นสรุปและทบทวนให้ครบก่อน'); if(ui.view==='lab') return; view = left.length ? 'picker' : 'sheet'; }
   if(ui.view==='lab' && view!=='lab') Lab.stop();
   ui.view = view; Object.assign(ui, opt);
@@ -701,6 +733,8 @@ function render(){
 document.getElementById('main').addEventListener('click', e=>{
   const a = e.target.closest('[data-act]'); if(!a || a.disabled) return;
   const act = a.dataset.act, v = a.dataset.v;
+  if(act==='resend'){ if(S.sent) S.sent.n = 0; sendNow(); return; }
+  if(act==='sendwin'){ sendWin(); return; }
   if(act==='go') go(v);
   if(act==='part') go('lab', {part:+v});
   if(act==='ans'){ const st = S[ui.view], q0 = Math.min(NQ - 1, Math.max(0, ui.q)); ui.q = q0; st.a[q0] = +v; st.a.length = NQ; save(); if(q0<NQ-1) { setTimeout(()=>{ if(ui.q===q0){ ui.q = q0 + 1; render(); } }, 180); } render(); }
@@ -750,7 +784,7 @@ function vHome(){
     [HS ? `สวัสดีครับ ${esc(S.nick||'')} ผมปาร์ตี้ จะช่วยดูแลการทดลองในแล็บนี้` : SR ? `สวัสดี ${esc(S.nick||'')} พี่ปาร์ตี้จะเป็นพี่เลี้ยงในแลปนี้` : `สวัสดี ${esc(S.nick||'')}! เราชื่อ "ปาร์ตี้"`, SR ? `เริ่มจากแบบทดสอบก่อนเรียน ${NQ} ข้อ ยังไม่เฉลย ตอบตามความเข้าใจตอนนี้ แล้วเทียบกับหลังเรียน` : `ก่อนเข้าห้องแลป มาลองทำแบบทดสอบสั้น ๆ ${NQ} ข้อกันก่อนนะ ข้อนี้ยังไม่เฉลย ตอบตามที่คิดได้เลย`,'เริ่มแบบทดสอบก่อนเรียน','pre'],
     [SR ? `${esc(S.nick||'')} ทำแบบทดสอบเสร็จแล้ว` : `${esc(S.nick||'')} ทำแบบทดสอบเสร็จแล้ว เก่งมาก!`,'ต่อไปอ่านคู่มือสั้น ๆ ว่าในห้องแลปต้องทำอะไรบ้าง','อ่านคู่มือการทำกิจกรรม','guide'],
     [`พร้อมเข้าห้องแลปแล้ว ${esc(S.nick||'')}!`,'เลือกทำตอนไหนก่อนก็ได้ ทำภารกิจครบทุกตอนแล้วแบบทดสอบหลังเรียนจะเปิด','เข้าห้องแลป','picker'],
-    CONF.uni ? [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ต่อไปต่อผังมโนทัศน์ ทบทวนคำทำนาย แล้วรับการ์ดสรุปผล','สรุปและทบทวน','sheet'] :
+    UR ? [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ต่อไปต่อผังมโนทัศน์ ทบทวนคำทำนาย แล้วรับการ์ดสรุปผล','สรุปและทบทวน','sheet'] :
     [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ดาวน์โหลดใบกิจกรรมไปปริ้น เขียนผลและสรุปลงกระดาษ แล้วไปทำแบบทดสอบหลังเรียนได้เลย','เปิดใบกิจกรรม','sheet'],
     [S.post.done?`${esc(S.nick||'')} ทำครบทุกขั้นตอนแล้ว!`:`เหลืออีกขั้นเดียว ${esc(S.nick||'')}!`, S.post.done?'ดูคะแนนก่อนเรียนเทียบกับหลังเรียนได้ที่หน้าผลคะแนน':'มาทำแบบทดสอบหลังเรียน แล้วดูว่าเราเข้าใจมากขึ้นแค่ไหน', S.post.done?'ดูผลคะแนน':'เริ่มแบบทดสอบหลังเรียน', S.post.done?'result':'post']
   ][c];
@@ -773,7 +807,7 @@ function vPicker(){
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">ขั้นที่ 3</span></div><h1 class="h1">เลือกตอนการทดลอง</h1>
     <p class="sub">เลือกทำตอนไหนก่อนก็ได้ ทำภารกิจทุกตอนให้ครบ แบบทดสอบหลังเรียนจะเปิด</p></header>
     ${partCards(true)}
-    ${S.labDone.every(Boolean)?`<div class="card pad mascot-row">${mascot('love',80)}<div class="say"><b>${esc(nk('ทดลองครบทั้ง ' + PARTS.length + ' ตอนแล้ว!'))}</b><span>${CONF.uni ? 'ต่อไปสรุปและทบทวน แล้วไปทำแบบทดสอบหลังเรียน' : 'เขียนผลลงใบกิจกรรม แล้วไปทำแบบทดสอบหลังเรียนกัน'}</span></div><div class="row">${CONF.uni ? `<button class="btn ok" type="button" data-act="go" data-v="sheet">สรุปและทบทวน ${ICON.arrow}</button>` : `<button class="btn ghost" type="button" data-act="go" data-v="sheet">${ICON.dl} ใบกิจกรรม</button><button class="btn ok" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>`}</div></div>`:''}
+    ${S.labDone.every(Boolean)?`<div class="card pad mascot-row">${mascot('love',80)}<div class="say"><b>${esc(nk('ทดลองครบทั้ง ' + PARTS.length + ' ตอนแล้ว!'))}</b><span>${UR ? 'ต่อไปสรุปและทบทวน แล้วไปทำแบบทดสอบหลังเรียน' : 'เขียนผลลงใบกิจกรรม แล้วไปทำแบบทดสอบหลังเรียนกัน'}</span></div><div class="row">${CONF.uni ? `<button class="btn ok" type="button" data-act="go" data-v="sheet">สรุปและทบทวน ${ICON.arrow}</button>` : `<button class="btn ghost" type="button" data-act="go" data-v="sheet">${ICON.dl} ใบกิจกรรม</button><button class="btn ok" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>`}</div></div>`:''}
   </div>`;
 }
 
@@ -856,7 +890,7 @@ function resPop(lab, t, cls){ const st = $('#stage'); if(!st) return; let d = $(
   d.innerHTML = `${lab ? `<span class="l">${esc(lab)}</span>` : ''}<span class="${cls}">${esc(t)}</span>`; d.classList.remove('show'); void d.offsetWidth; d.classList.add('show');
   const r = $('#pRes'); if(r){ r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); } }
 function nextPartBtn(i){ const n = PARTS.length; for(let d = 1; d < n; d++){ const j = (i + d) % n; if(!S.labDone[j]) return `<button class="btn ok" type="button" data-act="part" data-v="${j}">ไป${PARTS[j].k} ${ICON.arrow}</button>`; } return lastBtn(); }
-function lastBtn(){ const all = S.labDone.every(Boolean); return all ? `<button class="btn ok" type="button" data-act="go" data-v="${CONF.uni ? 'sheet' : 'post'}">${CONF.uni ? 'สรุปและทบทวน' : 'แบบทดสอบหลังเรียน'} ${ICON.arrow}</button>` : `<button class="btn ok" type="button" data-act="go" data-v="picker">เลือกทำตอนที่เหลือ ${ICON.arrow}</button>`; }
+function lastBtn(){ const all = S.labDone.every(Boolean); return all ? `<button class="btn ok" type="button" data-act="go" data-v="${UR ? 'sheet' : 'post'}">${UR ? 'สรุปและทบทวน' : 'แบบทดสอบหลังเรียน'} ${ICON.arrow}</button>` : `<button class="btn ok" type="button" data-act="go" data-v="picker">เลือกทำตอนที่เหลือ ${ICON.arrow}</button>`; }
 /* ---- end-of-part questions (primary) ---- */
 const EQ = i => (typeof ENDQ!=='undefined' && ENDQ && ENDQ[i]) || [];
 function eqSt(i){ S.eq = S.eq || {}; const st = S.eq[i] = S.eq[i] || {a:{}, w:{}}; st.r = st.r || {}; st.wr = st.wr || {}; return st; }
@@ -1079,7 +1113,7 @@ function helpRender(){ const el = $('#helper'); if(!el) return; const d = HELP.d
   el.innerHTML = `<div class="row spread"><b>💡 ${d.title}</b><button type="button" class="linkbtn" data-act="help" data-k="close">ปิด</button></div>
     <div class="hdots">${d.steps.map((s,j)=>`<span class="${j < HELP.k ? 'ok' : j===HELP.k ? 'on' : ''}">${j + 1}</span>`).join('')}</div>
     <div class="hst"><div class="ht">${st.h}</div><div>${st.body || ''}</div>
-    ${st.keys ? `<div class="kseq">${st.keys.map(k=>`<span>${(KL[k] || [k])[0]}</span>`).join('')}</div><button type="button" class="btn ghost sm" data-act="help" data-k="blink">✨ ให้ปุ่มกะพริบบนเครื่องคิดเลข</button>` : ''}
+    ${st.keys && !JR ? `<div class="kseq">${st.keys.map(k=>`<span>${(KL[k] || [k])[0]}</span>`).join('')}</div><button type="button" class="btn ghost sm" data-act="help" data-k="blink">✨ ให้ปุ่มกะพริบบนเครื่องคิดเลข</button>` : ''}
     ${st.ans!==undefined ? `<div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:8px"><input id="hin" inputmode="decimal" placeholder="${st.ph || 'คำตอบของขั้นนี้'}" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid #D6DCEA;border-radius:10px;font:inherit;font-size:15px"><button type="button" class="btn sm" data-act="help" data-k="check">ตรวจ</button></div>` : ''}
     ${HELP.msg ? `<div class="hmsg">${HELP.msg}</div>` : ''}</div>
     <div class="row spread" style="margin-top:8px">${HELP.k ? '<button type="button" class="btn ghost sm" data-act="help" data-k="prev">◀ ย้อน</button>' : '<span></span>'}
@@ -1126,7 +1160,7 @@ ${CONF.uni ? `          <button class="ibtn" type="button" data-act="whyopen" ar
         ${PD || MD ? `<div class="box pres${MD ? ' md' : ''}${MDC ? ' c' + (ui.resOpen ? '' : ' shut') : ui.resMini ? ' mini' : ''}" id="pRes" aria-live="polite"></div>` : ''}${MDC ? `<div class="reschip" id="resChip"${ui.resOpen ? ' hidden' : ''}></div>` : ''}
         <div id="stageOverlay"></div>
       </section>${PD ? '<div class="pdbar"><div class="box pdock" id="pCtrl"></div></div></div>' : ''}
-      ${CONF.uni ? `<aside class="panel"><div id="panel" style="display:flex;flex-direction:column;gap:14px;min-width:0" aria-label="แผงปรับค่า"></div><div id="helper" hidden></div><div class="calc${CALC.open ? '' : ' shut'}" id="calc">${calcHTML()}</div></aside>${whyModal(p)}` : '<aside class="panel" id="panel" aria-label="แผงปรับค่า"></aside>'}
+      ${CONF.uni ? `<aside class="panel"><div id="panel" style="display:flex;flex-direction:column;gap:14px;min-width:0" aria-label="แผงปรับค่า"></div><div id="helper" hidden></div><div${JR ? ' hidden' : ''} class="calc${CALC.open ? '' : ' shut'}" id="calc">${calcHTML()}</div></aside>${whyModal(p)}` : '<aside class="panel" id="panel" aria-label="แผงปรับค่า"></aside>'}
     </div>
   </div>`;
 }
@@ -1135,15 +1169,15 @@ ${CONF.uni ? `          <button class="ibtn" type="button" data-act="whyopen" ar
 const BOXC = '<span style="display:inline-block;width:15px;height:15px;border:1.6px solid #1E2340;border-radius:3px;margin-right:6px;vertical-align:-2px"></span>';
 const DOT = '<div style="height:30px;border-bottom:1.6px dotted #8A93AE"></div>';
 function sheetPages(){
-  const n = SHEET.length, name = PD ? '' : esc(S.nick || '');
+  const n = SHEET.length, name = (PD || JR) ? '' : esc(S.nick || '');
   return SHEET.map((s,si)=>{
-    const rows = s.rows.length, drawH = Math.max(110, 400 - rows*40 - (CONF.uni && S.concl && S.concl[si] ? 30 + 22*S.concl[si].length : 0));
+    const rows = s.rows.length, drawH = Math.max(110, 400 - rows*40 - (UR && S.concl && S.concl[si] ? 30 + 22*S.concl[si].length : 0));
     const cell = 'padding:9px 10px;border:1.2px solid #C9D2E6;font-size:14.5px;vertical-align:middle';
     return `<div style="width:794px;height:1123px;box-sizing:border-box;padding:40px 50px 30px;background:#fff;color:#1E2340;font-family:Anuphan,'Noto Sans Thai',sans-serif;font-size:15px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #3B6FD8;padding-bottom:10px">
         <div><div style="font-family:Mitr,sans-serif;font-size:13px;color:#3B6FD8">ParK_iLab · ${CONF.subject}</div>
         <div style="font-family:Mitr,sans-serif;font-size:${si?19:24}px;font-weight:600">ใบกิจกรรม: ${CONF.title}</div></div>
-        ${PD ? `<div style="font-size:14px;text-align:right;line-height:2.1">ชื่อ ...................................................<br>ชั้น ................ เลขที่ ......... วันที่ ....................</div>` : `<div style="font-size:14px;text-align:right;line-height:1.9">ชื่อเล่น <b style="font-family:Mitr,sans-serif;font-size:17px;border-bottom:1.6px dotted #8A93AE;padding:0 12px">${name || '&nbsp;'.repeat(24)}</b><br>วันที่ ..............................</div>`}
+        ${(PD || JR) ? `<div style="font-size:14px;text-align:right;line-height:2.1">ชื่อ ...................................................<br>ชั้น ................ เลขที่ ......... วันที่ ....................</div>` : `<div style="font-size:14px;text-align:right;line-height:1.9">ชื่อเล่น <b style="font-family:Mitr,sans-serif;font-size:17px;border-bottom:1.6px dotted #8A93AE;padding:0 12px">${name || '&nbsp;'.repeat(24)}</b><br>วันที่ ..............................</div>`}
       </div>
       <div style="font-family:Mitr,sans-serif;font-size:19px;font-weight:500;color:#2A54AE">${s.title}</div>
       <div><div style="font-weight:600">1. คำทำนายของฉัน</div><div style="font-size:14px;color:#3D4466">${esc(PARTS[si].pred.q)}</div>${DOT}${DOT}</div>
@@ -1151,20 +1185,20 @@ function sheetPages(){
         <table style="width:100%;border-collapse:collapse"><tr><th style="${cell};background:#EEF3FC;text-align:left;width:46%">${s.cols[0]}</th><th style="${cell};background:#EEF3FC;text-align:left">${s.cols[1]}</th></tr>
         ${s.rows.map(r=>`<tr><td style="${cell}">${r[1]}</td><td style="${cell};line-height:1.9">${Array.isArray(r[2]) ? r[2].map(o=>`<span style="display:inline-block;margin-right:14px;white-space:nowrap">${BOXC}${o}</span>`).join('') : r[2]}</td></tr>`).join('')}</table></div>
       <div><div style="font-weight:600;margin-bottom:6px">3. วาดภาพสิ่งที่สังเกตเห็น</div><div style="height:${drawH}px;border:1.6px dashed #9CB0D8;border-radius:10px"></div></div>
-      ${CONF.uni && S.concl && S.concl[si] ? `<div style="border:1.4px solid #9FD6BE;background:#F2FBF6;border-radius:10px;padding:8px 12px;font-size:13.5px"><div style="font-weight:600;color:#1D6B4F">ข้อสรุปจากหลักฐานในห้องแลป (ระบบบันทึกให้)</div>${S.concl[si].map(x=>`<div>• ${x}</div>`).join('')}</div>` : ''}
+      ${UR && S.concl && S.concl[si] ? `<div style="border:1.4px solid #9FD6BE;background:#F2FBF6;border-radius:10px;padding:8px 12px;font-size:13.5px"><div style="font-weight:600;color:#1D6B4F">ข้อสรุปจากหลักฐานในห้องแลป (ระบบบันทึกให้)</div>${S.concl[si].map(x=>`<div>• ${x}</div>`).join('')}</div>` : ''}
       <div><div style="font-weight:600">4. สรุปผล</div><div style="font-size:14px;color:#3D4466">${esc(s.cq)}</div>${DOT}${DOT}${DOT}</div>
       <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:#8A93AE"><span>ห้องแลปโดย ปาร์คณัฐพล</span><span>หน้า ${si+1} / ${n}</span></div>
     </div>`;
   });
 }
 function vSheet(){
-  if(CONF.uni) return vReview();
+  if(UR) return vReview();
   return `<div class="wrap" style="max-width:980px">
-    <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">${PD ? 'สำหรับครู' : 'ขั้นที่ 4'}</span></div><h1 class="h1">ใบกิจกรรมบันทึกผล</h1>${PD ? '<p class="sub" style="margin:0">ไม่บังคับ ครูเลือกได้ว่าจะปริ้นแจกนักเรียนหรือไม่ ใบกิจกรรมมีช่องว่างให้นักเรียนเขียนชื่อเอง</p>' : ''}
-      ${PD ? '' : `<p class="sub">ดาวน์โหลดไปปริ้นใส่กระดาษ A4 แล้วเขียนคำทำนาย บันทึกผล วาดภาพ และสรุปผลด้วยลายมือของตัวเอง เปิดได้ตั้งแต่ยังไม่เริ่มทดลอง</p>`}</header>
-    <section class="card pad row spread"><div><h2 style="font-size:20px">${PD ? 'ใบกิจกรรม ' + esc(CONF.short) : 'ใบกิจกรรมของ ' + esc(S.nick || '-')}</h2><div class="note">กระดาษ A4 จำนวน ${SHEET.length} หน้า${S.sheetDone ? ' · ดาวน์โหลดแล้ว' : ''}</div></div>
+    <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">${(PD || JR) ? 'สำหรับครู' : 'ขั้นที่ 4'}</span></div><h1 class="h1">ใบกิจกรรมบันทึกผล</h1>${(PD || JR) ? '<p class="sub" style="margin:0">ไม่บังคับ ครูเลือกได้ว่าจะปริ้นแจกนักเรียนหรือไม่ ใบกิจกรรมมีช่องว่างให้นักเรียนเขียนชื่อเอง</p>' : ''}
+      ${(PD || JR) ? '' : `<p class="sub">ดาวน์โหลดไปปริ้นใส่กระดาษ A4 แล้วเขียนคำทำนาย บันทึกผล วาดภาพ และสรุปผลด้วยลายมือของตัวเอง เปิดได้ตั้งแต่ยังไม่เริ่มทดลอง</p>`}</header>
+    <section class="card pad row spread"><div><h2 style="font-size:20px">${(PD || JR) ? 'ใบกิจกรรม ' + esc(CONF.short) : 'ใบกิจกรรมของ ' + esc(S.nick || '-')}</h2><div class="note">กระดาษ A4 จำนวน ${SHEET.length} หน้า${S.sheetDone ? ' · ดาวน์โหลดแล้ว' : ''}</div></div>
       <div class="row"><button class="btn" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลด PDF ไปปริ้น</button>
-      ${!PD && S.labDone.every(Boolean) ? `<button class="btn ghost" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>` : ''}</div></section>
+      ${!PD && !JR && S.labDone.every(Boolean) ? `<button class="btn ghost" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>` : ''}</div></section>
     <div class="papers-wrap"><div class="papers">${sheetPages().map(p=>`<div class="paper">${p}</div>`).join('')}</div></div>
   </div>`;
 }
@@ -1247,13 +1281,14 @@ function vResult(){
   const line = hi ? (diff>0 ? `ได้ ${post} คะแนน เพิ่มขึ้น ${diff} คะแนน ${SR ? 'ทำได้ดีมาก รักษามาตรฐานนี้ไว้' : 'เก่งมาก สู้ ๆ ต่อไปนะ!'}` : `ได้ ${post} คะแนน ${SR ? 'ทำได้ดีมาก' : 'เก่งมาก!'}`) : mid ? `ได้ ${post} คะแนน ${SR ? 'ผ่านเกณฑ์ครึ่งหนึ่งแล้ว ทบทวนเฉลยข้อที่ผิดให้เข้าใจเหตุผล' : 'เกือบแล้ว! ลองอ่านเฉลยข้อที่ผิดดูนะ'}` : `ได้ ${post} คะแนน ${SR ? 'ยังต่ำกว่าเกณฑ์ อ่านเฉลยแล้วกลับไปทดลองซ้ำในตอนที่ยังไม่เข้าใจ' : 'ไม่เป็นไรนะ ลองอ่านเฉลยแล้วกลับไปทดลองอีกครั้ง'}`;
   return `<div class="wrap" style="max-width:980px">
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag g">ทำครบทุกขั้นตอน</span></div><h1 class="h1">ผลคะแนน</h1></header>
+    ${sendBox()}
     <section class="card pad mascot-row">${mascot(hi?(post===NQ?'sparkle':'cool'):mid?'sweat':'tired',110)}<div class="say"><b>${esc(nk(line))}</b><span>เทียบคะแนนก่อนเรียนกับหลังเรียนของเรา</span></div></section>
     <div class="score-row">
       <div class="score"><span class="note">ก่อนเรียน</span><span class="big">${NOPRE ? '<small>ไม่ได้ทำ</small>' : `${pre}<small> / ${NQ}</small>`}</span><div class="bar"><i style="width:${NOPRE ? 0 : pre/NQ*100}%;background:#9CB5EA"></i></div></div>
       <div class="score" style="background:var(--ok-soft)"><span class="note" style="color:#1D6B4F">หลังเรียน</span><span class="big">${post}<small> / ${NQ}</small></span><div class="bar"><i style="width:${post/NQ*100}%;background:var(--ok)"></i></div></div>
     </div>
     <section class="card pad gsec"><div class="row spread"><h2>เฉลยแบบทดสอบหลังเรียน</h2>
-      ${CONF.uni ? '<button class="btn ghost sm" type="button" data-act="go" data-v="sheet">ดูการ์ดสรุปผล</button>' : `<button class="btn ghost sm" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลดใบกิจกรรม</button>`}</div>
+      ${UR ? '<button class="btn ghost sm" type="button" data-act="go" data-v="sheet">ดูการ์ดสรุปผล</button>' : `<button class="btn ghost sm" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลดใบกิจกรรม</button>`}</div>
       <div class="rev">${QUIZ.map((it,i)=>{
         const me = S.post.a[i], ok = me===it.a;
         const name = j => it.labels ? it.labels[j] : it.o[j];
@@ -1291,7 +1326,7 @@ async function makePdf(btn){
   btn.disabled = false; btn.innerHTML = label;
 }
 
-/* ================= 3D LAB: พลังงานไฟฟ้า ================= */
+/* ================= 3D LAB: ฟิสิกส์นิวเคลียร์และอนุภาค ================= */
 const Lab = (function(){
   if(!window.THREE || !THREE.OrbitControls) return {
     mount(){ const box = $('#stage'); if(box) box.innerHTML = `<div class="overlay"><div class="card"><h2>โหลดห้องแลป 3 มิติไม่สำเร็จ</h2><p class="note" style="margin:0">ตรวจสอบอินเทอร์เน็ต แล้วรีเฟรชหน้านี้อีกครั้ง</p></div></div>`; const p = $('#panel'); if(p) p.innerHTML = ''; },
@@ -1301,19 +1336,29 @@ const Lab = (function(){
   const TABLE_Y = 0.15;
   const V = (x,y,z) => new THREE.Vector3(x,y,z), UP = V(0,1,0);
   const CAMS = [
-    {pos:V(.6, 3.0, 6.4), tgt:V(.2, .9, 0)},
-    {pos:V(0, 6.4, 7.6), tgt:V(0, .6, 0)},
-    {pos:V(0, 5.2, 7.0), tgt:V(0, .7, -.3)}
+    {pos:V(0,1.7,3.3), tgt:V(0,.58,0)},
+    {pos:V(0,1.8,3.4), tgt:V(0,.6,0)},
+    {pos:V(0,2.2,3.5), tgt:V(0,.55,0)},
+    {pos:V(0,1.8,3.5), tgt:V(0,.5,0)},
+    {pos:V(0,1.8,3.7), tgt:V(0,.62,0)}
   ];
   function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
   const METAL = () => mat(0xB9C0CE, {metalness:.8, roughness:.3});
-  const GLASS = (op=.2) => new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
   function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
-  function cyl(rt,rb,h,m,seg=20,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
   function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
-  function radialTex(inner, outer){ const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,inner); g.addColorStop(1,outer); x.fillStyle = g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); }
-  function person(color){ const g = new THREE.Group(); const b = cyl(.12,.14,.4, mat(color),12); b.position.y = .42; g.add(b); const h = sph(.12, mat(0xF2C29B),14); h.position.y = .74; g.add(h); return shadowAll(g); }
+  function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
+  function textPlane(text, color, w, h, flat=true){
+    const tex = canvasTex(512, Math.round(512*h/w), (x, cw, ch)=>{
+      x.fillStyle = color; x.beginPath(); x.roundRect ? x.roundRect(4,4,cw-8,ch-8,24) : x.rect(4,4,cw-8,ch-8); x.fill();
+      x.fillStyle = '#fff'; x.font = `600 ${Math.round(ch*.42)}px Mitr, Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, cw/2, ch/2+4);
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({map:tex, roughness:.8, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4}));
+    if(flat) m.rotation.x = -Math.PI/2; return m;
+  }
 
   function initR(){
     if(R) return true;
@@ -1326,361 +1371,402 @@ const Lab = (function(){
       const controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = .08;
       controls.minDistance = 3; controls.maxDistance = 15; controls.maxPolarAngle = 1.45; controls.minPolarAngle = .15;
-      scene.add(new THREE.HemisphereLight(0xffffff, 0xC9D3EC, .8));
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xC9D3EC, .85));
       const sun = new THREE.DirectionalLight(0xffffff, .85); sun.position.set(4, 9, 6); sun.castShadow = true;
       sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera, {left:-6,right:6,top:6,bottom:-5}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = .02;
       scene.add(sun);
       const top = box(9.4,.3,5.6, mat(0xA88762,{roughness:.75, polygonOffset:true, polygonOffsetFactor:4, polygonOffsetUnits:8})); top.receiveShadow = true; scene.add(top);
       scene.add(box(9.5,.1,5.7, mat(0x6E5034), 0, -.2, 0));
-      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 580; const cx = cv.getContext('2d');
-      const wg = cx.createLinearGradient(0,0,0,580); wg.addColorStop(0,'#A88762'); wg.addColorStop(1,'#9C7A55'); cx.fillStyle = wg; cx.fillRect(0,0,1024,580);
+      const tex = canvasTex(1024, 580, (cx)=>{
+        const wg = cx.createLinearGradient(0,0,0,580); wg.addColorStop(0,'#A88762'); wg.addColorStop(1,'#9C7A55'); cx.fillStyle = wg; cx.fillRect(0,0,1024,580);
         let sd = 7; const rnd = ()=>{ sd = (sd*9301+49297)%233280; return sd/233280; };
         for(let y=-20;y<600;y+=11){ cx.strokeStyle = `rgba(70,45,20,${(.10+rnd()*.18).toFixed(3)})`; cx.lineWidth = 3+rnd()*5; cx.beginPath(); const ph = rnd()*6; cx.moveTo(0,y); for(let x=0;x<=1024;x+=16) cx.lineTo(x, y+Math.sin(x/170+ph)*7+Math.sin(x/53+ph*2)*2); cx.stroke(); }
         for(let k=0;k<2;k++){ const kx = 80+rnd()*860, ky = 40+rnd()*500; cx.strokeStyle = 'rgba(70,45,20,.13)'; cx.lineWidth = 2; for(let r=6;r<30;r+=8){ cx.beginPath(); cx.ellipse(kx,ky,r*2.4,r*.7,0,0,Math.PI*2); cx.stroke(); } }
         for(let k=1;k<6;k++){ cx.fillStyle = 'rgba(60,38,15,.35)'; cx.fillRect(0,k*96.6,1024,1.5); }
         cx.fillStyle = 'rgba(255,245,230,.45)'; cx.font = '600 22px sans-serif'; cx.fillText('ParK_iLab · ปาร์คณัฐพล', 24, 556);
-      const mp = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 4.9), new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv), roughness:.85, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}));
+      });
+      const mp = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 4.9), new THREE.MeshStandardMaterial({map:tex, roughness:.85, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}));
       mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
       const world = new THREE.Group(); scene.add(world);
-      R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null,
-           glow:radialTex('rgba(255,230,120,1)','rgba(255,200,60,0)'), smoke:radialTex('rgba(130,124,114,.85)','rgba(130,124,114,0)'), spark:radialTex('rgba(255,250,200,1)','rgba(255,170,40,0)')};
+      R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
   }
-  function makeBulb(){
-    const g = new THREE.Group();
-    g.add(box(.9,.14,.56, mat(0x9AA3BD), 0,.07,0));
-    const sock = cyl(.17,.17,.24, METAL(), 24); sock.position.y = .26; g.add(sock);
-    shadowAll(g);
-    const gm = new THREE.MeshStandardMaterial({color:0xffffff, transparent:true, opacity:.5, roughness:.08, emissive:0xFFC23D, emissiveIntensity:0});
-    const ball = sph(.3, gm, 32); ball.position.y = .66; g.add(ball);
-    const neck = cyl(.13,.17,.18, gm, 24); neck.position.y = .44; g.add(neck);
-    const light = new THREE.PointLight(0xFFD36B, 0, 3.2, 2); light.position.y = .66; g.add(light);
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({map:R.glow, transparent:true, depthWrite:false, opacity:0, blending:THREE.AdditiveBlending})); glow.position.y = .66; g.add(glow);
-    Object.assign(g.userData, {gm, light, glow});
-    return g;
-  }
-  function setBulb(g, k){ g.userData.gm.emissiveIntensity = k*1.7; g.userData.gm.opacity = .5 + k*.35; g.userData.light.intensity = k*2.2; g.userData.glow.material.opacity = k*.9; const sc = .2 + k*1.8; g.userData.glow.scale.set(sc,sc,sc); }
 
-  /* ----- part 1: hand-crank generator ----- */
-  function buildP1(){
-    const W = R.world;
-    const gen = new THREE.Group(); gen.userData.id = 'gen';
-    gen.add(box(1.7,.12,1.3, mat(0x3A4060), 0,.06,0));
-    gen.add(box(1.3,1.0,1.0, GLASS(.16), 0,.65,0));
-    [-.42,.42].forEach(x=>{ const coil = cyl(.24,.24,.32, mat(0xC97B3D,{metalness:.5, roughness:.35}), 24); coil.rotation.z = Math.PI/2; coil.position.set(x,.65,0); gen.add(coil);
-      for(let k=0;k<6;k++){ const t = new THREE.Mesh(new THREE.TorusGeometry(.245,.012,6,24), mat(0x9E5A26)); t.rotation.y = Math.PI/2; t.position.set(x - .14 + k*.056, .65, 0); gen.add(t); } });
-    const axle = cyl(.035,.035,1.5, METAL(), 12); axle.rotation.x = Math.PI/2; axle.position.set(0,.65,.15); gen.add(axle);
-    const rotor = new THREE.Group(); rotor.position.set(0,.65,0);
-    rotor.add(box(.5,.14,.16, mat(0xE25555,{roughness:.4}), .0,.13,0)); rotor.add(box(.5,.14,.16, mat(0x3B6FD8,{roughness:.4}), 0,-.13,0));
-    rotor.children.forEach(c=>{ c.geometry = new THREE.BoxGeometry(.14,.26,.16); }); rotor.children[0].position.set(0,.13,0); rotor.children[1].position.set(0,-.13,0);
-    gen.add(rotor);
-    const crank = new THREE.Group(); crank.position.set(0,.65,.92); crank.userData.id = 'crank';
-    crank.add(box(.08,.6,.06, mat(0x5B6280), 0,.27,0));
-    const knob = cyl(.07,.07,.26, mat(0xFFC94D,{roughness:.4}), 16); knob.rotation.x = Math.PI/2; knob.position.set(0,.55,.12); crank.add(knob);
-    gen.add(crank);
-    shadowAll(gen); gen.position.set(-1.3, TABLE_Y, 0); W.add(gen);
-    const bulb = makeBulb(); bulb.position.set(1.7, TABLE_Y, -.1); W.add(bulb);
-    const wm = [mat(0xE25555,{roughness:.45}), mat(0x2B3050,{roughness:.45})];
-    [[.15,-.0],[-.15,-.2]].forEach(([dz,ez],k)=>{ const c = new THREE.CatmullRomCurve3([V(-.45,TABLE_Y+.14,-.3+dz*.6), V(.2,TABLE_Y+.3,-.2+dz), V(1.0,TABLE_Y+.25,-.1+dz), V(1.7+(k?.33:-.33),TABLE_Y+.16,-.1)]);
-      const t = new THREE.Mesh(new THREE.TubeGeometry(c, 40, .035, 8), wm[k]); t.castShadow = true; W.add(t); });
-    Object.assign(P, {gen, rotor, crank, bulb, ang:0, w:0});
-    P.labels.push({obj:crank, dy:.85, text:()=>'ด้ามหมุน (ลากเป็นวงกลม)'});
-    P.labels.push({obj:rotor, dy:.42, text:()=>'แม่เหล็ก'});
-    P.coilMark = new THREE.Object3D(); P.coilMark.position.set(-1.72, TABLE_Y+.95, 0); W.add(P.coilMark);
-    P.labels.push({obj:P.coilMark, dy:0, text:()=>'ขดลวด'});
-    P.labels.push({obj:bulb, dy:1.15, text:()=>'หลอดไฟ'});
+  /* ----- shared equipment ----- */
+  function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
+    const g = new THREE.Group(); g.userData.id = id;
+    const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
+    const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
+    const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
+    Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
-  const brightOf = w => Math.max(0, Math.min(1, (Math.abs(w) - 1.2)/11));
-  const levelOf = k => k <= .03 ? 'ไม่สว่าง' : k < .4 ? 'สว่างน้อย' : k < .75 ? 'สว่างปานกลาง' : 'สว่างมาก';
-
-  /* ----- part 2: power plants and a town ----- */
-  function buildP2(){
-    const W = R.world;
-    // dam
-    const dam = new THREE.Group();
-    dam.add(box(1.8,.9,.9, new THREE.MeshStandardMaterial({color:0x5DA9F0, transparent:true, opacity:.7, roughness:.1}), 0,.45,-.65));
-    dam.add(box(1.9,1.15,.3, mat(0xB8C0CF), 0,.575,0));
-    const gate = box(.42,.32,.08, mat(0x5B6280), 0,.25,.18); gate.userData.id = 'gate'; dam.add(gate);
-    const stream = box(.3,.28,.9, new THREE.MeshStandardMaterial({color:0x7FB8F5, transparent:true, opacity:.6}), 0,.14,.62); dam.add(stream);
-    const wheel = new THREE.Group(); wheel.position.set(0,.3,1.15);
-    const hub = cyl(.08,.08,.5, METAL(), 12); hub.rotation.z = Math.PI/2; wheel.add(hub);
-    for(let k=0;k<8;k++){ const pad = box(.42,.04,.2, mat(0xE08A1E)); const a = k/8*Math.PI*2; pad.position.set(0, Math.cos(a)*.22, Math.sin(a)*.22); pad.rotation.x = a; wheel.add(pad); }
-    dam.add(wheel); shadowAll(dam); dam.position.set(-2.9, TABLE_Y, -1.5); W.add(dam);
-    // wind turbine
-    const wt = new THREE.Group(); wt.userData.id = 'windT';
-    const tower = cyl(.06,.1,2.2, mat(0xF3F4F8), 14); tower.position.y = 1.1; wt.add(tower);
-    wt.add(box(.18,.16,.36, mat(0xF3F4F8), 0,2.25,0));
-    const rotorW = new THREE.Group(); rotorW.position.set(0,2.25,.22);
-    rotorW.add(sph(.08, mat(0xC9CFDF),12));
-    for(let k=0;k<3;k++){ const b = box(.08,.85,.02, mat(0xFFFFFF)); b.position.y = .45; const arm = new THREE.Group(); arm.add(b); arm.rotation.z = k*Math.PI*2/3; rotorW.add(arm); }
-    wt.add(rotorW); shadowAll(wt); wt.position.set(-2.8, TABLE_Y, 1.1); W.add(wt);
-    // solar farm
-    const sol = new THREE.Group();
-    for(let r=0;r<2;r++) for(let c=0;c<3;c++){ const p = new THREE.Group(); p.add(box(.6,.03,.42, mat(0x2E4E9E,{roughness:.25, metalness:.3}), 0,0,0)); const leg = cyl(.02,.02,.32, METAL(),6); leg.position.y = -.16; p.add(leg);
-      p.rotation.x = -.5; p.position.set(-.7 + c*.7, .36, -.3 + r*.6); sol.add(p); }
-    shadowAll(sol); sol.position.set(2.6, TABLE_Y, 1.0); W.add(sol);
-    const sunS = new THREE.Group(); sunS.add(new THREE.Mesh(new THREE.SphereGeometry(.28,24,16), new THREE.MeshBasicMaterial({color:0xFFD84D})));
-    const sg = new THREE.Sprite(new THREE.SpriteMaterial({map:R.glow, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); sg.scale.set(1.8,1.8,1); sunS.add(sg);
-    sunS.position.set(2.6, 3.0, .6); W.add(sunS);
-    const cloud = new THREE.Group(); cloud.userData.id = 'cloud';
-    [[0,0,0,.36],[.32,-.05,0,.28],[-.32,-.06,0,.26],[.12,.18,0,.26]].forEach(([x,y,z,r])=>{ const s = sph(r, mat(0xF7F9FC,{roughness:.9}),14); s.position.set(x,y,z); cloud.add(s); });
-    cloud.position.set(2.6, 2.6, .75); W.add(cloud);
-    // fuel plant
-    const fp = new THREE.Group(); fp.userData.id = 'plant';
-    fp.add(box(1.4,.8,.9, mat(0x9AA3B5), 0,.4,0));
-    const chim = cyl(.13,.17,1.4, mat(0xB8794F), 14); chim.position.set(.42,1.1,-.15); fp.add(chim);
-    const furnace = box(.36,.3,.04, mat(0x2B3050,{emissive:0xFF6A1A, emissiveIntensity:0}), -.3,.25,.46); fp.add(furnace);
-    const coal = new THREE.Group(); for(let k=0;k<7;k++){ const c = new THREE.Mesh(new THREE.DodecahedronGeometry(.08), mat(0x1E1E24)); c.position.set(.55 + (k%3)*.13, .07, .55 + Math.floor(k/3)*.12); coal.add(c); } fp.add(coal);
-    shadowAll(fp); fp.position.set(2.9, TABLE_Y, -1.5); W.add(fp);
-    // town
-    P.houses = [];
-    for(let k=0;k<6;k++){ const h = new THREE.Group(); h.add(box(.5,.4,.45, mat(0xFFF4D6), 0,.2,0)); const roof = new THREE.Mesh(new THREE.ConeGeometry(.42,.3,4), mat([0xD9534F,0x5B8DEF,0x2FA57A][k%3])); roof.rotation.y = Math.PI/4; roof.position.y = .55; h.add(roof);
-      const win = box(.16,.14,.01, mat(0x3A4060,{emissive:0xFFD36B, emissiveIntensity:0}), 0,.22,.23); h.add(win); h.userData.win = win;
-      shadowAll(h); h.position.set(-.8 + (k%3)*.8, TABLE_Y, -.3 + Math.floor(k/3)*.85); W.add(h); P.houses.push(h); }
-    // power lines
-    const lm = new THREE.LineBasicMaterial({color:0x5B6280});
-    [[-2.9,-1.1],[-2.8,1.1],[2.4,.8],[2.9,-1.1]].forEach(([x,z])=>{ const pole = cyl(.02,.02,.9, mat(0x8C6B45),6); pole.position.set(x*.55, TABLE_Y+.45, z*.55); W.add(pole);
-      W.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(x, TABLE_Y+.8, z), V(x*.55, TABLE_Y+.88, z*.55), V(0, TABLE_Y+.9, .1)]), lm)); });
-    P.smoke = []; for(let k=0;k<60;k++){ const s = new THREE.Sprite(new THREE.SpriteMaterial({map:R.smoke, transparent:true, depthWrite:false, opacity:0})); s.visible = false; s.userData = {}; W.add(s); P.smoke.push(s); }
-    Object.assign(P, {gate, stream, wheel, rotorW, sunS, cloud, furnace});
-    P.labels.push({obj:dam, dy:1.45, text:()=>P.s.gate ? 'เขื่อน (เปิดประตูน้ำแล้ว)' : 'เขื่อน (แตะประตูน้ำเพื่อเปิด)'});
-    P.labels.push({obj:wt, dy:2.85, text:()=>`กังหันลม (ลมแรง ${P.s.wind} ระดับ)`});
-    P.labels.push({obj:sol, dy:.8, text:()=>'แผงโซลาร์เซลล์'});
-    P.labels.push({obj:cloud, dy:.55, text:()=>'เมฆ (ลากได้)'});
-    P.labels.push({obj:fp, dy:2.0, text:()=>P.s.burn ? 'โรงไฟฟ้าถ่านหิน (กำลังเผา)' : 'โรงไฟฟ้าถ่านหิน (แตะเพื่อเผา)'});
-    P.townMark = new THREE.Object3D(); P.townMark.position.set(0, TABLE_Y, .1); W.add(P.townMark);
-    P.labels.push({obj:P.townMark, dy:1.1, text:()=>`บ้าน ${P.lit||0} / 6 หลังไฟติด`});
+  function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
+  function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
+    const g = new THREE.Group(); g.userData.id = id;
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
+    Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
-  function covered(){ return Math.hypot(P.cloud.position.x - P.sunS.position.x, P.cloud.position.z - P.sunS.position.z) < .75; }
-  function powers(){ const s = P.s; return {water:s.gate?3:0, wind:s.wind>=1 ? s.wind*1.2 : 0, solar:covered() ? .4 : 3, fuel:s.burn?4:0}; }
-
-  /* ----- part 3: a house ----- */
-  const DEV = {lightB:['หลอดไฟห้องนอน',40,'bed'], fan:['พัดลมห้องนอน',50,'bed'], pc:['คอมพิวเตอร์ห้องนอน',200,'bed'], lightL:['หลอดไฟห้องนั่งเล่น',40,'liv'], tv:['โทรทัศน์',120,'liv'], ac:['เครื่องปรับอากาศ',0,'liv'], fridge:['ตู้เย็น',150,'kit']};
-  function buildP3(){
-    const W = R.world;
-    W.add(box(8,.06,4.2, mat(0xE8D2B0,{roughness:.85}), 0, TABLE_Y+.03, -.3));
-    W.add(box(8,2.0,.1, mat(0xFFF8EC), 0, TABLE_Y+1.0, -2.4));
-    W.add(box(.1,2.0,2.4, mat(0xFFF8EC), -1.2, TABLE_Y+1.0, -1.2));
-    W.add(box(.1,2.0,2.4, mat(0xFFF8EC), 2.3, TABLE_Y+1.0, -1.2));
-    const tag = (t,x) => { const o = new THREE.Object3D(); o.position.set(x, TABLE_Y+2.1, -2.3); W.add(o); P.labels.push({obj:o, dy:0, text:()=>t}); };
-    tag('ห้องนอน (ไม่มีคน)', -2.6); tag('ห้องนั่งเล่น', .55); tag('ครัว', 3.1);
-    P.dev = {};
-    const add = (id, g, x, z) => { g.userData.id = id; shadowAll(g); g.position.set(x, TABLE_Y+.06, z); W.add(g); P.dev[id] = g; return g; };
-    const lamp = (id, x, z) => { const g = new THREE.Group(); const pole = cyl(.03,.03,1.3, METAL(),8); pole.position.y = .65; g.add(pole); g.add(cyl(.18,.18,.04, mat(0x5B6280),16));
-      const shade = cyl(.14,.26,.3, mat(0xFFF4D6,{emissive:0xFFD36B, emissiveIntensity:.0, side:THREE.DoubleSide}),20,true); shade.position.y = 1.35; g.add(shade);
-      const l = new THREE.PointLight(0xFFD9A0, 0, 3.5, 2); l.position.y = 1.25; g.add(l); g.userData.shade = shade; g.userData.light = l; return add(id, g, x, z); };
-    lamp('lightB', -3.4, -1.9); lamp('lightL', -.7, -1.9);
-    const fan = new THREE.Group(); const fpole = cyl(.03,.03,.9, METAL(),8); fpole.position.y = .45; fan.add(fpole); fan.add(cyl(.2,.22,.05, mat(0x5B8DEF),16));
-    const head = new THREE.Group(); head.position.set(0,.98,.06); head.add(sph(.08, mat(0x5B8DEF),12));
-    const blades = new THREE.Group(); for(let k=0;k<3;k++){ const b = box(.08,.3,.01, mat(0xDCEBFB)); b.position.y = .16; const a = new THREE.Group(); a.add(b); a.rotation.z = k*Math.PI*2/3; blades.add(a); } blades.position.z = .08; head.add(blades);
-    const cage = new THREE.Mesh(new THREE.TorusGeometry(.34,.01,6,30), mat(0xB9C0CE)); cage.position.z = .08; head.add(cage); fan.add(head); fan.userData.blades = blades;
-    add('fan', fan, -2.0, -1.3);
-    const desk = new THREE.Group(); desk.add(box(1.0,.05,.5, mat(0xC9A27A), 0,.6,0)); [-.45,.45].forEach(x=>desk.add(box(.05,.6,.45, mat(0xB08A5E), x,.3,0)));
-    const mon = box(.6,.38,.04, mat(0x1E2340,{emissive:0x5B8DEF, emissiveIntensity:0}), 0,.88,-.1); desk.add(mon); desk.add(box(.08,.12,.06, mat(0x2B3050), 0,.68,-.1)); desk.userData.screen = mon;
-    add('pc', desk, -3.0, -.4);
-    // living room
-    const sofa = new THREE.Group(); sofa.add(box(1.4,.35,.55, mat(0x8A5CD6), 0,.18,0)); sofa.add(box(1.4,.4,.15, mat(0x7A4EC6), 0,.45,-.22)); shadowAll(sofa); sofa.position.set(.5, TABLE_Y+.06, .2); W.add(sofa);
-    const p1 = person(0x2FA57A); p1.position.set(.2, TABLE_Y+.25, .15); W.add(p1); const p2 = person(0xE08A1E); p2.position.set(.8, TABLE_Y+.25, .15); W.add(p2);
-    const tv = new THREE.Group(); tv.add(box(.9,.05,.35, mat(0x8C6B45), 0,.4,0)); [-.4,.4].forEach(x=>tv.add(box(.05,.4,.3, mat(0x7A5A3A), x,.2,0)));
-    const scr = box(1.0,.6,.05, mat(0x1E2340,{emissive:0x7FB8F5, emissiveIntensity:0}), 0,.78,0); tv.add(scr); tv.userData.screen = scr;
-    add('tv', tv, .5, -1.9);
-    const ac = new THREE.Group(); ac.add(box(1.1,.32,.25, mat(0xF7F9FC), 0,0,0)); const vent = box(.9,.04,.02, mat(0x9AA3B5), 0,-.1,.13); ac.add(vent);
-    const disp = box(.16,.08,.01, mat(0x1E2340,{emissive:0x5CCFA4, emissiveIntensity:.8}), .38,.06,.13); ac.add(disp);
-    const flow = new THREE.Group(); for(let k=0;k<4;k++){ const f = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(160,210,255,.7)','rgba(160,210,255,0)'), transparent:true, depthWrite:false})); f.position.set(-.3 + k*.2, -.35, .3); f.scale.set(.25,.25,1); flow.add(f); } ac.add(flow); ac.userData.flow = flow;
-    shadowAll(ac); ac.userData.id = 'ac'; ac.position.set(.5, TABLE_Y+1.75, -2.25); W.add(ac); P.dev.ac = ac;
-    // kitchen fridge
-    const fr = new THREE.Group(); fr.add(box(.75,1.6,.65, mat(0xDCE3F0), 0,.8,0));
-    const hinge = new THREE.Group(); hinge.position.set(-.375, 0, .33); const door = box(.75,1.0,.06, mat(0xEEF2FB), .375,.95,0); hinge.add(door); const hd = box(.04,.3,.05, mat(0x9AA3B5), .68,.95,.05); hinge.add(hd); fr.add(hinge);
-    const inner = box(.65,.9,.02, mat(0xFFFFFF,{emissive:0xE6F0FF, emissiveIntensity:.6}), 0,.95,.3); fr.add(inner); fr.userData.hinge = hinge; fr.userData.inner = inner;
-    add('fridge', fr, 3.2, -1.7);
-    // hazards
-    P.haz = {};
-    const strip = new THREE.Group(); strip.add(box(.7,.08,.18, mat(0xF3F4F8), 0,.04,0)); for(let k=0;k<5;k++){ const pl = box(.1,.14,.1, mat(0x2B3050), -.26 + k*.13, .14, 0); strip.add(pl); }
-    const sp1 = new THREE.Sprite(new THREE.SpriteMaterial({map:R.spark, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); sp1.position.set(0,.3,0); sp1.scale.set(.35,.35,1); strip.add(sp1); strip.userData.spark = sp1;
-    strip.userData.id = 'hazStrip'; shadowAll(strip); strip.position.set(1.4, TABLE_Y+.06, -1.2); W.add(strip); P.haz.hazStrip = strip;
-    const wire = new THREE.Group(); const c = new THREE.CatmullRomCurve3([V(-.4,.03,0),V(-.1,.03,.15),V(.1,.03,-.1),V(.4,.03,.05)]); wire.add(new THREE.Mesh(new THREE.TubeGeometry(c,30,.025,6), mat(0x2B3050)));
-    const cu = new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.1,6), mat(0xC97B3D,{metalness:.6})); cu.rotation.z = Math.PI/2; cu.position.set(0,.04,.03); wire.add(cu);
-    const sp2 = new THREE.Sprite(new THREE.SpriteMaterial({map:R.spark, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); sp2.position.set(0,.2,0); sp2.scale.set(.3,.3,1); wire.add(sp2); wire.userData.spark = sp2; wire.userData.cu = cu;
-    wire.userData.id = 'hazWire'; wire.position.set(-2.4, TABLE_Y+.06, .4); W.add(wire); P.haz.hazWire = wire;
-    const wet = new THREE.Group(); const puddle = new THREE.Mesh(new THREE.CircleGeometry(.35, 24), new THREE.MeshStandardMaterial({color:0x7FB8F5, transparent:true, opacity:.6, roughness:.05})); puddle.rotation.x = -Math.PI/2; puddle.position.y = .01; wet.add(puddle);
-    const cup = cyl(.07,.06,.16, mat(0xFF8FB1),12); cup.rotation.z = Math.PI/2; cup.position.set(.25,.07,.1); wet.add(cup);
-    const sock = box(.18,.24,.03, mat(0xF7F9FC), -.1,.3,-.42); wet.add(sock);
-    wet.userData.id = 'hazWet'; wet.userData.puddle = puddle; wet.userData.cup = cup; wet.position.set(2.0, TABLE_Y+.06, -1.95); W.add(wet); P.haz.hazWet = wet;
-    P.labels.push({obj:P.dev.lightB, dy:1.65, text:()=>P.s.on.lightB ? 'หลอดไฟ (เปิด)' : 'หลอดไฟ (ปิด)'});
-    P.labels.push({obj:P.dev.fan, dy:1.35, text:()=>P.s.on.fan ? 'พัดลม (เปิด)' : 'พัดลม (ปิด)'});
-    P.labels.push({obj:P.dev.pc, dy:1.25, text:()=>P.s.on.pc ? 'คอมพิวเตอร์ (เปิด)' : 'คอมพิวเตอร์ (ปิด)'});
-    P.labels.push({obj:P.dev.tv, dy:1.25, text:()=>P.s.on.tv ? 'โทรทัศน์ (มีคนดูอยู่)' : 'โทรทัศน์ (ปิด)'});
-    P.labels.push({obj:ac, dy:.4, text:()=>P.s.on.ac ? `แอร์ ${P.s.temp} องศา` : 'แอร์ (ปิด)'});
-    P.labels.push({obj:P.dev.fridge, dy:1.85, text:()=>P.s.door ? 'ตู้เย็น (ประตูเปิดค้าง!)' : 'ตู้เย็น'});
-    P.labels.push({obj:strip, dy:.5, text:()=>P.s.fix.hazStrip ? '' : 'ปลั๊กพ่วงเสียบเต็ม!'});
-    P.labels.push({obj:wire, dy:.45, text:()=>P.s.fix.hazWire ? '' : 'สายไฟชำรุด!'});
-    P.labels.push({obj:wet, dy:.75, text:()=>P.s.fix.hazWet ? '' : 'น้ำหกใกล้เต้ารับ!'});
-  }
-  function watts(){ const s = P.s; let w = 0; Object.entries(DEV).forEach(([k,[,base]])=>{ if(!s.on[k]) return; if(k==='ac') w += 1200 - (s.temp-20)*60; else if(k==='fridge') w += base + (s.door?150:0); else w += base; }); return Math.round(w); }
-
-  /* ----- part setup ----- */
-  const defaults = i => [{}, {gate:false, wind:0, burn:false}, {on:{lightB:true, fan:true, pc:true, lightL:true, tv:true, ac:true, fridge:true}, temp:20, door:true, fix:{}}][i];
-  const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} return s; };
-  const fresh = i => ({i, s:restoreS(i), labels:[], celebrate:false, dirty:false, ctrlSig:''});
-  function clearWorld(){ while(R.world.children.length) R.world.remove(R.world.children[0]); }
-  function build(){
-    clearWorld(); P.labels = []; P.ctrlSig = '';
-    const cam = CAMS[P.i]; R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt);
-    if(P.i===0) buildP1(); else if(P.i===1) buildP2(); else buildP3();
-    labelsDOM(); refresh();
-  }
-
-  /* ----- labels ----- */
-  function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
-  const v3 = new THREE.Vector3();
-  function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
-    box.querySelectorAll('[data-l]').forEach(el=>{
-      const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
-      if(!t){ el.hidden = true; return; }
-      l.obj.getWorldPosition(v3); v3.y += l.dy; v3.project(R.camera);
-      el.style.transform = `translate(${(v3.x*.5+.5)*w}px, ${(-v3.y*.5+.5)*h}px) translate(-50%,-100%)`;
-      el.hidden = v3.z > 1; if(el.textContent !== t) el.textContent = t;
+  function setHot(g, on){ g.userData.plate.material.emissiveIntensity = on ? .6 : 0; g.userData.led.material.emissiveIntensity = on ? 1.2 : 0; g.userData.knob.rotation.z = on ? -1.2 : 0; }
+  const HOT_TOP = .26;
+  function makeSteam(n){ const arr = []; for(let k=0;k<n;k++){ const m = sph(.11, TRANS(0xFFFFFF, 0), 10); m.visible = false; m.userData.t = k/n*2; R.world.add(m); arr.push(m); } return arr; }
+  function runSteam(arr, src, on, dt, top){
+    arr.forEach(m=>{
+      const u = m.userData; u.t += dt;
+      if(u.live === undefined) u.live = on;
+      if(u.t > 2){ u.t -= 2; u.live = on; }
+      if(!u.live){ m.visible = false; return; }
+      const f = u.t/2; m.visible = true;
+      m.position.set(src.x + Math.sin(u.t*3 + u.phase)*.12*f, src.y + top + f*1.6, src.z + Math.cos(u.t*2 + u.phase)*.1*f);
+      m.scale.setScalar(.6 + f*1.4); m.material.opacity = .45*(1-f);
     });
   }
+  function at(o, x, y, z){ o.position.set(x, y, z); return o; }
+  const HITM = new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false});
+  function hitBox(w,h,d,y){ const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), HITM); m.position.y = y; return m; }
+  function scr(v){ const r = R.renderer.domElement.getBoundingClientRect(); const p = v.clone().project(R.camera); return {x:r.left + (p.x*.5+.5)*r.width, y:r.top + (-p.y*.5+.5)*r.height}; }
+  const num = v => { const x = parseFloat(String(v||'').replace(',', '.')); return isFinite(x) ? x : null; };
+  function hint(arr){ let t, n = 0; do{ t = arr[Math.floor(Math.random()*arr.length)]; n++; } while(arr.length > 1 && t===P.lastHint && n < 9); P.lastHint = t; return t; }
+  const rel = (a, b, r) => Math.abs(a - b) <= Math.abs(b)*r + 1e-9, pick1 = a => a[Math.floor(Math.random()*a.length)];
+  function lcd(w, h){ const t = canvasTex(320,128,()=>{}); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:t})); m.userData.t = t; return m; }
+  function lcdSet(m, txt, unit){ LabKit.lcdSet(m, txt, unit); }
+  const WY = TABLE_Y + .03;
+  const KT = LabKit;
+  function meter(x, z, col, letter, id){ const g = KT.dmm(letter); if(id) g.userData.id = id; g.scale.setScalar(1.12); g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
+  function wire(pts, col){ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p=>V(p[0], WY, p[1]))), new THREE.LineBasicMaterial({color:col || 0x2B3050})); R.world.add(l);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V(p[0], WY, p[1])), false, 'catmullrom', 0), pts.length*12, .012, 6, false), mat(col || 0x2B3050)); R.world.add(tube); return tube; }
+  function flow(pts, n){ const ps = pts.map(p=>V(p[0], WY + .02, p[1])), cum = [0]; for(let k=1;k<ps.length;k++) cum.push(cum[k-1] + ps[k].distanceTo(ps[k-1])); const L = cum[cum.length - 1];
+    const dots = Array.from({length:n}, (_,k)=>{ const d = sph(.022, mat(0xC9941A,{emissive:0xF2994A, emissiveIntensity:.8}), 8); d.userData.u = k/n; R.world.add(d); return d; });
+    const f = {ps, cum, L, dots, I:0}; P.flows.push(f); return f; }
+  function runFlows(dt){ (P.flows || []).forEach(f=>{ const sp = Math.min(1.2, f.I*1.6); f.dots.forEach(d=>{ d.visible = f.I > 1e-4; d.userData.u = (d.userData.u + sp*dt/f.L) % 1; const s = d.userData.u*f.L; let k = 1; while(k < f.cum.length - 1 && f.cum[k] < s) k++; const a = f.ps[k-1], b = f.ps[k], t = (s - f.cum[k-1])/Math.max(1e-6, f.cum[k] - f.cum[k-1]); d.position.lerpVectors(a, b, Math.min(1, t)); }); }); }
+  function resistor(x, z, alongZ, id){ const g = new THREE.Group(); if(id) g.userData.id = id; const b = cyl(.06,.06,.36, mat(0xD9B98A), 16); b.rotation.x = Math.PI/2; g.add(b);
+    [-.1,-.04,.02,.1].forEach((o,k)=>{ const r = cyl(.062,.062,.025, mat([0x8B4513,0x111111,0xE25555,0xD8B04A][k]), 16); r.rotation.x = Math.PI/2; r.position.z = o; g.add(r); });
+    const l = cyl(.008,.008,.6, METAL(), 6); l.rotation.x = Math.PI/2; g.add(l); g.add(hitBox(.3,.3,.6,0)); g.position.set(x, WY + .06, z); if(!alongZ) g.rotation.y = Math.PI/2; R.world.add(g); return g; }
+  function plot(cv, series, xmax, ymax, xl, yl){ if(!cv) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, L = 90, B = 64, T = 16, Rr = 16, pw = w - L - Rr, ph = h - B - T;
+    x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.strokeStyle = '#E3E8F2'; x.lineWidth = 1; for(let k=0;k<=5;k++){ const px = L + pw*k/5, py = T + ph*k/5; x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + ph); x.moveTo(L, py); x.lineTo(L + pw, py); x.stroke(); }
+    x.strokeStyle = '#1C2236'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, T); x.lineTo(L, T + ph); x.lineTo(L + pw, T + ph); x.stroke();
+    x.fillStyle = '#1C2236'; x.font = '600 24px sans-serif'; x.textAlign = 'center'; for(let k=0;k<=5;k++) x.fillText(+(xmax*k/5).toFixed(2) + '', L + pw*k/5, T + ph + 28); x.fillText(xl, L + pw/2, h - 4);
+    x.textAlign = 'right'; for(let k=0;k<=5;k++) x.fillText(+(ymax*k/5).toFixed(2) + '', L - 6, T + ph - ph*k/5 + 8); x.save(); x.translate(20, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore();
+    const X = v => L + pw*v/xmax, Y = v => T + ph - ph*v/ymax;
+    series.forEach(sr=>{ x.fillStyle = sr.col; x.strokeStyle = sr.col; x.lineWidth = 2.5; if(sr.line){ x.beginPath(); x.moveTo(X(sr.line[0][0]), Y(sr.line[0][1])); x.lineTo(X(sr.line[1][0]), Y(sr.line[1][1])); x.stroke(); } sr.pts.forEach(p=>{ x.beginPath(); x.arc(X(p[0]), Y(p[1]), 9, 0, 7); x.fill(); }); }); }
 
-  /* ----- missions ----- */
-  function check(){
-    const s = P.s, m = S.miss[P.i]; let ch = false; const set = k => { if(!m[k]){ m[k] = 1; ch = true; } };
-    if(P.i===0){ const k = brightOf(P.w); if(k > .08) set('light'); if(k > .75) set('bright'); if(m.light && k === 0 && Math.abs(P.w) < .3) set('stop'); }
-    else if(P.i===1){ const p = powers(); if(p.water) set('water'); if(p.wind) set('wind'); if(p.solar >= 3) set('solar'); if(p.fuel) set('fuel'); if((P.lit||0) >= 6) set('town'); }
-    else { if(!s.on.lightB && !s.on.fan && !s.on.pc) set('empty'); if(!s.door && s.on.fridge) set('fridge'); if(s.on.ac && s.temp >= 26) set('ac'); if(['hazStrip','hazWire','hazWet'].every(k=>s.fix[k])) set('safety'); }
-    return ch;
+  function plot2(cv, series, x0, x1, y0, y1, xl, yl){ if(!cv) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, L = 90, B = 64, T = 16, Rr = 18, pw = w - L - Rr, ph = h - B - T;
+    const X = v => L + pw*(v - x0)/(x1 - x0), Y = v => T + ph - ph*(v - y0)/(y1 - y0);
+    x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.strokeStyle = '#E3E8F2'; x.lineWidth = 1; for(let k=0;k<=5;k++){ const px = L + pw*k/5, py = T + ph*k/5; x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + ph); x.moveTo(L, py); x.lineTo(L + pw, py); x.stroke(); }
+    x.strokeStyle = '#1C2236'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, T); x.lineTo(L, T + ph); x.lineTo(L + pw, T + ph); x.stroke();
+    if(x0 < 0 && x1 > 0){ x.strokeStyle = '#8A93A8'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(X(0), T); x.lineTo(X(0), T + ph); x.stroke(); x.setLineDash([]); }
+    if(y0 < 0 && y1 > 0){ x.strokeStyle = '#8A93A8'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(L, Y(0)); x.lineTo(L + pw, Y(0)); x.stroke(); x.setLineDash([]); }
+    x.fillStyle = '#1C2236'; x.font = '600 24px sans-serif'; x.textAlign = 'center'; for(let k=0;k<=5;k++) x.fillText(String(Math.round(x0 + (x1 - x0)*k/5)), L + pw*k/5, T + ph + 28); x.fillText(xl, L + pw/2, h - 4);
+    x.textAlign = 'right'; for(let k=0;k<=5;k++) x.fillText(String(Math.round(y0 + (y1 - y0)*k/5)), L - 6, T + ph - ph*k/5 + 8); x.save(); x.translate(20, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore();
+    x.save(); x.beginPath(); x.rect(L, T, pw, ph); x.clip();
+    series.forEach(sr=>{ x.fillStyle = sr.col; x.strokeStyle = sr.col; x.lineWidth = 3; if(sr.line){ x.setLineDash(sr.dash ? [8,6] : []); x.beginPath(); x.moveTo(X(sr.line[0][0]), Y(sr.line[0][1])); x.lineTo(X(sr.line[1][0]), Y(sr.line[1][1])); x.stroke(); x.setLineDash([]); }
+      if(sr.path){ x.beginPath(); sr.pts.forEach((p,k)=>k ? x.lineTo(X(p[0]), Y(p[1])) : x.moveTo(X(p[0]), Y(p[1]))); x.stroke(); } else sr.pts.forEach(p=>{ x.beginPath(); x.arc(X(p[0]), Y(p[1]), 8, 0, 7); x.fill(); }); }); x.restore(); }
+  function makeGauge(x, y, z, max, unit){ const g = new THREE.Group(); g.add(at(cyl(.2,.2,.08, mat(0x2C3035), 32), 0,0,0)); g.children[0].rotation.x = Math.PI/2;
+    const face = new THREE.Mesh(new THREE.CircleGeometry(.18, 40), new THREE.MeshBasicMaterial({map:canvasTex(256,256,(c,w,h)=>{ c.fillStyle = '#FFFDF5'; c.fillRect(0,0,w,h); c.strokeStyle = '#1C2236'; c.fillStyle = '#1C2236'; c.font = '700 20px sans-serif'; c.textAlign = 'center'; const cx = 128, cy = 128;
+      for(let k=0;k<=10;k++){ const a = (-135 + 27*k)*Math.PI/180, r1 = 112, r2 = k%2 ? 100 : 92; c.lineWidth = k%2 ? 2 : 4; c.beginPath(); c.moveTo(cx + r1*Math.sin(a), cy - r1*Math.cos(a)); c.lineTo(cx + r2*Math.sin(a), cy - r2*Math.cos(a)); c.stroke(); if(k%2===0) c.fillText(String(max*k/10), cx + 72*Math.sin(a), cy - 72*Math.cos(a) + 7); }
+      c.font = '600 18px sans-serif'; c.fillText(unit, cx, cy + 60); })}));
+    face.position.z = .041; g.add(face); const nd = new THREE.Group(); nd.add(at(box(.008,.15,.004, mat(0xB52A20)), 0,.07,0)); nd.add(at(cyl(.015,.015,.01, mat(0x1B1E22), 12), 0,0,0)); nd.children[1].rotation.x = Math.PI/2; nd.position.z = .045; g.add(nd); g.userData.nd = nd; g.userData.max = max;
+    g.position.set(x, y, z); R.world.add(g); return g; }
+  function setGauge(g, v){ g.userData.nd.rotation.z = -(-135 + 270*Math.max(0, Math.min(1, v/g.userData.max)))*Math.PI/180; }
+  function gas(n, inside){ const arr = []; for(let k=0;k<n;k++){ const m = sph(.022, mat(0xB52A20,{emissive:0x7A1010, emissiveIntensity:.3}), 8); const p = inside(true); m.position.copy(p); const d = V(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize(); m.userData.v = d; R.world.add(m); arr.push(m); } return arr; }
+  function runGas(arr, sp, dt, bounce){ arr.forEach(m=>{ m.position.addScaledVector(m.userData.v, sp*dt); bounce(m); }); }
+
+  const VOC = [[['Generator','เครื่องกำเนิดไฟฟ้า'],['Magnet','แม่เหล็ก'],['Light bulb','หลอดไฟ'],['Electricity','ไฟฟ้า']],[['Solar cell','โซลาร์เซลล์'],['Light','แสง'],['Sun','ดวงอาทิตย์']],[['Dam','เขื่อน'],['Wind turbine','กังหันลม'],['Coal','ถ่านหิน']],[['Fan','พัดลม'],['Iron','เตารีด'],['Television','โทรทัศน์'],['Save','ประหยัด']],[['Danger','อันตราย'],['Safe','ปลอดภัย'],['Plug','ปลั๊ก']]];
+  const SP1 = [['หยุด',0,0,'ดับ'],['ช้า',1.2,.18,'สว่างน้อย'],['ปานกลาง',2.4,.5,'สว่าง'],['เร็ว',3.6,1,'สว่างมาก']];
+  const D2 = [['ใกล้',5.5,1],['กลาง',4.2,.62],['ไกล',2.6,.3]], CV2 = 1.1;
+  const PW = [['เขื่อน','น้ำที่ไหลลงมา',1],['กังหันลม','ลม',1],['โซลาร์เซลล์','แสงอาทิตย์',1],['ถ่านหิน','ความร้อนจากการเผา',0]];
+  const AP = [['หลอด LED',10],['พัดลม',45],['โทรทัศน์',85],['หม้อหุงข้าว',600],['เตารีด',1200]];
+  const HZ = [['มือเปียก',['เช็ดมือให้แห้งก่อน','ใช้มือซ้ายแทน','กดสวิตช์ให้เร็ว'],'น้ำทำให้ไฟฟ้าผ่านตัวเราได้ง่าย'],['ปลั๊กพ่วงเสียบเต็ม',['ถอดปลั๊กที่ไม่ใช้ออก','เสียบเพิ่มอีกตัว','เอาผ้าคลุมไว้'],'เสียบมากเกินไป สายไฟร้อนและไฟไหม้ได้'],['สายไฟขาด',['ไม่แตะ แล้วบอกผู้ใหญ่','จับดูว่ามีไฟไหม','พันด้วยผ้าเปียก'],'แตะทองแดงแล้วถูกไฟดูด'],['ว่าวใกล้สายไฟ',['ไปเล่นที่สนามโล่ง','ปีนเสาไปเก็บว่าว','ใช้ไม้เขี่ยสายไฟ'],'ไฟฟ้าแรงสูงผ่านเชือกว่าวมาถึงตัวได้']];
+  const HO = [[0,1,2],[1,0,2],[2,1,0],[1,2,0]];
+  const DEF = [ ()=>({w:0, r:{}}), ()=>({d:2, c:0, r:{}}), ()=>({k:-1, on:{}, ok:{}}), ()=>({k:-1, r:{}}), ()=>({k:-1, ok:{}}) ];
+  const FILL = {
+    gn:{t:'การเกิดไฟฟ้า', rows:[['a','ยิ่งหมุนเร็ว หลอดไฟ',['ยิ่งสว่าง','ยิ่งมืด'],0,'ดูตาราง'], ['b','หยุดหมุน หลอดไฟ',['ดับ','สว่างต่อ'],0,'ดูแถวหยุด'], ['c','เครื่องกำเนิดไฟฟ้าเปลี่ยน',['การหมุนเป็นไฟฟ้า','เสียงเป็นไฟฟ้า'],0,'มือของเราทำอะไร']]},
+    so:{t:'ไฟฟ้าจากแสง', rows:[['a','โคมไฟอยู่ใกล้ แผงได้แสง',['มาก','น้อย'],0,'ดูความสว่างบนแผง'], ['b','แสงมาก ไฟฟ้าที่ได้',['มาก','น้อย'],0,'ดูตัวเลขในตาราง'], ['c','บังแผง ไฟฟ้าที่ได้',['มากขึ้น','น้อยลง'],1,'ดูแถวสุดท้าย']]},
+    pw:{t:'แหล่งพลังงาน', rows:[['a','ใช้แล้วไม่หมดคือ',['น้ำ ลม แสงอาทิตย์','ถ่านหิน น้ำมัน'],0,'มีมาใหม่ทุกวัน'], ['b','ใช้แล้วหมดคือ',['ลม','ถ่านหิน'],1,'ขุดจากใต้ดิน'], ['c','โรงไฟฟ้าที่มีควันคือ',['ถ่านหิน','โซลาร์เซลล์'],0,'ดูที่ปล่องควัน']]},
+    ap:{t:'ใช้ไฟอย่างประหยัด', rows:[['a','ใช้ไฟมากที่สุดคือ',['หลอด LED','เตารีด'],1,'ดูตัวเลขวัตต์'], ['b','เครื่องใช้ที่ใช้ไฟมากมักให้',['ความร้อน','แสง'],0,'เตารีดและหม้อหุงข้าว'], ['c','ออกจากห้องควร',['เปิดไฟทิ้งไว้','ปิดไฟ'],1,'ไม่ใช้ก็ปิด']]},
+    hz:{t:'ใช้ไฟอย่างปลอดภัย', rows:[['a','ก่อนจับปลั๊ก มือต้อง',['แห้ง','เปียก'],0,'น้ำนำไฟฟ้า'], ['b','พบสายไฟขาดควร',['จับดู','บอกผู้ใหญ่'],1,'ห้ามแตะ'], ['c','เล่นว่าวที่',['สนามโล่ง','ใต้สายไฟ'],0,'ให้ห่างจากเสาไฟ']]}
+  };
+  const NUM = {
+    n:{t:'เปิดพัดลมและโทรทัศน์พร้อมกัน ใช้ไฟรวมกี่วัตต์', f:'พัดลม + โทรทัศน์', ph:'เช่น 100', ans:()=>130, tol:.5, when:()=>AP.every((_,k)=>P.s.r[k]), show:()=>'45 + 85 = 130 W', tips:['ดูตาราง แล้วบวก 45 กับ 85 ครับ']}
+  };
+  const txt = (w, h, t, o) => { o = o || {}; return KT.plane(w, h, KT.cv(Math.round(256*w/h), 256, (c, W, H)=>{ c.clearRect(0,0,W,H); if(o.bg){ c.fillStyle = o.bg; c.fillRect(0,0,W,H); } c.fillStyle = o.c || '#fff'; c.font = `700 ${o.s || 190}px Anuphan, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, W/2, H/2 + 8, W*.94); })); };
+  const flat = (m, x, y, z) => { m.rotation.x = -Math.PI/2; m.position.set(x, y, z); return m; };
+  const GLO = KT.cv(128,128,(c)=>{ const q = c.createRadialGradient(64,64,3,64,64,63); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.3,'rgba(255,255,255,.4)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0,0,128,128); });
+  const glowS = (col, s) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({map:GLO, color:col, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false})); p.scale.setScalar(s); return p; };
+  const wireT = (pts, r, m) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .12), Math.max(20, pts.length*10), r, 10, false), m);
+  function easel(x, w, h, draw){ const g = new THREE.Group(), c = KT.cv(900, Math.round(900*h/w), ()=>{}); g.add(KT.box(w + .09, h + .09, .04, KT.woodM(0x6E4630,.8,.4), 0,0,-.024)); g.add(new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:c}))); [-.36,.36].forEach(q=>g.add(KT.box(.05,h + .3,.05, KT.woodM(0x6E4630,.2,.6), q*w,-.12,-.07))); g.position.set(x, TY + h/2 + .2, -1.12); g.rotation.x = -.1; add(KT.shadow(g)); const re = ()=>{ const k = c.userData.c.getContext('2d'); k.setTransform(1,0,0,1,0,0); k.fillStyle = '#16233A'; k.fillRect(0,0,900,c.userData.c.height); k.lineCap = k.lineJoin = 'round'; k.strokeStyle = k.fillStyle = '#EAF1FB'; k.lineWidth = 6; draw(k, 900, c.userData.c.height); c.needsUpdate = true; }; re(); return re; }
+  const TX = (c, t, x, y, o) => { o = o || {}; c.fillStyle = o.c || '#FFD984'; c.font = `600 ${o.s || 40}px Anuphan, sans-serif`; c.textAlign = o.a || 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+  const TY = TABLE_Y, TAU = Math.PI*2;
+  const hs = n => { const q = Math.sin(n*127.1)*43758.5453; return q - Math.floor(q); };
+  const at3 = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+  const clay = (c, o) => new THREE.MeshPhysicalMaterial(Object.assign({color:c, roughness:.42, clearcoat:.35, clearcoatRoughness:.35}, o || {}));
+  const blob = (sx, sy, sz, m, x, y, z) => { const q = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), m); q.scale.set(sx, sy, sz); q.position.set(x || 0, y || 0, z || 0); return q; };
+  const vtube = (pts, r, m, n) => { const c = new THREE.CatmullRomCurve3(pts), N = n || 80, g = new THREE.TubeGeometry(c, N, 1, 18), q = g.attributes.position; for(let i=0;i<=N;i++){ const o = c.getPointAt(i/N), k = r(i/N); for(let j=0;j<=18;j++){ const a = i*19 + j; q.setXYZ(a, o.x + (q.getX(a) - o.x)*k, o.y + (q.getY(a) - o.y)*k, o.z + (q.getZ(a) - o.z)*k); } } g.computeVertexNormals(); return new THREE.Mesh(g, m); };
+  const grains = (n, r, col, sz) => { const g = new THREE.BoxGeometry(sz, sz, sz), m = new THREE.InstancedMesh(g, new THREE.MeshPhysicalMaterial({color:col, roughness:.35, clearcoat:.3}), n), o = new THREE.Object3D(); for(let k=0;k<n;k++){ const q = r*Math.sqrt(hs(k + 1)), a = hs(k + 900)*6.283, pile = 1 - Math.pow(q/r, 1.4); o.position.set(q*Math.cos(a), sz*.6 + hs(k + 300)*pile, q*Math.sin(a)); o.rotation.set(hs(k + 5)*6, hs(k + 9)*6, 0); o.scale.setScalar(.6 + hs(k + 77)*.8); o.updateMatrix(); m.setMatrixAt(k, o.matrix); } m.castShadow = m.receiveShadow = true; return m; };
+  const tagP = (w, h, t, bg, c) => KT.plane(w, h, KT.cv(512, Math.round(512*h/w), (x, W, H)=>{ x.fillStyle = bg || '#FBF7EA'; x.fillRect(0,0,W,H); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 6; x.strokeRect(6,6,W - 12,H - 12); x.fillStyle = c || '#1E2340'; x.font = `700 ${Math.round(H*.5)}px Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, W/2, H*.53, W*.9); }));
+  /* liquid-in-glass thermometer of length L showing T on a -10 to 110 scale */
+  const setTm = (g, L, T) => { const h = L*.86*clamp((T + 10)/120, 0, 1) + .03; g.userData.col.scale.y = h; g.userData.col.position.y = -L*.46 + h/2; };
+  /* stand behind (x,z) holding a rod that ends at (x, y, 0) */
+  const hold = (x, y, h, dx) => { const st = KT.stand(h, {w:.36, d:.36}); st.position.set(x + dx, TY, -.5); add(KT.shadow(st)); const b = KT.bosshead(); b.position.set(x + dx, TY + y, -.5); add(b); const a = V(x + dx, TY + y, -.5), e = V(x, TY + y, -.03), m = KT.cyl(.011,.011,a.distanceTo(e), KT.M.chrome(), 0,0,0, 14); m.position.copy(a).lerp(e, .5); m.quaternion.setFromUnitVectors(UP, e.clone().sub(a).normalize()); add(KT.shadow(m)); const c = new THREE.Mesh(new THREE.TorusGeometry(.028,.007,10,26), KT.M.steel()); c.rotation.x = Math.PI/2; c.position.set(x, TY + y, 0); add(c); };
+  /* ===== scenery shared by the primary labs ===== */
+  const puffT = () => R.pt0 || (R.pt0 = KT.cv(128,128,(c)=>{ const q = c.createRadialGradient(58,52,4,64,64,62); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.45,'rgba(255,255,255,.72)'); q.addColorStop(.8,'rgba(255,255,255,.18)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.clearRect(0,0,128,128); c.fillStyle = q; c.fillRect(0,0,128,128); }));
+  const puff = (g, x, y, z, s, col, op, sy) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({map:puffT(), color:col==null ? 0xffffff : col, transparent:true, opacity:op==null ? .85 : op, depthWrite:false})); m.position.set(x,y,z); m.scale.set(s, s*(sy || 1), 1); g.add(m); return m; };
+  const mixC = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), t).getHex();
+  const grassT = (rx, ry, base) => { const t = KT.cv(256,256,(c)=>{ c.fillStyle = base || '#7FA85A'; c.fillRect(0,0,256,256); for(let k=0;k<1800;k++){ c.strokeStyle = k%2 ? 'rgba(48,84,28,.32)' : 'rgba(186,212,126,.32)'; const x = hs(k)*256, y = hs(k*3)*256; c.beginPath(); c.moveTo(x,y); c.lineTo(x + 2,y - 6); c.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return KT.std(0xffffff, {map:t, roughness:1}); };
+  /* rounded lump with leaf-like bumps and darker underside */
+  const lump = (r, c1, c2, sd, sq) => { const g = new THREE.SphereGeometry(1, 34, 24), a = g.attributes.position, cl = [], A = new THREE.Color(c1), B = new THREE.Color(c2), v = new THREE.Vector3(); for(let i=0;i<a.count;i++){ v.fromBufferAttribute(a, i).normalize(); const n = Math.sin(v.x*7 + sd)*Math.sin(v.y*8 + sd*2)*Math.sin(v.z*7 + sd*3), f = Math.sin(v.x*23 + sd)*Math.sin(v.y*25)*Math.sin(v.z*22 + sd); const k = 1 + .13*n + .07*f; a.setXYZ(i, v.x*k*r, v.y*k*r*(sq || 1), v.z*k*r); const C = A.clone().lerp(B, clamp(.5 - v.y*.5 - f*.5, 0, 1)); cl.push(C.r, C.g, C.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); g.computeVertexNormals(); return new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors:true, roughness:.9})); };
+  const BARK = () => R.bark || (R.bark = KT.std(0x6E4A2C, {roughness:.95}));
+  /* broadleaf tree about 1 unit tall at s = 1 */
+  const treeM = (s, sd, c1, c2) => { const g = new THREE.Group(); sd = sd || 1; g.add(vtube([V(0,0,0),V(.02,.2,.01),V(0,.45,0),V(.01,.68,0)], u=>.075 - .045*u + .03*Math.pow(1 - u, 6), BARK(), 24)); [[.16,.62,.05],[-.17,.6,-.04]].forEach(([x,y,z])=>g.add(vtube([V(0,.36,0),V(x*.5,.48,z*.5),V(x,y,z)], u=>.03 - .016*u, BARK(), 14))); [[0,.86,0,.27],[.2,.7,.06,.21],[-.2,.69,.03,.22],[.03,.68,.19,.2],[-.02,.7,-.19,.21],[.12,.92,-.08,.17],[-.13,.9,.08,.17]].forEach(([x,y,z,r],k)=>g.add(at3(lump(r, c1 || 0x6FAE4A, c2 || 0x2F6228, sd*3.1 + k*1.7, .88), x,y,z))); g.scale.setScalar(s); return KT.shadow(g); };
+  const pineM = (s, c) => { const g = new THREE.Group(); g.add(KT.cyl(.03,.045,.3, BARK(), 0,.15,0, 12)); [[.27,.36,.34],[.22,.34,.54],[.16,.3,.73],[.1,.24,.9]].forEach(([r,h,y],k)=>{ const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,22,3), KT.std(c || 0x3A7034, {roughness:.95})); const a = m.geometry.attributes.position; for(let i=0;i<a.count;i++){ const q = 1 + .12*Math.sin(i*2.3 + k); if(a.getY(i) < h*.4) a.setXYZ(i, a.getX(i)*q, a.getY(i), a.getZ(i)*q); } m.geometry.computeVertexNormals(); m.position.y = y; g.add(m); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* small house, about .5 wide at s = 1 */
+  const houseM = (s, wall, roof) => { const g = new THREE.Group(), w = KT.std(wall || 0xF2DDB4, {roughness:.9}), rf = KT.std(roof || 0xB8463A, {roughness:.8}); g.add(at(KT.box(.5,.3,.36, w), 0,.15,0)); const sh = new THREE.Shape(); sh.moveTo(-.25,0); sh.lineTo(.25,0); sh.lineTo(0,.2); sh.closePath(); const gb = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:.36, bevelEnabled:false}), w); gb.position.set(0,.3,-.18); g.add(gb); [-1,1].forEach(q=>{ const r = KT.box(.37,.025,.46, rf); r.position.set(q*.145,.4,0); r.rotation.z = -q*.675; g.add(r); }); g.add(at(KT.box(.09,.19,.012, KT.std(0x7A4E30)), -.1,.095,.183)); [[.1,.17,.183,0],[.251,.17,0,1],[-.251,.17,0,1]].forEach(([x,y,z,r])=>{ const f = KT.box(.12,.11,.012, KT.std(0xFFFFFF)), q = KT.box(.095,.085,.016, new THREE.MeshPhysicalMaterial({color:0x7FB6DC, roughness:.1, clearcoat:1})); [f,q].forEach(m=>{ m.position.set(x,y,z); if(r) m.rotation.y = Math.PI/2; g.add(m); }); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* car facing +x, about .5 long at s = 1; userData.w = wheels */
+  const carM = (s, col) => { const g = new THREE.Group(), pt = new THREE.MeshPhysicalMaterial({color:col || 0xD8483B, roughness:.25, clearcoat:1, clearcoatRoughness:.08}), gl = new THREE.MeshPhysicalMaterial({color:0x22303E, roughness:.05, clearcoat:1}); const ex = (P0, d, m, z) => { const sh = new THREE.Shape(); P0.forEach((p,k)=>k ? sh.lineTo(p[0],p[1]) : sh.moveTo(p[0],p[1])); const e = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:d, bevelEnabled:true, bevelSize:.012, bevelThickness:.012, bevelSegments:3}), m); e.position.z = z; g.add(e); }; ex([[-.25,.055],[.25,.055],[.255,.1],[.235,.13],[.12,.148],[-.2,.152],[-.255,.14],[-.26,.09]], .2, pt, -.1); ex([[-.185,.15],[.115,.148],[.045,.225],[-.13,.228]], .165, gl, -.0825); ex([[-.12,.226],[.035,.224],[.025,.238],[-.105,.24]], .15, pt, -.075); [[-.055,.004]].forEach(([x])=>[-1,1].forEach(q=>g.add(at(KT.box(.016,.075,.006, pt), x,.188,q*.093)))); g.userData.w = [[-.15,1],[.15,1],[-.15,-1],[.15,-1]].map(([x,q])=>{ const w = new THREE.Group(); const t = KT.cyl(.05,.05,.04, KT.std(0x1B1D20, {roughness:.9}), 0,0,0, 26), h = KT.cyl(.028,.028,.043, KT.std(0xC5CBD1, {metalness:.8, roughness:.3}), 0,0,0, 6); t.rotation.x = h.rotation.x = Math.PI/2; w.add(t); w.add(h); w.position.set(x,.052,q*.1); g.add(w); return w; }); [-1,1].forEach(q=>{ g.add(blob(.008,.014,.02, new THREE.MeshStandardMaterial({color:0xFFF7D8, emissive:0xFFE9A0, emissiveIntensity:.5}), .264,.112,q*.072)); g.add(blob(.007,.014,.02, new THREE.MeshStandardMaterial({color:0xC21C1C, emissive:0x8A0F0F, emissiveIntensity:.5}), -.27,.118,q*.075)); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* wax candle: height h; userData.set(on 0..1), tick(t) */
+  const candleM = (h, col) => { const g = new THREE.Group(); g.add(turn([[0,0],[.075,0],[.075,h - .01],[.066,h + .004],[.05,h - .006],[0,h - .012]], new THREE.MeshPhysicalMaterial({color:col || 0xF6F0E0, roughness:.45, clearcoat:.4}), 40)); [[.4,.1],[2.2,.16],[4.3,.07]].forEach(([a,l])=>g.add(blob(.013,l*.5,.013, new THREE.MeshPhysicalMaterial({color:col || 0xF6F0E0, roughness:.4, clearcoat:.4}), .074*Math.cos(a),h - l*.48,.074*Math.sin(a)))); g.add(KT.cyl(.005,.005,.045, KT.std(0x2A2420), 0,h + .012,0, 8)); const f = new THREE.Group(), sh = (r, H, c, o) => { const p = []; for(let k=0;k<=16;k++){ const t = k/16; p.push([r*Math.sin(Math.PI*Math.pow(t,.58))*(1 - t*.3), H*t]); } p[16][0] = 0; const m = turn(p, new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false}), 24); m.renderOrder = 9; return m; }; f.add(sh(.036,.19,0xFF7A1E,.62)); f.add(sh(.026,.14,0xFFD040,.85)); f.add(sh(.016,.06,0xFFF6D0,.9)); f.position.y = h + .02; g.add(f); const li = new THREE.PointLight(0xFFA550, 0, 1.8); li.position.y = h + .14; g.add(li); let on = 0; g.userData.set = v => { on = v; f.visible = v > .02; li.intensity = .8*v; }; g.userData.tick = t => { if(!f.visible) return; const k = (1 + .06*Math.sin(t*15) + .04*Math.sin(t*27)); f.scale.set(.55 + .45*on, k*(.3 + .7*on), .55 + .45*on); f.rotation.z = .04*Math.sin(t*6); }; g.userData.set(0); KT.shadow(g); li.castShadow = false; f.children.forEach(m=>m.castShadow = false); return g; };
+  const letT = (t, c) => KT.cv(128,128,(x)=>{ x.fillStyle = c; x.fillRect(0,0,128,128); x.fillStyle = '#fff'; x.font = '700 92px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t,64,70); });
+  /* bar magnet along x: N (red) on the +x side */
+  const magM = (L, h, d) => { const g = new THREE.Group(); [['N','#CF2A24',1],['S','#2A62CC',-1]].forEach(([t,c,q])=>{ const b = KT.box(L/2,h,d, new THREE.MeshPhysicalMaterial({color:c, roughness:.32, clearcoat:.7})); b.position.x = q*L/4; g.add(b); [[0,0,d/2 + .001,0,0],[0,h/2 + .001,0,-Math.PI/2,0],[0,0,-d/2 - .001,0,Math.PI]].forEach(([x,y,z,rx,ry])=>{ const s = Math.min(h, d)*.86, p = new THREE.Mesh(new THREE.PlaneGeometry(s,s), new THREE.MeshStandardMaterial({map:letT(t,c), roughness:.4})); p.position.set(q*L*.36,y,z); p.rotation.x = rx; p.rotation.y = ry; g.add(p); }); }); return KT.shadow(g); };
+  const STL = () => KT.std(0xB4BCC4, {metalness:.88, roughness:.3});
+  /* wire paper clip lying in xy plane, length .16 */
+  const clipM = (s, c) => { const p = [[.02,-.05],[.02,.045],[0,.065],[-.02,.045],[-.02,-.06],[.002,-.082],[.03,-.06],[.03,.055],[.004,.085],[-.028,.055],[-.028,-.02]].map(q=>V(q[0]*s,q[1]*s,0)); const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'centripetal'), 90, .0052*s, 8), c || STL()); m.castShadow = true; return m; };
+  /* leather football of radius r */
+  const footM = r => { if(!R.ftx){ const f = (1 + Math.sqrt(5))/2, P5 = [], H6 = [], n = v => v.normalize(); [[0,1,f],[0,1,-f],[0,-1,f],[0,-1,-f]].forEach(([a,b,c])=>{ P5.push(n(V(a,b,c)), n(V(b,c,a)), n(V(c,a,b))); }); for(let i=0;i<12;i++) for(let j=i + 1;j<12;j++) for(let k=j + 1;k<12;k++) if(P5[i].distanceTo(P5[j]) < 1.06 && P5[j].distanceTo(P5[k]) < 1.06 && P5[i].distanceTo(P5[k]) < 1.06) H6.push(n(P5[i].clone().add(P5[j]).add(P5[k]))); const all = P5.map(v=>[v,1]).concat(H6.map(v=>[v,0])); R.ftx = KT.cv(512,256,(c)=>{ const im = c.createImageData(512,256); for(let y=0;y<256;y++) for(let x=0;x<512;x++){ const th = Math.PI*(y + .5)/256, ph = TAU*(x + .5)/512, vx = -Math.cos(ph)*Math.sin(th), vy = Math.cos(th), vz = Math.sin(ph)*Math.sin(th); let a = -9, b = -9, p = 0; for(const [v,q] of all){ const d = v.x*vx + v.y*vy + v.z*vz - q*.026; if(d > a){ b = a; a = d; p = q; } else if(d > b) b = d; } const e = a - b < .016, k = p ? (e ? 60 : 26) : e ? 120 : 244, i = (y*512 + x)*4; im.data[i] = im.data[i + 1] = im.data[i + 2] = k; im.data[i + 3] = 255; } c.putImageData(im,0,0); }); } const m = new THREE.Mesh(new THREE.SphereGeometry(r,48,32), new THREE.MeshPhysicalMaterial({map:R.ftx, roughness:.4, clearcoat:.35})); m.castShadow = true; return m; };
+  /* bulb on a small base; userData.set(0..1) */
+  const bulbM = (r, bs) => { const g = new THREE.Group(); if(bs) g.add(KT.cyl(.13,.15,.06, KT.woodM(0x7A4E30,.3,.3), 0,.03,0, 40)); const y = bs ? .06 : 0; g.add(KT.cyl(r*.42,r*.42,r*.7, KT.std(0xC9A24A, {metalness:.8, roughness:.35}), 0,y + r*.35,0, 30)); const p = []; for(let k=0;k<=30;k++){ const t = k/30, a = Math.PI*t; p.push([Math.max(0, r*Math.sin(a)*(t < .35 ? .42/.89 + (1 - .42/.89)*ez(t/.35) : 1) + (t < .06 ? r*.38 : 0)), y + r*.65 + r*1.15*(1 - Math.cos(a))]); } const gm = new THREE.MeshPhysicalMaterial({color:0xFFF8E0, transparent:true, opacity:.4, roughness:.05, clearcoat:1, emissive:0xFFC93A, emissiveIntensity:0, depthWrite:false}); const b = turn(p, gm, 44); b.renderOrder = 6; g.add(b); const fl = new THREE.Mesh(new THREE.TorusGeometry(r*.28,r*.025,8,30,Math.PI*1.3), new THREE.MeshStandardMaterial({color:0x6A6A6A, emissive:0xFFB02A, emissiveIntensity:0})); fl.position.y = y + r*1.75; fl.rotation.z = -.5; g.add(fl); [-1,1].forEach(q=>g.add(KT.cyl(r*.02,r*.02,r*1.1, KT.M.steel(), q*r*.2,y + r*1.15,0, 6))); const hl = puff(g, 0, y + r*1.7, 0, r*5.5, 0xFFD868, 0); const li = new THREE.PointLight(0xFFD070, 0, 3); li.position.y = y + r*1.7; KT.shadow(g); b.castShadow = false; g.add(li); g.userData.set = v => { gm.emissiveIntensity = 1.1*v; gm.opacity = .4 + .4*v; fl.material.emissiveIntensity = 2.4*v; hl.material.opacity = .8*v; li.intensity = 1.1*v; }; return g; };
+
+  /* ===== part 1: hand-crank generator ===== */
+  function buildP1(){ add(KT.shadow(KT.box(2.7,.05,1.1, KT.woodM(0x6E4226,1.1,.4), 0, TY + .025, 0))); const Y = TY + .05, G = new THREE.Group(); G.position.set(-.5, Y, 0); [-1,1].forEach(q=>G.add(KT.box(.06,.86,.4, KT.std(0x2C5FC0, {roughness:.4}), q*.38,.43,0))); G.add(KT.box(.82,.05,.4, KT.std(0x2C5FC0, {roughness:.4}), 0,.025,0)); P.ro = new THREE.Group(); P.ro.position.y = .44; const ax = KT.cyl(.022,.022,1.2, KT.M.chrome(), -.13,0,0, 18); ax.rotation.z = Math.PI/2; P.ro.add(ax); const mg = magM(.3,.2,.12); mg.rotation.z = Math.PI/2; P.ro.add(mg); const cr = KT.box(.03,.3,.05, KT.M.steel(), -.72,.13,0); P.ro.add(cr); const hd = KT.cyl(.035,.035,.2, KT.std(0xD8322B, {roughness:.4}), -.82,.26,0, 24); hd.rotation.z = Math.PI/2; P.ro.add(hd); G.add(P.ro); [-1,1].forEach(q=>{ const c = new THREE.Group(); for(let k=0;k<9;k++){ const t = new THREE.Mesh(new THREE.TorusGeometry(.13,.011,10,46), KT.std(0xC46A2A, {metalness:.75, roughness:.35})); t.position.z = (k - 4)*.021; c.add(t); } const cf = KT.cyl(.1,.1,.18, KT.std(0x3A3F45, {metalness:.5, roughness:.5}), 0,0,0, 36); cf.rotation.x = Math.PI/2; c.add(cf); c.rotation.x = Math.PI/2; c.position.set(0,.44 + q*.29,0); G.add(c); }); G.add(KT.box(.78,.05,.4, KT.std(0x2C5FC0, {roughness:.4}), 0,.865,0)); add(KT.shadow(G)); P.bu = bulbM(.13, true); P.bu.position.set(.55, Y, .05); add(P.bu); P.un = KT.unit(.5,.32,.18, {title:'ไฟฟ้า (V)', lw:.34, lh:.15, ly:.045}); P.un.position.set(1.05, Y, -.2); P.un.rotation.y = -.25; add(P.un); [[0xD8322B,.12],[0x24282D,-.06]].forEach(([c,z])=>{ const w = glassTube([[-.08,Y + .06,z],[.08,Y + .012,z + .12],[.3,Y + .012,z + .16],[.44,Y + .04,z*.5 + .05]], .013, KT.std(c, {roughness:.5})); add(KT.shadow(w)); const w2 = glassTube([[.66,Y + .04,z*.5 + .03],[.78,Y + .012,z],[.9,Y + .03,-.1 + z*.4]], .013, KT.std(c, {roughness:.5})); add(KT.shadow(w2)); }); LB(P.bu, .52, ()=>SP1[P.s.w][3]); LB(pt(G,0,1.0,0), 0, ()=>'แม่เหล็กหมุนใกล้ขดลวด'); P.v1 = 0; P.h1 = 0; step1(.0001); }
+  function step1(dt){ const s = P.s; if(!P.ro) return; P.v1 += clamp(s.w - P.v1, -dt*2.4, dt*1.8); const w = P.v1; P.ro.rotation.x += dt*w*3.4; const i = Math.min(2, Math.floor(w)), f = w - i, V1 = SP1[i][1] + (SP1[i + 1][1] - SP1[i][1])*f, B1 = SP1[i][2] + (SP1[i + 1][2] - SP1[i][2])*f; P.bu.userData.set(B1); KT.lcdSet(P.un.userData.d, V1.toFixed(1), 'V'); if(Math.abs(w - s.w) < .01){ P.h1 += dt; if(P.h1 > 1 && !s.r[s.w] && (s.w || s.r[1] || s.r[2] || s.r[3])){ s.r[s.w] = 1; P.say = `${s.w ? 'หมุน' + SP1[s.w][0] : 'หยุดหมุน'} หลอดไฟ${SP1[s.w][3]}ครับ`; P.dirty = true; } } else P.h1 = 0; }
+
+  /* ===== part 2: solar panel ===== */
+  const panelM = (w, d) => { const g = new THREE.Group(); g.add(KT.box(w + .04,.03,d + .04, KT.std(0xC9D0D6, {metalness:.7, roughness:.35}))); const p = new THREE.Mesh(new THREE.PlaneGeometry(w,d), new THREE.MeshPhysicalMaterial({roughness:.12, clearcoat:1, map:KT.cv(512,384,(c)=>{ c.fillStyle = '#16305E'; c.fillRect(0,0,512,384); for(let i=0;i<4;i++) for(let j=0;j<3;j++){ const g2 = c.createLinearGradient(i*128,j*128,i*128 + 128,j*128 + 128); g2.addColorStop(0,'#1F4A92'); g2.addColorStop(1,'#122C5C'); c.fillStyle = g2; c.fillRect(i*128 + 5,j*128 + 5,118,118); c.strokeStyle = 'rgba(200,216,238,.65)'; c.lineWidth = 2; [42,86].forEach(q=>{ c.beginPath(); c.moveTo(i*128 + q,j*128 + 5); c.lineTo(i*128 + q,j*128 + 123); c.stroke(); }); } })})); p.rotation.x = -Math.PI/2; p.position.y = .017; g.add(p); return KT.shadow(g); };
+  function buildP2(){ add(KT.shadow(KT.box(2.9,.05,1.2, KT.woodM(0x6E4226,1.1,.4), 0, TY + .025, 0))); const Y = TY + .05; const pn = panelM(.78,.6); pn.position.set(-.45, Y + .17, .05); pn.rotation.x = .32; add(pn); [-1,1].forEach(q=>add(KT.shadow(KT.box(.03,.26,.03, KT.M.steel(), -.45 + q*.32, Y + .13, -.2)))); [-1,1].forEach(q=>add(KT.shadow(KT.box(.03,.06,.03, KT.M.steel(), -.45 + q*.32, Y + .03, .32)))); const st = KT.stand(1.62, {w:.4, d:.4}); st.position.set(-1.12, Y, -.3); add(KT.shadow(st)); P.lp = new THREE.Group(); const sh = turn([[.05,.22],[.09,.2],[.2,.02],[.21,0],[.19,.0],[.08,.18]], new THREE.MeshPhysicalMaterial({color:0xD8483B, roughness:.3, clearcoat:.7, side:THREE.DoubleSide}), 50); P.lp.add(sh); P.lp.add(blob(.08,.09,.08, new THREE.MeshStandardMaterial({color:0xFFF4CC, emissive:0xFFE28A, emissiveIntensity:1.5}), 0,.05,0)); const ar = KT.cyl(.014,.014,.8, KT.M.chrome(), -.36,.26,-.16, 14); ar.rotation.z = Math.PI/2; ar.rotation.y = -.43; P.lp.add(ar); P.lp.add(KT.cyl(.02,.02,.1, KT.M.chrome(), 0,.25,0, 12)); add(KT.shadow(P.lp)); P.cn = new THREE.Mesh(new THREE.CylinderGeometry(.19,.42,1,50,1,true), new THREE.MeshBasicMaterial({color:0xFFE79A, transparent:true, opacity:.2, depthWrite:false, side:THREE.DoubleSide})); P.cn.renderOrder = 9; add(P.cn); P.sl = new THREE.SpotLight(0xFFE7A8, 1, 3.5, .5, .5); add(P.sl); add(P.sl.target); P.cb = KT.box(.62,.012,.44, KT.std(0xC98F4E, {roughness:.95})); add(KT.shadow(P.cb)); P.un = KT.unit(.5,.32,.18, {title:'ไฟฟ้า (V)', lw:.34, lh:.15, ly:.045}); P.un.position.set(.45, Y, -.25); add(P.un); const fg = new THREE.Group(); fg.position.set(1.05, Y, .05); fg.add(KT.cyl(.14,.16,.04, KT.std(0xF1F1EC), 0,.02,0, 40)); fg.add(KT.cyl(.02,.02,.4, KT.std(0xF1F1EC), 0,.22,0, 16)); const mo = KT.cyl(.05,.05,.12, KT.std(0x2C5FC0), 0,.46,-.02, 26); mo.rotation.x = Math.PI/2; fg.add(mo); P.fb = new THREE.Group(); [0,1,2].forEach(k=>{ const h = new THREE.Group(), b = blob(.055,.13,.008, new THREE.MeshPhysicalMaterial({color:0x3FA6D8, roughness:.25, clearcoat:.8}), 0,.14,0); b.rotation.y = .4; h.add(b); h.rotation.z = k*TAU/3; P.fb.add(h); }); P.fb.add(blob(.035,.035,.03, KT.std(0xF1F1EC), 0,0,.01)); P.fb.position.set(0,.46,.06); fg.add(P.fb); add(KT.shadow(fg)); [[0xD8322B,.04],[0x24282D,-.04]].forEach(([c,z])=>{ add(KT.shadow(glassTube([[-.06,Y + .1,z + .1],[.06,Y + .012,z + .15],[.2,Y + .012,z],[.3,Y + .05,-.17 + z]], .012, KT.std(c)))); add(KT.shadow(glassTube([[.62,Y + .05,-.17 + z],[.74,Y + .012,z],[.9,Y + .02,z + .06]], .012, KT.std(c)))); }); LB(P.lp, .4, ()=>'โคมไฟ' + D2[P.s.d][0]); LB(fg, .82, ()=>P.fs > 9 ? 'หมุนเร็ว' : P.fs > 4 ? 'หมุนช้าลง' : P.fs > .8 ? 'หมุนช้ามาก' : 'ไม่หมุน'); P.y2 = [.55,.85,1.2][P.s.d]; P.V2 = D2[P.s.d][1]; P.h2 = 0; P.fs = 0; P.cx = P.s.c ? 0 : 1; step2(.0001); }
+  function step2(dt){ const s = P.s; if(!P.lp) return; const ty = [.55,.85,1.2][s.d]; P.y2 += clamp(ty - P.y2, -dt*.9, dt*.9); P.cx += clamp((s.c ? 0 : 1) - P.cx, -dt*2, dt*2); const Y = TY + .05, y = Y + .22 + P.y2; P.lp.position.set(-.45, y, .05); const H = y - Y - .2; P.cn.scale.set(.6 + H*.55, H, .6 + H*.55); P.cn.position.set(-.45, y - H/2, .05); P.cn.material.opacity = .3 - .13*H; P.sl.position.set(-.45, y + .05, .05); P.sl.target.position.set(-.45, Y, .05); P.sl.intensity = 2.2 - 1.2*H; P.cb.position.set(-.45 + .62*P.cx*2.0, Y + (.3 - .28*P.cx), .06 + .3*P.cx); P.cb.rotation.x = .32*(1 - P.cx); const T = s.c ? CV2 : D2[s.d][1]; P.V2 += (T - P.V2)*Math.min(1, dt*4); KT.lcdSet(P.un.userData.d, P.V2.toFixed(1), 'V'); P.fs += ((P.V2 > 2 ? (P.V2 - 1.8)*4.2 : 0) - P.fs)*Math.min(1, dt*3); P.fb.rotation.z -= P.fs*dt; const ok = Math.abs(P.y2 - ty) < .01 && Math.abs(P.V2 - T) < .06; P.h2 = ok ? P.h2 + dt : 0; if(P.h2 > .7){ const id = s.c ? 'c' : s.d; if(!s.r[id]){ s.r[id] = 1; P.say = s.c ? 'บังแผงแล้วไฟฟ้าลดลงครับ' : `โคมไฟ${D2[s.d][0]} ได้ไฟฟ้า ${D2[s.d][1]} V ครับ`; P.dirty = true; } } }
+
+  /* ===== part 3: four power stations ===== */
+  function buildP3(){ add(KT.shadow(KT.box(3.1,.06,1.9, KT.woodM(0x6E4226,1.2,.6), 0, TY + .03, -.05))); add(KT.box(3.04,.02,1.84, grassT(5,3), 0, TY + .068, -.05)); const Y = TY + .078; const con = KT.std(0xC4C8C6, {roughness:.9}), wm = new THREE.MeshPhysicalMaterial({color:0x3E96D8, roughness:.05, clearcoat:1, transparent:true, opacity:.9});
+    const d = P.dm = new THREE.Group(); d.position.set(-1.1, Y, -.45); const hill = (x,z,s)=>{ const h = lump(s, 0x86B25A, 0x5A7E3A, x*3 + 1, .75); h.position.set(x,0,z); d.add(h); }; hill(-.42,-.1,.3); hill(.42,-.12,.3); d.add(KT.box(.62,.28,.36, wm, 0,.14,-.2)); const sh = new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(.2,0); sh.lineTo(.06,.34); sh.lineTo(0,.34); const dw = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:.64, bevelEnabled:false}), con); dw.rotation.y = -Math.PI/2; dw.position.set(.32,0,-.02); d.add(dw); [-.18,0,.18].forEach(x=>d.add(KT.box(.05,.08,.02, KT.std(0x59616A), x,.31,.05))); d.add(KT.box(.5,.015,.4, wm, 0,.006,.38)); P.wf = Array.from({length:26}, ()=>puff(d, 0,0,0,.09,0xE8F6FF,0)); add(KT.shadow(d));
+    P.wt = [[-.42,-.72,1],[-.12,-.55,.85],[.14,-.78,1]].map(([x,z,s])=>{ const g = new THREE.Group(); g.add(turn([[.022,0],[.012,.72],[0,.72]], KT.std(0xF2F4F5, {roughness:.4}), 20)); g.add(KT.box(.04,.04,.1, KT.std(0xF2F4F5), 0,.73,0)); const r = new THREE.Group(); [0,1,2].forEach(k=>{ const h = new THREE.Group(), b = blob(.016,.15,.006, KT.std(0xF2F4F5, {roughness:.35}), .005,.15,0); b.rotation.y = .3; h.add(b); h.rotation.z = k*TAU/3; r.add(h); }); r.add(blob(.018,.018,.022, KT.std(0xF2F4F5), 0,0,.005)); r.position.set(0,.73,.06); g.add(r); g.userData.r = r; g.scale.setScalar(s); g.position.set(x, Y, z); add(KT.shadow(g)); return g; });
+    P.sp3 = new THREE.Group(); P.sp3.position.set(.62, Y, -.55); [0,1].forEach(j=>[0,1].forEach(i=>{ const p = panelM(.24,.18); p.position.set(-.14 + i*.29,.11,-.14 + j*.28); p.rotation.x = .5; P.sp3.add(p); P.sp3.add(at(KT.box(.012,.09,.012, KT.M.steel()), -.14 + i*.29,.045,-.14 + j*.28)); })); add(KT.shadow(P.sp3)); P.sn = new THREE.Group(); P.sn.add(blob(.1,.1,.1, new THREE.MeshBasicMaterial({color:0xFFD23A}), 0,0,0)); P.hs3 = puff(P.sn, 0,0,0,.5,0xFFE27A,.6); P.sn.position.set(.62, Y + .85, -.75); add(P.sn);
+    const c = P.cl = new THREE.Group(); c.position.set(1.22, Y, -.45); c.add(KT.box(.42,.22,.3, KT.std(0xA9B3BF, {roughness:.7}), 0,.11,0)); c.add(KT.box(.44,.02,.32, KT.std(0x5E6A78), 0,.23,0)); [-.1,.1].forEach(x=>{ const t = turn([[.05,0],[.036,.6],[.026,.6]], KT.std(0xC65A45, {roughness:.8}), 26); t.position.set(x,.2,-.08); c.add(t); c.add(KT.cyl(.04,.042,.05, KT.std(0xF4F1E6), x,.74,-.08, 26)); }); const cp = grains(70,.16,0x1E1F22,.035); cp.scale.y = .14; cp.position.set(0,0,.32); c.add(cp); add(KT.shadow(c)); P.sm = Array.from({length:22}, ()=>puff(R.world,0,0,0,.1,0x6B6660,0));
+    P.hw = []; [-1.2,-.75,-.3,.15,.6,1.05].forEach((x,k)=>{ const h = houseM(.62, [0xF2DDB4,0xE4EDF4,0xF4CFC4][k%3], [0xB8463A,0x3E6E9E,0x5C8A4A][k%3]); h.position.set(x, Y, .5); add(h); const w = [[.1,.17,.196],[-.12,.0,0]].slice(0,1).map(([a,b,z])=>{ const m = new THREE.Mesh(new THREE.PlaneGeometry(.088,.078), new THREE.MeshBasicMaterial({color:0xFFE27A})); m.position.set(a,b,z); h.add(m); return m; }); const l = puff(h,.1,.17,.24,.38,0xFFD868,.6); P.hw.push([w[0], l]); }); for(let k=0;k<4;k++){ const x = -1.35 + k*.9; add(KT.shadow(KT.cyl(.012,.014,.42, KT.std(0x8A9099), x, Y + .21, .12, 10))); add(KT.shadow(KT.box(.16,.012,.012, KT.std(0x8A9099), x, Y + .39, .12))); } [-1,1].forEach(q=>add(glassTube(Array.from({length:13}, (_,k)=>[-1.35 + k*.225, Y + .385 - .05*Math.abs(Math.sin(k*Math.PI/4)), .12 + q*.07]), .003, KT.std(0x24282D)))); [[-.75,.86],[.4,.84],[1.3,.8],[-1.38,.8]].forEach(([x,z],k)=>{ const t = treeM(.3, k + 1); t.position.set(x, Y, z*.95); add(t); }); [[P.dm,.5,0],[P.wt[1],.98,1],[P.sp3,.36,2],[P.cl,1.0,3]].forEach(([g,y,k])=>LB(g, y, ()=>PW[k][0] + (P.s.ok[k] ? (PW[k][2] ? ' ✓ ไม่หมด' : ' ✓ หมดไป') : ''))); P.pn = [0,0,0,0]; step3(.0001); }
+  function step3(dt){ const s = P.s; if(!P.dm) return; const Y = TY + .078; P.pn = P.pn.map((v,k)=>v + clamp((s.k===k ? 1 : 0) - v, -dt*1.5, dt*1.2)); const p = P.pn; P.wf.forEach((m,k)=>{ const u = (P.tt*1.3 + hs(k)) % 1; m.position.set([-.18,0,.18][k%3] + (hs(k*3) - .5)*.03, .29 - .28*u*u, .07 + .22*u); m.scale.setScalar(.05 + .06*u); m.material.opacity = .85*p[0]; }); P.wt.forEach((g,k)=>g.userData.r.rotation.z -= dt*p[1]*(5 + k)); P.sn.children[0].material.color.setHex(mixC(0x9A9A8A,0xFFD23A,p[2])); P.hs3.material.opacity = .9*p[2]; P.hs3.scale.setScalar(.3 + .5*p[2]); P.sm.forEach((m,k)=>{ const u = (P.tt*.3 + hs(k)) % 1; m.position.set(1.22 + (k%2 ? -.1 : .1) + .3*u*u, Y + .78 + .5*u, -.53); m.scale.setScalar(.07 + .26*u); m.material.opacity = .65*p[3]*(1 - u); }); const t = Math.max(...p); P.hw.forEach(([w,l],k)=>{ const o = clamp(t*6 - k*.8, 0, 1); w.material.color.setHex(mixC(0x3A4A5A,0xFFE27A,o)); l.material.opacity = .65*o; }); if(s.k >= 0 && p[s.k] > .98 && !s.on[s.k]){ s.on[s.k] = 1; P.say = `${PW[s.k][0]}ใช้${PW[s.k][1]}ผลิตไฟฟ้าครับ`; P.dirty = true; } }
+
+  /* ===== part 4: five appliances and a watt meter ===== */
+  const AX = [-1.25,-.68,-.02,.66,1.24];
+  function buildP4(){ add(KT.shadow(KT.box(3.1,.06,.75, KT.woodM(0x6E4226,1.2,.3), 0, TY + .03, -.32))); const Y = TY + .06, wh = KT.std(0xF1F1EC, {roughness:.35}); P.g4 = AP.map(([n],k)=>{ const g = new THREE.Group(); g.position.set(AX[k], Y, -.3); g.userData.id = 'ap:' + k; hitAt(g,'ap:' + k,.55,.8,.6,0,.35,0); add(g); return g; }); const [a,b,c,d,e] = P.g4;
+    a.add(KT.cyl(.13,.15,.04, wh, 0,.02,0, 40)); a.add(KT.cyl(.014,.014,.34, KT.M.chrome(), 0,.2,0, 14)); const ls = turn([[.09,.2],[.17,0]], new THREE.MeshStandardMaterial({color:0xF6E7C8, side:THREE.DoubleSide, roughness:.9, emissive:0xFFD27A, emissiveIntensity:0}), 50); ls.position.y = .34; a.add(ls); P.l4 = ls.material; P.hl4 = puff(a,0,.4,.05,.75,0xFFDF8A,0);
+    b.add(KT.cyl(.15,.17,.035, wh, 0,.018,0, 44)); b.add(KT.cyl(.018,.02,.32, wh, 0,.19,0, 16)); const mt = KT.cyl(.05,.055,.14, KT.std(0x2C5FC0, {roughness:.35}), 0,.42,-.05, 28); mt.rotation.x = Math.PI/2; b.add(mt); P.f4 = new THREE.Group(); [0,1,2].forEach(k=>{ const h = new THREE.Group(), q = blob(.05,.085,.006, new THREE.MeshPhysicalMaterial({color:0x4FA9DE, transparent:true, opacity:.85, roughness:.2, clearcoat:1}), 0,.095,0); q.rotation.y = .4; h.add(q); h.rotation.z = k*TAU/3; P.f4.add(h); }); P.f4.add(blob(.028,.028,.022, wh, 0,0,.01)); P.f4.position.set(0,.42,.05); b.add(P.f4); [.21,.15,.09].forEach(r=>{ [.0,.1].forEach(z=>{ const t = new THREE.Mesh(new THREE.TorusGeometry(r,.004,8,60), KT.M.chrome()); t.position.set(0,.42,z); b.add(t); }); }); for(let k=0;k<18;k++){ const t = KT.cyl(.0025,.0025,.42, KT.M.chrome(), 0,.42,.1, 6); t.rotation.z = k*Math.PI/18; b.add(t); }
+    c.add(KT.box(.6,.37,.035, KT.std(0x17191D, {roughness:.3}), 0,.29,0)); c.add(KT.box(.05,.1,.03, KT.std(0x17191D), 0,.07,0)); c.add(KT.box(.28,.02,.16, KT.std(0x17191D), 0,.01,0)); P.tv = new THREE.Mesh(new THREE.PlaneGeometry(.57,.34), new THREE.MeshBasicMaterial({color:0x22262C, map:KT.cv(512,300,(x)=>{ const q = x.createLinearGradient(0,0,0,300); q.addColorStop(0,'#5FB4F0'); q.addColorStop(.62,'#CFEAF8'); x.fillStyle = q; x.fillRect(0,0,512,300); x.fillStyle = '#F6D34A'; x.beginPath(); x.arc(410,64,32,0,7); x.fill(); x.fillStyle = '#5E9A48'; x.beginPath(); x.moveTo(0,300); x.lineTo(0,200); x.quadraticCurveTo(130,130,270,205); x.quadraticCurveTo(390,150,512,200); x.lineTo(512,300); x.fill(); x.fillStyle = '#8A5A34'; x.fillRect(120,160,14,60); x.fillStyle = '#3E7A34'; x.beginPath(); x.arc(127,140,40,0,7); x.fill(); })})); P.tv.position.set(0,.29,.019); c.add(P.tv);
+    d.add(turn([[0,.02],[.2,.02],[.23,.05],[.235,.26],[.22,.3],[0,.3]], new THREE.MeshPhysicalMaterial({color:0xE9EDF0, roughness:.25, clearcoat:.8}), 60)); d.add(turn([[.23,.3],[.225,.33],[.16,.38],[.05,.4],[0,.4]], KT.std(0xD8483B, {roughness:.3}), 60)); d.add(KT.cyl(.04,.05,.04, KT.std(0x24282D), 0,.42,0, 26)); d.add(KT.box(.14,.09,.02, KT.std(0x24282D), 0,.13,.232)); P.rl4 = blob(.013,.013,.008, new THREE.MeshStandardMaterial({color:0x6A2A1E, emissive:0xFF5A2A, emissiveIntensity:0}), -.03,.13,.245); d.add(P.rl4); P.st4 = vapour(18, 0xffffff);
+    const is = new THREE.Shape(); is.moveTo(-.2,-.11); is.lineTo(.06,-.11); is.quadraticCurveTo(.2,-.08,.27,0); is.quadraticCurveTo(.2,.08,.06,.11); is.lineTo(-.2,.11); const pl = new THREE.Mesh(new THREE.ExtrudeGeometry(is, {depth:.02, bevelEnabled:true, bevelSize:.004, bevelThickness:.004}), KT.M.steel()); pl.rotation.x = -Math.PI/2; e.add(pl); const bd = new THREE.Mesh(new THREE.ExtrudeGeometry(is, {depth:.07, bevelEnabled:true, bevelSize:.02, bevelThickness:.045, bevelSegments:8}), new THREE.MeshPhysicalMaterial({color:0x3E7BD1, roughness:.25, clearcoat:.9})); bd.rotation.x = -Math.PI/2; bd.scale.set(.88,.82,1); bd.position.set(0,.06,0); e.add(bd); e.add(vtube([V(-.17,.14,0),V(-.16,.27,0),V(0,.3,0),V(.12,.25,0),V(.14,.14,0)], ()=>.026, KT.std(0x24282D, {roughness:.45}), 40)); P.rl5 = blob(.016,.01,.016, new THREE.MeshStandardMaterial({color:0x6A2A1E, emissive:0xFF5A2A, emissiveIntensity:0}), -.05,.185,0); e.add(P.rl5); e.rotation.y = .35; P.g4.forEach(g=>{ KT.shadow(g); }); P.un = KT.unit(.56,.34,.2, {title:'กำลังไฟ (W)', lw:.4, lh:.17, ly:.045}); P.un.position.set(.02, TY, .7); add(P.un); P.cd4 = new THREE.Mesh(new THREE.BufferGeometry(), KT.std(0x24282D, {roughness:.5})); add(P.cd4); P.g4.forEach((g,k)=>LB(g, [.7,.74,.58,.54,.42][k], ()=>AP[k][0] + (P.s.r[k] ? ' ' + AP[k][1] + ' W' : ''))); P.W4 = 0; P.ck = -2; step4(.0001); }
+  function step4(dt){ const s = P.s; if(!P.g4) return; const k = s.k, T = k < 0 ? 0 : AP[k][1]; if(P.ck!==k){ P.ck = k; P.cd4.visible = k >= 0; if(k >= 0){ P.cd4.geometry.dispose(); const x = AX[k]; P.cd4.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(x, TY + .1, -.1),V(x*.98, TY + .075, .08),V(x*.8 + .0, TY + .015, .2),V(x*.45 + .22, TY + .015, .42),V(.27, TY + .08, .64)]), 70, .012, 8); } P.t4 = 0; } P.t4 += dt; P.W4 += (T - P.W4)*Math.min(1, dt*5); KT.lcdSet(P.un.userData.d, Math.abs(P.W4 - T) < 2 ? String(T) : P.W4.toFixed(0), 'W'); P.l4.emissiveIntensity = k===0 ? .9 : 0; P.hl4.material.opacity = k===0 ? .55 : 0; P.sp4 = (P.sp4 || 0) + ((k===1 ? 22 : 0) - (P.sp4 || 0))*Math.min(1, dt*2); P.f4.rotation.z -= P.sp4*dt; P.tv.material.color.setHex(k===2 ? 0xffffff : 0x20242A); P.rl4.material.emissiveIntensity = k===3 ? 2 : 0; P.rl5.material.emissiveIntensity = k===4 ? 2 : 0; P.st4.userData.tick(dt, k===3 && P.t4 > .6, V(AX[3], TY + .5, -.3), .04, .4); if(k >= 0 && P.t4 > 1 && Math.abs(P.W4 - T) < 2 && !s.r[k]){ s.r[k] = 1; P.say = `${AP[k][0]}ใช้ไฟ ${T} วัตต์ครับ`; P.dirty = true; } }
+
+  /* ===== part 5: four dangers ===== */
+  const HX = [-1.18,-.4,.4,1.18];
+  const plugM = c => { const g = new THREE.Group(); g.add(KT.cyl(.04,.048,.09, KT.std(c || 0x24282D, {roughness:.5}), 0,.045,0, 24)); return g; };
+  function buildP5(){ P.h5 = HZ.map(([n],k)=>{ const g = new THREE.Group(); g.position.set(HX[k], TY, 0); g.add(KT.box(.72,.06,.7, KT.woodM(0x6E4226,.3,.3), 0,.03,0)); g.userData.id = 'hz:' + k; hitAt(g,'hz:' + k,.72,1.1,.7,0,.5,0); const w = [0xF1E4C8,0xDCE9F2,0xE8DDF2][k]; if(k < 3) g.add(KT.box(.72,.92,.04, KT.std(w, {roughness:.9}), 0,.5,-.33)); add(g); LB(g, 1.08, ()=>P.s.ok[k] ? '✓ ปลอดภัย' : n); return g; }); const [a,b,c,d] = P.h5, Y = .06;
+    /* wet hand near a switch */ a.add(KT.box(.2,.26,.02, KT.std(0xF7F7F4, {roughness:.35}), .1,.62,-.3)); a.add(KT.box(.07,.12,.03, KT.std(0xE4E6E8, {roughness:.3}), .1,.62,-.285)); P.hd = new THREE.Group(); const sk = clay(0xE9B48E, {roughness:.6, clearcoat:.1}); P.hd.add(vtube([V(-.36,-.18,.2),V(-.2,-.06,.12),V(-.07,0,.05)], u=>.055 - .01*u, sk, 24)); P.hd.add(at3(blob(.055,.065,.03, sk), -.02,.01,.02)); P.hd.add(vtube([V(.0,.03,.02),V(.05,.055,-.02),V(.085,.06,-.07)], u=>.018 - .004*u, sk, 16)); [0,1,2].forEach(i=>P.hd.add(vtube([V(.02,.02 - i*.027,.03),V(.055,.012 - i*.027,.03),V(.045,.0 - i*.027,.065),V(.01,.0 - i*.027,.06)], ()=>.0155, sk, 18))); P.hd.add(vtube([V(-.03,-.03,.05),V(.0,-.06,.05),V(.035,-.06,.04)], u=>.017 - .003*u, sk, 14)); P.hd.position.set(-.04,.54,-.14); a.add(P.hd); P.dr = Array.from({length:14}, (_,i)=>{ const m = blob(.009,.015,.009, new THREE.MeshPhysicalMaterial({color:0x6EB4F0, roughness:.02, clearcoat:1, transparent:true, opacity:.9}), 0,0,0); a.add(m); return m; }); P.tw = KT.box(.26,.02,.17, KT.std(0xF2F2EC, {roughness:1}), .05,.09,.18); a.add(P.tw);
+    /* overloaded strip */ b.add(KT.box(.62,.07,.13, KT.std(0xF7F7F4, {roughness:.35}), 0,Y + .035,.05)); P.pg = [0,1,2,3,4].map(i=>{ const p = plugM([0x24282D,0xF1F1EC,0x2C5FC0,0xD8483B,0x3FA06A][i]); p.position.set(-.24 + i*.12,Y + .07,.05); b.add(p); const w = vtube([V(0,.09,0),V(.0,.24,.02),V((i - 2)*.05,.32,-.08),V((i - 2)*.09,.18,-.26),V((i - 2)*.1,.01,-.3)], ()=>.0095, KT.std([0x24282D,0xF1F1EC,0x2C5FC0,0xD8483B,0x3FA06A][i]), 40); p.add(w); return p; }); P.sk5 = Array.from({length:12}, ()=>puff(b,0,0,0,.1,0x5A5650,0)); P.gl5 = puff(b,0,Y + .1,.1,.7,0xFF6A2A,0);
+    /* broken wire */ c.add(KT.box(.2,.16,.03, KT.std(0xF7F7F4, {roughness:.35}), .18,.66,-.3)); c.add(at(KT.cyl(.045,.045,.07, KT.std(0x24282D)), .18,.66,-.25)); c.children[c.children.length - 1].rotation.x = Math.PI/2; c.add(vtube([V(.18,.66,-.22),V(.18,.5,-.12),V(.05,.3,-.04),V(-.02,.17,.06)], ()=>.018, KT.std(0x24282D), 40)); c.add(vtube([V(-.12,.13,.16),V(-.2,.08,.2),V(-.36,.08,.1)], ()=>.018, KT.std(0x24282D), 24)); P.cu = new THREE.Group(); [0,1,2,3,4].forEach(i=>{ P.cu.add(vtube([V(-.02,.17,.06),V(-.045 + .012*i,.14,.09),V(-.05 + .02*i,.11 + .014*(i%2),.12)], ()=>.0042, KT.std(0xD0793A, {metalness:.85, roughness:.3}), 10)); P.cu.add(vtube([V(-.12,.13,.16),V(-.1,.14 + .008*i,.15),V(-.075 + .008*i,.12 + .014*i,.13)], ()=>.0042, KT.std(0xD0793A, {metalness:.85, roughness:.3}), 10)); }); c.add(P.cu); P.sp5 = Array.from({length:9}, ()=>puff(c,0,0,0,.05,0xFFF2A0,0)); P.sg5 = new THREE.Group(); const tri = new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.012,3), KT.std(0xFFD23A, {roughness:.5})); tri.rotation.x = Math.PI/2; tri.rotation.z = 0; P.sg5.add(tri); const tx = tagP(.09,.09,'!','#FFD23A','#1E2340'); tx.position.set(0,-.01,.008); P.sg5.add(tx); P.sg5.add(KT.cyl(.01,.01,.2, KT.M.steel(), 0,-.16,0, 10)); P.sg5.position.set(-.18,.32,.24); c.add(P.sg5);
+    /* kite near a power line */ d.add(KT.box(.7,.02,.68, grassT(1.4,1.4), 0,.07,0)); d.add(KT.cyl(.022,.026,.95, KT.std(0xB4B8B6, {roughness:.9}), .22,.54,-.12, 16)); d.add(KT.box(.34,.03,.03, KT.std(0x7A4E30), .22,.92,-.12)); [.08,.36].forEach(x=>{ d.add(KT.cyl(.012,.014,.04, KT.std(0x7A3A24), x,.955,-.12, 12)); d.add(vtube([V(x,.98,-.34),V(x,.96,-.12),V(x,.955,.1),V(x,.97,.34)], ()=>.005, KT.std(0x24282D), 20)); }); P.kt = new THREE.Group(); const ks = new THREE.Shape(); ks.moveTo(0,.13); ks.lineTo(.09,.02); ks.lineTo(0,-.13); ks.lineTo(-.09,.02); P.kt.add(new THREE.Mesh(new THREE.ExtrudeGeometry(ks, {depth:.004, bevelEnabled:false}), new THREE.MeshStandardMaterial({color:0xE8483B, side:THREE.DoubleSide, roughness:.6}))); const k2 = new THREE.Shape(); k2.moveTo(0,.13); k2.lineTo(.09,.02); k2.lineTo(0,.02); P.kt.add(at(new THREE.Mesh(new THREE.ExtrudeGeometry(k2, {depth:.006, bevelEnabled:false}), new THREE.MeshStandardMaterial({color:0xF6D34A, side:THREE.DoubleSide, roughness:.6})), 0,0,0)); P.kt.add(vtube([V(0,-.13,0),V(.04,-.19,0),V(-.02,-.25,0),V(.03,-.31,0)], ()=>.006, KT.std(0x3FA6D8), 24)); d.add(P.kt); P.ks = new THREE.Mesh(new THREE.BufferGeometry(), KT.std(0xF1F1EC)); d.add(P.ks); const kid = new THREE.Group(); kid.add(at3(blob(.035,.04,.035, sk), 0,.2,0)); kid.add(at3(blob(.037,.026,.037, KT.std(0x1E1A18)), 0,.222,-.004)); kid.add(turn([[0,.09],[.035,.09],[.03,.165],[.012,.17],[0,.17]], KT.std(0x2F7BD8, {roughness:.8}), 24)); [-1,1].forEach(q=>{ kid.add(KT.cyl(.012,.012,.09, KT.std(0x2B3350), q*.016,.045,0, 12)); kid.add(at3(blob(.014,.009,.022, KT.std(0x24282D)), q*.016,.006,.008)); }); kid.add(vtube([V(.028,.15,0),V(.06,.17,.02),V(.07,.21,.02)], ()=>.0095, sk, 12)); kid.add(vtube([V(-.028,.15,0),V(-.045,.12,.02),V(-.02,.115,.04)], ()=>.0095, sk, 12)); kid.position.set(-.24,.08,.16); d.add(kid); P.kid = kid; P.h5.forEach(g=>KT.shadow(g)); P.o5 = [0,1,2,3].map(k=>P.s.ok[k] ? 1 : 0); step5(.0001); }
+  function step5(dt){ const s = P.s; if(!P.h5) return; P.o5 = P.o5.map((v,k)=>v + clamp((s.ok[k] ? 1 : 0) - v, -dt*2, dt*.9)); const o = P.o5; P.h5.forEach((g,k)=>g.position.y += ((TY + (s.k===k ? .07 : 0)) - g.position.y)*Math.min(1, dt*8)); P.hd.position.z = -.14 + .26*Math.sin(Math.PI*Math.min(1, o[0]*1.2)); P.hd.position.y = .54 - .3*Math.sin(Math.PI*Math.min(1, o[0]*1.2)); P.dr.forEach((m,i)=>{ const u = (P.tt*.8 + hs(i)) % 1; m.visible = o[0] < .5; m.position.set(P.hd.position.x - .16 + .24*hs(i*3), P.hd.position.y + .0 - .42*u*u, P.hd.position.z + .1*hs(i*7)); }); P.pg.forEach((p,i)=>{ const q = i > 0 && i!==3 ? o[1] : 0; p.visible = q < .98; p.position.y = .13 + .35*q; p.children.forEach(m=>{}); }); P.sk5.forEach((m,i)=>{ const u = (P.tt*.4 + hs(i)) % 1; m.position.set((hs(i*3) - .5)*.5,.16 + .5*u,.05); m.scale.setScalar(.05 + .18*u); m.material.opacity = .5*(1 - u)*(1 - o[1]); }); P.gl5.material.opacity = (.35 + .15*Math.sin(P.tt*6))*(1 - o[1]); P.sp5.forEach((m,i)=>{ const f = Math.floor(P.tt*9 + i*1.7), r = hs(f + i*3); m.position.set(-.05 + (r - .5)*.14,.14 + (hs(f*3 + i) - .5)*.1,.13); m.material.opacity = r > .55 ? .95*(1 - o[2]) : 0; }); P.sg5.visible = o[2] > .4; const kx = .2 - .34*o[3], ky = .84 + .05*Math.sin(P.tt*1.4) - .06*o[3], kz = .02 + .16*o[3]; P.kt.position.set(kx, ky, kz); P.kt.rotation.z = .15*Math.sin(P.tt*2); P.ks.geometry.dispose(); const kp = P.kid.position; P.ks.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(kp.x + .07,kp.y + .21,kp.z + .02),V((kx + kp.x)/2 + .06,(ky + kp.y + .2)/2 - .04,(kz + kp.z)/2),V(kx,ky,kz)]), 20, .0022, 5); }
+
+  const NEAR = [()=>[V(-.3, TY + .4, 0), 1.75, .3], ()=>[V(-.1, TY + .5, 0), 1.9, .4], ()=>{ const k = P.s.k; return [k < 0 ? V(0, TY + .3, 0) : V([-1.05,-.1,.6,1.1][k], TY + .35, -.45), k < 0 ? 2.3 : 1.35, .4]; }, ()=>{ const k = P.s.k; return [k < 0 ? V(0, TY + .3, .4) : V(AX[k]*.6, TY + .28, .1), 1.6, .35]; }, ()=>[V(HX[Math.max(0, P.s.k)], TY + .52, 0), 1.45, .2]];
+  const BUILD = [buildP1, buildP2, buildP3, buildP4, buildP5], STEP = [step1, step2, step3, step4, step5], SYNC = [null, null, null, null, null];
+  const CHECK = [
+    (s, set)=>{ set('g3', [1,2,3].every(k=>s.r[k])); set('st', s.r[0]); set('sum', s.fok.gn); },
+    (s, set)=>{ set('d3', [0,1,2].every(k=>s.r[k])); set('cv', s.r.c); set('sum', s.fok.so); },
+    (s, set)=>{ set('p4', PW.every((_,k)=>s.on[k])); set('c4', PW.every((_,k)=>s.ok[k])); set('sum', s.fok.pw); },
+    (s, set)=>{ set('w5', AP.every((_,k)=>s.r[k])); set('n', s.nok.n); set('sum', s.fok.ap); },
+    (s, set)=>{ set('h4', HZ.every((_,k)=>s.ok[k])); set('sum', s.fok.hz); }
+  ];
+  const SAY = [{end:'การหมุนทำให้เกิดไฟฟ้าครับ'}, {end:'แสงมาก ได้ไฟฟ้ามากครับ'}, {end:'น้ำ ลม และแดดใช้แล้วไม่หมดครับ'}, {end:'เครื่องใช้ที่ให้ความร้อนใช้ไฟมากครับ'}, {end:'ใช้ไฟฟ้าอย่างระวังทุกครั้งครับ'}];
+  const VIEW = [
+    (s, m)=>({sig:[m.g3, m.st], res:`<h2>ความเร็วกับหลอดไฟ</h2>` + TBL(['หมุน','หลอดไฟ','ไฟฟ้า (V)'], [1,2,3,0].map(k=>[SP1[k][0], s.r[k] ? SP1[k][3] : '–', s.r[k] ? SP1[k][1].toFixed(1) : '–']), [3,0,1,2][s.w]), ctrls:m.g3 && m.st || s.fok.gn ? FILLB('gn') : FORM('การหมุน → ไฟฟ้า → แสง'), dk:[1,2,3,0].map(k=>DB('sp:' + k, (s.r[k] ? '✓ ' : '') + (k ? 'หมุน' + SP1[k][0] : 'หยุด'), s.w===k)).join('')}),
+    (s, m)=>({sig:[m.d3, m.cv], res:`<h2>แสงกับไฟฟ้า</h2>` + TBL(['โคมไฟ','ไฟฟ้า (V)'], D2.map((d,k)=>[d[0], s.r[k] ? d[1].toFixed(1) : '–']).concat([['บังแผง', s.r.c ? CV2.toFixed(1) : '–']]), s.c ? 3 : s.d), ctrls:m.d3 && m.cv || s.fok.so ? FILLB('so') : FORM('ดูความเร็วของพัดลมด้วย'), dk:D2.map((d,k)=>DB('ds:' + k, (s.r[k] ? '✓ ' : '') + d[0], s.d===k)).join('') + DB('cv', s.c ? 'เอาที่บังออก' : 'บังแผง', s.c)}),
+    (s, m)=>({sig:[m.p4, m.c4], res:`<h2>แหล่งพลังงาน</h2>` + TBL(['โรงไฟฟ้า','ใช้อะไร','ใช้แล้ว'], PW.map((p,k)=>[p[0], s.on[k] ? p[1] : '–', s.ok[k] ? (p[2] ? 'ไม่หมด' : 'หมดไป') : '–']), s.k), ctrls:m.c4 || s.fok.pw ? FILLB('pw') : FORM('ไม่หมด = มีมาใหม่เรื่อย ๆ<br>หมดไป = ต้องรอหลายล้านปี'), dk:PW.map((p,k)=>DB('pw:' + k, (s.ok[k] ? '✓ ' : '') + p[0], s.k===k)).join('') + (s.k >= 0 && s.on[s.k] && !s.ok[s.k] ? PILL(PW[s.k][1] + ' ใช้แล้ว') + DB('re:1','ไม่หมด',0,1) + DB('re:0','หมดไป',0,1) : '')}),
+    (s, m)=>({sig:[m.w5], res:`<h2>กำลังไฟของเครื่องใช้</h2>` + TBL(['เครื่องใช้','กำลังไฟ (W)'], AP.map((a,k)=>[a[0], s.r[k] ? a[1].toLocaleString('en-US') : '–']), s.k), ctrls:NUMB('n') + (m.w5 && s.nok.n || s.fok.ap ? FILLB('ap') : FORM('W อ่านว่า วัตต์ ยิ่งมากยิ่งใช้ไฟมาก')), dk:PILL('เสียบปลั๊ก') + AP.map((a,k)=>DB('ap:' + k, (s.r[k] ? '✓ ' : '') + a[0], s.k===k)).join('')}),
+    (s, m)=>({sig:[m.h4], res:`<h2>จุดอันตรายในบ้าน</h2>` + TBL(['จุดอันตราย','วิธีแก้'], HZ.map((h,k)=>[h[0], s.ok[k] ? h[1][0] : '–']), s.k), ctrls:m.h4 || s.fok.hz ? FILLB('hz') : FORM('แตะที่ภาพจำลองก็ได้'), dk:HZ.map((h,k)=>DB('hz:' + k, (s.ok[k] ? '✓ ' : '') + h[0], s.k===k)).join('') + (s.k >= 0 && !s.ok[s.k] ? PILL('ควรทำอย่างไร') + HO[s.k].map(i=>DB('fx:' + i, HZ[s.k][1][i], 0, 1)).join('') : '')})
+  ];
+  function ACT(v, s){ const n = parseInt(v.split(':')[1], 10);
+    if(v.startsWith('sp:')) act(()=>{ s.w = n; }); else if(v.startsWith('ds:')) act(()=>{ s.d = n; s.c = 0; }); else if(v==='cv') act(()=>{ s.c = s.c ? 0 : 1; if(s.c) s.d = 0; });
+    else if(v.startsWith('pw:')) act(()=>{ s.k = n; if(P.nr) zoomIn(); }); else if(v.startsWith('re:')) act(()=>{ if(n===PW[s.k][2]){ s.ok[s.k] = 1; P.say = n ? `ถูกต้องครับ ${PW[s.k][0]}ใช้พลังงานที่ไม่หมด` : 'ถูกต้องครับ ถ่านหินใช้แล้วหมดไป'; toast('ถูกต้อง'); } else { s.wrong++; P.warn = PW[s.k][2] ? 'พรุ่งนี้ยังมีสิ่งนี้อยู่ไหมครับ' : 'ถ่านหินขุดจากใต้ดิน มีจำนวนจำกัดครับ'; } });
+    else if(v.startsWith('ap:')) act(()=>{ s.k = n; if(P.nr) zoomIn(); }); else if(v.startsWith('hz:')) act(()=>{ s.k = n; if(P.nr) zoomIn(); }); else if(v.startsWith('fx:')) act(()=>{ if(n===0){ s.ok[s.k] = 1; P.say = `ถูกต้องครับ ${HZ[s.k][2]}`; toast('ถูกต้อง'); } else { s.wrong++; P.warn = `ยังอันตรายครับ ${HZ[s.k][2]}`; } });
   }
+  function TAP(id){ if(/^(ap|hz):/.test(id)) action(id); }
+
+  /* ================= shared engine for the junior-secondary labs ================= */
+  const rnd = (a, b) => a + Math.random()*(b - a), rint = (a, b) => Math.round(rnd(a, b)), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ez = u => { u = clamp(u, 0, 1); return u*u*(3 - 2*u); };
+  const defaults = i => Object.assign({wrong:0, ans:{}, f:{}, fok:{}, fbad:{}, nok:{}, nw:{}, seen:{}}, DEF[i]());
+  const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} if(typeof WAKE==='function') WAKE(i, s); return s; };
+  const fresh = i => ({i, s:restoreS(i), labels:[], celebrate:false, dirty:false, ctrlSig:'', warn:null, tt:0, load:0, drags:[]});
+  function clearWorld(){ while(R.world.children.length) R.world.remove(R.world.children[0]); }
+  const KEEP = ['i','s','celebrate','ctrlSig','warn','say','tt','mg','lastHint','hl','nr'];
+  function rebuild(){ clearWorld(); if(R.kit) R.kit.dimTo = 0; Object.keys(P).forEach(k=>{ if(!KEEP.includes(k)) delete P[k]; }); P.labels = []; P.drags = []; P.dots = []; P.load = 0; BUILD[P.i](); labelsDOM(); }
+  function camOf(){ const c = CAMS[P.i]; return typeof c==='function' ? c(P.s) : c; }
+  function build(){ P.ctrlSig = ''; aim(); rebuild(); sync(); refresh(); }
+  /* optional close-up view: NEAR[part]() -> [target, distance, height] */
+  const nearOf = () => typeof NEAR!=='undefined' && NEAR[P.i] ? NEAR[P.i](P.s) : null;
+  function zoomIn(){ const [t, d, h] = nearOf(); P.nr = true; R.controls.minDistance = .6; const el = R.renderer.domElement, k = el.clientWidth < el.clientHeight*1.1 ? .82 : 1; R.controls.target.copy(t); R.camera.position.set(t.x, t.y + h*k, t.z + Math.sqrt(Math.max(.01, d*d - h*h))*k); }
+  function aim(){ P.nr = false; R.controls.minDistance = 3; const cam = camOf(); R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt); }
+  const fit = (c, a, b) => c.geometry.setFromPoints([a, b]);
+  const add = o => { R.world.add(o); return o; };
+  const LB = (o, dy, text) => { P.labels.push({obj:o, dy, text}); };
+  const pt = (g, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); (g || R.world).add(o); return o; };
+  function hitAt(g, id, w, h, d, x=0, y=0, z=0){ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), HITM); m.position.set(x, y, z); m.userData.id = id; g.add(m); return m; }
+  function plate(w, title, size){ return KT.plane(w, w*.1, KT.cv(640, 64, (c)=>{ c.fillStyle = '#C9A55A'; c.fillRect(0,0,640,64); c.fillStyle = '#2B1D0C'; c.font = `600 ${size || 38}px Anuphan, Mitr, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(title, 320, 34, 610); })); }
+  function plinth(x, z, w, d, rod, title){ const g = new THREE.Group(); g.add(at(KT.box(w, .09, d, KT.woodM(0x7A4E30, .5, .2)), 0,.045,0)); if(rod) g.add(at(KT.cyl(.02,.02,rod, KT.M.chrome()), 0,.09 + rod/2,-d*.22)); if(title){ const p = plate(Math.min(w*.7, .55), title); p.position.set(0,.045,d/2 + .002); g.add(p); } KT.shadow(g); g.position.set(x, TABLE_Y, z); add(g); return g; }
+  const curve = (pts, t) => new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3 ? p : V(p[0],p[1],p[2])), false, t || 'centripetal');
+  function glassTube(pts, r, m){ return new THREE.Mesh(new THREE.TubeGeometry(curve(pts), pts.length*14, r, 18, false), m || KT.glass(.5)); }
+  const DOTM = c => new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:.35, roughness:.35});
+  const GLASSM = (op, c) => new THREE.MeshPhysicalMaterial({color:c || 0xBFD4DA, transparent:true, opacity:op, roughness:.05, clearcoat:1, depthWrite:false, side:THREE.DoubleSide});
+  const LIQ = (c, op) => new THREE.MeshPhysicalMaterial({color:c, transparent:true, opacity:op, roughness:.08, clearcoat:.5});
+  const turn = (pts, m, s) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0], p[1])), s || 56), m);
+  function stream(par, pts, n, col, r, sp){ const c = curve(pts), m = DOTM(col), g = new THREE.SphereGeometry(r, 14, 10), f = {c, sp:sp || .2, on:true, d:Array.from({length:n}, (_,k)=>{ const q = new THREE.Mesh(g, m); q.userData = {u:k/n, o:V(rnd(-1,1), rnd(-1,1), rnd(-1,1)).multiplyScalar(r*.8)}; par.add(q); return q; })}; P.dots.push(f); return f; }
+  function runStreams(dt){ P.dots.forEach(f=>f.d.forEach(q=>{ q.visible = f.on; if(!f.on) return; const u = q.userData; u.u = (u.u + dt*f.sp) % 1; f.c.getPoint(u.u, q.position); q.position.add(u.o); })); }
+  /* plain aluminium dynamics rail, running surface at y = +.013 */
+  function rail1(L, y, z){ const al = KT.std(0xB4BAC1, {metalness:.82, roughness:.36}), dk = KT.std(0x2A2E33, {roughness:.6}), t = new THREE.Group(); t.add(KT.box(L,.035,.42, al, 0,-.005,0)); t.add(KT.box(L,.03,.14, al, 0,-.036,0)); [-.2,.2].forEach(q=>t.add(KT.box(L,.05,.02, al, 0,.02,q))); [-.125,.125].forEach(q=>t.add(at(new THREE.Mesh(new THREE.BoxGeometry(L,.0012,.05), dk), 0,.0131,q))); KT.shadow(t); t.position.set(0, y, z); add(t); return t; }
+  /* weight hanger with n one-newton slotted masses; hook at y = 0 */
+  function hanger(){ const g = new THREE.Group(), st = KT.M.steel(); g.add(KT.cyl(.006,.006,.42, st, 0,-.21,0, 12)); g.add(KT.cyl(.062,.062,.014, st, 0,-.42,0, 30)); g.userData.m = Array.from({length:6}, (_,k)=>{ const m = KT.slotted(.072, .04, true); m.position.y = -.41 + k*.042; m.rotation.y = k*1.1; g.add(m); return m; }); g.userData.set = n=>g.userData.m.forEach((m,k)=>m.visible = k < n); return KT.shadow(g); }
+  /* force / displacement arrow with a round shaft; set(origin, vector) */
+  function arrow(col, r){ r = r || .022; const g = new THREE.Group(), m = DOTM(col), a = KT.cyl(r, r, 1, m, 0,0,0, 20), h = new THREE.Mesh(new THREE.ConeGeometry(r*2.6, r*6, 24), m); g.add(a); g.add(h); g.userData.set = (o, v) => { const L = v.length(); g.visible = L > .012; if(!g.visible) return; const hl = Math.min(r*6, L*.6); g.position.copy(o); g.quaternion.setFromUnitVectors(UP, v.clone().normalize()); a.scale.y = Math.max(.001, L - hl); a.position.y = (L - hl)/2; h.scale.setScalar(hl/(r*6)); h.position.y = L - hl/2; }; a.castShadow = h.castShadow = true; return g; }
+  /* tubular spring balance hanging or lying along its own -y axis: ring at the top (0,0,0), hook tip at (0,-LEN-ext,0) */
+  function springScale(max, o){ o = o || {}; const g = new THREE.Group(), L = .5, tr = .046, cap = KT.std(o.col || 0xC8401F, {roughness:.4}); const ring = new THREE.Mesh(new THREE.TorusGeometry(.026, .005, 10, 26), KT.M.steel()); ring.position.y = -.026; g.add(ring); g.add(KT.cyl(tr*1.12, tr*1.12, .05, cap, 0,-.075,0, 30)); g.add(KT.cyl(tr*1.1, tr*1.1, .03, cap, 0,-.1 - L,0, 30));
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(tr, tr, L, 30, 1, true), GLASSM(.32)); body.position.y = -.1 - L/2; body.renderOrder = 6; g.add(body);
+    const face = new THREE.Mesh(new THREE.CylinderGeometry(tr*1.015, tr*1.015, L*.96, 24, 1, true, -.62, 1.24), new THREE.MeshStandardMaterial({transparent:true, roughness:.6, side:THREE.DoubleSide, map:KT.cv(200, 1200, (c, w, h)=>{ c.clearRect(0,0,w,h); c.fillStyle = 'rgba(250,249,244,.93)'; c.fillRect(0,0,52,h); c.fillRect(w - 88,0,88,h); c.fillStyle = '#14171C'; const n = o.div || max, sub = 5; for(let k=0;k<=n*sub;k++){ const y = 40 + (h - 80)*k/(n*sub), M = k%sub===0; c.fillRect(0, y - 2, M ? 52 : 28, 4); c.fillRect(w - 88, y - 2, M ? 30 : 18, 4); if(M && (n <= 10 || (k/sub)%2===0)){ c.font = '700 44px sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(+(max*k/(n*sub)).toFixed(1), w - 4, y); } } c.font = '700 40px sans-serif'; c.textAlign = 'left'; c.fillText('N', 6, 22); })})); face.position.y = -.1 - L/2; face.renderOrder = 7; g.add(face);
+    const N = 220, sg = new THREE.BufferGeometry(), sp = new THREE.Mesh(sg, KT.std(0xB9C1C8, {metalness:.9, roughness:.28})); g.add(sp); const ind = KT.cyl(tr*.9, tr*.9, .012, KT.std(0xD6261A, {roughness:.35}), 0,0,0, 26); g.add(ind); const rod = KT.cyl(.006,.006,1, KT.M.steel(), 0,0,0, 12); g.add(rod); const hk = new THREE.Mesh(new THREE.TorusGeometry(.022, .005, 10, 28, Math.PI*1.45), KT.M.steel()); hk.rotation.z = Math.PI*.78; g.add(hk);
+    const y0 = -.1 - L*.02 - 40/1200*L*.96, span = L*.96*(1 - 80/1200); g.userData.max = max; g.userData.F = -1; g.userData.set = F => { F = clamp(F, 0, max*1.02); if(Math.abs(F - g.userData.F) < 1e-4) return; g.userData.F = F; const yi = y0 - span*F/max; ind.position.y = yi; const pts = [], top = -.1, len = top - yi; for(let k=0;k<=N;k++){ const a = k/N*Math.PI*2*13; pts.push(V(Math.cos(a)*tr*.52, top - len*k/N, Math.sin(a)*tr*.52)); } sp.geometry.dispose(); sp.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, .0035, 6, false); const y1 = -.1 - L - .1 - span*F/max; rod.scale.y = yi - y1; rod.position.y = (yi + y1)/2; hk.position.y = y1 - .021; g.userData.tip = y1 - .043; }; g.userData.set(0); KT.shadow(g); body.castShadow = face.castShadow = false; return g; }
+  /* top-pan electronic balance; pan centre at (0,.17,0) */
+  function balance(w, title){ w = w || .62; const g = new THREE.Group(), sh = KT.std(0xE1E3E0, {roughness:.5}); g.add(KT.extr([[-w*.5,.03],[w*.62,.03],[w*.62,.055],[w*.42,.115],[-w*.5,.115]], w*.92, sh, .012)); g.children[0].rotation.y = -Math.PI/2; [[-.4,-.36],[.4,-.36],[-.4,.44],[.4,.44]].forEach(([a,b])=>g.add(KT.cyl(.022,.026,.03, KT.std(0x24282D), a*w,.015,b*w, 18))); g.add(KT.cyl(.03,.04,.03, KT.M.steel(), 0,.13,-.04*w, 26)); g.add(at(turn([[0,0],[w*.36,0],[w*.375,.006],[w*.37,.014],[0,.014]], KT.std(0xC9CED2, {metalness:.9, roughness:.24}), 64), 0,.148,-.04*w)); const pn = new THREE.Group(); pn.position.set(0,.086,w*.528); pn.rotation.x = -1.02; const bz = KT.box(w*.8, .13, .012, KT.std(0x23272C, {roughness:.4})); pn.add(bz); const d = lcd(w*.52, .095); d.position.set(-.04*w,0,.008); pn.add(d); [.29,.36].forEach((x,k)=>pn.add(at(KT.cyl(.018,.018,.008, KT.std(k ? 0x3D7BD1 : 0xC8472F), 0,0,0, 18), x*w,0,.008))); pn.children.slice(-2).forEach(b=>b.rotation.x = Math.PI/2); g.add(pn); KT.shadow(g); g.userData.d = d; g.userData.top = .163; g.userData.pz = -.04*w; g.userData.set = (v, dp) => lcdSet(d, v==null ? '0.0' : v.toFixed(dp==null ? 1 : dp), 'g'); return g; }
+  /* spirit lamp; .userData.set(on), .userData.tick(t) */
+  function lamp(){ const g = new THREE.Group(); const gl = turn([[0,0],[.13,0],[.16,.03],[.165,.09],[.13,.15],[.06,.18],[.052,.2]], GLASSM(.34), 56); gl.renderOrder = 6; g.add(gl); g.add(turn([[0,.012],[.125,.012],[.152,.035],[.156,.085],[.15,.1],[0,.1]], LIQ(0x7FA8D8, .5), 56)); g.add(KT.cyl(.062,.062,.05, KT.M.brass(), 0,.215,0, 40)); g.add(KT.cyl(.03,.036,.05, KT.M.brass(), 0,.255,0, 30)); g.add(KT.cyl(.018,.018,.06, KT.std(0xE8E0CC, {roughness:1}), 0,.3,0, 16)); KT.shadow(g); gl.castShadow = false;
+    const f = new THREE.Group(), sh = (r, h, c, o) => { const p = []; for(let k=0;k<=16;k++){ const t = k/16; p.push([r*Math.sin(Math.PI*Math.pow(t, .62))*(1 - t*.35), h*t]); } p[16][0] = 0; const m = turn(p, new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false, blending:THREE.AdditiveBlending}), 28); m.renderOrder = 8; return m; }; f.add(sh(.058,.27,0xFF8A2A,.55)); f.add(sh(.042,.19,0xFFD25A,.7)); f.add(sh(.034,.09,0x4A8CFF,.8)); f.position.y = .3; f.visible = false; g.add(f); const li = new THREE.PointLight(0xFF9A40, 0, 1.6); li.position.y = .42; g.add(li);
+    g.userData.set = on => { f.visible = !!on; li.intensity = on ? .7 : 0; }; g.userData.tick = t => { if(!f.visible) return; const k = 1 + .07*Math.sin(t*17) + .05*Math.sin(t*29); f.scale.set(1 + .04*Math.sin(t*23), k, 1 + .04*Math.cos(t*19)); f.rotation.z = .035*Math.sin(t*7); }; return g; }
+  /* iron tripod with ceramic-centred gauze, top at y = h */
+  function tripod(h, r){ const g = new THREE.Group(), m = KT.std(0x3A3F45, {metalness:.75, roughness:.5}); const ri = new THREE.Mesh(new THREE.TorusGeometry(r, .014, 10, 56), m); ri.rotation.x = Math.PI/2; ri.position.y = h - .02; g.add(ri); [0,1,2].forEach(k=>{ const a = k*2.094 + .52, l = KT.cyl(.013,.013,h, m, 0,0,0, 12), x = Math.cos(a), z = Math.sin(a); l.position.set(x*(r + .03), (h - .02)/2, z*(r + .03)); l.rotation.set(-z*.09, 0, x*.09); g.add(l); }); const gz = new THREE.Mesh(new THREE.BoxGeometry(r*2.1, .006, r*2.1), new THREE.MeshStandardMaterial({roughness:.85, metalness:.2, map:KT.cv(256,256,(c)=>{ c.fillStyle = '#7C8287'; c.fillRect(0,0,256,256); c.strokeStyle = '#4A4F54'; c.lineWidth = 2; for(let k=0;k<256;k+=8){ c.beginPath(); c.moveTo(k,0); c.lineTo(k,256); c.moveTo(0,k); c.lineTo(256,k); c.stroke(); } c.fillStyle = '#E4DFD3'; c.beginPath(); c.arc(128,128,82,0,7); c.fill(); })})); gz.position.y = h - .003; g.add(gz); return KT.shadow(g); }
+  /* soft rising vapour made of sprites: tick(dt, on, origin, spread) */
+  function vapour(n, col){ const t = KT.cv(64,64,(c)=>{ const q = c.createRadialGradient(32,32,2,32,32,31); q.addColorStop(0,'rgba(255,255,255,.9)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.clearRect(0,0,64,64); c.fillStyle = q; c.fillRect(0,0,64,64); }); const g = new THREE.Group(), a = Array.from({length:n}, (_,k)=>{ const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, color:col || 0xffffff, transparent:true, opacity:0, depthWrite:false})); s.renderOrder = 10; s.userData = {u:k/n, a:k*2.4, live:false}; g.add(s); return s; }); add(g); g.userData.tick = (dt, on, o, w, h) => a.forEach(s=>{ const u = s.userData; u.u += dt*.42; if(u.u >= 1){ u.u -= 1; u.live = on; } if(!u.live){ s.material.opacity = 0; return; } const f = u.u; s.position.set(o.x + Math.cos(u.a)*(w || .1)*(.5 + f*1.2), o.y + f*(h || .7), o.z + Math.sin(u.a)*(w || .1)*(.5 + f*1.2)); const k = .12 + f*.3; s.scale.set(k, k, 1); s.material.opacity = .34*Math.sin(Math.PI*Math.min(1, f*1.05)); }); return g; }
+  /* rising bubbles inside a liquid: tick(dt, on) */
+  function bubbles(par, n, r, y0, y1){ const g = new THREE.SphereGeometry(.012, 12, 8), m = new THREE.MeshPhysicalMaterial({color:0xffffff, transparent:true, opacity:.6, roughness:.05}), a = Array.from({length:n}, (_,k)=>{ const q = new THREE.Mesh(g, m); q.visible = false; q.userData = {u:Math.random(), a:k*2.4, r:r*Math.sqrt((k + .5)/n)}; par.add(q); return q; }); return {y1, tick:function(dt, on){ a.forEach(q=>{ const u = q.userData; u.u += dt*(1 + (u.r*7)%1); if(u.u >= 1){ u.u = 0; q.visible = on; } if(!q.visible) return; q.position.set(Math.cos(u.a)*u.r, y0 + (this.y1 - y0)*u.u, Math.sin(u.a)*u.r); q.scale.setScalar(.5 + u.u); }); }}; }
+  /* line graph into #pc: pts [[x,y]] */
+  function graph(c, series, x1, y1, xl, yl){ plot2(c, series, 0, x1, 0, y1, xl, yl); }
+  /* conical flask / test tube outlines used by several labs */
+  function tube(h, r, col, op, lv){ const g = new THREE.Group(), gl = turn([[0,0],[r*.55,.008],[r*.9,r*.45],[r,r],[r,h],[r*1.14,h + .012]], KT.glass(.3), 44); gl.renderOrder = 6; g.add(gl); if(col!=null){ const m = LIQ(col, op); const lq = turn([[0,.008],[r*.5,.014],[r*.82,r*.48],[r*.93,r],[r*.93,h*lv],[0,h*lv]], m, 44); g.add(lq); g.userData.liq = lq; g.userData.lm = m; } return g; }
+
+  /* ----- answers ----- */
+  const OKA = PARTS.map(()=>({})), SOLS = {};
+  Object.entries(NUM).forEach(([k,n])=>{ SOLS[k] = {id:'n_' + k, f:()=>n.when() ? 'ถูกต้องครับ ' + n.show() : null}; });
+  function answer(){}
+  function checkNum(id, v){ const s = P.s, N = NUM[id], x = num(v); if(!N.when()){ P.warn = 'ทำการทดลองให้มีข้อมูลในตารางก่อนครับ'; return; } if(x===null){ P.warn = 'พิมพ์ตัวเลขคำตอบก่อนครับ'; return; } const t = N.ans(), tol = N.tol!=null ? N.tol : Math.abs(t)*(N.rel || .03);
+    if(Math.abs(x - t) <= tol + 1e-9){ s.nok[id] = 1; P.say = `ถูกต้องครับ ${N.show()}`; toast('ถูกต้อง'); return; }
+    s.wrong += 1; s.nw[id] = (s.nw[id] || 0) + 1; if(s.nw[id] >= 3){ P.warn = `ดูวิธีทำครับ ${N.show()} พิมพ์ค่านี้แล้วกดตรวจอีกครั้ง`; return; } P.warn = (N.wrong && N.wrong(x)) || hint(N.tips); }
+  function fillCheck(id){ const s = P.s, F = FILL[id], a = s.f[id] || {}; const bl = F.rows.filter(r=>a[r[0]]==null); if(bl.length){ P.warn = `ยังไม่ได้เลือกช่อง ${bl[0][1]} ครับ`; return; } const bad = F.rows.filter(r=>a[r[0]]!==r[3]); s.fbad[id] = bad.map(r=>r[0]); if(!bad.length){ s.fok[id] = 1; P.say = F.ok || 'ถูกทุกช่องครับ'; toast('ถูกต้อง'); } else { s.wrong += 1; P.warn = `${bad[0][1]} ยังไม่ถูกครับ ${bad[0][4]}`; } }
+
+  function sync(){ if(SYNC[P.i]) SYNC[P.i](); }
+  /* ----- missions ----- */
+  function check(){ const m = S.miss[P.i]; let ch = false; const set = (k, c) => { if(c && !m[k]){ m[k] = 1; ch = true; } }; CHECK[P.i](P.s, set); return ch; }
   function refresh(){
     check();
     const m = S.miss[P.i];
-    if(PARTS[P.i].miss.every(x=>m[x[0]]) && eqDone(P.i) && !S.labDone[P.i]){ S.labDone[P.i] = true; P.celebrate = true; toast(P.i<2 ? `${PARTS[P.i].k}เสร็จแล้ว! ปลดล็อก${PARTS[P.i+1].k}` : 'ทดลองครบทุกตอนแล้ว! ปลดล็อกแบบทดสอบหลังเรียน'); renderRail(); }
+    if(PARTS[P.i].miss.every(x=>m[x[0]]) && eqDone(P.i) && !S.labDone[P.i]){ S.labDone[P.i] = true; P.celebrate = true; toast(P.i < PARTS.length - 1 ? `${PARTS[P.i].k}เสร็จแล้ว` : 'ทดลองครบทุกตอนแล้ว ปลดล็อกแบบทดสอบหลังเรียน'); renderRail(); }
     try { S.ps = S.ps || {}; S.ps[P.i] = JSON.parse(JSON.stringify(P.s)); } catch(e){}
     save(); refreshUI();
   }
   function mascotSay(){ if(P && P.mg && Date.now() - P.mg.t < 15000 && P.mg.t > (window.__mgClr || 0)) return ['think', P.mg.msg];
     const s = P.s, m = S.miss[P.i];
-    if(S.labDone[P.i] && P.celebrate) return ['yay', P.i<2 ? `ภารกิจครบแล้ว! คำทำนายของเราตรงกับผลไหม? กดปุ่ม "ไป${PARTS[P.i+1].k}" ได้เลย` : 'เก่งมาก! ทดลองครบทั้ง 3 ตอนแล้ว ไปทำแบบทดสอบหลังเรียนกัน'];
-    if(P.i===0){
-      const k = brightOf(P.w);
-      if(k > .75) return ['wow','หมุนเร็วมาก หลอดไฟสว่างมาก! แม่เหล็กหมุนเร็วในขดลวด จึงเกิดไฟฟ้ามาก'];
-      if(k > .03) return ['happy', m.bright ? 'หลอดไฟสว่างอยู่ ลองปล่อยมือหยุดหมุนดูสิ' : 'หลอดไฟเริ่มสว่างแล้ว! ลองหมุนให้เร็วขึ้นอีก'];
-      if(m.light) return ['think','หยุดหมุน แม่เหล็กไม่หมุน ก็ไม่เกิดไฟฟ้า หลอดไฟจึงดับ'];
-      return ['think','ลากด้ามหมุนสีเหลืองเป็นวงกลมรอบแกนเครื่อง ดูแม่เหล็กข้างในหมุน'];
-    }
-    if(P.i===1){
-      const p = powers();
-      if(!m.water) return ['think','แตะประตูน้ำของเขื่อน ให้น้ำไหลไปหมุนกังหัน'];
-      if(!m.wind) return ['think','กังหันลมยังไม่หมุน ลองเพิ่มแรงลมในแผงด้านขวา หรือแตะที่กังหัน'];
-      if(!m.solar) return ['think','เมฆบังดวงอาทิตย์อยู่ แผงโซลาร์ผลิตไฟได้น้อย ลองลากเมฆออกไป'];
-      if(!m.fuel) return ['think','แตะโรงไฟฟ้าถ่านหินเพื่อเผาเชื้อเพลิง ดูว่ามีอะไรออกมาจากปล่อง'];
-      if((P.lit||0) < 6) return ['happy',`ตอนนี้บ้านไฟติด ${P.lit} หลัง ผลิตไฟจากหลาย ๆ แหล่งรวมกัน บ้านจะไฟติดครบ`];
-      return ['wow', s.burn ? 'บ้านไฟติดครบแล้ว! แต่โรงไฟฟ้าถ่านหินมีควัน และถ่านหินใช้แล้วหมดไป ลองปิดดูว่าใช้น้ำ ลม และแสงอาทิตย์อย่างเดียวพอไหม' : 'บ้านไฟติดครบโดยไม่ต้องเผาถ่านหินเลย!'];
-    }
-    const w = watts();
-    if(!m.safety && Object.keys(s.fix).length < 3) { const left = 3 - Object.keys(s.fix).length; if(m.empty && m.fridge && m.ac) return ['think',`ยังมีจุดอันตรายเหลือ ${left} จุด มองหาป้ายเตือนสีแดง แล้วแตะเพื่อแก้ไข`]; }
-    if(!m.empty) return ['think','ห้องนอนไม่มีคนอยู่ แต่ไฟ พัดลม และคอมพิวเตอร์เปิดอยู่ แตะเพื่อปิดดูสิ'];
-    if(!m.fridge) return ['think','ประตูตู้เย็นเปิดค้างอยู่ ความเย็นออกมา ตู้เย็นต้องทำงานหนัก แตะเพื่อปิดประตู'];
-    if(!m.ac) return ['think',`แอร์ตั้งไว้ ${s.temp} องศา เย็นเกินไปและเปลืองไฟ ลองปรับเป็น 26 องศา`];
-    return ['wow',`ตอนนี้บ้านใช้ไฟ ${w} วัตต์ ประหยัดขึ้นมาก!`];
+    if(P.warn) return [s.wrong >= 3 ? 'cry' : 'shock', P.warn];
+    if(S.labDone[P.i] && P.celebrate) return ['yay', P.i < PARTS.length - 1 ? `ครบทุกภารกิจแล้วครับ ไป${PARTS[P.i+1].k}กันต่อ` : 'ทำครบทุกตอนแล้วครับ ไปทำแบบทดสอบหลังเรียนได้เลย'];
+    if(P.say) return ['wow', P.say];
+    const nx = PARTS[P.i].miss.find(x=>!m[x[0]]), t = nx ? (typeof SAY[P.i][nx[0]]==='function' ? SAY[P.i][nx[0]](s) : SAY[P.i][nx[0]] || (mgGet(P.i, nx[0]) || [])[1]) : SAY[P.i].end; return [S.labDone[P.i] ? 'yay' : 'think', t || ''];
   }
+  function dock(html){ const st = $('#stage'); if(!st) return; let d = $('#dock'); if(!d){ d = document.createElement('div'); d.id = 'dock'; d.style.cssText = 'position:absolute;top:10px;left:10px;right:64px;z-index:4;display:flex;flex-wrap:wrap;gap:7px;align-items:center'; st.appendChild(d); }
+    if(d.dataset.h !== html){ d.innerHTML = html; d.dataset.h = html; } const hn = $('.hint', st); if(hn) hn.style.display = html ? 'none' : ''; }
+  const DB = (v, t, on, main) => `<button class="btn ${main ? 'ok' : on ? '' : 'ghost'} sm" style="min-height:42px;padding:0 14px;font-size:15.5px${main ? ';font-weight:600' : ''}" type="button" data-act="lab" data-v="${v}">${t}</button>`;
+  const PILL = t => `<span class="status on" style="background:#fff;color:#1E2340;font-size:14.5px">${t}</span>`;
+  /* − value + stepper */
+  const STEP2 = (v, t, val) => `<span style="display:inline-flex;align-items:center;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,30,60,.16);overflow:hidden">${`<button type="button" class="btn ghost sm" style="min-height:42px;min-width:42px;padding:0;font-size:20px;border:0;box-shadow:none;border-radius:0" data-act="lab" data-v="${v}:-1" aria-label="ลด${t}">−</button>`}<span style="padding:0 6px;font-size:15px;color:#1E2340;white-space:nowrap">${t} <b>${val}</b></span>${`<button type="button" class="btn ghost sm" style="min-height:42px;min-width:42px;padding:0;font-size:20px;border:0;box-shadow:none;border-radius:0" data-act="lab" data-v="${v}:1" aria-label="เพิ่ม${t}">+</button>`}</span>`;
+  const B = (v, t, on) => `<button class="btn ${on ? '' : 'ghost'} sm" type="button" style="font-size:15.5px;min-height:42px" data-act="lab" data-v="${v}">${t}</button>`;
+  const FORM = t => `<div style="background:#EEF3FF;border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.6">${t}</div>`;
+  /* results table; hl = index of the newest row */
+  const TBL = (cols, rows, hl) => `<div style="display:grid;grid-template-columns:repeat(${cols.length},auto);gap:6px 12px;font-size:15.5px;align-items:center">${cols.map(c=>`<b>${c}</b>`).join('')}${rows.map((r,k)=>r.map(c=>`<span${k===hl ? ' style="color:#2E6BE6;font-weight:700"' : ''}>${c}</span>`).join('')).join('')}</div>`;
+  const NUMB = id => { const s = P.s, N = NUM[id]; if(!N.when()) return ''; if(s.nok[id]) return `<div style="margin-top:10px"><h2>${typeof N.t==='function' ? N.t() : N.t}</h2><span class="status on" style="font-size:15px">✓ ${N.show()}</span></div>`; return `<div style="margin-top:10px"><h2>${typeof N.t==='function' ? N.t() : N.t}</h2>${N.f ? `<div style="font-size:15.5px;margin:4px 0 8px">${N.f}</div>` : ''}<div class="row" style="gap:6px;flex-wrap:nowrap"><input id="n_${id}" inputmode="decimal" placeholder="${N.ph}" aria-label="${N.ph}" style="flex:1;min-width:0;padding:10px 12px;border:1.5px solid #D6DCEA;border-radius:10px;font:inherit;font-size:16px">${B('n:' + id, 'ตรวจ', true)}${B('help:' + id, '💡', false)}</div></div>`; };
+  const FILLB = id => { const s = P.s, F = FILL[id], a = s.f[id] || {}, bad = s.fbad[id] || [], ok = s.fok[id]; return `<div id="${ok ? 'fd_' + id : 'fill'}" style="margin-top:10px"><h2>${F.t}</h2>${F.rows.map(r=>`<div style="padding:9px 0;border-top:1px solid #E3E8F2${bad.includes(r[0]) && !ok ? ';box-shadow:inset 4px 0 0 #E25555;padding-left:12px' : ''}"><div style="font-size:16px;font-weight:600;margin-bottom:6px">${r[1]}</div><div style="display:flex;flex-wrap:wrap;gap:7px">${r[2].map((o,k)=>ok ? (k===r[3] ? `<span class="status on" style="font-size:15px">✓ ${o}</span>` : '') : `<button type="button" class="btn ${a[r[0]]===k ? '' : 'ghost'} sm" aria-pressed="${a[r[0]]===k}" style="flex:1 1 auto;min-height:44px;font-size:15.5px" data-act="lab" data-v="f:${id}:${r[0]}:${k}">${o}</button>`).join('')}</div></div>`).join('')}${ok ? '' : `<div style="margin-top:8px">${B('fchk:' + id, 'ตรวจคำตอบ', true)}</div>`}</div>`; };
+  /* tap-to-hear English words for the primary labs: VOC[part] = [[en, th], ...] */
+  const VOCB = L => `<div style="margin-top:12px;padding-top:10px;border-top:1px solid #E3E8F2"><h2>คำศัพท์ แตะเพื่อฟังเสียง</h2><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">${L.map(([e,t])=>`<button type="button" class="btn ghost sm" style="min-height:44px;font-size:15.5px" data-act="lab" data-v="en:${e}">🔊 <b>${e}</b>&nbsp;${t}</button>`).join('')}</div></div>`;
+  function sayEn(w){ try { const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .8; const q = speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)); if(q.length) u.voice = q.find(x=>/en-US/i.test(x.lang)) || q[0]; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(_){ toast('อุปกรณ์นี้อ่านออกเสียงไม่ได้'); } }
+  const CV = (key, h) => `<canvas id="pc" width="600" height="${h || 300}" data-k="${key}" style="width:100%;height:auto;display:block;margin-bottom:8px"></canvas>`;
   function refreshUI(){
     if(!P || !$('#panel')) return;
     const s = P.s, m = S.miss[P.i], part = PARTS[P.i];
     const [mood, msg] = mascotSay();
     $('#bubbleMascot').innerHTML = mascot(moodOf(mood, msg), 80); $('#bubbleMsg').textContent = nk(msg);
-    setHTML('#stageOverlay', S.pred[P.i] ? '' : `<div class="overlay"><div class="card">
-      <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',64)}<div><div class="note">${S.nick?esc(S.nick)+' ':''}ลองทำนายก่อนทดลองนะ</div><h2 style="font-size:20px">${part.pred.q}</h2></div></div>
+    const ov = $('#stageOverlay'), pH = S.pred[P.i] ? '' : `<div class="overlay"><div class="card">
+      <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',72)}<div><div class="note">${S.nick?esc(S.nick)+' ':''}ลองทำนายก่อนทดลองครับ</div><h2 style="font-size:20px">${part.pred.q}</h2></div></div>
       <div class="chips" role="radiogroup" aria-label="คำทำนาย">${part.pred.o.map(o=>`<button type="button" role="radio" class="chip" aria-checked="false" data-act="pred" data-o="${esc(o)}">${o}</button>`).join('')}</div>
-      <div class="note">ไม่มีถูกหรือผิด ตอบตามที่คิดได้เลย แล้วเข้าไปทดลองดูว่าจริงไหม</div></div></div>`);
+      <div class="note">เลือกตามที่คิด แล้วตรวจสอบด้วยการทดลอง</div></div></div>`;
+    if(ov.dataset.h !== pH){ ov.innerHTML = pH; ov.dataset.h = pH; }
     const panel = $('#panel');
-    if(!$('#pMiss', panel)) panel.innerHTML = `<div class="box" id="pMiss"></div>`;
-    const tg = (key, label, on) => `<div class="ctl"><span class="n">${label}</span><button type="button" role="switch" class="toggle" aria-checked="${!!on}" aria-label="${label}" data-act="lab" data-v="t:${key}"></button></div>`;
-    let ctrls = '', res = '', sig = '';
-    if(P.i===0){
-      sig = 'p0';
-      ctrls = `<h2>หมุนเครื่อง</h2><div class="note">ลากด้ามหมุนเป็นวงกลม หรือกดปุ่มให้หมุนแทน 4 วินาที</div>
-        <div class="row" style="gap:8px"><button class="btn ghost sm" type="button" data-act="lab" data-v="slow">หมุนช้า</button><button class="btn ghost sm" type="button" data-act="lab" data-v="fast">หมุนเร็ว</button><button class="btn ghost sm" type="button" data-act="lab" data-v="halt">หยุดหมุน</button></div>`;
-      const k = brightOf(P.w);
-      res = `<h2>ผลที่เห็น</h2><div class="meter"><div class="top"><span>ความเร็วในการหมุน</span><b id="rpm">${Math.round(Math.abs(P.w)*9.5)} รอบต่อนาที</b></div><div class="bar"><i id="rpmBar" style="width:${Math.min(100,Math.abs(P.w)/14*100)}%;background:var(--primary)"></i></div></div>
-        <div class="meter"><div class="top"><span>ความสว่างของหลอดไฟ</span><b id="lv">${levelOf(k)}</b></div><div class="bar"><i id="lvBar" style="width:${k*100}%"></i></div></div>`;
-    } else if(P.i===1){
-      sig = JSON.stringify(['p1', s.gate, s.burn, s.wind]);
-      ctrls = `<h2>ควบคุม</h2>${tg('gate','เปิดประตูน้ำเขื่อน', s.gate)}
-        <div class="ctl"><span class="n">แรงลม</span><div class="stepper"><button class="ibtn" type="button" data-act="lab" data-v="w-" aria-label="ลดแรงลม" ${s.wind<=0?'disabled':''}>−</button><span class="v">${s.wind} <small>ระดับ</small></span><button class="ibtn" type="button" data-act="lab" data-v="w+" aria-label="เพิ่มแรงลม" ${s.wind>=3?'disabled':''}>+</button></div></div>
-        ${tg('burn','เผาถ่านหินในโรงไฟฟ้า', s.burn)}
-        <button class="btn ghost sm" type="button" data-act="lab" data-v="cloud">ย้ายเมฆไปบังหรือเปิดดวงอาทิตย์</button>`;
-      const p = powers(), tot = p.water + p.wind + p.solar + p.fuel;
-      const bar = (l,v,c) => `<div class="meter"><div class="top"><span>${l}</span><b>${v.toFixed(1)}</b></div><div class="bar"><i style="width:${v/4*100}%;background:${c}"></i></div></div>`;
-      res = `<h2>ไฟฟ้าที่ผลิตได้</h2>${bar('เขื่อน (น้ำ)',p.water,'#5B8DEF')}${bar('กังหันลม (ลม)',p.wind,'#5CCFA4')}${bar('โซลาร์เซลล์ (แสงอาทิตย์)',p.solar,'#FFC94D')}${bar('ถ่านหิน (เชื้อเพลิง)',p.fuel,'#7A809A')}
-        <div><span class="status ${P.lit>=6?'on':'off'}">รวม ${tot.toFixed(1)} · บ้านไฟติด ${P.lit||0} / 6 หลัง</span></div>`;
-    } else {
-      sig = JSON.stringify(['p2', s.on, s.temp, s.door]);
-      ctrls = `<h2>เครื่องใช้ไฟฟ้า</h2>${Object.entries(DEV).filter(([k])=>k!=='fridge').map(([k,[n]])=>tg('on.'+k, n, s.on[k])).join('')}
-        <div class="ctl"><span class="n">อุณหภูมิแอร์</span><div class="stepper"><button class="ibtn" type="button" data-act="lab" data-v="temp-" aria-label="ลดอุณหภูมิ" ${s.temp<=18?'disabled':''}>−</button><span class="v">${s.temp}<small>°C</small></span><button class="ibtn" type="button" data-act="lab" data-v="temp+" aria-label="เพิ่มอุณหภูมิ" ${s.temp>=28?'disabled':''}>+</button></div></div>
-        ${tg('door','ประตูตู้เย็นเปิดค้าง', s.door)}`;
-      const w = watts(), unit = w*8*30/1000;
-      res = `<h2>การใช้ไฟฟ้า</h2><div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:var(--f-display);font-size:36px;font-weight:600;font-variant-numeric:tabular-nums">${w}</span><span class="note">วัตต์</span></div>
-        <div class="note">ถ้าใช้แบบนี้วันละ 8 ชั่วโมง เดือนละประมาณ ${Math.round(unit)} หน่วย ค่าไฟประมาณ ${Math.round(unit*4).toLocaleString('th-TH')} บาท (คิดหน่วยละประมาณ 4 บาท)</div>
-        <div class="note">จุดอันตรายที่แก้แล้ว ${Object.keys(s.fix).length} / 3</div>`;
-    }
-    if(sig !== P.ctrlSig || !$('#pCtrl').innerHTML){ $('#pCtrl').innerHTML = ctrls; P.ctrlSig = sig; }
-    $('#pRes').innerHTML = res;
-    const doneP = S.labDone[P.i];
-    const nextBtn = doneP ? nextPartBtn(P.i) : '';
-    setHTML('#pMiss', missBox(P.i, part, k=>!!(m[k]), nextBtn));
+    if(!$('#pCtrl', panel)) panel.innerHTML = `<div class="box" id="pMiss"></div>${$('#pRes') ? '' : '<div class="box" id="pRes"></div>'}<div class="box" id="pCtrl"></div>`;
+    const u = VIEW[P.i](s, m), sig = JSON.stringify([s.f, s.fok, s.fbad, s.nok, u.sig || 0]);
+    dock((P.load > 0 ? PILL('⏳ กำลังโหลดแบบจำลอง') : '') + (u.dk || '') + (nearOf() ? DB('near', P.nr ? '↩ ภาพรวม' : '🔍 ดูใกล้ ๆ', P.nr) : ''));
+    if(u.res && typeof VOC!=='undefined' && VOC[P.i]) u.res += VOCB(VOC[P.i]);
+    if(u.res){ const r = $('#pRes'); if(r.dataset.h !== u.res){ r.innerHTML = u.res; r.dataset.h = u.res; const c = $('#pc'); if(c && u.plot) u.plot(c); } }
+    if(sig !== P.ctrlSig || !$('#pCtrl').innerHTML){ $('#pCtrl').innerHTML = u.ctrls || ''; P.ctrlSig = sig; }
+    setHTML('#pMiss', missBox(P.i, part, k=>!!(m[k]), S.labDone[P.i] ? nextPartBtn(P.i) : ''));
   }
-  function updateLive(){
-    if(P.i===0){ const k = brightOf(P.w), r = $('#rpm'); if(r){ r.textContent = Math.round(Math.abs(P.w)*9.5) + ' รอบต่อนาที'; $('#rpmBar').style.width = Math.min(100,Math.abs(P.w)/14*100)+'%'; $('#lv').textContent = levelOf(k); $('#lvBar').style.width = k*100+'%'; } }
-    if(check()) P.dirty = true;
+  /* bar chart: items [[label, value|null, colour]] */
+  function bars(c, items, mx, yl, dp){ const x = c.getContext('2d'), w = c.width, h = c.height, L = 78, Bt = 44, T = 20, pw = w - L - 12, ph = h - T - Bt; x.fillStyle = '#fff'; x.fillRect(0,0,w,h); x.font = '600 20px Anuphan, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; for(let k=0;k<=4;k++){ const v = mx*k/4, y = T + ph - ph*k/4; x.strokeStyle = '#E3E8F2'; x.beginPath(); x.moveTo(L, y); x.lineTo(L + pw, y); x.stroke(); x.fillStyle = '#5B6280'; x.fillText(+v.toFixed(2), L - 8, y); } x.save(); x.translate(16, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore(); const n = items.length, bw = Math.min(76, pw/n*.6);
+    items.forEach(([lb, v, col],k)=>{ const cx = L + pw*(k + .5)/n; x.fillStyle = '#1E2340'; x.textAlign = 'center'; x.fillText(lb, cx, h - 20, pw/n - 6); if(v==null) return; const H = ph*clamp(v/mx, 0, 1); x.fillStyle = col || '#4F86D9'; x.fillRect(cx - bw/2, T + ph - H, bw, H); x.fillStyle = '#1E2340'; x.fillText(v.toFixed(dp || 0), cx, T + ph - H - 12); }); }
+
+  /* ----- actions ----- */
+  function act(fn){ P.warn = null; P.say = null; fn(); sync(); refresh(); }
+  const val = id => { const e = $('#' + id); return e ? e.value : ''; };
+  function action(v){
+    if(typeof v==='string' && v.startsWith('mg:')){ const id = v.slice(3), g = mgGet(P.i, id), dn = !!(S.miss[P.i] && S.miss[P.i][id]); P.warn = null; P.say = dn ? 'ภารกิจนี้ทำเสร็จแล้วครับ ✓' : (g ? g[1] : null); P.mg = P.say ? {msg:P.say, t:Date.now()} : null; refresh(); if(!dn && !mgFlash(g)){ const alt = g && g[3] ? g[3] : ''; if(alt){ P.say = alt; P.mg = {msg:alt, t:Date.now()}; refresh(); } } return; }
+    if(P) P.mg = null;
+    if(typeof v==='string' && v.startsWith('help:')){ const a = v.slice(5), so = SOLS[a], d = so && so.f() ? autoHelp('ตัวช่วยคำนวณทีละขั้น', NUM[a].f || NUM[a].tips[0], so.f()) : null; P.warn = null; if(!d){ P.warn = 'ทำการทดลองให้มีข้อมูลในตารางก่อน แล้วค่อยกด 💡 ครับ'; refresh(); return; } helpOpen(d); return; }
+    if(!P) return; const s = P.s;
+    if(v.startsWith('en:')){ sayEn(v.slice(3)); return; }
+    if(v==='camL') camRotate(-Math.PI/7); else if(v==='camR') camRotate(Math.PI/7);
+    else if(v==='zin') camZoom(.82); else if(v==='zout') camZoom(1.2);
+    else if(v==='camReset'){ aim(); refreshUI(); } else if(v==='near'){ if(P.nr) aim(); else zoomIn(); refreshUI(); }
+    else if(v==='resetPart'){ if(S.ps) delete S.ps[P.i]; P = fresh(P.i); build(); }
+    else if(v.startsWith('f:')) act(()=>{ const [,id,r,k] = v.split(':'); (s.f[id] = s.f[id] || {})[r] = +k; s.fbad[id] = (s.fbad[id] || []).filter(x=>x!==r); });
+    else if(v.startsWith('fchk:')) act(()=>fillCheck(v.slice(5)));
+    else if(v.startsWith('fauto:')) act(()=>{ const id = v.slice(6); s.f[id] = {}; FILL[id].rows.forEach(r=>s.f[id][r[0]] = r[3]); fillCheck(id); });
+    else if(v.startsWith('n:')) act(()=>{ const [,id,a] = v.split(':'); checkNum(id, a==='auto' ? String(NUM[id].ans()) : a!=null ? a : val('n_' + id)); });
+    else if(v==='fast') act(()=>{ for(let k=0;k<1200;k++) if(STEP[P.i]) STEP[P.i](.05); });
+    else ACT(v, s);
   }
 
-  /* ----- pointer ----- */
-  let drag = null; const ndc = new THREE.Vector2(), hit = new THREE.Vector3();
-  function pick(e){ const r = R.renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); R.raycaster.setFromCamera(ndc, R.camera); return r; }
+  /* ----- pointer: P.drags = [{o:()=>object, near:px, start(e,d), move(e,d), end(d)}] ; TAP(id) for short taps ----- */
+  let drag = null; const ndc = new THREE.Vector2(), _pl = new THREE.Plane();
+  function pick(e){ const r = R.renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); R.raycaster.setFromCamera(ndc, R.camera); }
+  function planeAt(e, n, p){ pick(e); _pl.setFromNormalAndCoplanarPoint(n, p); return R.raycaster.ray.intersectPlane(_pl, new THREE.Vector3()); }
   function rootOf(o){ while(o && !o.userData.id) o = o.parent; return o; }
-  function axleScreen(rect){ const c = new THREE.Vector3(); P.crank.getWorldPosition(c); c.project(R.camera); return [(c.x*.5+.5)*rect.width + rect.left, (-c.y*.5+.5)*rect.height + rect.top]; }
+  const shown = o => { while(o){ if(!o.visible) return false; o = o.parent; } return true; };
   function bindPointer(){
     const el = R.renderer.domElement;
-    el.addEventListener('pointerdown', e=>{
-      if(!P || drag) return; const rect = pick(e);
-      const h = R.raycaster.intersectObjects(R.world.children, true).find(x=>rootOf(x.object));
-      if(!h) return; const g = rootOf(h.object), id = g.userData.id;
-      e.stopImmediatePropagation(); e.preventDefault();
-      drag = {g, id, x:e.clientX, y:e.clientY, moved:false, pid:e.pointerId, t:performance.now()};
-      if(id==='crank' || id==='gen'){ drag.type = 'crank'; const [cx,cy] = axleScreen(rect); drag.c = [cx,cy]; drag.a = Math.atan2(e.clientY-cy, e.clientX-cx); P.auto = 0; }
-      if(id==='cloud') drag.type = 'cloud';
-      el.classList.add('dragging'); R.controls.enabled = false; try{ el.setPointerCapture(e.pointerId); }catch(_){}
-    }, {capture:true});
-    el.addEventListener('pointermove', e=>{
-      if(!drag || e.pointerId!==drag.pid) return;
-      if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y) > 6) drag.moved = true;
-      if(drag.type==='crank'){
-        const a = Math.atan2(e.clientY-drag.c[1], e.clientX-drag.c[0]); let da = a - drag.a; if(da > Math.PI) da -= Math.PI*2; if(da < -Math.PI) da += Math.PI*2; drag.a = a;
-        const now = performance.now(), dt = Math.max(.008, (now - drag.t)/1000); drag.t = now;
-        P.ang -= da; const w = -da/dt; P.w = P.w*.6 + w*.4; P.lastDrive = now;
-      } else if(drag.type==='cloud' && drag.moved){
-        pick(e); const pl = new THREE.Plane(UP, -P.cloud.position.y); if(R.raycaster.ray.intersectPlane(pl, hit)){ P.cloud.position.x = Math.max(.8, Math.min(4.2, hit.x)); P.cloud.position.z = Math.max(-.8, Math.min(2.2, hit.z)); }
-      }
-    });
-    const end = e=>{
-      if(!drag || e.pointerId!==drag.pid) return;
-      const d = drag; drag = null; el.classList.remove('dragging'); R.controls.enabled = true;
-      if(!d.moved && d.type!=='crank') tap(d.id);
-      refresh();
-    };
+    el.addEventListener('pointerdown', e=>{ if(!P) return; pick(e); let best = null, bd = 1e9;
+      (P.drags || []).forEach(g=>{ const o = g.o(); if(!o || !shown(o) || (g.on && !g.on())) return; const h = R.raycaster.intersectObject(o, true)[0]; const p = scr(o.getWorldPosition(V(0,0,0)).add(g.off || V(0,0,0))), q = Math.hypot(e.clientX - p.x, e.clientY - p.y), sc = h ? h.distance*.01 : q < (g.near || 44) ? 100 + q : 1e9; if(sc < bd){ bd = sc; best = g; } });
+      if(best){ e.stopImmediatePropagation(); R.controls.enabled = false; try{ el.setPointerCapture(e.pointerId); }catch(_){} drag = {k:'d', g:best, x:e.clientX, y:e.clientY, pid:e.pointerId, t:Date.now()}; P.warn = P.say = null; if(best.start) best.start(e, drag); return; }
+      drag = {k:'tap', x:e.clientX, y:e.clientY, pid:e.pointerId, t:Date.now()}; }, {capture:true});
+    el.addEventListener('pointermove', e=>{ if(!drag || drag.k!=='d' || e.pointerId!==drag.pid) return; if(Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.mv = 1; if(drag.mv) drag.g.move(e, drag); });
+    const end = e=>{ if(!drag || e.pointerId!==drag.pid) return; const d = drag; drag = null; R.controls.enabled = true; if(d.k==='d'){ if(!d.mv && d.g.tap){ d.g.tap(); return; } if(d.g.end) d.g.end(d); sync(); refresh(); return; } if(e.type==='pointercancel' || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || Date.now() - d.t > 700) return;
+      pick(e); const f = R.raycaster.intersectObjects(R.world.children, true).filter(x=>shown(x.object)).map(x=>rootOf(x.object)).find(Boolean); if(f && typeof TAP==='function') TAP(f.userData.id, P.s); };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-  }
-  function tap(id){
-    const s = P.s;
-    if(id==='gate'){ s.gate = !s.gate; }
-    if(id==='windT'){ s.wind = (s.wind + 1) % 4; }
-    if(id==='plant'){ s.burn = !s.burn; }
-    if(P.i===2 && DEV[id]){ if(id==='fridge') s.door = !s.door; else s.on[id] = !s.on[id]; }
-    if(id && id.startsWith('haz') && !s.fix[id]){ s.fix[id] = 1; toast({hazStrip:'ถอดปลั๊กที่ไม่ใช้ออกแล้ว ไม่เสียบเกินกำลัง', hazWire:'เปลี่ยนสายไฟเส้นใหม่แล้ว (ผู้ใหญ่ช่วยเปลี่ยน)', hazWet:'เช็ดน้ำให้แห้ง ย้ายแก้วออกห่างเต้ารับแล้ว'}[id]); }
   }
 
   /* ----- loop ----- */
@@ -1691,44 +1777,26 @@ const Lab = (function(){
     const dt = Math.min(.05, (t-last)/1000 || 0); last = t;
     R.controls.update();
     if(P){
-      const s = P.s;
-      if(P.i===0){
-        if(P.auto > 0){ P.autoT -= dt; P.w += (P.auto - P.w)*Math.min(1, dt*4); if(P.autoT <= 0) P.auto = 0; P.ang += P.w*dt; }
-        else if(!(drag && drag.type==='crank') || performance.now() - (P.lastDrive||0) > 120){ P.w *= Math.max(0, 1 - 2.5*dt); if(Math.abs(P.w) < .05) P.w = 0; if(!(drag && drag.type==='crank')) P.ang += P.w*dt; }
-        P.crank.rotation.z = P.ang; P.rotor.rotation.z = P.ang*2.5;
-        setBulb(P.bulb, brightOf(P.w));
-        uiT += dt; if(uiT > .12){ uiT = 0; updateLive(); }
-      }
-      if(P.i===1){
-        const p = powers(), tot = p.water + p.wind + p.solar + p.fuel;
-        P.stream.visible = s.gate; P.gate.position.y = s.gate ? .55 : .25;
-        P.wheel.rotation.x -= (s.gate ? 4 : 0)*dt; P.rotorW.rotation.z -= s.wind*1.6*dt;
-        P.furnace.material.emissiveIntensity = s.burn ? .9 + Math.sin(t/90)*.2 : 0;
-        if(s.burn && Math.random() < dt*7){ const sm = P.smoke.find(x=>!x.visible); if(sm){ sm.visible = true; sm.position.set(3.32 + (Math.random()-.5)*.1, TABLE_Y+1.85, -1.65); sm.userData = {life:0, max:3, v:V(.12 + Math.random()*.05, .45, (Math.random()-.5)*.1)}; } }
-        P.smoke.forEach(sm=>{ if(!sm.visible) return; const u = sm.userData; u.life += dt; if(u.life > u.max){ sm.visible = false; return; } sm.position.addScaledVector(u.v, dt); const f = u.life/u.max, sc = .4 + f*1.4; sm.scale.set(sc,sc,1); sm.material.opacity = .5*(1-f); });
-        const lit = Math.max(0, Math.min(6, Math.floor(tot/1.6 + 1e-6)));
-        if(lit !== P.lit){ P.lit = lit; P.dirty = true; }
-        P.houses.forEach((h,k)=>{ h.userData.win.material.emissiveIntensity = k < lit ? 1.2 : 0; });
-        uiT += dt; if(uiT > .3){ uiT = 0; if(check()) P.dirty = true; }
-      }
-      if(P.i===2){
-        const d = P.dev;
-        const lampSet = (g, on) => { g.userData.shade.material.emissiveIntensity = on ? .9 : 0; g.userData.light.intensity = on ? 1.4 : 0; };
-        lampSet(d.lightB, s.on.lightB); lampSet(d.lightL, s.on.lightL);
-        if(s.on.fan) d.fan.userData.blades.rotation.z -= dt*14;
-        d.pc.userData.screen.material.emissiveIntensity = s.on.pc ? .9 : 0;
-        d.tv.userData.screen.material.emissiveIntensity = s.on.tv ? .8 + Math.sin(t/300)*.15 : 0;
-        d.ac.userData.flow.visible = s.on.ac; d.ac.userData.flow.children.forEach((f,k)=>{ f.position.y = -.35 - ((t/600 + k*.25) % 1)*.6; f.material.opacity = s.on.ac ? .8 - ((t/600 + k*.25) % 1)*.8 : 0; });
-        const hg = d.fridge.userData.hinge; const target = s.door ? -1.6 : 0; hg.rotation.y += (target - hg.rotation.y)*Math.min(1, dt*6);
-        Object.entries(P.haz).forEach(([k,g])=>{ const fixed = s.fix[k]; if(g.userData.spark){ g.userData.spark.visible = !fixed; g.userData.spark.material.opacity = .5 + Math.random()*.5; }
-          if(k==='hazStrip') g.children.forEach((c,j)=>{ if(j>=3 && j<=5) c.visible = !fixed; });
-          if(k==='hazWire') g.userData.cu.visible = !fixed;
-          if(k==='hazWet'){ g.userData.puddle.visible = !fixed; g.userData.cup.visible = !fixed; } });
-      }
+      P.tt += dt; if(STEP[P.i]) STEP[P.i](dt);
+      uiT += dt; if(uiT > .3){ uiT = 0; if(check()) refresh(); else if(!(document.activeElement && document.activeElement.tagName==='INPUT')) refreshUI(); }
       if(P.dirty){ P.dirty = false; refresh(); }
       placeLabels();
     }
     R.renderer.render(R.scene, R.camera);
+  }
+
+  /* ----- labels ----- */
+  function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
+  const v3 = new THREE.Vector3();
+  function placeLabels(){
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
+    box.querySelectorAll('[data-l]').forEach(el=>{
+      const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
+      if(!t || !l.obj.visible){ el.hidden = true; return; }
+      l.obj.getWorldPosition(v3); v3.y += l.dy; v3.project(R.camera);
+      el.style.transform = `translate(${(v3.x*.5+.5)*w}px, ${(-v3.y*.5+.5)*h}px) translate(-50%,-100%)`;
+      el.hidden = v3.z > 1; if(el.textContent !== t) el.textContent = t;
+    });
   }
   function resize(){ const box = $('#stage'); if(!box || !R) return; const w = box.clientWidth, h = box.clientHeight; if(!w || !h) return; R.renderer.setSize(w, h, false); R.camera.aspect = w/h; { const f0 = R.camera.userData.f0 || (R.camera.userData.f0 = R.camera.fov), a = w/h; R.camera.fov = a < 1.25 ? Math.min(80, 2*Math.atan(Math.tan(f0*Math.PI/360)*1.25/a)*180/Math.PI) : f0; } R.camera.updateProjectionMatrix(); }
   function camRotate(a){ const off = R.camera.position.clone().sub(R.controls.target); off.applyAxisAngle(UP, a); R.camera.position.copy(R.controls.target).add(off); }
@@ -1746,22 +1814,7 @@ const Lab = (function(){
     },
     stop(){ if(R){ R.active = false; if(R.ro) R.ro.disconnect(); } },
     refreshUI(){ if(P){ P.ctrlSig = ''; refreshUI(); } },
-    action(v){
-    if(typeof v==='string' && v.startsWith('mg:')){ const id = v.slice(3), g = mgGet(P.i, id), dn = !!(S.miss[P.i] && S.miss[P.i][id]); P.warn = null; P.say = dn ? 'ภารกิจนี้ทำเสร็จแล้วครับ ✓' : (g ? g[1] : null); P.mg = P.say ? {msg:P.say, t:Date.now()} : null; refresh(); if(!dn && !mgFlash(g)){ const nx = (PARTS[P.i].miss.find(x=>!(S.miss[P.i] && S.miss[P.i][x[0]])) || [])[0]; const alt = g && g[3] ? g[3] : (g && nx && nx!==id ? g[1] + ' (ทำข้อที่มี ▶ ทำต่อ ให้เสร็จก่อนนะครับ)' : ''); if(alt){ P.say = alt; P.mg = {msg:alt, t:Date.now()}; refresh(); } } return; }
-    if(P) P.mg = null;
-      if(!P) return; const s = P.s;
-      if(v==='camL') camRotate(-Math.PI/7); else if(v==='camR') camRotate(Math.PI/7);
-      else if(v==='zin') camZoom(.82); else if(v==='zout') camZoom(1.2);
-      else if(v==='camReset'){ R.camera.position.copy(CAMS[P.i].pos); R.controls.target.copy(CAMS[P.i].tgt); }
-      else if(v==='resetPart'){ if(S.ps) delete S.ps[P.i]; P = fresh(P.i); build(); }
-      else if(v==='slow'){ P.auto = 4; P.autoT = 4; }
-      else if(v==='fast'){ P.auto = 14; P.autoT = 4; }
-      else if(v==='halt'){ P.auto = 0; P.w = 0; refresh(); }
-      else if(v.startsWith('t:')){ const k = v.slice(2); if(k.startsWith('on.')) s.on[k.slice(3)] = !s.on[k.slice(3)]; else s[k] = !s[k]; refresh(); }
-      else if(v==='w+' || v==='w-'){ s.wind = Math.max(0, Math.min(3, s.wind + (v==='w+'?1:-1))); refresh(); }
-      else if(v==='cloud'){ if(covered()) P.cloud.position.set(3.9, 2.6, 1.8); else P.cloud.position.set(2.6, 2.6, .75); refresh(); }
-      else if(v==='temp+' || v==='temp-'){ s.temp = Math.max(18, Math.min(28, s.temp + (v==='temp+'?1:-1))); refresh(); }
-    }
+    action
   };
 })();
 

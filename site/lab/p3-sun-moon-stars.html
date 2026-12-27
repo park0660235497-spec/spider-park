@@ -427,6 +427,8 @@ body.fullon .linebox{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kit/labkit.js"></script>
+<style>.calc[hidden]{display:none}.miss,.miss .mbtn{font-size:16.5px;line-height:1.5}.eqq{font-size:17px;line-height:1.5}.eqb{font-size:16.5px;min-height:50px}.eqwhy,.eqh{font-size:15.5px;line-height:1.55}.eqstep,.eqlock{font-size:15px}#pMiss h2,#pCtrl h2,#pRes h2{font-size:18px}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -482,99 +484,82 @@ function moodOf(mood, msg){
   return mood;
 }
 
-/* ---------- lab content: ป.3 ดวงอาทิตย์ ดวงจันทร์ และดาว ---------- */
-const CONF = {
-  title:'ดวงอาทิตย์ ดวงจันทร์ และดาว', short:'ป.3 ดวงอาทิตย์ ดวงจันทร์ และดาว', subject:'วิทยาศาสตร์ ป.3',
-  tags:['วิทยาศาสตร์ ป.3','โลกและอวกาศ','ห้องแลป 3 มิติ'],
-  sub:'เลื่อนเวลาดูดวงอาทิตย์ขึ้นและตก เงาไม้ที่เปลี่ยนไป ท้องฟ้ายามค่ำคืน หมุนลูกโลกดูว่ากลางวันกลางคืนเกิดได้อย่างไร และใช้ดวงอาทิตย์หาทิศ',
-  key:'parkilab-p3-sun-v1', file:'ParK_iLab-P3-sun-worksheet.pdf',
-  hint:'ลากดวงอาทิตย์ ลูกโลก หรือเด็กเพื่อเปลี่ยน · ลากพื้นที่ว่างเพื่อหมุนมุมมอง',
-  observe:'เลื่อนเวลา หมุนลูกโลก และหันตัวเด็กตามภารกิจ สังเกตตำแหน่งดวงอาทิตย์ เงา และด้านสว่างของโลก',
+/* ---------- lab content: ม.6 ฟิสิกส์ บทที่ 18 ฟิสิกส์นิวเคลียร์และอนุภาค ---------- */
+const CONF = {uni:true, resCard:'C', jr:true, senior:true, hs:true, send:'https://script.google.com/macros/s/AKfycbzikSz5G1vHksJ930PgTfCjj8UQRh4q4jCm4Z2dGH_9rlI327igHxsSuS1nQxDOSg33/exec',
+  title:'ดวงอาทิตย์ ดวงจันทร์ และดาว', short:'ป.3 การขึ้นตกของดวงอาทิตย์ กลางวันกลางคืน ทิศ และประโยชน์ของดวงอาทิตย์', subject:'วิทยาศาสตร์ ป.3',
+  tags:['วิทยาศาสตร์ ป.3','ดวงอาทิตย์','ห้องแลป 3 มิติ'],
+  sub:'วัดเงาไม้ หมุนลูกโลก หาทิศจากดวงอาทิตย์ ดูดาวเมื่อปิดไฟ และเทียบของกลางแดดกับในร่ม',
+  key:'parkilab-p3-sun-v2', sheetLab:'ดวงอาทิตย์ ดวงจันทร์ และดาว ป.3', file:'ParK_iLab-P3-sun-worksheet.pdf',
+  hint:'กดปุ่มด้านบนเพื่อทดลอง · ลากเพื่อหมุนดูรอบโต๊ะ',
+  observe:'สังเกตตำแหน่งดวงอาทิตย์ เงา และด้านสว่างของโลก',
   guide:[
-    {h:'จุดประสงค์', li:['อธิบายเส้นทางการขึ้นและตกของดวงอาทิตย์ และการเปลี่ยนแปลงของเงา','อธิบายว่ากลางวันและกลางคืนเกิดจากการหมุนรอบตัวเองของโลก โดยใช้แบบจำลอง','ใช้ตำแหน่งการขึ้นและตกของดวงอาทิตย์ในการบอกทิศ และบอกความสำคัญของดวงอาทิตย์']},
-    {h:'ใช้ห้องแลป 3 มิติอย่างไร', li:['ตอนที่ 1 <b>ลากดวงอาทิตย์</b> ไปทางซ้ายขวา หรือเลื่อนแถบเวลา หรือกดเล่นให้เวลาเดินเอง','ตอนที่ 2 <b>ลากลูกโลกไปทางขวา</b> เพื่อหมุนจากทิศตะวันตกไปทิศตะวันออก หรือกดปุ่มให้หมุนเอง','ตอนที่ 3 <b>ลากตัวเด็กไปทางซ้ายขวา</b> เพื่อหันหน้า และ<b>ลากป้ายทิศ</b> ไปวางบนวงกลมรอบตัวเด็ก','<b>ลากพื้นที่ว่าง</b> เพื่อหมุนมุมมอง ใช้นิ้วสองนิ้วหรือลูกกลิ้งเมาส์เพื่อซูม']},
+    {h:'จุดประสงค์', li:['บอกทิศที่ดวงอาทิตย์ขึ้นและตก','อธิบายการเกิดกลางวันกลางคืน','หาทิศจากดวงอาทิตย์','บอกประโยชน์ของดวงอาทิตย์']},
+    {h:'ใช้ห้องแลป 3 มิติอย่างไร', li:['กดปุ่มบนภาพเพื่อเปลี่ยนเวลา','กดดูใกล้ ๆ เพื่อดูให้ชัด','ถ้าติดให้แตะที่ชื่อภารกิจ']},
     'POE',
-    {h:'ข้อควรระวังเมื่อสังเกตจริง', li:['ห้ามมองดวงอาทิตย์โดยตรง หรือมองผ่านกล้องส่องทางไกล อาจทำให้ตาบอดได้','สังเกตเงาแทนการมองดวงอาทิตย์','ออกไปสังเกตกลางแจ้งควรสวมหมวกและดื่มน้ำ']}
+    {h:'ข้อควรระวังเมื่อทดลองจริง', li:['ห้ามมองดวงอาทิตย์ด้วยตาเปล่า','อยู่กลางแดดนาน ๆ ให้ใส่หมวกและดื่มน้ำ']}
   ]
 };
-
-const figMorning = `<svg width="100%" height="130" viewBox="0 0 300 130" aria-hidden="true" style="max-width:320px"><rect x="0" y="96" width="300" height="34" fill="#CFE8BF"/>
-  <circle cx="262" cy="70" r="16" fill="#FFC94D"/><text x="262" y="122" text-anchor="middle" font-size="13" fill="#3D4466" font-family="sans-serif">ตะวันออก</text><text x="30" y="122" text-anchor="middle" font-size="13" fill="#3D4466" font-family="sans-serif">ตะวันตก</text>
-  <rect x="146" y="40" width="6" height="58" fill="#8C6B45"/><text x="150" y="30" text-anchor="middle" font-size="12" fill="#3D4466" font-family="sans-serif">ไม้ปักดิน</text></svg>`;
-
 const QUIZ = [
-  {q:'ดวงอาทิตย์ขึ้นทางทิศใด', o:['ทิศเหนือ','ทิศใต้','ทิศตะวันออก','ทิศตะวันตก'], a:2, why:'ดวงอาทิตย์ขึ้นทางทิศตะวันออกทุกวัน'},
-  {q:'ดวงอาทิตย์ตกทางทิศใด', o:['ทิศตะวันตก','ทิศตะวันออก','ทิศเหนือ','ทิศใต้'], a:0, why:'ดวงอาทิตย์ตกทางทิศตะวันตกทุกวัน'},
-  {q:'ตอนเที่ยงวัน ดวงอาทิตย์อยู่ตำแหน่งใดบนท้องฟ้า', o:['ใกล้ขอบฟ้าทิศตะวันออก','สูงเกือบตรงศีรษะ','ใกล้ขอบฟ้าทิศตะวันตก','มองไม่เห็นดวงอาทิตย์'], a:1, why:'ตอนเที่ยงวันดวงอาทิตย์อยู่สูงที่สุด เกือบตรงศีรษะ เงาจึงสั้นที่สุด'},
-  {q:'ตอนเช้าดวงอาทิตย์อยู่ตามภาพ เงาของไม้ปักดินจะชี้ไปทางทิศใด', fig:figMorning, o:['ทิศตะวันออก','ทิศตะวันตก','ไม่มีเงา','ชี้ขึ้นฟ้า'], a:1, why:'เงาจะเกิดด้านตรงข้ามกับดวงอาทิตย์ ตอนเช้าดวงอาทิตย์อยู่ทิศตะวันออก เงาจึงชี้ไปทิศตะวันตก'},
-  {q:'กลางวันและกลางคืนเกิดจากอะไร', o:['ดวงอาทิตย์ดับแล้วติดใหม่','เมฆบังดวงอาทิตย์','โลกหมุนรอบตัวเอง','ดวงจันทร์บังดวงอาทิตย์'], a:2, why:'โลกหมุนรอบตัวเอง ด้านที่หันเข้าหาดวงอาทิตย์เป็นกลางวัน ด้านที่หันออกเป็นกลางคืน'},
-  {q:'โลกหมุนรอบตัวเองจากทิศใดไปทิศใด', o:['ตะวันออกไปตะวันตก','ตะวันตกไปตะวันออก','เหนือไปใต้','ใต้ไปเหนือ'], a:1, why:'โลกหมุนจากทิศตะวันตกไปทิศตะวันออก เราจึงเห็นดวงอาทิตย์ขึ้นทางทิศตะวันออก'},
-  {q:'โลกหมุนรอบตัวเองครบ 1 รอบ ใช้เวลาประมาณเท่าใด', o:['1 ชั่วโมง','1 วัน','1 เดือน','1 ปี'], a:1, why:'โลกหมุนรอบตัวเองครบ 1 รอบ ใช้เวลาประมาณ 1 วัน หรือ 24 ชั่วโมง'},
-  {q:'ด้านของโลกที่หันเข้าหาดวงอาทิตย์จะเป็นอย่างไร', o:['กลางคืน','กลางวัน','มืดตลอดเวลา','หนาวที่สุด'], a:1, why:'ด้านที่หันเข้าหาดวงอาทิตย์ได้รับแสง จึงเป็นกลางวัน'},
-  {q:'ยืนหันหน้าไปทางที่ดวงอาทิตย์ขึ้น มือซ้ายจะชี้ไปทางทิศใด', o:['ทิศเหนือ','ทิศใต้','ทิศตะวันตก','ทิศตะวันออก'], a:0, why:'หันหน้าไปทิศตะวันออก ข้างหลังคือทิศตะวันตก มือซ้ายชี้ทิศเหนือ มือขวาชี้ทิศใต้'},
-  {q:'ข้อใดไม่ใช่ประโยชน์ของดวงอาทิตย์', o:['ให้แสงสว่าง','ให้ความอบอุ่น','ช่วยให้พืชสร้างอาหาร','ทำให้แม่เหล็กดูดเหล็ก'], a:3, why:'ดวงอาทิตย์ให้แสง ความร้อน และช่วยให้พืชสร้างอาหาร แต่แม่เหล็กดูดเหล็กได้เองโดยไม่เกี่ยวกับดวงอาทิตย์'}
+  {q:'ดวงอาทิตย์ขึ้นทางทิศใด', o:['ตะวันออก','ตะวันตก','เหนือ','ใต้'], a:0, why:'และตกทางทิศตะวันตก'},
+  {q:'ตอนเช้าดวงอาทิตย์อยู่ทางตะวันออก เงาจะอยู่ทางทิศใด', o:['ตะวันตก','ตะวันออก','ไม่มีเงาเลย','อยู่บนท้องฟ้า'], a:0, why:'เงาอยู่ตรงข้ามกับดวงอาทิตย์'},
+  {q:'เงาสั้นที่สุดเวลาใด', o:['เที่ยงวัน','ตอนเช้า','ตอนเย็น','เที่ยงคืน'], a:0, why:'ดวงอาทิตย์อยู่สูงที่สุด'},
+  {q:'กลางวันและกลางคืนเกิดจากอะไร', o:['โลกหมุนรอบตัวเอง','ดวงอาทิตย์ดับตอนกลางคืน','เมฆบังดวงอาทิตย์','ดวงจันทร์บังดวงอาทิตย์'], a:0, why:'ด้านที่หันเข้าหาดวงอาทิตย์เป็นกลางวัน'},
+  {q:'โลกหมุนรอบตัวเอง 1 รอบใช้เวลาเท่าใด', o:['24 ชั่วโมง','12 ชั่วโมง','7 วัน','365 วัน'], a:0, why:'เท่ากับ 1 วัน'},
+  {q:'ประเทศไทยเป็นเที่ยงวัน อีกฟากหนึ่งของโลกเป็นเวลาใด', o:['กลางคืน','เที่ยงวัน','ตอนเช้าสาย','บ่ายสามโมง'], a:0, why:'อีกฟากหันออกจากดวงอาทิตย์'},
+  {q:'ตอนเช้าหันหน้าไปทางดวงอาทิตย์ มือซ้ายคือทิศใด', o:['เหนือ','ใต้','ตะวันออก','ตะวันตก'], a:0, why:'หันหน้าไปตะวันออก ซ้ายมือคือทิศเหนือ'},
+  {q:'ทำไมกลางวันจึงมองไม่เห็นดาว', o:['แสงอาทิตย์สว่างกว่ามาก','ดาวหายไปจากท้องฟ้า','ดาวหลับในเวลากลางวัน','ดาวตกลงไปหลังภูเขา'], a:0, why:'ดาวยังอยู่ แต่ท้องฟ้าสว่างจนมองไม่เห็น'},
+  {q:'สิ่งใดไม่มีแสงในตัวเอง', o:['ดวงจันทร์','ดวงอาทิตย์','ดาวฤกษ์','เปลวเทียน'], a:0, why:'ดวงจันทร์สะท้อนแสงจากดวงอาทิตย์'},
+  {q:'ข้อใดเป็นประโยชน์ของดวงอาทิตย์', o:['ช่วยให้ผ้าแห้งเร็ว','ทำให้เกิดกลางคืน','ทำให้น้ำเย็นลง','ทำให้ต้นไม้ใบเหลือง'], a:0, why:'ดวงอาทิตย์ให้แสงและความร้อน'}
 ];
-
 const PARTS = [
-  {k:'ตอนที่ 1', t:'ดวงอาทิตย์ขึ้นและตก', d:'เลื่อนเวลาตั้งแต่เช้าจนค่ำ ดูว่าดวงอาทิตย์ขึ้นและตกทิศใด เงาไม้เปลี่ยนไปอย่างไร และกลางคืนเห็นอะไร', time:'ประมาณ 15 นาที', bg:'#FFF4D6',
-   pred:{q:'คิดว่าดวงอาทิตย์ขึ้นทางทิศใด', o:['ตะวันออก','ตะวันตก','เหนือ','ใต้']},
-   miss:[['rise','เลื่อนเวลาให้ดวงอาทิตย์ขึ้น ดูว่าขึ้นทิศใด'],['noon','ดูดวงอาทิตย์และเงาตอนเที่ยง'],['set','เลื่อนเวลาให้ดวงอาทิตย์ตก ดูว่าตกทิศใด'],['night','เลื่อนไปกลางคืน ดูท้องฟ้า'],['shadow','บันทึกตำแหน่งเงาไม้ 3 เวลา']]},
-  {k:'ตอนที่ 2', t:'กลางวันและกลางคืน', d:'หมุนลูกโลกที่มีแสงจากดวงอาทิตย์ส่องด้านเดียว ดูว่าประเทศไทยเป็นกลางวันหรือกลางคืน', time:'ประมาณ 15 นาที', bg:'#EAF0FE',
-   pred:{q:'คิดว่าเหตุใดจึงเกิดกลางวันและกลางคืน', o:['โลกหมุนรอบตัวเอง','ดวงอาทิตย์ดับแล้วติดใหม่','เมฆบังดวงอาทิตย์']},
-   miss:[['morning','หมุนให้ประเทศไทยเป็นตอนเช้า'],['day','หมุนให้ประเทศไทยเป็นเที่ยงวัน'],['night','หมุนให้ประเทศไทยเป็นเที่ยงคืน'],['spin','หมุนโลกจากตะวันตกไปตะวันออกครบ 1 รอบ']]},
-  {k:'ตอนที่ 3', t:'ใช้ดวงอาทิตย์หาทิศ', d:'หันตัวเด็กไปทางดวงอาทิตย์ขึ้นและตก แล้ววางป้ายทิศทั้ง 4 ให้ถูก', time:'ประมาณ 15 นาที', bg:'#E3F7EF',
-   pred:{q:'ถ้าหันหน้าไปทางดวงอาทิตย์ขึ้น มือซ้ายจะชี้ทิศใด', o:['ทิศเหนือ','ทิศใต้','ทิศตะวันตก']},
-   miss:[['faceE','ตอนเช้า หันหน้าเด็กไปทางดวงอาทิตย์ขึ้น'],['cards','วางป้ายทิศทั้ง 4 ให้ถูก'],['faceW','ตอนเย็น หันหน้าเด็กไปทางดวงอาทิตย์ตก']]}
+  {k:'ตอนที่ 1', t:'เงาไม้บอกเวลา', d:'เปลี่ยนเวลา 5 ช่วง แล้ววัดเงาของไม้', time:'ประมาณ 10 นาที', bg:'#FFF1CC',
+   pred:{q:'เงาของไม้สั้นที่สุดเวลาใด', o:['12.00 น.','8.00 น.','16.00 น.'], a:0}, why:{why:'คนสมัยก่อนดูเวลาจากเงาด้วยนาฬิกาแดด', find:'ทิศและความยาวของเงาเปลี่ยนอย่างไรใน 1 วัน', how:'เงาอยู่ตรงข้ามดวงอาทิตย์ ดวงอาทิตย์ยิ่งสูง เงายิ่งสั้น', steps:['เลือกเวลา','ดูดวงอาทิตย์','วัดเงา','ทำครบ 5 เวลา']}, refl:{q:'อยากหลบแดดบ่ายหลังบ้าน ควรอยู่ด้านใดของบ้าน', o:['ด้านตะวันออก','ด้านตะวันตก','บนหลังคา'], a:0, why:'บ่ายดวงอาทิตย์อยู่ตะวันตก เงาบ้านจึงทอดไปตะวันออก'},
+   miss:[['t5','วัดเงาครบ 5 เวลา'],['n','เปรียบเทียบความยาวเงา'],['sum','สรุปดวงอาทิตย์กับเงา']]},
+  {k:'ตอนที่ 2', t:'กลางวันกลางคืน', d:'หมุนลูกโลกหน้าโคมไฟ แล้วดูว่าประเทศไทยสว่างหรือมืด', time:'ประมาณ 8 นาที', bg:'#DDE9FD',
+   pred:{q:'ด้านของโลกที่หันเข้าหาดวงอาทิตย์เป็นอย่างไร', o:['กลางวัน','กลางคืน','มืดสลับสว่าง'], a:0}, why:{why:'โทรหาญาติที่อเมริกาตอนเที่ยง ที่โน่นเป็นกลางคืน', find:'ทำไมจึงมีกลางวันและกลางคืน', how:'โลกหมุนรอบตัวเอง แต่ละที่จึงผ่านด้านสว่างและด้านมืด', steps:['หมุนโลก','ดูหมุดประเทศไทย','ดู 4 เวลา','สรุป']}, refl:{q:'ถ้าโลกหยุดหมุน จะเกิดอะไรขึ้น', o:['ด้านหนึ่งสว่างนานมาก','ทุกที่สว่างเท่ากันหมด','ดวงอาทิตย์จะดับลง'], a:0, why:'ด้านที่หันหาดวงอาทิตย์จะเป็นกลางวันนานหลายเดือน'},
+   miss:[['h4','ดูครบ 4 เวลา'],['sum','สรุปการเกิดกลางวันกลางคืน']]},
+  {k:'ตอนที่ 3', t:'หาทิศจากดวงอาทิตย์', d:'หันหน้าไปหาดวงอาทิตย์ แล้ววางป้ายทิศให้ถูก', time:'ประมาณ 8 นาที', bg:'#DDF0D2',
+   pred:{q:'เช้าหันหน้าไปหาดวงอาทิตย์ ข้างหลังคือทิศใด', o:['ตะวันตก','เหนือ','ใต้'], a:0}, why:{why:'รู้ทิศช่วยให้ไม่หลงทาง แม้ไม่มีเข็มทิศ', find:'ใช้ดวงอาทิตย์หาทิศทั้ง 4 ได้อย่างไร', how:'เช้าดวงอาทิตย์อยู่ตะวันออก เย็นอยู่ตะวันตก', steps:['หันหาดวงอาทิตย์ตอนเช้า','วางป้าย 4 ทิศ','หันหาดวงอาทิตย์ตอนเย็น','วางป้ายอีกครั้ง']}, refl:{q:'ตอนเที่ยงใช้ดวงอาทิตย์หาทิศได้ง่ายไหม', o:['ไม่ง่าย เพราะอยู่เหนือศีรษะ','ง่ายมาก เพราะอยู่ตะวันออกพอดี','ง่ายมาก เพราะอยู่ตะวันตกพอดี'], a:0, why:'ดวงอาทิตย์อยู่สูงมาก จึงบอกทิศได้ยาก'},
+   miss:[['am','วางป้ายทิศตอนเช้า'],['pm','วางป้ายทิศตอนเย็น'],['sum','สรุปการหาทิศ']]},
+  {k:'ตอนที่ 4', t:'ดาวอยู่ที่ไหนตอนกลางวัน', d:'หรี่ไฟห้อง แล้วนับดาวบนกล่องดาว', time:'ประมาณ 7 นาที', bg:'#E1E7FD',
+   pred:{q:'เปิดไฟห้องสว่าง จะเห็นดาวบนกล่องเป็นอย่างไร', o:['เห็นน้อยลง','เห็นมากขึ้น','เห็นเท่าเดิม'], a:0}, why:{why:'ในเมืองแสงไฟมาก จึงเห็นดาวน้อยกว่าบนภูเขา', find:'ความสว่างรอบตัวมีผลต่อการมองเห็นดาวอย่างไร', how:'แสงที่สว่างกว่ากลบแสงดาว', steps:['เปิดไฟสว่าง','หรี่ไฟ','ปิดไฟ','นับดาว']}, refl:{q:'อยากดูดาวให้ได้มาก ควรไปที่ใด', o:['ภูเขาที่มืดและไกลเมือง','กลางเมืองที่มีไฟถนนมาก','สนามกีฬาที่เปิดไฟ'], a:0, why:'ที่มืดไม่มีแสงอื่นมากลบแสงดาว'},
+   miss:[['l3','นับดาวครบ 3 ระดับแสง'],['mn','ส่องไฟฉายที่ดวงจันทร์จำลอง'],['sum','สรุปเรื่องแสงดาว']]},
+  {k:'ตอนที่ 5', t:'กลางแดดกับในร่ม', d:'วางของเหมือนกันกลางแดดและในร่ม แล้วเปรียบเทียบ', time:'ประมาณ 8 นาที', bg:'#FDE3D3',
+   pred:{q:'ผ้าเปียกตากที่ใดแห้งเร็วกว่า', o:['กลางแดด','ในร่ม','เท่ากัน'], a:0}, why:{why:'ชาวนาตากข้าวกลางแดด เพื่อให้แห้งและเก็บได้นาน', find:'แสงและความร้อนจากดวงอาทิตย์ทำอะไรได้บ้าง', how:'ความร้อนทำให้น้ำระเหย แสงช่วยให้พืชสร้างอาหาร', steps:['เลือกสิ่งของ','เริ่มจับเวลา','ดูผลสองฝั่ง','ทำครบ 3 อย่าง']}, refl:{q:'ถ้าไม่มีดวงอาทิตย์ โลกจะเป็นอย่างไร', o:['มืดและหนาวจัด พืชอยู่ไม่ได้','สว่างด้วยแสงดวงจันทร์แทน','อุ่นเท่าเดิมและมีดาวมากขึ้น'], a:0, why:'ดวงอาทิตย์เป็นแหล่งแสงและความร้อนของโลก'},
+   miss:[['e3','เปรียบเทียบครบ 3 อย่าง'],['sum','สรุปประโยชน์ของดวงอาทิตย์']]}
 ];
 const PART_ART = [
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><path d="M20 90 Q100 -10 180 90" stroke="#E8B84A" stroke-width="3" stroke-dasharray="6 6" fill="none"/><circle cx="52" cy="46" r="14" fill="#FFC94D"/><rect x="0" y="90" width="200" height="20" fill="#CFE8BF"/><rect x="98" y="64" width="4" height="27" fill="#8C6B45"/><path d="M98 90 L70 92" stroke="#5B6280" stroke-width="4" opacity=".5"/></svg>`,
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect width="200" height="110" fill="#1B2246"/><circle cx="24" cy="55" r="16" fill="#FFC94D"/><circle cx="130" cy="55" r="36" fill="#4C7BE0"/><path d="M130 19 a36 36 0 0 1 0 72z" fill="#16204A" opacity=".75"/><circle cx="170" cy="20" r="1.5" fill="#fff"/><circle cx="186" cy="80" r="1.5" fill="#fff"/></svg>`,
-  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="0" y="80" width="200" height="30" fill="#CFE8BF"/><circle cx="178" cy="48" r="12" fill="#FFC94D"/><circle cx="100" cy="40" r="10" fill="#F2C29B"/><rect x="92" y="50" width="16" height="26" rx="5" fill="#3B6FD8"/><text x="100" y="104" text-anchor="middle" font-size="13" fill="#1D6B4F" font-family="sans-serif">ตะวันออก →</text></svg>`
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="88" rx="90" ry="18" fill="#A9CF7E"/><circle cx="164" cy="28" r="18" fill="#FFC22E"/><path d="M100 88 V36" stroke="#8A5A34" stroke-width="8" stroke-linecap="round"/><path d="M98 88 L34 90" stroke="#4C5E3A" stroke-width="8" stroke-linecap="round" opacity=".7"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><circle cx="24" cy="54" r="20" fill="#FFC22E"/><path d="M52 36 H78 M52 54 H78 M52 72 H78" stroke="#FFC22E" stroke-width="5"/><circle cx="136" cy="54" r="44" fill="#3E8AD0"/><path d="M118 26 Q140 34 128 50 Q150 58 140 82 Q120 76 116 56 Q104 42 118 26" fill="#7FA25A"/><path d="M136 10 A44 44 0 0 1 136 98 Z" fill="#0E1730" opacity=".78"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="58" r="46" fill="#F7F0DC" stroke="#B0883C" stroke-width="5"/><path d="M100 18 L110 58 L100 98 L90 58 Z" fill="#D8322B"/><path d="M60 58 L100 48 L140 58 L100 68 Z" fill="#2F6BD8"/><circle cx="178" cy="24" r="14" fill="#FFC22E"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="10" width="160" height="90" rx="8" fill="#141B3A"/><g fill="#FFF6CC"><circle cx="50" cy="34" r="3"/><circle cx="82" cy="24" r="2"/><circle cx="70" cy="58" r="4"/><circle cx="110" cy="40" r="3"/><circle cx="96" cy="78" r="2.5"/><circle cx="132" cy="80" r="3"/><circle cx="46" cy="82" r="2"/></g><path d="M156 28 A20 20 0 1 0 164 62 A16 16 0 0 1 156 28" fill="#F2E9C8"/></svg>`,
+  `<svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><rect width="100" height="110" fill="#FFE9A8"/><rect x="100" width="100" height="110" fill="#B9C6D8"/><circle cx="24" cy="20" r="13" fill="#FFB81E"/><path d="M10 40 H190" stroke="#8A5A34" stroke-width="4"/><path d="M34 40 H78 V88 H34 Z" fill="#E8486A"/><path d="M124 40 H168 V88 H124 Z" fill="#A83350"/><g fill="#2E7BE0"><circle cx="134" cy="98" r="4"/><circle cx="148" cy="102" r="4"/><circle cx="160" cy="97" r="4"/></g></svg>`
 ];
-
-const DIR4 = ['ตะวันออก','ตะวันตก','เหนือ','ใต้'];
+const DTS = '.....................................................';
 const SHEET = [
-  {title:'ตอนที่ 1 ดวงอาทิตย์ขึ้นและตก', cols:['สิ่งที่สังเกต','ผล'], rows:[
-    ['p1a','ดวงอาทิตย์ขึ้นทางทิศ',DIR4], ['p1b','ตอนเที่ยง ดวงอาทิตย์อยู่',['สูงเกือบตรงศีรษะ','ใกล้ขอบฟ้า']],
-    ['p1c','ดวงอาทิตย์ตกทางทิศ',DIR4], ['p1d','เงาไม้ตอนเช้าชี้ไปทางทิศ',DIR4],
-    ['p1e','เงาไม้ตอนเที่ยง',['สั้นที่สุด','ยาวที่สุด']], ['p1f','ตอนกลางคืนมองเห็น',['ดวงจันทร์และดาว','ดวงอาทิตย์']]], concl:'p1s', cq:'เส้นทางการขึ้นและตกของดวงอาทิตย์เป็นอย่างไร และเงาเปลี่ยนไปอย่างไรในหนึ่งวัน'},
-  {title:'ตอนที่ 2 กลางวันและกลางคืน', cols:['สิ่งที่สังเกต','ผล'], rows:[
-    ['p2a','ด้านของโลกที่หันเข้าหาดวงอาทิตย์',['กลางวัน','กลางคืน']], ['p2b','ด้านของโลกที่หันออกจากดวงอาทิตย์',['กลางวัน','กลางคืน']],
-    ['p2c','โลกหมุนรอบตัวเองจากทิศ',['ตะวันตกไปตะวันออก','ตะวันออกไปตะวันตก']], ['p2d','โลกหมุนครบ 1 รอบ เท่ากับ',['1 วัน','1 เดือน','1 ปี']]], concl:'p2s', cq:'ทำไมจึงเกิดกลางวันและกลางคืน'},
-  {title:'ตอนที่ 3 ใช้ดวงอาทิตย์หาทิศ', cols:['เมื่อหันหน้าไปทางดวงอาทิตย์ขึ้น','ทิศ'], rows:[
-    ['p3a','ข้างหน้าคือทิศ',DIR4], ['p3b','ข้างหลังคือทิศ',DIR4], ['p3c','มือซ้ายชี้ทิศ',DIR4], ['p3d','มือขวาชี้ทิศ',DIR4]], concl:'p3s', cq:'ถ้าหลงทางตอนเย็น จะใช้ดวงอาทิตย์หาทิศได้อย่างไร'}
+  {title:'ตอนที่ 1 เงาไม้บอกเวลา', cols:['เวลา','เงาชี้ไปทิศใด / ยาวกี่ cm'], rows:[['a1','8.00 น.',DTS],['a2','10.00 น.',DTS],['a3','12.00 น.',DTS],['a4','14.00 น.',DTS],['a5','16.00 น.',DTS]], concl:'as', cq:'เงาเปลี่ยนไปอย่างไรใน 1 วัน เพราะอะไร'},
+  {title:'ตอนที่ 2 กลางวันกลางคืน', cols:['เวลาในประเทศไทย','สว่างหรือมืด'], rows:[['b1','06.00 น.',DTS],['b2','12.00 น.',DTS],['b3','18.00 น.',DTS],['b4','24.00 น.',DTS]], concl:'bs', cq:'กลางวันและกลางคืนเกิดขึ้นได้อย่างไร'},
+  {title:'ตอนที่ 3 หาทิศจากดวงอาทิตย์', cols:['ด้านของตัวเรา','ทิศ (ตอนเช้า)'], rows:[['c1','ข้างหน้า',DTS],['c2','ขวามือ',DTS],['c3','ข้างหลัง',DTS],['c4','ซ้ายมือ',DTS]], concl:'cs', cq:'หน้าโรงเรียนของเราหันไปทางทิศใด รู้ได้อย่างไร'},
+  {title:'ตอนที่ 4 ดาวอยู่ที่ไหนตอนกลางวัน', cols:['แสงในห้อง','จำนวนดาวที่เห็น'], rows:[['d1','สว่าง',DTS],['d2','สลัว',DTS],['d3','มืด',DTS]], concl:'ds', cq:'ทำไมกลางวันจึงไม่เห็นดาว'},
+  {title:'ตอนที่ 5 กลางแดดกับในร่ม', cols:['สิ่งของ','กลางแดด / ในร่ม'], rows:[['e1','ผ้าเปียก',DTS],['e2','น้ำในถาด',DTS],['e3','ต้นถั่ว',DTS]], concl:'es', cq:'วาดภาพประโยชน์ของดวงอาทิตย์ 2 อย่าง'}
 ];
-const GUIDE = [{"rise": ["t:7", "กด “ตอนเช้า 07:00” แล้วดูว่าดวงอาทิตย์ขึ้นทางทิศไหนครับ", [], ""], "noon": ["play", "กด “ให้เวลาเดิน” แล้วหยุดตอนเที่ยงวันครับ", [], ""], "set": ["t:17", "กด “ตอนเย็น 17:00” แล้วดูว่าดวงอาทิตย์ตกทางทิศไหนครับ", [], ""], "night": ["play", "ให้เวลาเดินต่อไปจนถึงกลางคืนครับ", [], ""], "shadow": ["mark", "กด “บันทึกตำแหน่งเงา” 3 เวลา ห่างกันอย่างน้อย 4 ชั่วโมงครับ", ["บันทึกตอนเช้า", "บันทึกตอนเที่ยง", "บันทึกตอนเย็น"], ""]}, {"morning": ["step", "กด “หมุนไป 3 ชั่วโมง” จนประเทศไทยเป็นตอนเช้าครับ", [], ""], "day": ["step", "หมุนต่อจนประเทศไทยเป็นเที่ยงวันครับ", [], ""], "night": ["step", "หมุนต่อจนประเทศไทยเป็นเที่ยงคืนครับ", [], ""], "spin": ["spin", "กด “ให้โลกหมุนเอง” ให้ครบ 1 รอบครับ", [], ""]}, {"faceE": ["turnL", "ตอนเช้า กดหันซ้ายหรือขวา ให้เด็กหันหน้าไปทางดวงอาทิตย์ครับ", [], ""], "cards": ["#stage", "ลากป้ายทิศไปวางรอบตัวเด็กให้ถูกครับ", [], ""], "faceW": ["t:17", "กด “ตอนเย็น 17:00” แล้วหันหน้าเด็กไปทางดวงอาทิตย์ครับ", [], ""]}];
+const GUIDE = [
+  {t5:['[data-v^="tm:"]','กดเปลี่ยนเวลาให้ครบ 5 เวลาครับ',[],''], n:['#n_n','ลบความยาวเงาในตารางครับ',[],'วัดเงาให้ครบก่อนครับ'], sum:['#fill','ดูผลในตารางครับ',[],'วัดเงาให้ครบก่อนครับ']},
+  {h4:['[data-v^="hr:"]','กด + หมุนโลกไปทีละ 3 ชั่วโมง จนครบ 06.00 12.00 18.00 และ 24.00 น. ครับ',[],''], sum:['#fill','ดูผลในตารางครับ',[],'ดูให้ครบ 4 เวลาก่อนครับ']},
+  {am:['[data-v^="di:"]','เลือกด้านของตัวเรา แล้วเลือกทิศครับ',[],''], pm:['[data-v="tg"]','กดเปลี่ยนเป็นตอนเย็น แล้ววางป้ายอีกครั้งครับ',[],'วางป้ายตอนเช้าให้ครบก่อนครับ'], sum:['#fill','ดูผลในตารางครับ',[],'วางป้ายให้ครบก่อนครับ']},
+  {l3:['[data-v^="lt:"]','กดเปลี่ยนแสงในห้องให้ครบ 3 ระดับครับ',[],''], mn:['[data-v="tc"]','ปิดไฟห้อง แล้วกดไฟฉายครับ',[],'กดเลือกมืดก่อนครับ'], sum:['#fill','ดูผลในตารางครับ',[],'ทดลองให้ครบก่อนครับ']},
+  {e3:['[data-v^="it:"]','กดเลือกสิ่งของ แล้วรอดูผลครับ ทำครบ 3 อย่าง',[],''], sum:['#fill','ดูผลในตารางครับ',[],'ทดลองให้ครบก่อนครับ']}
+];
+const CMAP = {intro:'', nodes:[], edges:[], chips:[], done:''};
 const ENDQ = [
- [{k:'rise', q:'{n}เลื่อนเวลาเป็นตอนเช้า ดวงอาทิตย์ขึ้นทางทิศใด', o:[['e','ทิศตะวันออก'],['w','ทิศตะวันตก'],['n','ทิศเหนือ']], a:'e',
-   h:['เลื่อนเวลาเป็นตอนเช้า ดูป้ายทิศที่ขอบฟ้า','ดวงอาทิตย์ขึ้นฝั่งตรงข้ามกับที่ตก'], why:'ดวงอาทิตย์ขึ้นทางทิศตะวันออก'},
-  {k:'set', q:'ตอนเย็น ดวงอาทิตย์ตกทางทิศใด', o:[['e','ทิศตะวันออก'],['w','ทิศตะวันตก'],['s','ทิศใต้']], a:'w',
-   h:['เลื่อนเวลาเป็นตอนเย็น ดูป้ายทิศ','ดวงอาทิตย์ขึ้นทิศตะวันออก แล้วตกฝั่งตรงข้าม'], why:'ดวงอาทิตย์ตกทางทิศตะวันตก'},
-  {k:'noon', q:'{n}ดูเงาไม้ตอนเที่ยง เงาเป็นอย่างไร', o:[['short','สั้นที่สุด'],['long','ยาวที่สุด'],['none','หายไปหมด']], a:'short',
-   h:['ตอนเที่ยงดวงอาทิตย์อยู่สูงหรือต่ำ','ดวงอาทิตย์อยู่สูงเกือบตรงศีรษะ เงาจึง...'], why:'ตอนเที่ยงดวงอาทิตย์อยู่สูงที่สุด เงาจึงสั้นที่สุด'},
-  {k:'shadow', q:'ตอนเช้า เงาไม้ชี้ไปทางทิศใด', o:[['e','ทิศตะวันออก'],['w','ทิศตะวันตก'],['n','ทิศเหนือ']], a:'w',
-   h:['เงาจะอยู่ฝั่งตรงข้ามกับดวงอาทิตย์เสมอ','ตอนเช้าดวงอาทิตย์อยู่ทิศตะวันออก'], why:'เงาอยู่ตรงข้ามกับดวงอาทิตย์ ตอนเช้าเงาจึงชี้ไปทิศตะวันตก'},
-  {k:'night', q:'{n}เลื่อนเวลาไปกลางคืน ท้องฟ้ามีอะไรให้เห็น', o:[['sun','ดวงอาทิตย์ดวงใหญ่'],['moon','ดวงจันทร์และดาว'],['rainbow','รุ้งกินน้ำ']], a:'moon',
-   h:['เลื่อนเวลาไปกลางคืนแล้วดูท้องฟ้า','กลางคืนดวงอาทิตย์ตกไปแล้ว'], why:'กลางคืนมองไม่เห็นดวงอาทิตย์ แต่เห็นดวงจันทร์และดาว'}],
- [{k:'day', q:'ด้านของโลกที่หันเข้าหาดวงอาทิตย์เป็นเวลาใด', o:[['day','กลางวัน'],['night','กลางคืน'],['dusk','ตอนพลบค่ำ']], a:'day',
-   h:['ด้านที่ได้รับแสงจากดวงอาทิตย์สว่างหรือมืด','หมุนให้ประเทศไทยหันเข้าหาดวงอาทิตย์ ดูว่าเป็นเวลาอะไร'], why:'ด้านที่หันเข้าหาดวงอาทิตย์ได้รับแสง จึงเป็นกลางวัน'},
-  {k:'why', q:'ทำไมจึงเกิดกลางวันและกลางคืน', o:[['a','ดวงอาทิตย์ดับลงตอนกลางคืน'],['b','โลกหมุนรอบตัวเอง'],['c','ดวงจันทร์บังดวงอาทิตย์ทุกคืน']], a:'b',
-   h:['ในแลป เราหมุนอะไรให้ประเทศไทยเปลี่ยนเป็นกลางคืน','ดวงอาทิตย์ส่องแสงตลอด แต่โลกหมุนไป'], why:'โลกหมุนรอบตัวเอง ด้านที่หันเข้าหาดวงอาทิตย์เป็นกลางวัน อีกด้านเป็นกลางคืน'},
-  {k:'dir', q:'{n}หมุนโลก โลกหมุนรอบตัวเองจากทิศใดไปทิศใด', o:[['we','ตะวันตกไปตะวันออก'],['ew','ตะวันออกไปตะวันตก'],['ns','เหนือไปใต้']], a:'we',
-   h:['ภารกิจสุดท้ายบอกทิศที่หมุนไว้','เพราะโลกหมุนแบบนี้ เราจึงเห็นดวงอาทิตย์ขึ้นทางตะวันออก'], why:'โลกหมุนรอบตัวเองจากทิศตะวันตกไปทิศตะวันออก'},
-  {k:'one', q:'โลกหมุนรอบตัวเองครบ 1 รอบ ใช้เวลาเท่าใด', o:[['day','1 วัน'],['month','1 เดือน'],['year','1 ปี']], a:'day',
-   h:['หมุนครบ 1 รอบ ประเทศไทยผ่านกลางวันและกลางคืนกี่ครั้ง','กลางวันหนึ่งครั้งกับกลางคืนหนึ่งครั้ง รวมกันเป็น...'], why:'โลกหมุนรอบตัวเอง 1 รอบใช้เวลา 1 วัน'}],
- [{k:'front', q:'ตอนเช้า{n}หันหน้าไปทางดวงอาทิตย์ขึ้น ข้างหน้าคือทิศใด', o:[['e','ทิศตะวันออก'],['w','ทิศตะวันตก'],['n','ทิศเหนือ']], a:'e',
-   h:['ดวงอาทิตย์ขึ้นทางทิศใด','หันหน้าไปหาดวงอาทิตย์ตอนเช้า'], why:'ดวงอาทิตย์ขึ้นทางทิศตะวันออก ข้างหน้าจึงเป็นทิศตะวันออก'},
-  {k:'back', q:'ถ้าข้างหน้าเป็นทิศตะวันออก ข้างหลังของ{n}คือทิศใด', o:[['w','ทิศตะวันตก'],['n','ทิศเหนือ'],['s','ทิศใต้']], a:'w',
-   h:['ข้างหลังคือฝั่งตรงข้ามกับข้างหน้า','ตะวันออกตรงข้ามกับ...'], why:'ทิศตะวันตกอยู่ตรงข้ามกับทิศตะวันออก'},
-  {k:'left', q:'หันหน้าไปทิศตะวันออก มือซ้ายชี้ทิศใด', o:[['n','ทิศเหนือ'],['s','ทิศใต้'],['w','ทิศตะวันตก']], a:'n',
-   h:['ดูป้ายทิศที่วางไว้ด้านซ้ายมือของเด็กในแลป','หันหน้าตะวันออก มือขวาชี้ทิศใต้'], why:'หันหน้าทิศตะวันออก มือซ้ายชี้ทิศเหนือ มือขวาชี้ทิศใต้'},
-  {k:'evening', q:'{n}หลงทางตอนเย็น จะหาทิศตะวันตกได้อย่างไร', o:[['a','หันหน้าไปทางดวงอาทิตย์ตก'],['b','หันหลังให้ดวงอาทิตย์ตก'],['c','มองหาดวงจันทร์บนท้องฟ้า']], a:'a',
-   h:['ดวงอาทิตย์ตกทางทิศใด','หันหน้าไปหาดวงอาทิตย์ตอนเย็น'], why:'ดวงอาทิตย์ตกทางทิศตะวันตก หันหน้าไปทางดวงอาทิตย์ตก ข้างหน้าคือทิศตะวันตก'}]
+ [{k:'x', q:'เห็นเงาเสาธงทอดยาวไปทางตะวันออก ตอนนั้นเป็นเวลาใด', o:[['e','ตอนเย็น'],['m','ตอนเช้า'],['n','เที่ยงวัน']], a:'e', h:['เงาอยู่ตรงข้ามดวงอาทิตย์','ดวงอาทิตย์จึงอยู่ทิศใด'], r:[['w','ดวงอาทิตย์อยู่ทางตะวันตก'],['e','ดวงอาทิตย์อยู่ทางตะวันออก'],['u','ดวงอาทิตย์อยู่เหนือศีรษะพอดี']], ra:'w', hr:['ตรงข้ามตะวันออกคือทิศใด','ดวงอาทิตย์ตกทางใด'], why:'เงาไปทางตะวันออก ดวงอาทิตย์จึงอยู่ตะวันตก เป็นตอนเย็น'}],
+ [{k:'x', q:'ทำไมคนไทยเห็นดวงอาทิตย์ก่อนคนอินเดีย', o:[['e','ไทยอยู่ทางตะวันออกกว่า'],['w','ไทยอยู่ทางตะวันตกกว่ามาก'],['h','ไทยมีภูเขาสูงกว่า']], a:'e', h:['ดูลูกโลก ไทยอยู่ด้านใดของอินเดีย','โลกหมุนจากตะวันตกไปตะวันออก'], r:[['t','หมุนเข้าหาแสงก่อน'],['s','หมุนเข้าหาแสงทีหลัง'],['n','โลกไม่ได้หมุนเลย']], ra:'t', hr:['ที่ใดถึงด้านสว่างก่อน','หมุนโลกดูอีกครั้ง'], why:'โลกหมุนไปทางตะวันออก ที่ที่อยู่ตะวันออกกว่าจึงเข้าด้านสว่างก่อน'}],
+ [{k:'x', q:'ตอนเย็นเดินเข้าหาดวงอาทิตย์ กำลังเดินไปทิศใด', o:[['w','ตะวันตก'],['e','ตะวันออก'],['n','เหนือ']], a:'w', h:['ตอนเย็นดวงอาทิตย์กำลังทำอะไร','ดวงอาทิตย์ตกทางใด'], r:[['s','ดวงอาทิตย์ตกทางตะวันตก'],['r','ดวงอาทิตย์ขึ้นทางตะวันตก'],['u','ดวงอาทิตย์อยู่ทิศเหนือเสมอ']], ra:'s', hr:['ดูตารางตอนเย็น','ขึ้นตะวันออก แล้วตกที่ใด'], why:'ตอนเย็นดวงอาทิตย์อยู่ทางตะวันตก'}],
+ [{k:'x', q:'คืนที่ไฟดับทั้งเมือง จะเห็นดาวเป็นอย่างไร', o:[['m','เห็นมากขึ้น'],['l','เห็นน้อยลง'],['s','เห็นเท่าเดิม']], a:'m', h:['ปิดไฟห้องแล้วเห็นดาวเท่าไร','แสงไฟเมืองทำอะไรกับแสงดาว'], r:[['n','ไม่มีแสงไฟมากลบแสงดาว'],['b','ดาวสว่างขึ้นเมื่อไฟดับ'],['c','ดาวเคลื่อนเข้ามาใกล้โลก']], ra:'n', hr:['ดาวเปลี่ยนไปหรือแสงรอบตัวเปลี่ยน','ดูตารางจำนวนดาว'], why:'ดาวเหมือนเดิม แต่ไม่มีแสงไฟกลบ จึงเห็นได้มากขึ้น'}],
+ [{k:'x', q:'ปลูกถั่ว 2 กระถาง รดน้ำเท่ากัน กระถางหนึ่งใบเหลืองและลำต้นยืดยาว น่าจะวางไว้ที่ใด', o:[['d','ในตู้มืด'],['s','ริมหน้าต่างที่มีแดด'],['g','กลางสนาม']], a:'d', h:['ดูต้นถั่วในร่มเทียบกับกลางแดด','พืชใช้แสงทำอะไร'], r:[['l','พืชขาดแสงจึงสร้างอาหารไม่ได้'],['w','พืชได้น้ำมากเกินไปจึงเปลี่ยนสีใบ'],['h','พืชได้แสงมากจึงยืดตัวเร็ว']], ra:'l', hr:['น้ำเท่ากัน อะไรต่างกัน','ใบเขียวต้องใช้แสง'], why:'พืชต้องใช้แสงสร้างอาหาร อยู่ในที่มืดใบจึงเหลืองและลำต้นยืด'}]
 ];
 
-const PD = !CONF.uni && /ป\.\d|ม\.1(?!\d)/.test(CONF.subject || ''), NOG = CONF.uni || PD, MD = !!CONF.uni && !!CONF.resCard, MDC = CONF.resCard==='C';
+const PD = !CONF.uni && /ป\.\d|ม\.1(?!\d)/.test(CONF.subject || ''), NOG = CONF.uni || PD, MD = !!CONF.uni && !!CONF.resCard, MDC = CONF.resCard==='C', JR = !!CONF.jr, UR = !!CONF.uni && !JR;
 const STEPS = ['แบบทดสอบก่อนเรียน','คู่มือการทำกิจกรรม','ตัวแลป', CONF.uni ? 'สรุปและทบทวน' : 'ใบกิจกรรมบันทึกผล','แบบทดสอบหลังเรียน'];
 const STEP_VIEW = ['pre','guide','picker','sheet','post'];
 
@@ -585,11 +570,14 @@ const fresh = () => ({
   qv:2, pre:{a:Array(NQ).fill(null), done:false, score:null},
   guideRead:false, labDone:PARTS.map(()=>false), pred:PARTS.map(()=>null),
   nick:'', miss:Object.fromEntries(PARTS.map((_,i)=>[i,{}])), sheet:{}, sheetDone:false,
-  post:{a:Array(NQ).fill(null), done:false, score:null}
+  post:{a:Array(NQ).fill(null), done:false, score:null},
+  stu:null, uid:'', tm:{}, sent:{}
 });
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
 const QV0 = S && S.qv; S = Object.assign(fresh(), S);
+if(S.nick && !S.stu) S.stu = {name:S.nick}; /* learners who started before scores were sent */
+if(S.stu && !S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 /* repair answer arrays (a fast double tap once wrote past the last question) */
 ['pre','post'].forEach(k=>{ const a = (S[k] && Array.isArray(S[k].a)) ? S[k].a : []; S[k].a = Array.from({length:NQ}, (_,i)=>a[i]==null ? null : a[i]); });
 /* balanced, stable option order: the correct choice lands on ก ข ค ง equally often (same order for every learner) */
@@ -611,9 +599,9 @@ let RV = !!CONF.review;
 const PRE_OK = () => S.pre.done || !!S.pre.skip, POST_ST = () => S.post.done || S.post.a.some(x=>x!=null);
 const PRE_LOCK = () => !S.pre.done && POST_ST();
 const GR = () => NOG ? PRE_OK() : S.guideRead;
-const unlocked = i => RV || [!PRE_LOCK(), PRE_OK(), GR(), CONF.uni ? S.labDone.every(Boolean) : true, CONF.uni ? revDone() : S.labDone.every(Boolean)][i];
-const HIDE = i => (NOG && i===1) || (PD && i===3);
-const doneStep = i => [PRE_OK(), GR(), S.labDone.every(Boolean), CONF.uni ? revDone() : (PD || S.sheetDone), S.post.done][i];
+const unlocked = i => RV || [!PRE_LOCK(), PRE_OK(), GR(), UR ? S.labDone.every(Boolean) : true, UR ? revDone() : S.labDone.every(Boolean)][i];
+const HIDE = i => (NOG && i===1) || ((PD || JR) && i===3);
+const doneStep = i => [PRE_OK(), GR(), S.labDone.every(Boolean), UR ? revDone() : (PD || JR || S.sheetDone), S.post.done][i];
 const partOpen = i => RV || GR();
 const curStep = () => { for(let i=0;i<5;i++){ if(!doneStep(i)) return i; } return 4; };
 
@@ -622,28 +610,73 @@ function toast(msg){ msg = String(msg).replace(/ปลดล็อก(ตอน�
   clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.hidden = true; }, 2600);
 }
 const nk = msg => S.nick ? `${S.nick} ${msg}` : msg;
+/* nickname length = Thai consonants (ก–ฮ) + Latin letters/digits; vowels and tone marks are not counted */
+const nickLen = t => (String(t).match(/[\u0E01-\u0E2Ea-zA-Z0-9]/g) || []).length;
 /* teacher quick check: everything open, nothing saved, nothing sent; lasts until this tab is closed */
 let TM = false;
 const tmFlag = v => { try{ if(v==null) return sessionStorage.getItem('ilab-teacher')==='1'; v ? sessionStorage.setItem('ilab-teacher','1') : sessionStorage.removeItem('ilab-teacher'); }catch(e){} return false; };
 function teachOn(){ TM = RV = true; window.__TM = 1; clearTimeout(saveT); tmFlag(1); S = Object.assign(fresh(), {nick:'ครู'}); if('stu' in S) S.stu = {name:'ครู'}; S.pre.skip = true; S.guideRead = true; S.pred = PARTS.map(p=>p.pred && p.pred.o ? p.pred.o[0] : 'ครู'); ui.whySeen = Object.fromEntries(PARTS.map((_,i)=>[i,1])); $('#nickModal').hidden = true; go('picker'); }
 function teachOff(){ tmFlag(0); location.reload(); }
 function showNick(force){ if(TM || tmFlag()){ teachOn(); return; }
-  const m = $('#nickModal'); if(S.nick){ m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:480px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
-    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',96)}<div><h2 id="nickH" style="font-size:22px">${HS ? 'สวัสดีครับ ผมชื่อ "ปาร์ตี้"' : SR ? 'สวัสดีครับ พี่ชื่อ "ปาร์ตี้"' : 'สวัสดี! เราชื่อ "ปาร์ตี้"'}</h2><div class="note">${HS ? 'ผมจะช่วยดูแลการทดลองในแล็บนี้ พิมพ์ชื่อที่อยากให้ผมเรียกไว้ได้เลยครับ' : SR ? 'พี่จะเป็นพี่เลี้ยงในแลปนี้ บอกชื่อเล่นของน้องไว้ พี่จะได้เรียกถูก' : 'แล้วเพื่อนชื่อะไร? บอกชื่อเล่นหน่อย เราจะได้ทดลองด้วยกัน'.replace('ชื่อะไร','ชื่ออะไร')}</div></div></div>
-    <label for="nickIn" style="font-weight:600">ชื่อเล่นของฉัน <span class="note">(ตั้งได้ครั้งเดียว)</span></label>
-    <input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(showNick.d||S.nick||'')}" placeholder="พิมพ์ชื่อเล่นตรงนี้">
-    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button>${S.nick?'<button class="btn ghost" type="button" id="nickCancel">ยกเลิก</button>':''}<button class="btn" type="button" id="nickGo">${S.nick?'บันทึกชื่อ':'เริ่มกันเลย'} ${ICON.arrow}</button></div></div>`;
-  const inp = $('#nickIn');
-  const ok = ()=>{ const v = inp.value.trim().slice(0,20); if(!v){ inp.focus(); toast('พิมพ์ชื่อเล่นก่อนนะ'); return; }
-    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:22px">ชื่อ “${esc(v)}” ใช่ไหม?</h2><div class="note">ตั้งชื่อได้ครั้งเดียว ยืนยันแล้วเปลี่ยนไม่ได้นะ</div></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ชื่อ</button><button class="btn" type="button" id="nickYes">ใช่ ยืนยัน ${ICON.arrow}</button></div>`;
-    $('#nickBack').addEventListener('click', ()=>{ showNick.d = v; showNick(); });
-    $('#nickYes').addEventListener('click', ()=>{ S.nick = v; showNick.d = ''; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v}!`); }); };
-  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); inp.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); });
-  const c = $('#nickCancel'); if(c) c.addEventListener('click', ()=>{ m.hidden = true; });
-  setTimeout(()=>inp.focus(), 60);
+  const m = $('#nickModal'); if(S.nick && S.stu){ m.hidden = true; return; }
+  m.hidden = false; const d = showNick.d || {k:S.nick && nickLen(S.nick) <= 5 ? S.nick : ''};
+  m.innerHTML = `<div class="card pad" role="dialog" aria-modal="true" aria-labelledby="nickH" style="max-width:500px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(30,35,64,.12)">
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('ok',88)}<div><h2 id="nickH" style="font-size:22px">สวัสดีครับ ผมชื่อ "ปาร์ตี้"</h2><div class="note">พิมพ์ชื่อเล่นของเรา แล้วเริ่มกันเลย</div></div></div>
+    <label for="nickIn" style="font-weight:600">ชื่อเล่น</label><input id="nickIn" type="text" maxlength="20" autocomplete="off" value="${esc(d.k)}" placeholder="เช่น ปาร์ค">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><button class="btn ghost sm" type="button" id="nickT" aria-label="ครู เข้าแล็บทันที">ครู</button><button class="btn" type="button" id="nickGo">ต่อไป ${ICON.arrow}</button></div></div>`;
+  const ni = $('#nickIn');
+  ni.addEventListener('input', ()=>{ let v = ni.value.replace(/\s+/g,''); while(nickLen(v) > 5) v = v.slice(0, -1); if(v !== ni.value) ni.value = v; });
+  const ok = ()=>{ const v = {k:ni.value.trim().replace(/\s+/g,'')};
+    if(!v.k){ ni.focus(); toast('พิมพ์ชื่อเล่นก่อนนะครับ'); return; }
+    if(nickLen(v.k) > 5){ ni.focus(); toast('ชื่อเล่นยาวได้ไม่เกิน 5 พยัญชนะนะครับ'); return; }
+    showNick.d = v;
+    m.querySelector('.card').innerHTML = `<div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',80)}<div><h2 style="font-size:20px">ข้อมูลถูกต้องไหมครับ?</h2><div class="note">ยืนยันแล้วแก้ไขไม่ได้ ตรวจให้ดีก่อนนะครับ</div></div></div>
+      <div class="regsum" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px"><span class="note">ชื่อเล่น</span><b>${esc(v.k)}</b></div>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="nickBack">แก้ไข</button><button class="btn ok" type="button" id="nickYes">ยืนยัน เริ่มเลย ${ICON.arrow}</button></div>`;
+    $('#nickBack').addEventListener('click', ()=>showNick());
+    $('#nickYes').addEventListener('click', ()=>{ S.nick = v.k; S.stu = {name:v.k}; if(!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); showNick.d = null; save(); m.hidden = true; render(); toast(`ยินดีที่ได้รู้จัก ${v.k}!`); }); };
+  $('#nickT').addEventListener('click', ()=>{ if(window.teachGate) teachGate(teachOn); }); $('#nickGo').addEventListener('click', ok); m.querySelectorAll('input').forEach(x=>x.addEventListener('keydown', e=>{ if(e.key==='Enter') ok(); }));
+  setTimeout(()=>ni.focus(), 60);
 }
+const stuTxt = () => S.stu ? S.stu.name : (S.nick || '');
+
+/* ---------- time on task + sending a summary row to the teacher's Google Sheet ---------- */
+setInterval(()=>{ if(document.hidden || !S.stu) return; const v = ui.view==='lab' ? 'lab' : ui.view==='pre' ? 'pre' : (ui.view==='post' || ui.view==='result') ? 'post' : null; if(!v) return; S.tm = S.tm || {}; S.tm[v] = (S.tm[v] || 0) + 5; save(); }, 5000);
+const sStage = () => S.post.done ? 3 : S.labDone.every(Boolean) ? 2 : S.pre.done ? 1 : 0;
+function payload(){
+  const st = S.stu || {}, min = x => Math.round((x || 0)/6)/10, tm = S.tm || {}, pre = S.pre, post = S.post;
+  const o = {uid:S.uid, attempt:1, sent_at:new Date().toLocaleString('th-TH'), stage:['เริ่ม','ก่อนเรียน','แล็บครบ','หลังเรียน'][sStage()],
+    lab:CONF.sheetLab, name:st.name || '',
+    pre_score:pre.done ? pre.score : '', post_score:post.done ? post.score : '', max_score:NQ,
+    gain:pre.done && post.done && pre.score < NQ ? Math.round((post.score - pre.score)/(NQ - pre.score)*100)/100 : '',
+    parts_done:S.labDone.filter(Boolean).length + '/' + PARTS.length};
+  PARTS.forEach((p,i)=>{ const m = S.miss[i] || {}; o['p' + (i + 1)] = p.miss.filter(x=>m[x[0]]).length + '/' + p.miss.length; });
+  let ew = 0; PARTS.forEach((_,i)=>{ const es = (S.eq || {})[i] || {w:{}, wr:{}}; Object.values(es.w || {}).forEach(n=>ew += n || 0); Object.values(es.wr || {}).forEach(n=>ew += n || 0); }); o.endq_wrong = ew;
+  ['pre','post'].forEach(k=>{ const q = S[k]; QUIZ.forEach((it,j)=>{ o[`${k}_${j+1}`] = q.done ? (q.a[j]===it.a ? 1 : 0) : ''; }); });
+  ['pre','lab','post'].forEach(k=>{ o['min_' + k] = min(tm[k]); });
+  o._open = []; o._models = {}; o._items = QUIZ.map(it=>String(it.q));
+  return o; }
+const sendSig = () => [sStage(), S.labDone.filter(Boolean).length].join(',');
+let sendT = null;
+async function sendNow(){ if(TM) return;
+  if(!S.stu || !S.uid) return; const t = S.sent = S.sent || {};
+  if(!CONF.send){ t.st = 'nourl'; return; }
+  const body = JSON.stringify(payload()), sig = sendSig();
+  t.st = 'sending'; t.sig = sig; if(ui.view==='result') render();
+  let st = 'fail', err = '';
+  try{ const r = await fetch(CONF.send, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, redirect:'follow'}); const j = await r.json().catch(()=>null);
+    if(j && j.ok) st = 'ok'; else { st = 'fail'; err = j && j.err ? String(j.err) : 'HTTP ' + r.status; } }
+  catch(e){ const off = navigator.onLine===false; st = off ? 'fail' : 'unk'; err = off ? 'offline' : 'no reply'; }
+  t.st = st; t.err = err; t.sig = sig; t.n = st==='ok' ? 0 : (t.n || 0) + 1; if(st==='ok') t.at = Date.now();
+  save(); if(ui.view==='result') render(); }
+function sendWatch(){ if(TM) return; if(!S.stu || sStage()===0) return; const t = S.sent || {}; if(t.sig===sendSig() && (t.st==='ok' || t.st==='win' || t.st==='sending')) return; if(t.sig===sendSig() && (t.n || 0) >= 3) return; clearTimeout(sendT); sendT = setTimeout(sendNow, 1500 + 3000*(t.n || 0)); }
+setInterval(sendWatch, 4000); window.addEventListener('online', ()=>{ if(S.sent && S.sent.st!=='ok') S.sent.n = 0; sendWatch(); });
+function sendWin(){ const d = payload(); delete d._models; delete d._items; const b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const w = window.open(CONF.send + '?d=' + b, '_blank'); const t = S.sent = S.sent || {}; t.st = w ? 'win' : 'fail'; t.at = Date.now(); t.sig = sendSig(); save(); render(); if(!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วกดอีกครั้ง'); }
+function sendBox(){ if(TM) return ''; if(!S.stu) return ''; const t = S.sent || {}, at = t.at ? new Date(t.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+  const msg = t.st==='ok' ? `ส่งคะแนนให้คุณครูแล้ว ✓ เวลา ${at} น.` : t.st==='win' ? `เปิดหน้าต่างส่งผลแล้ว ถ้าขึ้นว่า “ส่งผลเรียบร้อย ✓” ปิดหน้าต่างนั้นได้เลย` : t.st==='sending' ? 'กำลังส่งคะแนนให้คุณครู...' : t.err==='offline' ? 'ยังไม่มีอินเทอร์เน็ต จะส่งให้อัตโนมัติเมื่อต่อเน็ตได้' : t.st ? 'ส่งคะแนนไม่สำเร็จ กดปุ่มส่งอีกครั้ง' : 'คะแนนจะส่งให้คุณครูอัตโนมัติ';
+  const btn = (t.st==='fail' || t.st==='unk' || t.st==='win') ? `<button class="btn ok sm" type="button" data-act="sendwin">ส่งคะแนนให้ครู</button>` : `<button class="btn ${t.st==='ok' ? 'ghost' : 'ok'} sm" type="button" data-act="resend">ส่งอีกครั้ง</button>`;
+  return `<section class="card pad row spread" style="gap:10px;${t.st==='ok' ? 'background:var(--ok-soft)' : ''}"><div><b>${esc(stuTxt())}</b><div class="note">${msg}</div></div>${btn}</section>`; }
 
 /* ---------- rail ---------- */
 function renderRail(){
@@ -669,7 +702,7 @@ $('#steps').addEventListener('click', e=>{
   go(i===4 && S.post.done ? 'result' : STEP_VIEW[i]);
 });
 $('#brand').addEventListener('click', ()=>go('home'));
-if(PD){ const t = $('#teachSheet'); t.hidden = false; t.addEventListener('click', ()=>go('sheet')); }
+if(PD || JR){ const t = $('#teachSheet'); t.hidden = false; t.addEventListener('click', ()=>go('sheet')); }
 $('#nickBar').addEventListener('click', e=>{ if(e.target.closest('[data-nick]')) showNick(true); });
 $('#resetAll').addEventListener('click', ()=>{
   if(!ui.confirmReset){ ui.confirmReset = true; renderRail(); setTimeout(()=>{ ui.confirmReset=false; renderRail(); }, 4000); return; }
@@ -679,7 +712,7 @@ $('#resetAll').addEventListener('click', ()=>{
 /* ---------- router ---------- */
 function go(view, opt={}){
   if(view==='pre' && PRE_LOCK()){ toast('เริ่มทำแบบทดสอบหลังเรียนแล้ว ย้อนไปทำก่อนเรียนไม่ได้'); return; }
-  if(view==='sheet' && CONF.uni && !RV && !unlocked(3)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast('ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ')); if(ui.view==='lab') return; view = 'picker'; }
+  if(view==='sheet' && UR && !RV && !unlocked(3)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast('ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ')); if(ui.view==='lab') return; view = 'picker'; }
   if((view==='post' || view==='result') && !RV && !unlocked(4)){ const left = PARTS.map((p,i)=>S.labDone[i] ? '' : p.k).filter(Boolean); toast(left.length ? 'ทำภารกิจให้ครบก่อน เหลือ ' + left.join(', ') : 'ทำขั้นสรุปและทบทวนให้ครบก่อน'); if(ui.view==='lab') return; view = left.length ? 'picker' : 'sheet'; }
   if(ui.view==='lab' && view!=='lab') Lab.stop();
   ui.view = view; Object.assign(ui, opt);
@@ -700,6 +733,8 @@ function render(){
 document.getElementById('main').addEventListener('click', e=>{
   const a = e.target.closest('[data-act]'); if(!a || a.disabled) return;
   const act = a.dataset.act, v = a.dataset.v;
+  if(act==='resend'){ if(S.sent) S.sent.n = 0; sendNow(); return; }
+  if(act==='sendwin'){ sendWin(); return; }
   if(act==='go') go(v);
   if(act==='part') go('lab', {part:+v});
   if(act==='ans'){ const st = S[ui.view], q0 = Math.min(NQ - 1, Math.max(0, ui.q)); ui.q = q0; st.a[q0] = +v; st.a.length = NQ; save(); if(q0<NQ-1) { setTimeout(()=>{ if(ui.q===q0){ ui.q = q0 + 1; render(); } }, 180); } render(); }
@@ -749,7 +784,7 @@ function vHome(){
     [HS ? `สวัสดีครับ ${esc(S.nick||'')} ผมปาร์ตี้ จะช่วยดูแลการทดลองในแล็บนี้` : SR ? `สวัสดี ${esc(S.nick||'')} พี่ปาร์ตี้จะเป็นพี่เลี้ยงในแลปนี้` : `สวัสดี ${esc(S.nick||'')}! เราชื่อ "ปาร์ตี้"`, SR ? `เริ่มจากแบบทดสอบก่อนเรียน ${NQ} ข้อ ยังไม่เฉลย ตอบตามความเข้าใจตอนนี้ แล้วเทียบกับหลังเรียน` : `ก่อนเข้าห้องแลป มาลองทำแบบทดสอบสั้น ๆ ${NQ} ข้อกันก่อนนะ ข้อนี้ยังไม่เฉลย ตอบตามที่คิดได้เลย`,'เริ่มแบบทดสอบก่อนเรียน','pre'],
     [SR ? `${esc(S.nick||'')} ทำแบบทดสอบเสร็จแล้ว` : `${esc(S.nick||'')} ทำแบบทดสอบเสร็จแล้ว เก่งมาก!`,'ต่อไปอ่านคู่มือสั้น ๆ ว่าในห้องแลปต้องทำอะไรบ้าง','อ่านคู่มือการทำกิจกรรม','guide'],
     [`พร้อมเข้าห้องแลปแล้ว ${esc(S.nick||'')}!`,'เลือกทำตอนไหนก่อนก็ได้ ทำภารกิจครบทุกตอนแล้วแบบทดสอบหลังเรียนจะเปิด','เข้าห้องแลป','picker'],
-    CONF.uni ? [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ต่อไปต่อผังมโนทัศน์ ทบทวนคำทำนาย แล้วรับการ์ดสรุปผล','สรุปและทบทวน','sheet'] :
+    UR ? [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ต่อไปต่อผังมโนทัศน์ ทบทวนคำทำนาย แล้วรับการ์ดสรุปผล','สรุปและทบทวน','sheet'] :
     [`${esc(S.nick||'')} ทดลองครบทุกตอนแล้ว!`,'ดาวน์โหลดใบกิจกรรมไปปริ้น เขียนผลและสรุปลงกระดาษ แล้วไปทำแบบทดสอบหลังเรียนได้เลย','เปิดใบกิจกรรม','sheet'],
     [S.post.done?`${esc(S.nick||'')} ทำครบทุกขั้นตอนแล้ว!`:`เหลืออีกขั้นเดียว ${esc(S.nick||'')}!`, S.post.done?'ดูคะแนนก่อนเรียนเทียบกับหลังเรียนได้ที่หน้าผลคะแนน':'มาทำแบบทดสอบหลังเรียน แล้วดูว่าเราเข้าใจมากขึ้นแค่ไหน', S.post.done?'ดูผลคะแนน':'เริ่มแบบทดสอบหลังเรียน', S.post.done?'result':'post']
   ][c];
@@ -772,7 +807,7 @@ function vPicker(){
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">ขั้นที่ 3</span></div><h1 class="h1">เลือกตอนการทดลอง</h1>
     <p class="sub">เลือกทำตอนไหนก่อนก็ได้ ทำภารกิจทุกตอนให้ครบ แบบทดสอบหลังเรียนจะเปิด</p></header>
     ${partCards(true)}
-    ${S.labDone.every(Boolean)?`<div class="card pad mascot-row">${mascot('love',80)}<div class="say"><b>${esc(nk('ทดลองครบทั้ง ' + PARTS.length + ' ตอนแล้ว!'))}</b><span>${CONF.uni ? 'ต่อไปสรุปและทบทวน แล้วไปทำแบบทดสอบหลังเรียน' : 'เขียนผลลงใบกิจกรรม แล้วไปทำแบบทดสอบหลังเรียนกัน'}</span></div><div class="row">${CONF.uni ? `<button class="btn ok" type="button" data-act="go" data-v="sheet">สรุปและทบทวน ${ICON.arrow}</button>` : `<button class="btn ghost" type="button" data-act="go" data-v="sheet">${ICON.dl} ใบกิจกรรม</button><button class="btn ok" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>`}</div></div>`:''}
+    ${S.labDone.every(Boolean)?`<div class="card pad mascot-row">${mascot('love',80)}<div class="say"><b>${esc(nk('ทดลองครบทั้ง ' + PARTS.length + ' ตอนแล้ว!'))}</b><span>${UR ? 'ต่อไปสรุปและทบทวน แล้วไปทำแบบทดสอบหลังเรียน' : 'เขียนผลลงใบกิจกรรม แล้วไปทำแบบทดสอบหลังเรียนกัน'}</span></div><div class="row">${CONF.uni ? `<button class="btn ok" type="button" data-act="go" data-v="sheet">สรุปและทบทวน ${ICON.arrow}</button>` : `<button class="btn ghost" type="button" data-act="go" data-v="sheet">${ICON.dl} ใบกิจกรรม</button><button class="btn ok" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>`}</div></div>`:''}
   </div>`;
 }
 
@@ -855,7 +890,7 @@ function resPop(lab, t, cls){ const st = $('#stage'); if(!st) return; let d = $(
   d.innerHTML = `${lab ? `<span class="l">${esc(lab)}</span>` : ''}<span class="${cls}">${esc(t)}</span>`; d.classList.remove('show'); void d.offsetWidth; d.classList.add('show');
   const r = $('#pRes'); if(r){ r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); } }
 function nextPartBtn(i){ const n = PARTS.length; for(let d = 1; d < n; d++){ const j = (i + d) % n; if(!S.labDone[j]) return `<button class="btn ok" type="button" data-act="part" data-v="${j}">ไป${PARTS[j].k} ${ICON.arrow}</button>`; } return lastBtn(); }
-function lastBtn(){ const all = S.labDone.every(Boolean); return all ? `<button class="btn ok" type="button" data-act="go" data-v="${CONF.uni ? 'sheet' : 'post'}">${CONF.uni ? 'สรุปและทบทวน' : 'แบบทดสอบหลังเรียน'} ${ICON.arrow}</button>` : `<button class="btn ok" type="button" data-act="go" data-v="picker">เลือกทำตอนที่เหลือ ${ICON.arrow}</button>`; }
+function lastBtn(){ const all = S.labDone.every(Boolean); return all ? `<button class="btn ok" type="button" data-act="go" data-v="${UR ? 'sheet' : 'post'}">${UR ? 'สรุปและทบทวน' : 'แบบทดสอบหลังเรียน'} ${ICON.arrow}</button>` : `<button class="btn ok" type="button" data-act="go" data-v="picker">เลือกทำตอนที่เหลือ ${ICON.arrow}</button>`; }
 /* ---- end-of-part questions (primary) ---- */
 const EQ = i => (typeof ENDQ!=='undefined' && ENDQ && ENDQ[i]) || [];
 function eqSt(i){ S.eq = S.eq || {}; const st = S.eq[i] = S.eq[i] || {a:{}, w:{}}; st.r = st.r || {}; st.wr = st.wr || {}; return st; }
@@ -1078,7 +1113,7 @@ function helpRender(){ const el = $('#helper'); if(!el) return; const d = HELP.d
   el.innerHTML = `<div class="row spread"><b>💡 ${d.title}</b><button type="button" class="linkbtn" data-act="help" data-k="close">ปิด</button></div>
     <div class="hdots">${d.steps.map((s,j)=>`<span class="${j < HELP.k ? 'ok' : j===HELP.k ? 'on' : ''}">${j + 1}</span>`).join('')}</div>
     <div class="hst"><div class="ht">${st.h}</div><div>${st.body || ''}</div>
-    ${st.keys ? `<div class="kseq">${st.keys.map(k=>`<span>${(KL[k] || [k])[0]}</span>`).join('')}</div><button type="button" class="btn ghost sm" data-act="help" data-k="blink">✨ ให้ปุ่มกะพริบบนเครื่องคิดเลข</button>` : ''}
+    ${st.keys && !JR ? `<div class="kseq">${st.keys.map(k=>`<span>${(KL[k] || [k])[0]}</span>`).join('')}</div><button type="button" class="btn ghost sm" data-act="help" data-k="blink">✨ ให้ปุ่มกะพริบบนเครื่องคิดเลข</button>` : ''}
     ${st.ans!==undefined ? `<div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:8px"><input id="hin" inputmode="decimal" placeholder="${st.ph || 'คำตอบของขั้นนี้'}" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid #D6DCEA;border-radius:10px;font:inherit;font-size:15px"><button type="button" class="btn sm" data-act="help" data-k="check">ตรวจ</button></div>` : ''}
     ${HELP.msg ? `<div class="hmsg">${HELP.msg}</div>` : ''}</div>
     <div class="row spread" style="margin-top:8px">${HELP.k ? '<button type="button" class="btn ghost sm" data-act="help" data-k="prev">◀ ย้อน</button>' : '<span></span>'}
@@ -1125,7 +1160,7 @@ ${CONF.uni ? `          <button class="ibtn" type="button" data-act="whyopen" ar
         ${PD || MD ? `<div class="box pres${MD ? ' md' : ''}${MDC ? ' c' + (ui.resOpen ? '' : ' shut') : ui.resMini ? ' mini' : ''}" id="pRes" aria-live="polite"></div>` : ''}${MDC ? `<div class="reschip" id="resChip"${ui.resOpen ? ' hidden' : ''}></div>` : ''}
         <div id="stageOverlay"></div>
       </section>${PD ? '<div class="pdbar"><div class="box pdock" id="pCtrl"></div></div></div>' : ''}
-      ${CONF.uni ? `<aside class="panel"><div id="panel" style="display:flex;flex-direction:column;gap:14px;min-width:0" aria-label="แผงปรับค่า"></div><div id="helper" hidden></div><div class="calc${CALC.open ? '' : ' shut'}" id="calc">${calcHTML()}</div></aside>${whyModal(p)}` : '<aside class="panel" id="panel" aria-label="แผงปรับค่า"></aside>'}
+      ${CONF.uni ? `<aside class="panel"><div id="panel" style="display:flex;flex-direction:column;gap:14px;min-width:0" aria-label="แผงปรับค่า"></div><div id="helper" hidden></div><div${JR ? ' hidden' : ''} class="calc${CALC.open ? '' : ' shut'}" id="calc">${calcHTML()}</div></aside>${whyModal(p)}` : '<aside class="panel" id="panel" aria-label="แผงปรับค่า"></aside>'}
     </div>
   </div>`;
 }
@@ -1134,15 +1169,15 @@ ${CONF.uni ? `          <button class="ibtn" type="button" data-act="whyopen" ar
 const BOXC = '<span style="display:inline-block;width:15px;height:15px;border:1.6px solid #1E2340;border-radius:3px;margin-right:6px;vertical-align:-2px"></span>';
 const DOT = '<div style="height:30px;border-bottom:1.6px dotted #8A93AE"></div>';
 function sheetPages(){
-  const n = SHEET.length, name = PD ? '' : esc(S.nick || '');
+  const n = SHEET.length, name = (PD || JR) ? '' : esc(S.nick || '');
   return SHEET.map((s,si)=>{
-    const rows = s.rows.length, drawH = Math.max(110, 400 - rows*40 - (CONF.uni && S.concl && S.concl[si] ? 30 + 22*S.concl[si].length : 0));
+    const rows = s.rows.length, drawH = Math.max(110, 400 - rows*40 - (UR && S.concl && S.concl[si] ? 30 + 22*S.concl[si].length : 0));
     const cell = 'padding:9px 10px;border:1.2px solid #C9D2E6;font-size:14.5px;vertical-align:middle';
     return `<div style="width:794px;height:1123px;box-sizing:border-box;padding:40px 50px 30px;background:#fff;color:#1E2340;font-family:Anuphan,'Noto Sans Thai',sans-serif;font-size:15px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #3B6FD8;padding-bottom:10px">
         <div><div style="font-family:Mitr,sans-serif;font-size:13px;color:#3B6FD8">ParK_iLab · ${CONF.subject}</div>
         <div style="font-family:Mitr,sans-serif;font-size:${si?19:24}px;font-weight:600">ใบกิจกรรม: ${CONF.title}</div></div>
-        ${PD ? `<div style="font-size:14px;text-align:right;line-height:2.1">ชื่อ ...................................................<br>ชั้น ................ เลขที่ ......... วันที่ ....................</div>` : `<div style="font-size:14px;text-align:right;line-height:1.9">ชื่อเล่น <b style="font-family:Mitr,sans-serif;font-size:17px;border-bottom:1.6px dotted #8A93AE;padding:0 12px">${name || '&nbsp;'.repeat(24)}</b><br>วันที่ ..............................</div>`}
+        ${(PD || JR) ? `<div style="font-size:14px;text-align:right;line-height:2.1">ชื่อ ...................................................<br>ชั้น ................ เลขที่ ......... วันที่ ....................</div>` : `<div style="font-size:14px;text-align:right;line-height:1.9">ชื่อเล่น <b style="font-family:Mitr,sans-serif;font-size:17px;border-bottom:1.6px dotted #8A93AE;padding:0 12px">${name || '&nbsp;'.repeat(24)}</b><br>วันที่ ..............................</div>`}
       </div>
       <div style="font-family:Mitr,sans-serif;font-size:19px;font-weight:500;color:#2A54AE">${s.title}</div>
       <div><div style="font-weight:600">1. คำทำนายของฉัน</div><div style="font-size:14px;color:#3D4466">${esc(PARTS[si].pred.q)}</div>${DOT}${DOT}</div>
@@ -1150,20 +1185,20 @@ function sheetPages(){
         <table style="width:100%;border-collapse:collapse"><tr><th style="${cell};background:#EEF3FC;text-align:left;width:46%">${s.cols[0]}</th><th style="${cell};background:#EEF3FC;text-align:left">${s.cols[1]}</th></tr>
         ${s.rows.map(r=>`<tr><td style="${cell}">${r[1]}</td><td style="${cell};line-height:1.9">${Array.isArray(r[2]) ? r[2].map(o=>`<span style="display:inline-block;margin-right:14px;white-space:nowrap">${BOXC}${o}</span>`).join('') : r[2]}</td></tr>`).join('')}</table></div>
       <div><div style="font-weight:600;margin-bottom:6px">3. วาดภาพสิ่งที่สังเกตเห็น</div><div style="height:${drawH}px;border:1.6px dashed #9CB0D8;border-radius:10px"></div></div>
-      ${CONF.uni && S.concl && S.concl[si] ? `<div style="border:1.4px solid #9FD6BE;background:#F2FBF6;border-radius:10px;padding:8px 12px;font-size:13.5px"><div style="font-weight:600;color:#1D6B4F">ข้อสรุปจากหลักฐานในห้องแลป (ระบบบันทึกให้)</div>${S.concl[si].map(x=>`<div>• ${x}</div>`).join('')}</div>` : ''}
+      ${UR && S.concl && S.concl[si] ? `<div style="border:1.4px solid #9FD6BE;background:#F2FBF6;border-radius:10px;padding:8px 12px;font-size:13.5px"><div style="font-weight:600;color:#1D6B4F">ข้อสรุปจากหลักฐานในห้องแลป (ระบบบันทึกให้)</div>${S.concl[si].map(x=>`<div>• ${x}</div>`).join('')}</div>` : ''}
       <div><div style="font-weight:600">4. สรุปผล</div><div style="font-size:14px;color:#3D4466">${esc(s.cq)}</div>${DOT}${DOT}${DOT}</div>
       <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:#8A93AE"><span>ห้องแลปโดย ปาร์คณัฐพล</span><span>หน้า ${si+1} / ${n}</span></div>
     </div>`;
   });
 }
 function vSheet(){
-  if(CONF.uni) return vReview();
+  if(UR) return vReview();
   return `<div class="wrap" style="max-width:980px">
-    <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">${PD ? 'สำหรับครู' : 'ขั้นที่ 4'}</span></div><h1 class="h1">ใบกิจกรรมบันทึกผล</h1>${PD ? '<p class="sub" style="margin:0">ไม่บังคับ ครูเลือกได้ว่าจะปริ้นแจกนักเรียนหรือไม่ ใบกิจกรรมมีช่องว่างให้นักเรียนเขียนชื่อเอง</p>' : ''}
-      ${PD ? '' : `<p class="sub">ดาวน์โหลดไปปริ้นใส่กระดาษ A4 แล้วเขียนคำทำนาย บันทึกผล วาดภาพ และสรุปผลด้วยลายมือของตัวเอง เปิดได้ตั้งแต่ยังไม่เริ่มทดลอง</p>`}</header>
-    <section class="card pad row spread"><div><h2 style="font-size:20px">${PD ? 'ใบกิจกรรม ' + esc(CONF.short) : 'ใบกิจกรรมของ ' + esc(S.nick || '-')}</h2><div class="note">กระดาษ A4 จำนวน ${SHEET.length} หน้า${S.sheetDone ? ' · ดาวน์โหลดแล้ว' : ''}</div></div>
+    <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag y">${(PD || JR) ? 'สำหรับครู' : 'ขั้นที่ 4'}</span></div><h1 class="h1">ใบกิจกรรมบันทึกผล</h1>${(PD || JR) ? '<p class="sub" style="margin:0">ไม่บังคับ ครูเลือกได้ว่าจะปริ้นแจกนักเรียนหรือไม่ ใบกิจกรรมมีช่องว่างให้นักเรียนเขียนชื่อเอง</p>' : ''}
+      ${(PD || JR) ? '' : `<p class="sub">ดาวน์โหลดไปปริ้นใส่กระดาษ A4 แล้วเขียนคำทำนาย บันทึกผล วาดภาพ และสรุปผลด้วยลายมือของตัวเอง เปิดได้ตั้งแต่ยังไม่เริ่มทดลอง</p>`}</header>
+    <section class="card pad row spread"><div><h2 style="font-size:20px">${(PD || JR) ? 'ใบกิจกรรม ' + esc(CONF.short) : 'ใบกิจกรรมของ ' + esc(S.nick || '-')}</h2><div class="note">กระดาษ A4 จำนวน ${SHEET.length} หน้า${S.sheetDone ? ' · ดาวน์โหลดแล้ว' : ''}</div></div>
       <div class="row"><button class="btn" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลด PDF ไปปริ้น</button>
-      ${!PD && S.labDone.every(Boolean) ? `<button class="btn ghost" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>` : ''}</div></section>
+      ${!PD && !JR && S.labDone.every(Boolean) ? `<button class="btn ghost" type="button" data-act="go" data-v="post">แบบทดสอบหลังเรียน ${ICON.arrow}</button>` : ''}</div></section>
     <div class="papers-wrap"><div class="papers">${sheetPages().map(p=>`<div class="paper">${p}</div>`).join('')}</div></div>
   </div>`;
 }
@@ -1246,13 +1281,14 @@ function vResult(){
   const line = hi ? (diff>0 ? `ได้ ${post} คะแนน เพิ่มขึ้น ${diff} คะแนน ${SR ? 'ทำได้ดีมาก รักษามาตรฐานนี้ไว้' : 'เก่งมาก สู้ ๆ ต่อไปนะ!'}` : `ได้ ${post} คะแนน ${SR ? 'ทำได้ดีมาก' : 'เก่งมาก!'}`) : mid ? `ได้ ${post} คะแนน ${SR ? 'ผ่านเกณฑ์ครึ่งหนึ่งแล้ว ทบทวนเฉลยข้อที่ผิดให้เข้าใจเหตุผล' : 'เกือบแล้ว! ลองอ่านเฉลยข้อที่ผิดดูนะ'}` : `ได้ ${post} คะแนน ${SR ? 'ยังต่ำกว่าเกณฑ์ อ่านเฉลยแล้วกลับไปทดลองซ้ำในตอนที่ยังไม่เข้าใจ' : 'ไม่เป็นไรนะ ลองอ่านเฉลยแล้วกลับไปทดลองอีกครั้ง'}`;
   return `<div class="wrap" style="max-width:980px">
     <header style="display:flex;flex-direction:column;gap:6px"><div class="tags"><span class="tag g">ทำครบทุกขั้นตอน</span></div><h1 class="h1">ผลคะแนน</h1></header>
+    ${sendBox()}
     <section class="card pad mascot-row">${mascot(hi?(post===NQ?'sparkle':'cool'):mid?'sweat':'tired',110)}<div class="say"><b>${esc(nk(line))}</b><span>เทียบคะแนนก่อนเรียนกับหลังเรียนของเรา</span></div></section>
     <div class="score-row">
       <div class="score"><span class="note">ก่อนเรียน</span><span class="big">${NOPRE ? '<small>ไม่ได้ทำ</small>' : `${pre}<small> / ${NQ}</small>`}</span><div class="bar"><i style="width:${NOPRE ? 0 : pre/NQ*100}%;background:#9CB5EA"></i></div></div>
       <div class="score" style="background:var(--ok-soft)"><span class="note" style="color:#1D6B4F">หลังเรียน</span><span class="big">${post}<small> / ${NQ}</small></span><div class="bar"><i style="width:${post/NQ*100}%;background:var(--ok)"></i></div></div>
     </div>
     <section class="card pad gsec"><div class="row spread"><h2>เฉลยแบบทดสอบหลังเรียน</h2>
-      ${CONF.uni ? '<button class="btn ghost sm" type="button" data-act="go" data-v="sheet">ดูการ์ดสรุปผล</button>' : `<button class="btn ghost sm" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลดใบกิจกรรม</button>`}</div>
+      ${UR ? '<button class="btn ghost sm" type="button" data-act="go" data-v="sheet">ดูการ์ดสรุปผล</button>' : `<button class="btn ghost sm" type="button" data-act="pdf">${ICON.dl} ดาวน์โหลดใบกิจกรรม</button>`}</div>
       <div class="rev">${QUIZ.map((it,i)=>{
         const me = S.post.a[i], ok = me===it.a;
         const name = j => it.labels ? it.labels[j] : it.o[j];
@@ -1290,34 +1326,39 @@ async function makePdf(btn){
   btn.disabled = false; btn.innerHTML = label;
 }
 
-/* ================= 3D LAB: ดวงอาทิตย์ ดวงจันทร์ และดาว ================= */
+/* ================= 3D LAB: ฟิสิกส์นิวเคลียร์และอนุภาค ================= */
 const Lab = (function(){
   if(!window.THREE || !THREE.OrbitControls) return {
     mount(){ const box = $('#stage'); if(box) box.innerHTML = `<div class="overlay"><div class="card"><h2>โหลดห้องแลป 3 มิติไม่สำเร็จ</h2><p class="note" style="margin:0">ตรวจสอบอินเทอร์เน็ต แล้วรีเฟรชหน้านี้อีกครั้ง</p></div></div>`; const p = $('#panel'); if(p) p.innerHTML = ''; },
     stop(){}, refreshUI(){}, action(){}
   };
   let R = null, P = null;
+  const TABLE_Y = 0.15;
   const V = (x,y,z) => new THREE.Vector3(x,y,z), UP = V(0,1,0);
   const CAMS = [
-    {pos:V(0, 3.2, 11.5), tgt:V(0, 2.4, 0)},
-    {pos:V(2.2, 2.6, 7.6), tgt:V(-1.2, 0, 0)},
-    {pos:V(0, 5.6, 8.4), tgt:V(0, .6, 0)}
+    {pos:V(0,2.5,3.2), tgt:V(0,.55,0)},
+    {pos:V(0,1.8,3.4), tgt:V(0,.72,0)},
+    {pos:V(0,2.6,3.0), tgt:V(0,.45,-.1)},
+    {pos:V(0,1.6,3.5), tgt:V(0,.75,0)},
+    {pos:V(0,1.9,3.5), tgt:V(0,.62,0)}
   ];
-  const SUN_R = 9, TILT = .28;   // the sun's path leans a little to the south, as seen from Thailand
-  function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.6, metalness:0}, o)); }
-  function shadowAll(g){ g.traverse(m=>{ if(m.isMesh){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
-  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
-  function cyl(rt,rb,h,m,seg=20){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg), m); }
-  function sph(r,m,s=24){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
-  function textPlane(text, color, w, h, fg='#fff'){
-    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512*h/w); const x = c.getContext('2d');
-    x.fillStyle = color; x.beginPath(); x.roundRect ? x.roundRect(4,4,c.width-8,c.height-8,28) : x.rect(4,4,c.width-8,c.height-8); x.fill();
-    x.fillStyle = fg; x.font = `600 ${Math.round(c.height*.5)}px Mitr, Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, c.width/2, c.height/2+4);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c), roughness:.8, transparent:true}));
-    m.rotation.x = -Math.PI/2; return m;
+  function mat(c, o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:0}, o)); }
+  const METAL = () => mat(0xB9C0CE, {metalness:.8, roughness:.3});
+  const GLASS = (op=.2) => window.LabKit ? LabKit.glass(op) : new THREE.MeshStandardMaterial({color:0xDCEBFB, transparent:true, opacity:op, roughness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const TRANS = (c, op) => new THREE.MeshStandardMaterial({color:c, transparent:true, opacity:op, roughness:.15, depthWrite:false});
+  function shadowAll(g){ g.traverse(m=>{ if(m.isMesh && !(m.material && m.material.transparent)){ m.castShadow = true; m.receiveShadow = true; } }); return g; }
+  function box(w,h,d,m,x=0,y=0,z=0){ const o = new THREE.Mesh(window.LabKit ? LabKit.boxGeo(w,h,d,m) : new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; }
+  function cyl(rt,rb,h,m,seg=24,open=false){ return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg,1,open), m); }
+  function sph(r,m,s=20){ return new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), m); }
+  function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.userData = {c}; return t; }
+  function textPlane(text, color, w, h, flat=true){
+    const tex = canvasTex(512, Math.round(512*h/w), (x, cw, ch)=>{
+      x.fillStyle = color; x.beginPath(); x.roundRect ? x.roundRect(4,4,cw-8,ch-8,24) : x.rect(4,4,cw-8,ch-8); x.fill();
+      x.fillStyle = '#fff'; x.font = `600 ${Math.round(ch*.42)}px Mitr, Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, cw/2, ch/2+4);
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({map:tex, roughness:.8, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4}));
+    if(flat) m.rotation.x = -Math.PI/2; return m;
   }
-  function glowTex(){ const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(64,64,0,64,64,64);
-    g.addColorStop(0,'rgba(255,236,150,1)'); g.addColorStop(.3,'rgba(255,214,90,.55)'); g.addColorStop(1,'rgba(255,200,60,0)'); x.fillStyle = g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); }
 
   function initR(){
     if(R) return true;
@@ -1325,375 +1366,411 @@ const Lab = (function(){
       const renderer = new THREE.WebGLRenderer({antialias:true});
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
       renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
+      const scene = new THREE.Scene(); scene.background = new THREE.Color(0xEDF1FA);
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.3, 60);
       const controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = .08; controls.minDistance = 3; controls.maxDistance = 20;
+      controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = .08;
+      controls.minDistance = 3; controls.maxDistance = 15; controls.maxPolarAngle = 1.45; controls.minPolarAngle = .15;
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xC9D3EC, .85));
+      const sun = new THREE.DirectionalLight(0xffffff, .85); sun.position.set(4, 9, 6); sun.castShadow = true;
+      sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera, {left:-6,right:6,top:6,bottom:-5}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = .02;
+      scene.add(sun);
+      const top = box(9.4,.3,5.6, mat(0xA88762,{roughness:.75, polygonOffset:true, polygonOffsetFactor:4, polygonOffsetUnits:8})); top.receiveShadow = true; scene.add(top);
+      scene.add(box(9.5,.1,5.7, mat(0x6E5034), 0, -.2, 0));
+      const tex = canvasTex(1024, 580, (cx)=>{
+        const wg = cx.createLinearGradient(0,0,0,580); wg.addColorStop(0,'#A88762'); wg.addColorStop(1,'#9C7A55'); cx.fillStyle = wg; cx.fillRect(0,0,1024,580);
+        let sd = 7; const rnd = ()=>{ sd = (sd*9301+49297)%233280; return sd/233280; };
+        for(let y=-20;y<600;y+=11){ cx.strokeStyle = `rgba(70,45,20,${(.10+rnd()*.18).toFixed(3)})`; cx.lineWidth = 3+rnd()*5; cx.beginPath(); const ph = rnd()*6; cx.moveTo(0,y); for(let x=0;x<=1024;x+=16) cx.lineTo(x, y+Math.sin(x/170+ph)*7+Math.sin(x/53+ph*2)*2); cx.stroke(); }
+        for(let k=0;k<2;k++){ const kx = 80+rnd()*860, ky = 40+rnd()*500; cx.strokeStyle = 'rgba(70,45,20,.13)'; cx.lineWidth = 2; for(let r=6;r<30;r+=8){ cx.beginPath(); cx.ellipse(kx,ky,r*2.4,r*.7,0,0,Math.PI*2); cx.stroke(); } }
+        for(let k=1;k<6;k++){ cx.fillStyle = 'rgba(60,38,15,.35)'; cx.fillRect(0,k*96.6,1024,1.5); }
+        cx.fillStyle = 'rgba(255,245,230,.45)'; cx.font = '600 22px sans-serif'; cx.fillText('ParK_iLab · ปาร์คณัฐพล', 24, 556);
+      });
+      const mp = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 4.9), new THREE.MeshStandardMaterial({map:tex, roughness:.85, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}));
+      mp.rotation.x = -Math.PI/2; mp.position.y = TABLE_Y + .002; mp.receiveShadow = true; scene.add(mp);
       const world = new THREE.Group(); scene.add(world);
-      R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null, glow:glowTex()};
+      R = {renderer, scene, camera, controls, world, raycaster:new THREE.Raycaster(), active:false, ro:null};
+      if(window.LabKit) LabKit.room(R);
       bindPointer();
       return true;
     }catch(e){ R = null; return false; }
   }
-  function makeStars(n, rad, size){
-    const pos = new Float32Array(n*3);
-    for(let k=0;k<n;k++){ const u = Math.random()*2-1, t = Math.random()*Math.PI*2, s = Math.sqrt(1-u*u); pos.set([Math.cos(t)*s*rad, Math.abs(u)*rad*.95+ (Math.random()*.1), Math.sin(t)*s*rad], k*3); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
-    return new THREE.Points(g, new THREE.PointsMaterial({color:0xffffff, size, transparent:true, opacity:1, depthWrite:false}));
-  }
-  function makeChild(){
-    const g = new THREE.Group(), skin = mat(0xF2C29B), shirt = mat(0x3B6FD8), pants = mat(0x2B3050);
-    [-.1,.1].forEach(x=>{ const l = cyl(.06,.06,.5,pants,10); l.position.set(x,.25,0); g.add(l); });
-    const body = cyl(.17,.2,.5,shirt,16); body.position.y = .75; g.add(body);
-    const head = sph(.17, skin); head.position.y = 1.15; g.add(head);
-    const hair = sph(.175, mat(0x2B2B2B)); hair.scale.set(1,.6,1); hair.position.set(0,1.24,-.02); g.add(hair);
-    [-.06,.06].forEach(x=>{ const e = sph(.022, mat(0x1E2340),8); e.position.set(x,1.17,.155); g.add(e); });
-    const armL = cyl(.05,.05,.45,shirt,10); armL.rotation.z = Math.PI/2; armL.position.set(-.42,.88,0); g.add(armL);
-    const armR = cyl(.05,.05,.45,shirt,10); armR.rotation.z = Math.PI/2; armR.position.set(.42,.88,0); g.add(armR);
-    const handL = sph(.06, mat(0xE2403F)); handL.position.set(-.68,.88,0); g.add(handL);     // red wristband marks the left hand
-    const handR = sph(.06, skin); handR.position.set(.68,.88,0); g.add(handR);
-    const arrow = new THREE.Mesh(new THREE.ConeGeometry(.16,.4,16), mat(0xFFC94D,{emissive:0x7A5A00, emissiveIntensity:.2})); arrow.rotation.x = Math.PI/2; arrow.position.set(0,.03,.65); g.add(arrow);
-    g.userData.handL = handL; g.userData.handR = handR;
-    // the child faces local -x ... we want local +z forward, so rotate the arms: left hand must be at local +x when facing +z
-    handL.position.x = .68; armL.position.x = .42; handR.position.x = -.68; armR.position.x = -.42;
-    return shadowAll(g);
-  }
 
-  /* ----- field (parts 1 and 3) ----- */
-  function buildField(withLabels){
-    const W = R.world;
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(8, 64), mat(0xBFE0AE,{roughness:.95})); ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; W.add(ground);
-    const path = new THREE.Mesh(new THREE.RingGeometry(2.9, 3.2, 64), mat(0xE8D9AE,{roughness:.95})); path.rotation.x = -Math.PI/2; path.position.y = .005; path.receiveShadow = true; W.add(path);
-    const school = new THREE.Group(); school.add(box(5,1.6,1.2, mat(0xFFF4D6), 0,.8,0)); school.add(box(5.3,.2,1.5, mat(0xD9534F), 0,1.7,0));
-    for(let k=0;k<5;k++) school.add(box(.5,.5,.02, mat(0x9CC8FF), -2+k, .9, .61));
-    shadowAll(school); school.position.set(0,0,-6.4); W.add(school);
-    [[-5.6,-3.4],[5.4,-3.8],[-6.4,1.8],[6.2,2.4]].forEach(([x,z])=>{ const t = new THREE.Group(); const tr = cyl(.1,.14,1,mat(0x8C6B45)); tr.position.y = .5; t.add(tr); const lf = sph(.7, mat(0x5CCFA4,{roughness:.9})); lf.position.y = 1.3; t.add(lf); shadowAll(t); t.position.set(x,0,z); W.add(t); });
-    if(withLabels){
-      [['ทิศตะวันออก','#E08A1E',5.4,0],['ทิศตะวันตก','#3B6FD8',-5.4,0],['ทิศเหนือ','#2FA57A',0,-4.6],['ทิศใต้','#8A5CD6',0,4.6]].forEach(([t,c,x,z])=>{ const p = textPlane(t,c,2.0,.5); p.position.set(x,.02,z); W.add(p); });
-    }
-    const sky = {stars:makeStars(700, 60, .35)}; W.add(sky.stars);
-    const sun = new THREE.Group(); sun.add(new THREE.Mesh(new THREE.SphereGeometry(.6,32,20), new THREE.MeshBasicMaterial({color:0xFFD84D})));
-    const sg = new THREE.Sprite(new THREE.SpriteMaterial({map:R.glow, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); sg.scale.set(4,4,4); sun.add(sg);
-    sun.userData.id = 'sun'; W.add(sun); P.sun = sun;
-    const moon = sph(.4, new THREE.MeshStandardMaterial({color:0xF2F4F8, emissive:0xC9D3EC, emissiveIntensity:.5})); W.add(moon); P.moon = moon;
-    const hemi = new THREE.HemisphereLight(0xffffff, 0x8FB27E, .7); W.add(hemi); P.hemi = hemi;
-    const dl = new THREE.DirectionalLight(0xffffff, 1); dl.castShadow = true; dl.shadow.mapSize.set(2048,2048); Object.assign(dl.shadow.camera, {left:-5,right:5,top:5,bottom:-5, near:1, far:30}); dl.shadow.bias = -0.0005; W.add(dl); W.add(dl.target); P.dl = dl;
-    const ml = new THREE.DirectionalLight(0x9DB2E8, 0); W.add(ml); P.ml = ml;
-    P.sky = sky;
+  /* ----- shared equipment ----- */
+  function makeBeaker(id, r=.42, h=.9){
+    if(window.LabKit){ const g = LabKit.beaker(r, h); g.userData.id = id; setLevel(g, .5); return g; }
+    const g = new THREE.Group(); g.userData.id = id;
+    const gl = cyl(r, r*.96, h, GLASS(.22), 32, true); gl.position.y = h/2; g.add(gl);
+    const bot = cyl(r*.96, r*.96, .03, GLASS(.32), 32); bot.position.y = .015; g.add(bot);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 32), GLASS(.45)); rim.rotation.x = Math.PI/2; rim.position.y = h; g.add(rim);
+    for(let k=1;k<=3;k++){ const t = box(.12,.012,.01, mat(0x9BA2A9), -r*.55, h*k/4, r*.97); g.add(t); }
+    const water = cyl(r*.93, r*.93, 1, TRANS(0x8EC5F5, .5), 32); g.add(water);
+    Object.assign(g.userData, {water, r, h}); setLevel(g, .5); return g;
   }
-  function sunPos(h, r=SUN_R){ const th = (h-6)/12*Math.PI; return V(Math.cos(th)*r, Math.sin(th)*r*Math.cos(TILT), Math.sin(th)*r*Math.sin(TILT)); }
-  const C = (hex) => new THREE.Color(hex);
-  function setTime(h){
-    P.s.t = ((h%24)+24)%24; const t = P.s.t;
-    const sp = sunPos(t), el = sp.y/SUN_R;           // -1..1
-    P.sun.position.copy(sp); P.sun.visible = sp.y > -.6;
-    const mp = sunPos(t-12, SUN_R*.92); P.moon.position.copy(mp); P.moon.visible = mp.y > -.4;
-    const day = Math.max(0, Math.min(1, (el + .08)/.3)), dusk = Math.max(0, 1 - Math.abs(el)/.18);
-    const bg = C(0x152046).lerp(C(0xBFE0FF), day); bg.lerp(C(0xFFC79A), dusk*.55);
-    R.scene.background = bg;
-    P.sky.stars.material.opacity = Math.max(0, 1 - day*1.4);
-    P.hemi.intensity = .18 + .6*day; P.hemi.color = C(0x9DB2E8).lerp(C(0xffffff), day);
-    P.dl.position.copy(sp.clone().setLength(14)); P.dl.intensity = sp.y > 0 ? .3 + 1.0*Math.min(1, el*3) : 0;
-    P.dl.color = C(0xFFB36B).lerp(C(0xffffff), Math.min(1, el*3));
-    P.ml.position.copy(mp.clone().setLength(14)); P.ml.intensity = mp.y > 0 ? .25*(1-day) : 0;
+  function setLevel(g, lv){ const u = g.userData, hh = Math.max(.001, lv*u.h*.92); u.water.scale.y = hh; u.water.position.y = .03 + hh/2; u.water.visible = lv > .01; u.lv = lv; }
+  function makeHot(id, x, z){
+    if(window.LabKit){ const g = LabKit.hotplate(); g.userData.id = id; g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
+    const g = new THREE.Group(); g.userData.id = id;
+    g.add(box(1.1,.22,1.0, mat(0xC4C8C6), 0,.11,0));
+    const pl = cyl(.44,.44,.04, mat(0x363B41,{roughness:.4, emissive:0xFF3B1F, emissiveIntensity:0}), 32); pl.position.y = .24; g.add(pl);
+    const kn = cyl(.08,.08,.06, mat(0xC07A32), 16); kn.rotation.x = Math.PI/2; kn.position.set(.34,.11,.52); g.add(kn);
+    const led = sph(.035, mat(0x666666,{emissive:0xFF3B1F, emissiveIntensity:0}), 8); led.position.set(-.34,.14,.51); g.add(led);
+    Object.assign(g.userData, {plate:pl, led, knob:kn}); shadowAll(g); g.position.set(x, TABLE_Y, z); R.world.add(g); return g;
   }
-  const hhmm = t => { const h = Math.floor(t), m = Math.round((t-h)*60); return String(h%24).padStart(2,'0') + ':' + String(m===60?0:m).padStart(2,'0'); };
-  function phase(t){ const el = sunPos(t).y/SUN_R; if(el < -.05) return 'กลางคืน'; if(t < 8) return 'เช้า (ดวงอาทิตย์ขึ้น)'; if(t > 16.5) return 'เย็น (ดวงอาทิตย์ตก)'; if(t >= 11 && t <= 13) return 'เที่ยงวัน'; return t < 12 ? 'สาย' : 'บ่าย'; }
+  function setHot(g, on){ g.userData.plate.material.emissiveIntensity = on ? .6 : 0; g.userData.led.material.emissiveIntensity = on ? 1.2 : 0; g.userData.knob.rotation.z = on ? -1.2 : 0; }
+  const HOT_TOP = .26;
+  function makeSteam(n){ const arr = []; for(let k=0;k<n;k++){ const m = sph(.11, TRANS(0xFFFFFF, 0), 10); m.visible = false; m.userData.t = k/n*2; R.world.add(m); arr.push(m); } return arr; }
+  function runSteam(arr, src, on, dt, top){
+    arr.forEach(m=>{
+      const u = m.userData; u.t += dt;
+      if(u.live === undefined) u.live = on;
+      if(u.t > 2){ u.t -= 2; u.live = on; }
+      if(!u.live){ m.visible = false; return; }
+      const f = u.t/2; m.visible = true;
+      m.position.set(src.x + Math.sin(u.t*3 + u.phase)*.12*f, src.y + top + f*1.6, src.z + Math.cos(u.t*2 + u.phase)*.1*f);
+      m.scale.setScalar(.6 + f*1.4); m.material.opacity = .45*(1-f);
+    });
+  }
+  function at(o, x, y, z){ o.position.set(x, y, z); return o; }
+  const HITM = new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false});
+  function hitBox(w,h,d,y){ const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), HITM); m.position.y = y; return m; }
+  function scr(v){ const r = R.renderer.domElement.getBoundingClientRect(); const p = v.clone().project(R.camera); return {x:r.left + (p.x*.5+.5)*r.width, y:r.top + (-p.y*.5+.5)*r.height}; }
+  const num = v => { const x = parseFloat(String(v||'').replace(',', '.')); return isFinite(x) ? x : null; };
+  function hint(arr){ let t, n = 0; do{ t = arr[Math.floor(Math.random()*arr.length)]; n++; } while(arr.length > 1 && t===P.lastHint && n < 9); P.lastHint = t; return t; }
+  const rel = (a, b, r) => Math.abs(a - b) <= Math.abs(b)*r + 1e-9, pick1 = a => a[Math.floor(Math.random()*a.length)];
+  function lcd(w, h){ const t = canvasTex(320,128,()=>{}); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:t})); m.userData.t = t; return m; }
+  function lcdSet(m, txt, unit){ LabKit.lcdSet(m, txt, unit); }
+  const WY = TABLE_Y + .03;
+  const KT = LabKit;
+  function meter(x, z, col, letter, id){ const g = KT.dmm(letter); if(id) g.userData.id = id; g.scale.setScalar(1.12); g.position.set(x, TABLE_Y, z); R.world.add(g); return g; }
+  function wire(pts, col){ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p=>V(p[0], WY, p[1]))), new THREE.LineBasicMaterial({color:col || 0x2B3050})); R.world.add(l);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V(p[0], WY, p[1])), false, 'catmullrom', 0), pts.length*12, .012, 6, false), mat(col || 0x2B3050)); R.world.add(tube); return tube; }
+  function flow(pts, n){ const ps = pts.map(p=>V(p[0], WY + .02, p[1])), cum = [0]; for(let k=1;k<ps.length;k++) cum.push(cum[k-1] + ps[k].distanceTo(ps[k-1])); const L = cum[cum.length - 1];
+    const dots = Array.from({length:n}, (_,k)=>{ const d = sph(.022, mat(0xC9941A,{emissive:0xF2994A, emissiveIntensity:.8}), 8); d.userData.u = k/n; R.world.add(d); return d; });
+    const f = {ps, cum, L, dots, I:0}; P.flows.push(f); return f; }
+  function runFlows(dt){ (P.flows || []).forEach(f=>{ const sp = Math.min(1.2, f.I*1.6); f.dots.forEach(d=>{ d.visible = f.I > 1e-4; d.userData.u = (d.userData.u + sp*dt/f.L) % 1; const s = d.userData.u*f.L; let k = 1; while(k < f.cum.length - 1 && f.cum[k] < s) k++; const a = f.ps[k-1], b = f.ps[k], t = (s - f.cum[k-1])/Math.max(1e-6, f.cum[k] - f.cum[k-1]); d.position.lerpVectors(a, b, Math.min(1, t)); }); }); }
+  function resistor(x, z, alongZ, id){ const g = new THREE.Group(); if(id) g.userData.id = id; const b = cyl(.06,.06,.36, mat(0xD9B98A), 16); b.rotation.x = Math.PI/2; g.add(b);
+    [-.1,-.04,.02,.1].forEach((o,k)=>{ const r = cyl(.062,.062,.025, mat([0x8B4513,0x111111,0xE25555,0xD8B04A][k]), 16); r.rotation.x = Math.PI/2; r.position.z = o; g.add(r); });
+    const l = cyl(.008,.008,.6, METAL(), 6); l.rotation.x = Math.PI/2; g.add(l); g.add(hitBox(.3,.3,.6,0)); g.position.set(x, WY + .06, z); if(!alongZ) g.rotation.y = Math.PI/2; R.world.add(g); return g; }
+  function plot(cv, series, xmax, ymax, xl, yl){ if(!cv) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, L = 90, B = 64, T = 16, Rr = 16, pw = w - L - Rr, ph = h - B - T;
+    x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.strokeStyle = '#E3E8F2'; x.lineWidth = 1; for(let k=0;k<=5;k++){ const px = L + pw*k/5, py = T + ph*k/5; x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + ph); x.moveTo(L, py); x.lineTo(L + pw, py); x.stroke(); }
+    x.strokeStyle = '#1C2236'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, T); x.lineTo(L, T + ph); x.lineTo(L + pw, T + ph); x.stroke();
+    x.fillStyle = '#1C2236'; x.font = '600 24px sans-serif'; x.textAlign = 'center'; for(let k=0;k<=5;k++) x.fillText(+(xmax*k/5).toFixed(2) + '', L + pw*k/5, T + ph + 28); x.fillText(xl, L + pw/2, h - 4);
+    x.textAlign = 'right'; for(let k=0;k<=5;k++) x.fillText(+(ymax*k/5).toFixed(2) + '', L - 6, T + ph - ph*k/5 + 8); x.save(); x.translate(20, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore();
+    const X = v => L + pw*v/xmax, Y = v => T + ph - ph*v/ymax;
+    series.forEach(sr=>{ x.fillStyle = sr.col; x.strokeStyle = sr.col; x.lineWidth = 2.5; if(sr.line){ x.beginPath(); x.moveTo(X(sr.line[0][0]), Y(sr.line[0][1])); x.lineTo(X(sr.line[1][0]), Y(sr.line[1][1])); x.stroke(); } sr.pts.forEach(p=>{ x.beginPath(); x.arc(X(p[0]), Y(p[1]), 9, 0, 7); x.fill(); }); }); }
 
-  /* ----- Earth (part 2) ----- */
-  const LANDS = [
-    [[26,70],[60,75],[100,78],[140,72],[180,68],[172,60],[142,52],[132,38],[122,24],[109,12],[104,1],[99,8],[98,16],[92,22],[80,8],[72,20],[58,25],[50,30],[35,35],[28,42],[30,55]],
-    [[-10,36],[0,44],[-5,48],[5,53],[10,58],[18,70],[30,70],[28,42],[20,40],[10,44]],
-    [[-17,15],[-15,28],[-6,36],[10,37],[32,31],[43,12],[51,12],[40,-15],[35,-25],[20,-35],[15,-28],[12,-5],[8,5],[-8,5]],
-    [[113,-22],[122,-17],[130,-12],[142,-11],[150,-23],[153,-28],[146,-39],[135,-35],[115,-34]],
-    [[-165,65],[-140,70],[-95,72],[-75,65],[-60,50],[-80,25],[-97,17],[-105,22],[-118,32],[-125,48],[-150,60]],
-    [[-80,8],[-60,10],[-35,-6],[-40,-22],[-55,-35],[-68,-55],[-75,-45],[-72,-18],[-81,-3]],
-    [[-50,60],[-20,70],[-25,82],[-60,82],[-70,76]],
-    [[95,5],[120,-2],[140,-5],[150,-8],[118,-9],[100,-6]]
+  function plot2(cv, series, x0, x1, y0, y1, xl, yl){ if(!cv) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, L = 90, B = 64, T = 16, Rr = 18, pw = w - L - Rr, ph = h - B - T;
+    const X = v => L + pw*(v - x0)/(x1 - x0), Y = v => T + ph - ph*(v - y0)/(y1 - y0);
+    x.fillStyle = '#FFFFFF'; x.fillRect(0,0,w,h); x.strokeStyle = '#E3E8F2'; x.lineWidth = 1; for(let k=0;k<=5;k++){ const px = L + pw*k/5, py = T + ph*k/5; x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + ph); x.moveTo(L, py); x.lineTo(L + pw, py); x.stroke(); }
+    x.strokeStyle = '#1C2236'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, T); x.lineTo(L, T + ph); x.lineTo(L + pw, T + ph); x.stroke();
+    if(x0 < 0 && x1 > 0){ x.strokeStyle = '#8A93A8'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(X(0), T); x.lineTo(X(0), T + ph); x.stroke(); x.setLineDash([]); }
+    if(y0 < 0 && y1 > 0){ x.strokeStyle = '#8A93A8'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(L, Y(0)); x.lineTo(L + pw, Y(0)); x.stroke(); x.setLineDash([]); }
+    x.fillStyle = '#1C2236'; x.font = '600 24px sans-serif'; x.textAlign = 'center'; for(let k=0;k<=5;k++) x.fillText(String(Math.round(x0 + (x1 - x0)*k/5)), L + pw*k/5, T + ph + 28); x.fillText(xl, L + pw/2, h - 4);
+    x.textAlign = 'right'; for(let k=0;k<=5;k++) x.fillText(String(Math.round(y0 + (y1 - y0)*k/5)), L - 6, T + ph - ph*k/5 + 8); x.save(); x.translate(20, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore();
+    x.save(); x.beginPath(); x.rect(L, T, pw, ph); x.clip();
+    series.forEach(sr=>{ x.fillStyle = sr.col; x.strokeStyle = sr.col; x.lineWidth = 3; if(sr.line){ x.setLineDash(sr.dash ? [8,6] : []); x.beginPath(); x.moveTo(X(sr.line[0][0]), Y(sr.line[0][1])); x.lineTo(X(sr.line[1][0]), Y(sr.line[1][1])); x.stroke(); x.setLineDash([]); }
+      if(sr.path){ x.beginPath(); sr.pts.forEach((p,k)=>k ? x.lineTo(X(p[0]), Y(p[1])) : x.moveTo(X(p[0]), Y(p[1]))); x.stroke(); } else sr.pts.forEach(p=>{ x.beginPath(); x.arc(X(p[0]), Y(p[1]), 8, 0, 7); x.fill(); }); }); x.restore(); }
+  function makeGauge(x, y, z, max, unit){ const g = new THREE.Group(); g.add(at(cyl(.2,.2,.08, mat(0x2C3035), 32), 0,0,0)); g.children[0].rotation.x = Math.PI/2;
+    const face = new THREE.Mesh(new THREE.CircleGeometry(.18, 40), new THREE.MeshBasicMaterial({map:canvasTex(256,256,(c,w,h)=>{ c.fillStyle = '#FFFDF5'; c.fillRect(0,0,w,h); c.strokeStyle = '#1C2236'; c.fillStyle = '#1C2236'; c.font = '700 20px sans-serif'; c.textAlign = 'center'; const cx = 128, cy = 128;
+      for(let k=0;k<=10;k++){ const a = (-135 + 27*k)*Math.PI/180, r1 = 112, r2 = k%2 ? 100 : 92; c.lineWidth = k%2 ? 2 : 4; c.beginPath(); c.moveTo(cx + r1*Math.sin(a), cy - r1*Math.cos(a)); c.lineTo(cx + r2*Math.sin(a), cy - r2*Math.cos(a)); c.stroke(); if(k%2===0) c.fillText(String(max*k/10), cx + 72*Math.sin(a), cy - 72*Math.cos(a) + 7); }
+      c.font = '600 18px sans-serif'; c.fillText(unit, cx, cy + 60); })}));
+    face.position.z = .041; g.add(face); const nd = new THREE.Group(); nd.add(at(box(.008,.15,.004, mat(0xB52A20)), 0,.07,0)); nd.add(at(cyl(.015,.015,.01, mat(0x1B1E22), 12), 0,0,0)); nd.children[1].rotation.x = Math.PI/2; nd.position.z = .045; g.add(nd); g.userData.nd = nd; g.userData.max = max;
+    g.position.set(x, y, z); R.world.add(g); return g; }
+  function setGauge(g, v){ g.userData.nd.rotation.z = -(-135 + 270*Math.max(0, Math.min(1, v/g.userData.max)))*Math.PI/180; }
+  function gas(n, inside){ const arr = []; for(let k=0;k<n;k++){ const m = sph(.022, mat(0xB52A20,{emissive:0x7A1010, emissiveIntensity:.3}), 8); const p = inside(true); m.position.copy(p); const d = V(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize(); m.userData.v = d; R.world.add(m); arr.push(m); } return arr; }
+  function runGas(arr, sp, dt, bounce){ arr.forEach(m=>{ m.position.addScaledVector(m.userData.v, sp*dt); bounce(m); }); }
+
+  const VOC = [[['Sun','ดวงอาทิตย์'],['Shadow','เงา'],['Morning','ตอนเช้า'],['Noon','เที่ยงวัน']],[['Earth','โลก'],['Day','กลางวัน'],['Night','กลางคืน']],[['North','เหนือ'],['South','ใต้'],['East','ตะวันออก'],['West','ตะวันตก']],[['Star','ดาว'],['Moon','ดวงจันทร์'],['Bright','สว่าง'],['Dark','มืด']],[['Hot','ร้อน'],['Dry','แห้ง'],['Plant','พืช'],['Shade','ร่ม']]];
+  const T1 = [[8,150,'ตะวันออก','ตะวันตก',52],[10,120,'ตะวันออก','ตะวันตก',17],[12,91,'เหนือศีรษะ','ใต้ไม้พอดี',1],[14,60,'ตะวันตก','ตะวันออก',17],[16,30,'ตะวันตก','ตะวันออก',52]];
+  const H2 = [[6,'กำลังสว่าง'],[12,'สว่าง'],[18,'กำลังมืด'],[24,'มืด']];
+  const SD = ['ข้างหน้า','ขวามือ','ข้างหลัง','ซ้ายมือ'], DR = ['เหนือ','ใต้','ตะวันออก','ตะวันตก'], AN = {am:[2,1,3,0], pm:[3,0,2,1]};
+  const L4 = [['สว่าง',0,0],['สลัว',14,.62],['มืด',60,.93]];
+  const IT = [['ผ้าเปียก','3 ชั่วโมง','แห้งแล้ว','ยังชื้น'],['น้ำในถาด','3 ชั่วโมง','38 °C','29 °C'],['ต้นถั่ว','7 วัน','ใบเขียว ต้นแข็งแรง','ใบเหลือง ต้นยืดยาว']];
+  const DEF = [ ()=>({k:0, r:{}}), ()=>({h:3, r:{}}), ()=>({m:'am', d:0, am:{}, pm:{}}), ()=>({l:0, r:{}, tc:0, mn:0}), ()=>({k:-1, r:{}}) ];
+  const FILL = {
+    sh:{t:'ดวงอาทิตย์กับเงา', rows:[['a','ดวงอาทิตย์ขึ้นทาง',['ตะวันออก','ตะวันตก'],0,'ดูเวลา 8.00 น.'], ['b','เงาอยู่ด้าน',['เดียวกับดวงอาทิตย์','ตรงข้ามดวงอาทิตย์'],1,'เทียบสองช่องในตาราง'], ['c','ดวงอาทิตย์ยิ่งสูง เงายิ่ง',['สั้น','ยาว'],0,'ดูเวลาเที่ยง']]},
+    dn:{t:'กลางวันกลางคืน', rows:[['a','ด้านที่หันหาดวงอาทิตย์เป็น',['กลางวัน','กลางคืน'],0,'ดูด้านที่สว่าง'], ['b','เกิดจากโลก',['หมุนรอบตัวเอง','หยุดนิ่ง'],0,'เราทำอะไรกับลูกโลก'], ['c','โลกหมุน 1 รอบใช้เวลา',['12 ชั่วโมง','24 ชั่วโมง'],1,'เท่ากับ 1 วัน']]},
+    di:{t:'หาทิศจากดวงอาทิตย์', rows:[['a','เช้าหันหาดวงอาทิตย์ ข้างหน้าคือ',['ตะวันออก','ตะวันตก'],0,'ดวงอาทิตย์ขึ้นทางใด'], ['b','เย็นหันหาดวงอาทิตย์ ข้างหน้าคือ',['ตะวันออก','ตะวันตก'],1,'ดวงอาทิตย์ตกทางใด'], ['c','ตรงข้ามทิศเหนือคือ',['ใต้','ตะวันตก'],0,'ดูป้ายบนวงกลม']]},
+    st:{t:'แสงดาว', rows:[['a','เห็นดาวมากที่สุดเมื่อห้อง',['สว่าง','มืด'],1,'ดูจำนวนดาว'], ['b','กลางวันดาว',['ยังอยู่บนฟ้า','หายไป'],0,'ดาวบนกล่องไม่ได้หายไปไหน'], ['c','ดวงจันทร์สว่างเพราะ',['มีแสงในตัวเอง','สะท้อนแสงดวงอาทิตย์'],1,'ต้องส่องไฟฉายจึงสว่าง']]},
+    us:{t:'ประโยชน์ของดวงอาทิตย์', rows:[['a','ผ้าแห้งเร็วเพราะ',['ความร้อน','ความมืด'],0,'น้ำระเหยเร็วเมื่อร้อน'], ['b','พืชใช้แสง',['สร้างอาหาร','ทำให้ใบเหลือง'],0,'ดูต้นถั่วกลางแดด'], ['c','ดวงอาทิตย์ให้',['แสงและความร้อน','แสงอย่างเดียว'],0,'น้ำอุ่นขึ้นเพราะอะไร']]}
+  };
+  const NUM = {
+    n:{t:'เงาเวลา 8.00 น. ยาวกว่าเวลา 10.00 น. กี่ cm', f:'ความยาวเงา 8.00 น. − ความยาวเงา 10.00 น.', ph:'เช่น 20', ans:()=>35, tol:.5, when:()=>T1.every((_,k)=>P.s.r[k]), show:()=>'52 − 17 = 35 cm', tips:['ดูตาราง แล้วเอา 52 ลบ 17 ครับ']}
+  };
+  const txt = (w, h, t, o) => { o = o || {}; return KT.plane(w, h, KT.cv(Math.round(256*w/h), 256, (c, W, H)=>{ c.clearRect(0,0,W,H); if(o.bg){ c.fillStyle = o.bg; c.fillRect(0,0,W,H); } c.fillStyle = o.c || '#fff'; c.font = `700 ${o.s || 190}px Anuphan, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, W/2, H/2 + 8, W*.94); })); };
+  const flat = (m, x, y, z) => { m.rotation.x = -Math.PI/2; m.position.set(x, y, z); return m; };
+  const GLO = KT.cv(128,128,(c)=>{ const q = c.createRadialGradient(64,64,3,64,64,63); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.3,'rgba(255,255,255,.4)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0,0,128,128); });
+  const glowS = (col, s) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({map:GLO, color:col, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false})); p.scale.setScalar(s); return p; };
+  const wireT = (pts, r, m) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .12), Math.max(20, pts.length*10), r, 10, false), m);
+  function easel(x, w, h, draw){ const g = new THREE.Group(), c = KT.cv(900, Math.round(900*h/w), ()=>{}); g.add(KT.box(w + .09, h + .09, .04, KT.woodM(0x6E4630,.8,.4), 0,0,-.024)); g.add(new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:c}))); [-.36,.36].forEach(q=>g.add(KT.box(.05,h + .3,.05, KT.woodM(0x6E4630,.2,.6), q*w,-.12,-.07))); g.position.set(x, TY + h/2 + .2, -1.12); g.rotation.x = -.1; add(KT.shadow(g)); const re = ()=>{ const k = c.userData.c.getContext('2d'); k.setTransform(1,0,0,1,0,0); k.fillStyle = '#16233A'; k.fillRect(0,0,900,c.userData.c.height); k.lineCap = k.lineJoin = 'round'; k.strokeStyle = k.fillStyle = '#EAF1FB'; k.lineWidth = 6; draw(k, 900, c.userData.c.height); c.needsUpdate = true; }; re(); return re; }
+  const TX = (c, t, x, y, o) => { o = o || {}; c.fillStyle = o.c || '#FFD984'; c.font = `600 ${o.s || 40}px Anuphan, sans-serif`; c.textAlign = o.a || 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+  const TY = TABLE_Y, TAU = Math.PI*2;
+  const hs = n => { const q = Math.sin(n*127.1)*43758.5453; return q - Math.floor(q); };
+  const at3 = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+  const clay = (c, o) => new THREE.MeshPhysicalMaterial(Object.assign({color:c, roughness:.42, clearcoat:.35, clearcoatRoughness:.35}, o || {}));
+  const blob = (sx, sy, sz, m, x, y, z) => { const q = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), m); q.scale.set(sx, sy, sz); q.position.set(x || 0, y || 0, z || 0); return q; };
+  const vtube = (pts, r, m, n) => { const c = new THREE.CatmullRomCurve3(pts), N = n || 80, g = new THREE.TubeGeometry(c, N, 1, 18), q = g.attributes.position; for(let i=0;i<=N;i++){ const o = c.getPointAt(i/N), k = r(i/N); for(let j=0;j<=18;j++){ const a = i*19 + j; q.setXYZ(a, o.x + (q.getX(a) - o.x)*k, o.y + (q.getY(a) - o.y)*k, o.z + (q.getZ(a) - o.z)*k); } } g.computeVertexNormals(); return new THREE.Mesh(g, m); };
+  const grains = (n, r, col, sz) => { const g = new THREE.BoxGeometry(sz, sz, sz), m = new THREE.InstancedMesh(g, new THREE.MeshPhysicalMaterial({color:col, roughness:.35, clearcoat:.3}), n), o = new THREE.Object3D(); for(let k=0;k<n;k++){ const q = r*Math.sqrt(hs(k + 1)), a = hs(k + 900)*6.283, pile = 1 - Math.pow(q/r, 1.4); o.position.set(q*Math.cos(a), sz*.6 + hs(k + 300)*pile, q*Math.sin(a)); o.rotation.set(hs(k + 5)*6, hs(k + 9)*6, 0); o.scale.setScalar(.6 + hs(k + 77)*.8); o.updateMatrix(); m.setMatrixAt(k, o.matrix); } m.castShadow = m.receiveShadow = true; return m; };
+  const tagP = (w, h, t, bg, c) => KT.plane(w, h, KT.cv(512, Math.round(512*h/w), (x, W, H)=>{ x.fillStyle = bg || '#FBF7EA'; x.fillRect(0,0,W,H); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 6; x.strokeRect(6,6,W - 12,H - 12); x.fillStyle = c || '#1E2340'; x.font = `700 ${Math.round(H*.5)}px Anuphan, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, W/2, H*.53, W*.9); }));
+  /* liquid-in-glass thermometer of length L showing T on a -10 to 110 scale */
+  const setTm = (g, L, T) => { const h = L*.86*clamp((T + 10)/120, 0, 1) + .03; g.userData.col.scale.y = h; g.userData.col.position.y = -L*.46 + h/2; };
+  /* stand behind (x,z) holding a rod that ends at (x, y, 0) */
+  const hold = (x, y, h, dx) => { const st = KT.stand(h, {w:.36, d:.36}); st.position.set(x + dx, TY, -.5); add(KT.shadow(st)); const b = KT.bosshead(); b.position.set(x + dx, TY + y, -.5); add(b); const a = V(x + dx, TY + y, -.5), e = V(x, TY + y, -.03), m = KT.cyl(.011,.011,a.distanceTo(e), KT.M.chrome(), 0,0,0, 14); m.position.copy(a).lerp(e, .5); m.quaternion.setFromUnitVectors(UP, e.clone().sub(a).normalize()); add(KT.shadow(m)); const c = new THREE.Mesh(new THREE.TorusGeometry(.028,.007,10,26), KT.M.steel()); c.rotation.x = Math.PI/2; c.position.set(x, TY + y, 0); add(c); };
+  /* ===== scenery shared by the primary labs ===== */
+  const puffT = () => R.pt0 || (R.pt0 = KT.cv(128,128,(c)=>{ const q = c.createRadialGradient(58,52,4,64,64,62); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.45,'rgba(255,255,255,.72)'); q.addColorStop(.8,'rgba(255,255,255,.18)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.clearRect(0,0,128,128); c.fillStyle = q; c.fillRect(0,0,128,128); }));
+  const puff = (g, x, y, z, s, col, op, sy) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({map:puffT(), color:col==null ? 0xffffff : col, transparent:true, opacity:op==null ? .85 : op, depthWrite:false})); m.position.set(x,y,z); m.scale.set(s, s*(sy || 1), 1); g.add(m); return m; };
+  const mixC = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), t).getHex();
+  const grassT = (rx, ry, base) => { const t = KT.cv(256,256,(c)=>{ c.fillStyle = base || '#7FA85A'; c.fillRect(0,0,256,256); for(let k=0;k<1800;k++){ c.strokeStyle = k%2 ? 'rgba(48,84,28,.32)' : 'rgba(186,212,126,.32)'; const x = hs(k)*256, y = hs(k*3)*256; c.beginPath(); c.moveTo(x,y); c.lineTo(x + 2,y - 6); c.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return KT.std(0xffffff, {map:t, roughness:1}); };
+  /* rounded lump with leaf-like bumps and darker underside */
+  const lump = (r, c1, c2, sd, sq) => { const g = new THREE.SphereGeometry(1, 34, 24), a = g.attributes.position, cl = [], A = new THREE.Color(c1), B = new THREE.Color(c2), v = new THREE.Vector3(); for(let i=0;i<a.count;i++){ v.fromBufferAttribute(a, i).normalize(); const n = Math.sin(v.x*7 + sd)*Math.sin(v.y*8 + sd*2)*Math.sin(v.z*7 + sd*3), f = Math.sin(v.x*23 + sd)*Math.sin(v.y*25)*Math.sin(v.z*22 + sd); const k = 1 + .13*n + .07*f; a.setXYZ(i, v.x*k*r, v.y*k*r*(sq || 1), v.z*k*r); const C = A.clone().lerp(B, clamp(.5 - v.y*.5 - f*.5, 0, 1)); cl.push(C.r, C.g, C.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); g.computeVertexNormals(); return new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors:true, roughness:.9})); };
+  const BARK = () => R.bark || (R.bark = KT.std(0x6E4A2C, {roughness:.95}));
+  /* broadleaf tree about 1 unit tall at s = 1 */
+  const treeM = (s, sd, c1, c2) => { const g = new THREE.Group(); sd = sd || 1; g.add(vtube([V(0,0,0),V(.02,.2,.01),V(0,.45,0),V(.01,.68,0)], u=>.075 - .045*u + .03*Math.pow(1 - u, 6), BARK(), 24)); [[.16,.62,.05],[-.17,.6,-.04]].forEach(([x,y,z])=>g.add(vtube([V(0,.36,0),V(x*.5,.48,z*.5),V(x,y,z)], u=>.03 - .016*u, BARK(), 14))); [[0,.86,0,.27],[.2,.7,.06,.21],[-.2,.69,.03,.22],[.03,.68,.19,.2],[-.02,.7,-.19,.21],[.12,.92,-.08,.17],[-.13,.9,.08,.17]].forEach(([x,y,z,r],k)=>g.add(at3(lump(r, c1 || 0x6FAE4A, c2 || 0x2F6228, sd*3.1 + k*1.7, .88), x,y,z))); g.scale.setScalar(s); return KT.shadow(g); };
+  const pineM = (s, c) => { const g = new THREE.Group(); g.add(KT.cyl(.03,.045,.3, BARK(), 0,.15,0, 12)); [[.27,.36,.34],[.22,.34,.54],[.16,.3,.73],[.1,.24,.9]].forEach(([r,h,y],k)=>{ const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,22,3), KT.std(c || 0x3A7034, {roughness:.95})); const a = m.geometry.attributes.position; for(let i=0;i<a.count;i++){ const q = 1 + .12*Math.sin(i*2.3 + k); if(a.getY(i) < h*.4) a.setXYZ(i, a.getX(i)*q, a.getY(i), a.getZ(i)*q); } m.geometry.computeVertexNormals(); m.position.y = y; g.add(m); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* small house, about .5 wide at s = 1 */
+  const houseM = (s, wall, roof) => { const g = new THREE.Group(), w = KT.std(wall || 0xF2DDB4, {roughness:.9}), rf = KT.std(roof || 0xB8463A, {roughness:.8}); g.add(at(KT.box(.5,.3,.36, w), 0,.15,0)); const sh = new THREE.Shape(); sh.moveTo(-.25,0); sh.lineTo(.25,0); sh.lineTo(0,.2); sh.closePath(); const gb = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:.36, bevelEnabled:false}), w); gb.position.set(0,.3,-.18); g.add(gb); [-1,1].forEach(q=>{ const r = KT.box(.37,.025,.46, rf); r.position.set(q*.145,.4,0); r.rotation.z = -q*.675; g.add(r); }); g.add(at(KT.box(.09,.19,.012, KT.std(0x7A4E30)), -.1,.095,.183)); [[.1,.17,.183,0],[.251,.17,0,1],[-.251,.17,0,1]].forEach(([x,y,z,r])=>{ const f = KT.box(.12,.11,.012, KT.std(0xFFFFFF)), q = KT.box(.095,.085,.016, new THREE.MeshPhysicalMaterial({color:0x7FB6DC, roughness:.1, clearcoat:1})); [f,q].forEach(m=>{ m.position.set(x,y,z); if(r) m.rotation.y = Math.PI/2; g.add(m); }); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* car facing +x, about .5 long at s = 1; userData.w = wheels */
+  const carM = (s, col) => { const g = new THREE.Group(), pt = new THREE.MeshPhysicalMaterial({color:col || 0xD8483B, roughness:.25, clearcoat:1, clearcoatRoughness:.08}), gl = new THREE.MeshPhysicalMaterial({color:0x22303E, roughness:.05, clearcoat:1}); const ex = (P0, d, m, z) => { const sh = new THREE.Shape(); P0.forEach((p,k)=>k ? sh.lineTo(p[0],p[1]) : sh.moveTo(p[0],p[1])); const e = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:d, bevelEnabled:true, bevelSize:.012, bevelThickness:.012, bevelSegments:3}), m); e.position.z = z; g.add(e); }; ex([[-.25,.055],[.25,.055],[.255,.1],[.235,.13],[.12,.148],[-.2,.152],[-.255,.14],[-.26,.09]], .2, pt, -.1); ex([[-.185,.15],[.115,.148],[.045,.225],[-.13,.228]], .165, gl, -.0825); ex([[-.12,.226],[.035,.224],[.025,.238],[-.105,.24]], .15, pt, -.075); [[-.055,.004]].forEach(([x])=>[-1,1].forEach(q=>g.add(at(KT.box(.016,.075,.006, pt), x,.188,q*.093)))); g.userData.w = [[-.15,1],[.15,1],[-.15,-1],[.15,-1]].map(([x,q])=>{ const w = new THREE.Group(); const t = KT.cyl(.05,.05,.04, KT.std(0x1B1D20, {roughness:.9}), 0,0,0, 26), h = KT.cyl(.028,.028,.043, KT.std(0xC5CBD1, {metalness:.8, roughness:.3}), 0,0,0, 6); t.rotation.x = h.rotation.x = Math.PI/2; w.add(t); w.add(h); w.position.set(x,.052,q*.1); g.add(w); return w; }); [-1,1].forEach(q=>{ g.add(blob(.008,.014,.02, new THREE.MeshStandardMaterial({color:0xFFF7D8, emissive:0xFFE9A0, emissiveIntensity:.5}), .264,.112,q*.072)); g.add(blob(.007,.014,.02, new THREE.MeshStandardMaterial({color:0xC21C1C, emissive:0x8A0F0F, emissiveIntensity:.5}), -.27,.118,q*.075)); }); g.scale.setScalar(s); return KT.shadow(g); };
+  /* wax candle: height h; userData.set(on 0..1), tick(t) */
+  const candleM = (h, col) => { const g = new THREE.Group(); g.add(turn([[0,0],[.075,0],[.075,h - .01],[.066,h + .004],[.05,h - .006],[0,h - .012]], new THREE.MeshPhysicalMaterial({color:col || 0xF6F0E0, roughness:.45, clearcoat:.4}), 40)); [[.4,.1],[2.2,.16],[4.3,.07]].forEach(([a,l])=>g.add(blob(.013,l*.5,.013, new THREE.MeshPhysicalMaterial({color:col || 0xF6F0E0, roughness:.4, clearcoat:.4}), .074*Math.cos(a),h - l*.48,.074*Math.sin(a)))); g.add(KT.cyl(.005,.005,.045, KT.std(0x2A2420), 0,h + .012,0, 8)); const f = new THREE.Group(), sh = (r, H, c, o) => { const p = []; for(let k=0;k<=16;k++){ const t = k/16; p.push([r*Math.sin(Math.PI*Math.pow(t,.58))*(1 - t*.3), H*t]); } p[16][0] = 0; const m = turn(p, new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false}), 24); m.renderOrder = 9; return m; }; f.add(sh(.036,.19,0xFF7A1E,.62)); f.add(sh(.026,.14,0xFFD040,.85)); f.add(sh(.016,.06,0xFFF6D0,.9)); f.position.y = h + .02; g.add(f); const li = new THREE.PointLight(0xFFA550, 0, 1.8); li.position.y = h + .14; g.add(li); let on = 0; g.userData.set = v => { on = v; f.visible = v > .02; li.intensity = .8*v; }; g.userData.tick = t => { if(!f.visible) return; const k = (1 + .06*Math.sin(t*15) + .04*Math.sin(t*27)); f.scale.set(.55 + .45*on, k*(.3 + .7*on), .55 + .45*on); f.rotation.z = .04*Math.sin(t*6); }; g.userData.set(0); KT.shadow(g); li.castShadow = false; f.children.forEach(m=>m.castShadow = false); return g; };
+  const letT = (t, c) => KT.cv(128,128,(x)=>{ x.fillStyle = c; x.fillRect(0,0,128,128); x.fillStyle = '#fff'; x.font = '700 92px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t,64,70); });
+  /* bar magnet along x: N (red) on the +x side */
+  const magM = (L, h, d) => { const g = new THREE.Group(); [['N','#CF2A24',1],['S','#2A62CC',-1]].forEach(([t,c,q])=>{ const b = KT.box(L/2,h,d, new THREE.MeshPhysicalMaterial({color:c, roughness:.32, clearcoat:.7})); b.position.x = q*L/4; g.add(b); [[0,0,d/2 + .001,0,0],[0,h/2 + .001,0,-Math.PI/2,0],[0,0,-d/2 - .001,0,Math.PI]].forEach(([x,y,z,rx,ry])=>{ const s = Math.min(h, d)*.86, p = new THREE.Mesh(new THREE.PlaneGeometry(s,s), new THREE.MeshStandardMaterial({map:letT(t,c), roughness:.4})); p.position.set(q*L*.36,y,z); p.rotation.x = rx; p.rotation.y = ry; g.add(p); }); }); return KT.shadow(g); };
+  const STL = () => KT.std(0xB4BCC4, {metalness:.88, roughness:.3});
+  /* wire paper clip lying in xy plane, length .16 */
+  const clipM = (s, c) => { const p = [[.02,-.05],[.02,.045],[0,.065],[-.02,.045],[-.02,-.06],[.002,-.082],[.03,-.06],[.03,.055],[.004,.085],[-.028,.055],[-.028,-.02]].map(q=>V(q[0]*s,q[1]*s,0)); const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'centripetal'), 90, .0052*s, 8), c || STL()); m.castShadow = true; return m; };
+  /* leather football of radius r */
+  const footM = r => { if(!R.ftx){ const f = (1 + Math.sqrt(5))/2, P5 = [], H6 = [], n = v => v.normalize(); [[0,1,f],[0,1,-f],[0,-1,f],[0,-1,-f]].forEach(([a,b,c])=>{ P5.push(n(V(a,b,c)), n(V(b,c,a)), n(V(c,a,b))); }); for(let i=0;i<12;i++) for(let j=i + 1;j<12;j++) for(let k=j + 1;k<12;k++) if(P5[i].distanceTo(P5[j]) < 1.06 && P5[j].distanceTo(P5[k]) < 1.06 && P5[i].distanceTo(P5[k]) < 1.06) H6.push(n(P5[i].clone().add(P5[j]).add(P5[k]))); const all = P5.map(v=>[v,1]).concat(H6.map(v=>[v,0])); R.ftx = KT.cv(512,256,(c)=>{ const im = c.createImageData(512,256); for(let y=0;y<256;y++) for(let x=0;x<512;x++){ const th = Math.PI*(y + .5)/256, ph = TAU*(x + .5)/512, vx = -Math.cos(ph)*Math.sin(th), vy = Math.cos(th), vz = Math.sin(ph)*Math.sin(th); let a = -9, b = -9, p = 0; for(const [v,q] of all){ const d = v.x*vx + v.y*vy + v.z*vz - q*.026; if(d > a){ b = a; a = d; p = q; } else if(d > b) b = d; } const e = a - b < .016, k = p ? (e ? 60 : 26) : e ? 120 : 244, i = (y*512 + x)*4; im.data[i] = im.data[i + 1] = im.data[i + 2] = k; im.data[i + 3] = 255; } c.putImageData(im,0,0); }); } const m = new THREE.Mesh(new THREE.SphereGeometry(r,48,32), new THREE.MeshPhysicalMaterial({map:R.ftx, roughness:.4, clearcoat:.35})); m.castShadow = true; return m; };
+  /* school child about .95 tall at s = 1, facing +z; userData.arms = [right(-x), left(+x)] pivots, userData.head */
+  const SKIN = () => clay(0xE3A878, {roughness:.6, clearcoat:.08});
+  const kidM = (s, girl, shirt, pants) => { const g = new THREE.Group(), sk = SKIN(), sh = KT.std(shirt || 0xF7F8FA, {roughness:.85}), pt = KT.std(pants || 0x24396B, {roughness:.85}), hr = KT.std(0x1C1614, {roughness:.55}), so = KT.std(0xF5F5F2, {roughness:.9}), shoe = KT.std(0x1A1B1E, {roughness:.4}); [-1,1].forEach(q=>{ g.add(vtube([V(q*.052,.36,0),V(q*.054,.2,.004),V(q*.052,.05,0)], u=>.036 - .012*u, sk, 16)); g.add(KT.cyl(.027,.026,.07, so, q*.052,.072,0, 18)); g.add(at3(blob(.034,.026,.058, shoe), q*.054,.026,.02)); }); if(girl) g.add(turn([[0,.3],[.142,.236],[.15,.24],[.088,.44],[0,.445]], pt, 40)); else [-1,1].forEach(q=>g.add(vtube([V(q*.045,.43,0),V(q*.056,.34,0),V(q*.058,.26,0)], u=>.056 + .004*u, pt, 14))); const tr = turn([[0,.42],[.092,.42],[.098,.46],[.1,.54],[.104,.6],[.085,.645],[.04,.67],[0,.672]], sh, 40); tr.scale.z = .72; g.add(tr); g.add(KT.cyl(.035,.038,.06, sk, 0,.69,0, 18)); const hd = new THREE.Group(); hd.position.y = .8; hd.add(blob(.1,.112,.1, sk)); [-1,1].forEach(q=>{ hd.add(at3(blob(.02,.026,.014, sk), q*.1,-.005,0)); hd.add(at3(blob(.0125,.017,.008, KT.std(0x1A1412, {roughness:.2})), q*.036,.004,.094)); hd.add(at3(blob(.0035,.0045,.003, KT.std(0xffffff)), q*.036 + .004,.01,.101)); }); hd.add(at3(blob(.011,.009,.012, sk), 0,-.022,.1)); const mo = new THREE.Mesh(new THREE.TorusGeometry(.026,.0035,8,20,Math.PI*.8), KT.std(0xA8423A)); mo.position.set(0,-.036,.093); mo.rotation.z = Math.PI*1.1; hd.add(mo); const hc = new THREE.Mesh(new THREE.SphereGeometry(1,40,24,0,TAU,0,1.42), hr); hc.scale.set(.11,.12,.111); hc.rotation.x = -.42; hc.position.set(0,.008,-.008); hd.add(hc); if(girl){ [-1,1].forEach(q=>{ hd.add(at3(blob(.028,.062,.028, hr), q*.112,-.06,-.03)); hd.add(at3(blob(.018,.014,.018, KT.std(0xD8322B)), q*.108,-.005,-.035)); }); } g.add(hd); g.userData.head = hd; g.userData.arms = [-1,1].map(q=>{ const a = new THREE.Group(); a.position.set(q*.098,.615,0); a.add(vtube([V(0,0,0),V(0,-.06,0),V(0,-.12,0)], u=>.034 - .002*u, sh, 12)); a.add(vtube([V(0,-.09,0),V(0,-.18,0),V(0,-.25,.004)], u=>.023 - .005*u, sk, 14)); a.add(at3(blob(.02,.028,.016, sk), 0,-.268,.004)); a.rotation.z = q*.12; g.add(a); return a; }); g.scale.setScalar(s); return KT.shadow(g); };
+  const RAD = Math.PI/180;
+  const GLOW = KT.cv(128,128,(c)=>{ const q = c.createRadialGradient(64,64,3,64,64,63); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.3,'rgba(255,255,255,.42)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0,0,128,128); });
+  const glow = (col, s, op) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW, color:col, transparent:true, opacity:op==null ? .8 : op, blending:THREE.AdditiveBlending, depthWrite:false})); p.scale.setScalar(s); return p; };
+  function globeTex(){ return KT.cv(1024, 512, (c)=>{ const g = c.createLinearGradient(0,0,0,512); g.addColorStop(0,'#2A5C98'); g.addColorStop(.5,'#2F77B8'); g.addColorStop(1,'#2A5C98'); c.fillStyle = g; c.fillRect(0,0,1024,512); const P2 = (pts, col)=>{ c.beginPath(); pts.forEach(([lo,la],i)=>{ const x = (lo + 180)/360*1024, y = (90 - la)/180*512; i ? c.lineTo(x,y) : c.moveTo(x,y); }); c.closePath(); c.fillStyle = col; c.fill(); c.strokeStyle = 'rgba(60,50,30,.35)'; c.lineWidth = 1.5; c.stroke(); }; const L1 = '#7FA25A', L2 = '#B7A66A', L3 = '#8FAE66';
+      P2([[-168,66],[-156,71],[-120,70],[-95,72],[-82,73],[-78,62],[-94,60],[-92,56],[-82,52],[-79,55],[-77,62],[-65,60],[-56,52],[-66,49],[-61,46],[-70,43],[-74,40],[-76,35],[-81,31],[-80,25],[-83,30],[-90,29],[-97,27],[-97,21],[-91,18],[-87,21],[-88,16],[-83,14],[-81,8],[-85,11],[-95,16],[-105,20],[-110,27],[-114,31],[-118,34],[-124,40],[-124,48],[-134,57],[-150,60],[-160,56],[-164,62]], L3); P2([[-80,8],[-72,12],[-62,10],[-52,5],[-50,0],[-35,-6],[-39,-17],[-48,-27],[-57,-36],[-63,-41],[-68,-50],[-72,-54],[-74,-48],[-73,-37],[-70,-20],[-77,-12],[-81,-4]], L1); P2([[-17,15],[-16,25],[-9,32],[-5,36],[10,37],[12,33],[22,32],[32,31],[36,22],[43,12],[51,12],[44,3],[40,-4],[40,-16],[35,-22],[32,-29],[25,-34],[18,-34],[14,-22],[12,-14],[13,-5],[9,2],[4,6],[-8,4],[-13,9]], L2); P2([[-9,43],[-9,37],[-2,37],[4,43],[13,45],[18,40],[23,37],[27,41],[36,42],[42,42],[50,45],[50,37],[56,27],[60,25],[67,25],[73,19],[77,8],[80,13],[88,21],[92,22],[95,16],[98,10],[101,3],[104,2],[101,8],[100,13],[105,10],[109,12],[106,19],[110,21],[117,23],[122,31],[119,37],[122,40],[127,35],[129,37],[130,43],[140,50],[142,59],[156,58],[163,62],[179,66],[178,70],[140,73],[110,76],[80,73],[68,69],[45,67],[40,66],[28,71],[14,67],[5,60],[8,57],[18,63],[22,60],[28,58],[20,55],[8,54],[2,50],[-4,48]], L1); P2([[34,30],[43,13],[52,16],[59,22],[56,26],[50,29],[47,31]], L2); P2([[114,-22],[122,-18],[130,-12],[136,-12],[141,-11],[146,-19],[153,-26],[150,-37],[144,-39],[138,-34],[130,-32],[116,-34]], L2); P2([[95,5],[104,-3],[106,-6],[100,-2]], L1); P2([[109,1],[118,6],[117,-3],[111,-3]], L1); P2([[131,-1],[141,-3],[150,-10],[140,-8]], L1); P2([[-55,60],[-44,60],[-22,70],[-20,80],[-50,82],[-70,77],[-55,69]], '#E9EEF0'); P2([[-180,-72],[-60,-66],[0,-70],[90,-66],[180,-72],[180,-90],[-180,-90]], '#EEF2F4'); P2([[130,31],[136,34],[141,39],[141,45],[138,37]], L1); P2([[44,-13],[50,-16],[47,-25],[44,-22]], L2); c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1; for(let k=0;k<=12;k++){ c.beginPath(); c.moveTo(k*85.33,0); c.lineTo(k*85.33,512); c.stroke(); } for(let k=1;k<6;k++){ c.beginPath(); c.moveTo(0,k*85.33); c.lineTo(1024,k*85.33); c.stroke(); } }); }
+  const ETEX = globeTex(); ETEX.anisotropy = 8;
+  const ll = (la, lo, r) => V(r*Math.cos(la*RAD)*Math.cos(lo*RAD), r*Math.sin(la*RAD), -r*Math.cos(la*RAD)*Math.sin(lo*RAD));
+  const MTEX = KT.cv(1024, 512, (c)=>{ c.fillStyle = '#C9C6BE'; c.fillRect(0,0,1024,512); for(let k=0;k<26;k++){ const x = hs(k*3.1)*1024, y = 90 + hs(k*7.7)*300, r = 26 + hs(k*2.3)*66, g = c.createRadialGradient(x,y,4,x,y,r); g.addColorStop(0,'rgba(120,118,116,.55)'); g.addColorStop(.7,'rgba(130,128,124,.38)'); g.addColorStop(1,'rgba(140,138,132,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(x,y,r*1.3,r,hs(k)*3,0,7); c.fill(); } for(let k=0;k<300;k++){ const x = hs(k*1.7 + 9)*1024, y = hs(k*5.3 + 2)*512, r = 1.5 + Math.pow(hs(k*9.1),3)*15; c.fillStyle = 'rgba(100,98,94,.35)'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.strokeStyle = 'rgba(240,238,230,.55)'; c.lineWidth = Math.max(.8, r*.16); c.beginPath(); c.arc(x + r*.12,y + r*.12,r,2.4,5.6); c.stroke(); } });
+  const CLT = KT.cv(1024, 512, (c)=>{ c.clearRect(0,0,1024,512); for(let k=0;k<120;k++){ const y = 256 + (hs(k*3.7) - .5)*(k%3 ? 380 : 90), x = hs(k*1.9 + 4)*1024, w = 26 + hs(k*2.9)*86; for(let j=0;j<7;j++){ const g = c.createRadialGradient(x + j*w*.22, y + Math.sin(j + k)*6, 1, x + j*w*.22, y + Math.sin(j + k)*6, w*.26); g.addColorStop(0,'rgba(255,255,255,.34)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x + j*w*.22, y, w*.26, 0, 7); c.fill(); } } });
+  function earth(r, o){ o = o || {}; const g = new THREE.Group(), m = new THREE.Mesh(new THREE.SphereGeometry(r, 80, 56), new THREE.MeshStandardMaterial({map:ETEX, roughness:.62})); m.castShadow = true; m.receiveShadow = false; g.add(m); const cl = new THREE.Mesh(new THREE.SphereGeometry(r*1.012, 64, 44), new THREE.MeshStandardMaterial({transparent:true, opacity:.55, depthWrite:false, roughness:1, map:CLT})); cl.renderOrder = 3; g.add(cl); if(o.axis){ const a = KT.cyl(r*.03, r*.03, r*2.75, KT.std(0xD6261A, {roughness:.4}), 0,0,0, 14); g.add(a); } g.userData.m = m; return g; }
+  function moonB(r){ const m = new THREE.Mesh(new THREE.SphereGeometry(r, 56, 40), new THREE.MeshStandardMaterial({map:MTEX, roughness:.95})); m.castShadow = true; return m; }
+  const pin = (g, la, lo, r, col) => { const d = ll(la, lo, 1), p = new THREE.Group(); const h = new THREE.Mesh(new THREE.SphereGeometry(r*.075, 20, 14), new THREE.MeshStandardMaterial({color:col, emissive:col, emissiveIntensity:.55, roughness:.3})); h.position.y = r*.2; p.add(h); p.add(KT.cyl(r*.016, r*.01, r*.2, KT.M.steel(), 0, r*.1, 0, 8)); p.position.copy(d.clone().multiplyScalar(r)); p.quaternion.setFromUnitVectors(UP, d); g.add(p); return p; };
+  function sunLamp(x, y, z, r, I){ const g = new THREE.Group(), b = new THREE.Mesh(new THREE.SphereGeometry(r, 50, 36), new THREE.MeshBasicMaterial({color:0xFFE9A8})); g.add(b); g.add(glow(0xFFC04A, r*7.5, .85)); const li = new THREE.PointLight(0xFFF1D0, I, 7, .9); li.castShadow = false; g.add(li); g.position.set(x, y, z); add(g); return g; }
+  function starMat(r){ const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .014, 100), [KT.std(0x11131C), new THREE.MeshStandardMaterial({roughness:.92, map:KT.cv(1024,1024,(c)=>{ c.fillStyle = '#10131F'; c.fillRect(0,0,1024,1024); for(let k=0;k<420;k++){ c.fillStyle = `rgba(255,255,255,${.15 + hs(k*4.1)*.6})`; const s = .7 + Math.pow(hs(k*2.7),4)*3; c.beginPath(); c.arc(hs(k*1.3)*1024, hs(k*6.1)*1024, s, 0, 7); c.fill(); } })}), KT.std(0x11131C)]); m.position.y = TY + .007; m.receiveShadow = true; add(m); return m; }
+  const ring = (r, col, y, op, x, z) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, .0042, 8, 140), new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:op})); m.rotation.x = Math.PI/2; m.position.set(x || 0, y, z || 0); add(m); return m; };
+  const sunHome = () => { if(R.kit) R.kit.sun.position.set(-3.2,8.5,5.2); };
+  const compassDisc = (r, lab) => { const g = new THREE.Group(); g.add(KT.shadow(KT.cyl(r + .06,r + .09,.06, KT.woodM(0x6E4226,1,1), 0,.03,0, 90))); const f = new THREE.Mesh(new THREE.CircleGeometry(r,90), new THREE.MeshStandardMaterial({roughness:.95, map:KT.cv(1024,1024,(c)=>{ c.fillStyle = '#8FBC62'; c.fillRect(0,0,1024,1024); for(let k=0;k<5200;k++){ c.strokeStyle = k%2 ? 'rgba(56,96,32,.28)' : 'rgba(196,220,140,.3)'; const x = hs(k)*1024, y = hs(k*3)*1024; c.beginPath(); c.moveTo(x,y); c.lineTo(x + 3,y - 9); c.stroke(); } if(lab){ c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 4; [1,2,3].forEach(k=>{ c.beginPath(); c.arc(512,512,k*140,0,7); c.stroke(); }); c.beginPath(); c.moveTo(40,512); c.lineTo(984,512); c.moveTo(512,40); c.lineTo(512,984); c.stroke(); } })})); f.rotation.x = -Math.PI/2; f.position.y = .062; f.receiveShadow = true; g.add(f); g.position.y = TY; add(g); return g; };
+  const sign = (t, x, z, col, w) => { const g = new THREE.Group(); g.add(KT.cyl(.012,.014,.2, KT.woodM(0x8A5A34,.05,.2), 0,.1,0, 10)); const p = tagP(w || .36,.13,t,'#FFFDF2',col); p.position.set(0,.24,.012); g.add(p); g.add(at(KT.box((w || .36) + .02,.15,.018, KT.woodM(0x8A5A34,.3,.1)), 0,.24,0)); g.position.set(x, TY + .06, z); add(KT.shadow(g)); return g; };
+
+  /* ===== part 1: gnomon ===== */
+  function buildP1(){ compassDisc(1.32, true); sign('ตะวันออก',1.12,.42,'#C8241E',.42); sign('ตะวันตก',-1.12,.42,'#1E4FA8',.4); sign('เหนือ',.0,-1.12,'#1E2340',.3); add(KT.shadow(KT.cyl(.035,.04,.03, KT.std(0x59616A), 0, TY + .075, 0, 26))); add(KT.shadow(KT.cyl(.017,.017,.42, KT.woodM(0xC49A62,.05,.5), 0, TY + .27, 0, 18))); add(KT.shadow(at3(blob(.026,.026,.026, KT.std(0xD8322B, {roughness:.4})), 0, TY + .49, 0))); const t = treeM(.42, 3); t.position.set(-.62, TY + .06, -.72); add(t); const h = houseM(.5); h.position.set(.62, TY + .06, -.72); add(h); P.sn = new THREE.Group(); P.sn.add(blob(.11,.11,.11, new THREE.MeshBasicMaterial({color:0xFFD23A}))); P.sn.add(glow(0xFFC04A,.8,.7)); add(P.sn); add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:41}, (_,k)=>V(1.45*Math.cos(k/40*Math.PI), TY + .1 + 1.2*Math.sin(k/40*Math.PI), 0))), new THREE.LineBasicMaterial({color:0xFFE28A, transparent:true, opacity:.7}))); P.br1 = KT.box(1,.006,.03, new THREE.MeshBasicMaterial({color:0xE8322B})); add(P.br1); P.sh1 = KT.box(1,.002,.04, new THREE.MeshBasicMaterial({color:0x1E3312, transparent:true, opacity:.5})); add(P.sh1); P.lb1 = pt(null,0,0,0); LB(P.lb1, 0, ()=>P.h1 > .5 ? `เงายาว ${T1[P.s.k][4]} cm` : ''); LB(P.sn, .2, ()=>`${T1[P.s.k][0]}.00 น.`); P.a1 = T1[P.s.k][1]; P.h1 = 0; step1(.0001); }
+  function step1(dt){ const s = P.s; if(!P.sn) return; const t = T1[s.k][1], d = t - P.a1; P.a1 += clamp(d, -dt*45, dt*45); const a = (180 - P.a1)*RAD, x = Math.cos(a), y = Math.sin(a); P.sn.position.set(1.45*x, TY + .1 + 1.2*y, 0); if(R.kit) R.kit.sun.position.set(9*x, 9*y, .02); const L = Math.min(1.25, .43/Math.tan(Math.max(.2, Math.asin(y)))), dir = x > 0 ? -1 : 1; P.h1 = Math.abs(d) < .3 ? P.h1 + dt : 0; P.br1.visible = P.h1 > .3 && L > .03; P.br1.scale.x = Math.max(.01, L); P.br1.position.set(dir*L/2, TY + .07, .1); P.sh1.scale.x = Math.max(.02, L); P.sh1.position.set(dir*L/2, TY + .0645, 0); P.lb1.position.set(dir*L/2, TY + .16, .25); if(P.h1 > .9 && !s.r[s.k]){ s.r[s.k] = 1; P.say = s.k===2 ? 'เที่ยงวันดวงอาทิตย์อยู่สูง เงาจึงสั้นมากครับ' : `ดวงอาทิตย์อยู่${T1[s.k][2]} เงาทอดไป${T1[s.k][3]}ครับ`; P.dirty = true; } }
+
+  /* ===== part 2: globe and lamp ===== */
+  const GY2 = TY + .72, E2 = .42;
+  function buildP2(){ sunHome(); if(R.kit) R.kit.dimTo = .8; starMat(1.6); P.sl2 = sunLamp(1.3, GY2, 0, .2, 2.4); add(KT.shadow(KT.cyl(.02,.03,GY2 - TY - .18, KT.M.brass(), 1.3, TY + (GY2 - TY - .18)/2, 0, 18))); add(KT.shadow(KT.cyl(.14,.16,.03, KT.M.brass(), 1.3, TY + .02, 0, 40))); P.gb = earth(E2, {axis:1}); P.gb.position.set(-.35, GY2, 0); add(P.gb); pin(P.gb, 14, 101, E2, 0xFF3A2A); pin(P.gb, 40, -79, E2, 0x3AD0FF); add(KT.shadow(KT.cyl(.22,.26,.05, KT.woodM(0x7A4E30,.5,.5), -.35, TY + .03, 0, 60))); add(KT.shadow(KT.cyl(.02,.02,.2, KT.M.brass(), -.35, TY + .14, 0, 16))); const am = new THREE.Mesh(new THREE.TorusGeometry(E2 + .1,.012,10,60,Math.PI), KT.M.brass()); am.rotation.z = Math.PI/2; am.position.set(-.35, GY2, 0); add(am); P.cl = KT.unit(.5,.32,.18, {title:'เวลาในประเทศไทย', lw:.36, lh:.15, ly:.045}); P.cl.position.set(.5, TY + .014, .62); add(P.cl); P.lt = pt(null,0,0,0); LB(P.lt, 0, ()=>'ไทย'); P.lu = pt(null,0,0,0); LB(P.lu, 0, ()=>'อเมริกา'); LB(P.sl2, .32, ()=>'ดวงอาทิตย์'); P.r2 = P.s.h; P.h2 = 0; const li = arrow(0xFFD23A, .012); add(li); li.userData.set(V(-.56, GY2 + .62, .18), V(.42,0,0)); LB(pt(null,-.35, GY2 + .7, .18), 0, ()=>'โลกหมุนไปทางนี้'); step2(.0001); }
+  function step2(dt){ const s = P.s; if(!P.gb) return; P.r2 += clamp(s.h - P.r2, -dt*6, dt*6); const phi = -101*RAD + (P.r2 - 12)*15*RAD; P.gb.rotation.y = phi; const lp = (la, lo) => { const v = ll(la, lo, E2*1.32).applyAxisAngle(UP, phi); return v.add(P.gb.position); }; P.lt.position.copy(lp(14,101)); P.lu.position.copy(lp(40,-79)); const h = ((Math.round(P.r2) % 24) + 24) % 24; KT.lcdSet(P.cl.userData.d, String(h===0 ? 24 : h).padStart(2,'0') + '.00', ''); P.h2 = Math.abs(P.r2 - s.h) < .02 ? P.h2 + dt : 0; if(P.h2 > .6){ const k = H2.findIndex(q=>q[0]%24===((s.h % 24) + 24) % 24); if(k >= 0 && !s.r[k]){ s.r[k] = 1; P.hl = k; P.say = [ 'ไทยกำลังหมุนเข้าหาแสง เป็นตอนเช้าครับ','ไทยหันเข้าหาดวงอาทิตย์ เป็นเที่ยงวันครับ','ไทยกำลังหมุนออกจากแสง เป็นตอนเย็นครับ','ไทยหันออกจากดวงอาทิตย์ เป็นเที่ยงคืนครับ'][k]; P.dirty = true; } } }
+
+  /* ===== part 3: child facing the sun ===== */
+  const P3 = [V(0,0,-.95), V(.98,0,.05), V(0,0,.98), V(-.98,0,.05)];
+  function buildP3(){ sunHome(); compassDisc(1.24, true); P.kd = kidM(1.0, true); P.kd.position.set(0, TY + .06, .05); P.kd.rotation.y = Math.PI; P.kd.userData.arms[0].rotation.z = -1.5; P.kd.userData.arms[1].rotation.z = 1.5; add(P.kd); const hl = lump(.6,0x7FA85A,0x4E7A36,3,.4); hl.position.set(-.75, TY - .02, -1.5); add(hl); const h2 = lump(.75,0x7FA85A,0x4E7A36,6,.36); h2.position.set(.8, TY - .02, -1.6); add(h2); P.sn = new THREE.Group(); P.sm3 = new THREE.MeshBasicMaterial({color:0xFFC23A}); P.sn.add(blob(.2,.2,.2, P.sm3)); P.sg3 = glow(0xFFB03A,1.3,.6); P.sn.add(P.sg3); P.sn.position.set(0, TY + .5, -1.75); add(P.sn); P.sq = P3.map((p,k)=>{ const g = new THREE.Group(), c = KT.cv(512,190,()=>{}); const b = KT.box(.5,.19,.02, KT.woodM(0x8A5A34,.3,.1)); g.add(b); const f = new THREE.Mesh(new THREE.PlaneGeometry(.48,.17), new THREE.MeshStandardMaterial({map:c, roughness:.7})); f.position.z = .012; g.add(f); g.userData.c = c; g.add(KT.cyl(.012,.014,.24, KT.woodM(0x8A5A34,.05,.2), 0,-.2,-.005, 10)); g.position.set(p.x, TY + .36, p.z); g.userData.id = 'sd:' + k; hitAt(g,'sd:' + k,.55,.5,.2,0,-.05,0); add(KT.shadow(g)); return g; }); P.k3 = ''; step3(.0001); }
+  function step3(){ const s = P.s; if(!P.sq) return; const A = s[s.m], k = s.m + s.d + JSON.stringify(A); P.sm3.color.setHex(s.m==='am' ? 0xFFD23A : 0xFF7A2E); P.sg3.material.color.setHex(s.m==='am' ? 0xFFC04A : 0xFF5A2A); P.sn.position.y = TY + .5 + .02*Math.sin(P.tt); if(k===P.k3) return; P.k3 = k; P.sq.forEach((g,i)=>{ const x = g.userData.c.userData.c.getContext('2d'); const on = i===s.d; x.fillStyle = A[i] ? '#DFF3D8' : on ? '#FFE27A' : '#FFFDF2'; x.fillRect(0,0,512,190); x.fillStyle = A[i] ? '#1F6B2E' : '#1E2340'; x.font = '700 104px Mitr, Anuphan, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(A[i] ? DR[AN[s.m][i]] : '?', 256, 104, 480); g.userData.c.needsUpdate = true; }); }
+
+  /* ===== part 4: star box ===== */
+  function buildP4(){ sunHome(); const g = new THREE.Group(); g.position.set(-.3, TY + .82, -.25); g.add(KT.box(2.0,1.24,.16, KT.std(0x24282D, {roughness:.7}), 0,0,-.09)); const f = new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.14), new THREE.MeshStandardMaterial({color:0x141B36, roughness:.95})); f.position.z = -.005; f.receiveShadow = true; g.add(f); [-1,1].forEach(q=>g.add(at(KT.box(.08,.2,.4, KT.std(0x24282D)), q*.8,-.72,-.05))); add(KT.shadow(g)); const sx = [[-.55,.28],[-.42,.32],[-.3,.27],[-.18,.22],[-.14,.08],[.04,.05],[.06,.22]]; P.st4 = Array.from({length:60}, (_,k)=>{ const b = k < 7 ? 1 : k < 14 ? .8 : .28 + .35*hs(k*3); const x = k < 7 ? sx[k][0] : (hs(k*5) - .5)*1.8, y = k < 7 ? sx[k][1] : (hs(k*11) - .5)*1.04; const p = glow(k%5===0 ? 0xFFE0B0 : k%7===0 ? 0xBFD8FF : 0xffffff, .05 + .07*b, 0); p.position.set(x,y,.012); p.userData.b = b; g.add(p); return p; }); LB(g, .74, ()=>`เห็นดาว ${L4[P.s.l][1]} ดวง`); P.mo = moonB(.15); P.mo.position.set(1.12, TY + .42, .2); add(P.mo); add(KT.shadow(KT.cyl(.016,.016,.26, KT.M.steel(), 1.12, TY + .14, .2, 14))); add(KT.shadow(KT.cyl(.1,.12,.03, KT.std(0x3A3F45), 1.12, TY + .015, .2, 36))); LB(P.mo, .24, ()=>P.s.l===2 ? (P.s.tc ? 'ดวงจันทร์สว่าง' : 'ดวงจันทร์มืด') : 'ดวงจันทร์จำลอง'); const t = new THREE.Group(); t.add(KT.cyl(.05,.05,.3, KT.std(0xD8483B, {roughness:.35}), 0,0,0, 30)); t.add(at(KT.cyl(.085,.052,.1, KT.std(0x24282D), 0,.19,0, 34), 0,.19,0)); P.tl = KT.cyl(.074,.074,.01, new THREE.MeshStandardMaterial({color:0xE8E4D4, emissive:0xFFF0B0, emissiveIntensity:0}), 0,.242,0, 30); t.add(P.tl); t.add(at(KT.box(.03,.06,.02, KT.std(0x24282D)), 0,.0,.05)); t.position.set(.42, TY + .13, .78); t.rotation.set(-.9,0,-.95, 'ZXY'); t.lookAt(1.12, TY + .42, .2); t.rotateX(Math.PI/2); add(KT.shadow(t)); P.sp4 = new THREE.SpotLight(0xFFF3CC, 0, 3, .26, .4); P.sp4.position.set(.55, TY + .2, .66); P.sp4.target = P.mo; add(P.sp4); P.v4 = L4[P.s.l][2]; P.h4 = 0; step4(.0001); }
+  function step4(dt){ const s = P.s; if(!P.st4) return; const T = L4[s.l][2]; if(R.kit) R.kit.dimTo = T; const d = R.kit ? R.kit.dim : T; P.st4.forEach((p,k)=>{ const lim = d < .4 ? 0 : d < .8 ? (k < 14 ? .75*(d - .3)*2 : 0) : (k < 14 ? 1 : clamp((d - .78)*9, 0, 1)); p.material.opacity = Math.min(1, lim*(.35 + .75*p.userData.b))*(1 - .12*Math.sin(P.tt*3 + k)); }); P.sp4.intensity = s.tc ? 2.6 : 0; P.tl.material.emissiveIntensity = s.tc ? 1.6 : 0; P.h4 = Math.abs(d - T) < .03 ? P.h4 + dt : 0; if(P.h4 > .6 && !s.r[s.l]){ s.r[s.l] = 1; P.say = `ห้อง${L4[s.l][0]} เห็นดาว ${L4[s.l][1]} ดวงครับ`; P.dirty = true; } if(P.h4 > .6 && s.l===2 && s.tc && !s.mn){ s.mn = 1; P.say = 'ดวงจันทร์สว่างเพราะสะท้อนแสงครับ'; P.dirty = true; } }
+
+  /* ===== part 5: sun and shade ===== */
+  function buildP5(){ sunHome(); add(KT.shadow(KT.box(3.1,.06,1.5, KT.woodM(0x6E4226,1.2,.6), 0, TY + .03, 0))); add(KT.box(3.0,.02,1.4, grassT(5,2.4), 0, TY + .068, 0)); const Y = TY + .078; P.sn = new THREE.Group(); P.sn.add(blob(.13,.13,.13, new THREE.MeshBasicMaterial({color:0xFFD23A}))); P.sn.add(glow(0xFFC04A,1.0,.7)); P.sn.position.set(-1.32, TY + 1.2, -.4); add(P.sn); const rf = new THREE.Group(); [[.3,-.5],[1.4,-.5],[.3,.5],[1.4,.5]].forEach(([x,z])=>rf.add(KT.cyl(.022,.022,1.02, KT.woodM(0x7A4E30,.1,.8), x,.51,z, 14))); const rt = KT.box(1.36,.035,1.28, KT.std(0xB8463A, {roughness:.8}), .85,1.05,0); rt.rotation.x = .06; rf.add(rt); for(let k=0;k<9;k++){ const b = KT.cyl(.016,.016,1.28, KT.std(0x9E3A30), .22 + k*.158,1.07,0, 10); b.rotation.x = Math.PI/2 + .06; rf.add(b); } rf.position.set(0, Y, 0); add(KT.shadow(rf)); LB(pt(null,-.75, TY + 1.12, .3), 0, ()=>'กลางแดด'); LB(pt(null,.85, TY + 1.3, .5), 0, ()=>'ในร่ม');
+    P.g5 = IT.map((_,k)=>[-.75,.85].map((x,j)=>{ const g = new THREE.Group(); g.position.set(x, Y, .1); if(k===0){ [-1,1].forEach(q=>g.add(KT.cyl(.016,.018,.74, KT.M.chrome(), q*.44,.37,0, 12))); g.add(at(KT.box(.94,.008,.008, KT.std(0xF1F1EC)), 0,.73,0)); const cg = new THREE.PlaneGeometry(.62,.5,26,18), a = cg.attributes.position; for(let i=0;i<a.count;i++) a.setZ(i, .02*Math.sin(a.getX(i)*17)*(1 - (a.getY(i) + .25)/.6)); cg.computeVertexNormals(); const m = new THREE.Mesh(cg, new THREE.MeshStandardMaterial({color:0x2F6FB8, roughness:.5, side:THREE.DoubleSide})); m.position.set(0,.48,.0); g.add(m); g.userData.m = m; [-.22,.22].forEach(q=>g.add(at(KT.box(.022,.07,.03, KT.std(0xF2B632)), q,.735,0))); g.userData.dr = Array.from({length:10}, ()=>{ const d = blob(.008,.013,.008, new THREE.MeshPhysicalMaterial({color:0x7FC4F4, roughness:.02, clearcoat:1}), 0,0,0); g.add(d); return d; }); } else if(k===1){ g.add(turn([[0,.012],[.36,.012],[.4,.1],[.412,.1],[.375,0],[0,0]], KT.std(0xC9D0D6, {metalness:.7, roughness:.3}), 70)); const w = KT.cyl(.385,.37,.05, new THREE.MeshPhysicalMaterial({color:0x6FB8E8, transparent:true, opacity:.75, roughness:.03, clearcoat:1}), 0,.045,0, 70); g.add(w); const t = KT.thermo(.7); t.position.set(.1,.42,.02); t.rotation.z = -.25; g.add(t); g.userData.t = t; } else { g.add(turn([[0,0],[.13,0],[.17,.2],[.185,.2],[.185,.235],[.165,.235],[.16,.21],[0,.21]], KT.std(0xC0663E, {roughness:.85}), 50)); g.add(KT.cyl(.155,.155,.02, KT.std(0x4A3222, {roughness:1}), 0,.205,0, 40)); g.userData.p = new THREE.Group(); g.userData.p.position.y = .21; g.add(g.userData.p); } add(KT.shadow(g)); return g; })); P.un = KT.unit(.5,.32,.18, {title:'เวลาที่ผ่านไป', lw:.36, lh:.15, ly:.045}); P.un.position.set(.02, TY + .06, .62); add(P.un); P.t5 = 9; P.pv = -1; step5(.0001); }
+  function bean(p, q, sun){ while(p.children.length) p.remove(p.children[0]); const H = sun ? .2 + .22*q : .2 + .42*q, col = sun ? 0x4E9A3C : mixC(0x4E9A3C,0xD9C24A,q), st = KT.std(sun ? 0x5E9A48 : mixC(0x5E9A48,0xD6D08A,q), {roughness:.7}), bend = sun ? .02 : .02 + .2*q; p.add(vtube([V(0,0,0),V(bend*.2,H*.5,0),V(bend,H,0)], ()=>sun ? .014 : .009, st, 20)); const lf = new THREE.MeshPhysicalMaterial({color:col, roughness:.5, clearcoat:.25, side:THREE.DoubleSide}); const n = 2 + Math.round((sun ? 3 : 1)*q); for(let k=0;k<n;k++){ const t = .4 + .6*k/(n - 1 || 1), y = H*t, a = k*2.4, L = (sun ? .1 + .035*q : .085 - .02*q); [0,Math.PI].forEach(o=>{ const h = new THREE.Group(), m = blob(L*.62,.006,L*.42, lf, L*.72,0,0); h.add(m); h.position.set(bend*t*t,y,0); h.rotation.y = a + o; h.rotation.z = sun ? .3 : .1 - .55*q; p.add(h); }); } KT.shadow(p); }
+  function step5(dt){ const s = P.s; if(!P.g5) return; P.t5 += dt; const k = s.k < 0 ? 0 : s.k, q = s.k < 0 ? 0 : clamp((P.t5 - .5)/3, 0, 1); P.g5.forEach((p,i)=>p.forEach(g=>g.visible = i===k)); const [a,b] = P.g5[k]; if(k===0){ a.userData.m.material.color.setHex(mixC(0x2A5F9E,0x7FC0F0,q)); a.userData.m.material.roughness = .45 + .5*q; b.userData.m.material.color.setHex(mixC(0x2A5F9E,0x3F7DBC,q)); [a,b].forEach((g,j)=>g.userData.dr.forEach((d,i)=>{ const rate = j ? 1 - .55*q : 1 - 1.6*q, u = (P.tt*.8 + hs(i)) % 1; d.visible = hs(i*3) < rate; d.position.set((hs(i*7) - .5)*.56,.22 - .2*u*u,.01); })); } else if(k===1){ setTm(a.userData.t,.7,28 + 10*q); setTm(b.userData.t,.7,28 + 1*q); } else { const z = Math.round(q*20); if(P.pv!==z){ P.pv = z; bean(a.userData.p, q, true); bean(b.userData.p, q, false); } } P.sn.position.y = TY + 1.2 + .02*Math.sin(P.tt); KT.lcdSet(P.un.userData.d, (q*(k===2 ? 7 : 3)).toFixed(0), k===2 ? 'วัน' : 'ชม.'); if(s.k >= 0 && q >= 1 && P.t5 > 4 && !s.r[k]){ s.r[k] = 1; P.say = `${IT[k][0]}กลางแดด${IT[k][2]} ในร่ม${IT[k][3]}ครับ`; P.dirty = true; } }
+
+  const NEAR = [()=>[V(0, TY + .2, 0), 1.7, 1.0], ()=>[V(-.35, GY2, 0), 1.5, .25], ()=>[V(0, TY + .3, 0), 2.0, 1.2], ()=>[P.s.tc || P.s.mn ? V(1.0, TY + .42, .2) : V(-.3, TY + .85, -.2), P.s.tc || P.s.mn ? 1.1 : 1.75, .1], ()=>[V(.05, TY + .4, .1), 2.1, .4]];
+  const BUILD = [buildP1, buildP2, buildP3, buildP4, buildP5].map(f=>()=>{ if(R.kit) R.kit.dimTo = 0; f(); }), STEP = [step1, step2, step3, step4, step5], SYNC = [null, null, null, null, null];
+  const CHECK = [
+    (s, set)=>{ set('t5', T1.every((_,k)=>s.r[k])); set('n', s.nok.n); set('sum', s.fok.sh); },
+    (s, set)=>{ set('h4', H2.every((_,k)=>s.r[k])); set('sum', s.fok.dn); },
+    (s, set)=>{ set('am', [0,1,2,3].every(k=>s.am[k])); set('pm', [0,1,2,3].every(k=>s.pm[k])); set('sum', s.fok.di); },
+    (s, set)=>{ set('l3', [0,1,2].every(k=>s.r[k])); set('mn', s.mn); set('sum', s.fok.st); },
+    (s, set)=>{ set('e3', [0,1,2].every(k=>s.r[k])); set('sum', s.fok.us); }
   ];
-  function earthTex(){
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
-    x.fillStyle = '#3F7FD6'; x.fillRect(0,0,1024,512);
-    const px = (lon,lat) => [(lon+180)/360*1024, (90-lat)/180*512];
-    x.fillStyle = '#6CC08B';
-    LANDS.forEach(poly=>{ x.beginPath(); poly.forEach(([lo,la],k)=>{ const [a,b] = px(lo,la); k ? x.lineTo(a,b) : x.moveTo(a,b); }); x.closePath(); x.fill(); });
-    x.fillStyle = '#F4F7FB'; x.fillRect(0, 470, 1024, 42); x.fillRect(0, 0, 1024, 18);
-    const [tx,ty] = px(100.5, 13.7); x.fillStyle = '#FFC94D'; x.beginPath(); x.arc(tx, ty, 7, 0, Math.PI*2); x.fill();
-    return new THREE.CanvasTexture(c);
+  const SAY = [{end:'เงาบอกตำแหน่งของดวงอาทิตย์ได้ครับ'}, {end:'โลกหมุนรอบตัวเอง จึงมีกลางวันกลางคืนครับ'}, {end:'ดวงอาทิตย์ช่วยบอกทิศได้ครับ'}, {end:'ดาวอยู่บนฟ้าตลอดเวลาครับ'}, {end:'ดวงอาทิตย์ให้ทั้งแสงและความร้อนครับ'}];
+  const VIEW = [
+    (s, m)=>({sig:[m.t5], res:`<h2>เงาของไม้ใน 1 วัน</h2>` + TBL(['เวลา','ดวงอาทิตย์','เงาชี้ไป','ยาว (cm)'], T1.map((t,k)=>[t[0] + '.00', s.r[k] ? t[2] : '–', s.r[k] ? t[3] : '–', s.r[k] ? t[4] : '–']), s.k), ctrls:NUMB('n') + (m.t5 && s.nok.n || s.fok.sh ? FILLB('sh') : FORM('แถบสีแดงคือความยาวของเงา')), dk:PILL('เวลา') + T1.map((t,k)=>DB('tm:' + k, (s.r[k] ? '✓ ' : '') + t[0] + '.00', s.k===k)).join('')}),
+    (s, m)=>({sig:[m.h4], res:`<h2>ประเทศไทยตอนนี้</h2>` + TBL(['เวลา','ไทย','อเมริกา'], H2.map((h,k)=>[String(h[0]).padStart(2,'0') + '.00', s.r[k] ? h[1] : '–', s.r[k] ? ['กำลังมืด','มืด','กำลังสว่าง','สว่าง'][k] : '–']), P.hl), ctrls:m.h4 || s.fok.dn ? FILLB('dn') : FORM('หมุดแดง = ประเทศไทย<br>หมุดฟ้า = อเมริกา'), dk:STEP2('hr','หมุนโลก','3 ชม.')}),
+    (s, m)=>({sig:[m.am, m.pm, s.m], res:`<h2>ทิศรอบตัวเรา</h2>` + TBL(['ด้าน','ตอนเช้า','ตอนเย็น'], SD.map((d,k)=>[d, s.am[k] ? DR[AN.am[k]] : '–', s.pm[k] ? DR[AN.pm[k]] : '–']), s.d), ctrls:m.am && m.pm || s.fok.di ? FILLB('di') : FORM('เช้า: ดวงอาทิตย์อยู่ตะวันออก<br>เย็น: ดวงอาทิตย์อยู่ตะวันตก'), dk:(m.am ? DB('tg', s.m==='am' ? '🌇 เปลี่ยนเป็นตอนเย็น' : '🌅 เปลี่ยนเป็นตอนเช้า', 0, s.m==='am' && !m.pm) : PILL('🌅 ตอนเช้า')) + SD.map((d,k)=>DB('sd:' + k, (s[s.m][k] ? '✓ ' : '') + d, s.d===k)).join('') + (s[s.m][s.d] ? '' : PILL(SD[s.d] + 'คือทิศ') + DR.map((d,k)=>DB('di:' + k, d, 0, 1)).join(''))}),
+    (s, m)=>({sig:[m.l3, m.mn], res:`<h2>แสงในห้องกับดาว</h2>` + TBL(['ห้อง','เห็นดาว (ดวง)'], L4.map((l,k)=>[l[0], s.r[k] ? l[1] : '–']), s.l), ctrls:m.l3 && m.mn || s.fok.st ? FILLB('st') : FORM('ดาวบนกล่องมี 60 ดวงเท่าเดิมตลอด'), dk:PILL('ไฟห้อง') + L4.map((l,k)=>DB('lt:' + k, (s.r[k] ? '✓ ' : '') + l[0], s.l===k)).join('') + (s.l===2 ? DB('tc', s.tc ? '🔦 ปิดไฟฉาย' : '🔦 ส่องดวงจันทร์', s.tc, !s.mn) : '')}),
+    (s, m)=>({sig:[m.e3], res:`<h2>กลางแดดกับในร่ม</h2>` + TBL(['สิ่งของ','กลางแดด','ในร่ม'], IT.map((x,k)=>[`${x[0]} (${x[1]})`, s.r[k] ? x[2] : '–', s.r[k] ? x[3] : '–']), s.k), ctrls:m.e3 || s.fok.us ? FILLB('us') : FORM('ของสองฝั่งเริ่มต้นเหมือนกัน'), dk:IT.map((x,k)=>DB('it:' + k, (s.r[k] ? '✓ ' : '') + x[0], s.k===k)).join('')})
+  ];
+  function ACT(v, s){ const n = parseInt(v.split(':')[1], 10);
+    if(v.startsWith('tm:')) act(()=>{ s.k = n; }); else if(v.startsWith('hr:')) act(()=>{ s.h += n*3; });
+    else if(v==='tg') act(()=>{ s.m = s.m==='am' ? 'pm' : 'am'; s.d = 0; }); else if(v.startsWith('sd:')) act(()=>{ s.d = n; }); else if(v.startsWith('di:')) act(()=>{ if(n===AN[s.m][s.d]){ s[s.m][s.d] = 1; P.say = `ถูกต้องครับ ${SD[s.d]}คือทิศ${DR[n]}`; toast('ถูกต้อง'); const x = [0,1,2,3].find(k=>!s[s.m][k]); if(x!=null) s.d = x; } else { s.wrong++; P.warn = s.d===0 ? (s.m==='am' ? 'ตอนเช้าดวงอาทิตย์อยู่ทิศใดครับ' : 'ตอนเย็นดวงอาทิตย์อยู่ทิศใดครับ') : s.d===2 ? 'ข้างหลังอยู่ตรงข้ามกับข้างหน้าครับ' : 'หันหน้าไปตะวันออก ซ้ายมือคือเหนือครับ'; } });
+    else if(v.startsWith('lt:')) act(()=>{ s.l = n; s.tc = 0; }); else if(v==='tc') act(()=>{ s.tc = s.tc ? 0 : 1; if(P.nr) zoomIn(); });
+    else if(v.startsWith('it:')) act(()=>{ s.k = n; P.t5 = 0; P.pv = -1; });
   }
-  function lonlat(lon, lat, r){ const u = (lon+180)/360, v = (90-lat)/180, th = v*Math.PI, ph = u*Math.PI*2; return V(-Math.cos(ph)*Math.sin(th)*r, Math.cos(th)*r, Math.sin(ph)*Math.sin(th)*r); }
-  function buildEarth(){
-    const W = R.world; R.scene.background = C(0x0B1026);
-    W.add(makeStars(900, 70, .3));
-    const sun = new THREE.Group(); sun.add(new THREE.Mesh(new THREE.SphereGeometry(1.1,32,20), new THREE.MeshBasicMaterial({color:0xFFD84D})));
-    const sg = new THREE.Sprite(new THREE.SpriteMaterial({map:R.glow, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); sg.scale.set(6,6,6); sun.add(sg);
-    sun.position.set(-8, 0, 0); W.add(sun);
-    W.add(new THREE.AmbientLight(0x22305A, .55));
-    const dl = new THREE.DirectionalLight(0xffffff, 1.35); dl.position.set(-10, 0, 0); W.add(dl);
-    const earth = new THREE.Group(); earth.userData.id = 'earth';
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(1.7, 64, 44), new THREE.MeshStandardMaterial({map:earthTex(), roughness:.85}));
-    earth.add(globe);
-    const pinPos = lonlat(100.5, 13.7, 1.7);
-    const kid = new THREE.Group(); const b = cyl(.04,.05,.18, mat(0x3B6FD8),10); b.position.y = .09; kid.add(b); const hd = sph(.045, mat(0xF2C29B),10); hd.position.y = .22; kid.add(hd);
-    kid.position.copy(pinPos); kid.quaternion.setFromUnitVectors(UP, pinPos.clone().normalize()); earth.add(kid);
-    P.pinLocal = pinPos; P.kid = kid;
-    const axis = cyl(.02,.02,4.2, mat(0xC9D3EC),8); W.add(axis);
-    const nl = textPlane('ขั้วโลกเหนือ','#2FA57A',1.4,.36); nl.rotation.x = 0; nl.position.set(0, 2.35, 0); W.add(nl);
-    W.add(earth); P.earth = earth; earth.rotation.y = P.s.ang;
-    P.dayMark = new THREE.Object3D(); P.dayMark.position.set(-1.9, 1.8, 0); W.add(P.dayMark);
-    P.nightMark = new THREE.Object3D(); P.nightMark.position.set(1.9, 1.8, 0); W.add(P.nightMark);
-    P.sunMark = sun;
-  }
-  function earthHour(){
-    P.earth.updateMatrixWorld(true);
-    const n = P.earth.localToWorld(P.pinLocal.clone()).normalize();
-    const a = Math.atan2(-n.z, n.x), as = Math.PI;
-    let h = 12 + (a - as)/(Math.PI*2)*24; h = ((h%24)+24)%24; return h;
-  }
-  function earthPhase(h){ if(h >= 5.5 && h < 7.5) return 'ตอนเช้า ดวงอาทิตย์กำลังขึ้น'; if(h >= 7.5 && h < 11) return 'ตอนสาย'; if(h >= 11 && h <= 13) return 'เที่ยงวัน'; if(h > 13 && h < 16.5) return 'ตอนบ่าย'; if(h >= 16.5 && h < 18.5) return 'ตอนเย็น ดวงอาทิตย์กำลังตก'; if(h >= 22 || h < 2) return 'เที่ยงคืน'; return 'กลางคืน'; }
+  function TAP(id){ if(/^sd:/.test(id)) action(id); }
 
-  /* ----- part 3 extras ----- */
-  const DIRS = {E:['ทิศตะวันออก','#E08A1E',V(2.4,0,0)], W:['ทิศตะวันตก','#3B6FD8',V(-2.4,0,0)], N:['ทิศเหนือ','#2FA57A',V(0,0,-2.4)], S:['ทิศใต้','#8A5CD6',V(0,0,2.4)]};
-  function buildDirections(){
-    const W = R.world;
-    const child = makeChild(); child.userData.id = 'child'; child.rotation.y = P.s.yaw; W.add(child); P.child = child;
-    P.pads = {};
-    Object.entries(DIRS).forEach(([k,[,c,p]])=>{ const pad = new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.04,32), mat(0xffffff,{transparent:true, opacity:.75})); pad.position.copy(p).setY(.02); pad.receiveShadow = true; W.add(pad); P.pads[k] = pad; });
-    P.cards = {};
-    const start = {E:V(-4.2,0,3.6), W:V(-2.4,0,4.4), N:V(2.4,0,4.4), S:V(4.2,0,3.6)};
-    Object.entries(DIRS).forEach(([k,[t,c]])=>{ const g = new THREE.Group(); const p = textPlane(t,c,1.5,.46); p.position.y = .06; g.add(p);
-      const board = box(1.56,.06,.52, mat(0xffffff), 0,.03,0); board.castShadow = true; g.add(board);
-      g.userData.id = 'card'+k; g.userData.dir = k; g.userData.at = null; const pos = (P.s.cardAt && P.s.cardAt[k]) ? DIRS[P.s.cardAt[k]][2] : start[k]; g.position.copy(pos).setY(.02);
-      g.userData.home = start[k]; W.add(g); P.cards[k] = g; });
-  }
-  function facingDeg(){
-    const f = V(Math.sin(P.child.rotation.y), 0, Math.cos(P.child.rotation.y));
-    const sp = sunPos(P.s.t); sp.y = 0; sp.normalize();
-    return Math.acos(Math.max(-1, Math.min(1, f.dot(sp)))) * 180/Math.PI;
-  }
-
-  /* ----- part setup ----- */
-  const defaults = i => [{t:6, play:false, marks:[]}, {ang:0, play:false, acc:0}, {t:7, yaw:Math.PI, cardAt:{}}][i];
-  const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} return s; };
-  const fresh = i => ({i, s:restoreS(i), labels:[], celebrate:false, dirty:false, ctrlSig:''});
+  /* ================= shared engine for the junior-secondary labs ================= */
+  const rnd = (a, b) => a + Math.random()*(b - a), rint = (a, b) => Math.round(rnd(a, b)), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ez = u => { u = clamp(u, 0, 1); return u*u*(3 - 2*u); };
+  const defaults = i => Object.assign({wrong:0, ans:{}, f:{}, fok:{}, fbad:{}, nok:{}, nw:{}, seen:{}}, DEF[i]());
+  const restoreS = i => { const s = defaults(i); try { if(S.ps && S.ps[i]) Object.assign(s, JSON.parse(JSON.stringify(S.ps[i]))); } catch(e){} if(typeof WAKE==='function') WAKE(i, s); return s; };
+  const fresh = i => ({i, s:restoreS(i), labels:[], celebrate:false, dirty:false, ctrlSig:'', warn:null, tt:0, load:0, drags:[]});
   function clearWorld(){ while(R.world.children.length) R.world.remove(R.world.children[0]); }
-  function build(){
-    clearWorld(); P.labels = []; P.ctrlSig = '';
-    const cam = CAMS[P.i]; R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt);
-    R.controls.maxPolarAngle = P.i===1 ? Math.PI : 1.5; R.controls.minPolarAngle = P.i===1 ? 0 : .1;
-    if(P.i===0){
-      buildField(true);
-      const stick = cyl(.05,.05,1.4, mat(0x8C6B45)); stick.position.y = .7; stick.castShadow = true; R.world.add(stick); P.stick = stick;
-      R.world.add(cyl(.18,.2,.06, mat(0x9AA3B5)));
-      P.marks = new THREE.Group(); R.world.add(P.marks);
-      P.labels.push({obj:P.sun, dy:1.0, text:()=>P.sun.position.y > 0 ? 'ดวงอาทิตย์ (ลากได้)' : ''});
-      P.labels.push({obj:P.moon, dy:.7, text:()=>P.moon.position.y > 0 && P.sun.position.y < 0 ? 'ดวงจันทร์' : ''});
-      P.labels.push({obj:stick, dy:.9, text:()=>'ไม้ปักดิน'});
-      redrawMarks(); setTime(P.s.t);
-    } else if(P.i===1){
-      buildEarth();
-      P.labels.push({obj:P.sunMark, dy:1.5, text:()=>'ดวงอาทิตย์'});
-      P.labels.push({obj:P.kid, dy:.35, text:()=>'ประเทศไทย'});
-      P.labels.push({obj:P.dayMark, dy:0, text:()=>'ด้านกลางวัน'});
-      P.labels.push({obj:P.nightMark, dy:0, text:()=>'ด้านกลางคืน'});
-    } else {
-      buildField(false); buildDirections(); setTime(P.s.t);
-      P.labels.push({obj:P.child.userData.handL, dy:.25, text:()=>'มือซ้าย'});
-      P.labels.push({obj:P.child.userData.handR, dy:.25, text:()=>'มือขวา'});
-      P.labels.push({obj:P.sun, dy:1.0, text:()=>P.s.t < 12 ? 'ดวงอาทิตย์ขึ้น' : 'ดวงอาทิตย์ตก'});
-    }
-    labelsDOM(); refresh();
-  }
-  function redrawMarks(){
-    if(!P.marks) return; while(P.marks.children.length) P.marks.remove(P.marks.children[0]);
-    P.labels = P.labels.filter(l=>!l.mark);
-    P.s.marks.forEach((mk,k)=>{
-      const peg = new THREE.Group(); const s = cyl(.03,.03,.3, mat(0xE25555),8); s.position.y = .15; peg.add(s); const f = box(.18,.12,.01, mat(0xE25555), .09,.26,0); peg.add(f);
-      peg.position.set(mk.x, 0, mk.z); P.marks.add(peg);
-      P.labels.push({obj:peg, dy:.45, text:()=>hhmm(mk.t)+' น.', mark:true});
-    });
-    labelsDOM();
-  }
-  function shadowTip(){
-    const sp = sunPos(P.s.t); if(sp.y < SUN_R*.08) return null;
-    const d = sp.clone().normalize(), H = 1.4; return V(-d.x/d.y*H, 0, -d.z/d.y*H);
-  }
+  const KEEP = ['i','s','celebrate','ctrlSig','warn','say','tt','mg','lastHint','hl','nr'];
+  function rebuild(){ clearWorld(); if(R.kit) R.kit.dimTo = 0; Object.keys(P).forEach(k=>{ if(!KEEP.includes(k)) delete P[k]; }); P.labels = []; P.drags = []; P.dots = []; P.load = 0; BUILD[P.i](); labelsDOM(); }
+  function camOf(){ const c = CAMS[P.i]; return typeof c==='function' ? c(P.s) : c; }
+  function build(){ P.ctrlSig = ''; aim(); rebuild(); sync(); refresh(); }
+  /* optional close-up view: NEAR[part]() -> [target, distance, height] */
+  const nearOf = () => typeof NEAR!=='undefined' && NEAR[P.i] ? NEAR[P.i](P.s) : null;
+  function zoomIn(){ const [t, d, h] = nearOf(); P.nr = true; R.controls.minDistance = .6; const el = R.renderer.domElement, k = el.clientWidth < el.clientHeight*1.1 ? .82 : 1; R.controls.target.copy(t); R.camera.position.set(t.x, t.y + h*k, t.z + Math.sqrt(Math.max(.01, d*d - h*h))*k); }
+  function aim(){ P.nr = false; R.controls.minDistance = 3; const cam = camOf(); R.camera.position.copy(cam.pos); R.controls.target.copy(cam.tgt); }
+  const fit = (c, a, b) => c.geometry.setFromPoints([a, b]);
+  const add = o => { R.world.add(o); return o; };
+  const LB = (o, dy, text) => { P.labels.push({obj:o, dy, text}); };
+  const pt = (g, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); (g || R.world).add(o); return o; };
+  function hitAt(g, id, w, h, d, x=0, y=0, z=0){ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), HITM); m.position.set(x, y, z); m.userData.id = id; g.add(m); return m; }
+  function plate(w, title, size){ return KT.plane(w, w*.1, KT.cv(640, 64, (c)=>{ c.fillStyle = '#C9A55A'; c.fillRect(0,0,640,64); c.fillStyle = '#2B1D0C'; c.font = `600 ${size || 38}px Anuphan, Mitr, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(title, 320, 34, 610); })); }
+  function plinth(x, z, w, d, rod, title){ const g = new THREE.Group(); g.add(at(KT.box(w, .09, d, KT.woodM(0x7A4E30, .5, .2)), 0,.045,0)); if(rod) g.add(at(KT.cyl(.02,.02,rod, KT.M.chrome()), 0,.09 + rod/2,-d*.22)); if(title){ const p = plate(Math.min(w*.7, .55), title); p.position.set(0,.045,d/2 + .002); g.add(p); } KT.shadow(g); g.position.set(x, TABLE_Y, z); add(g); return g; }
+  const curve = (pts, t) => new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3 ? p : V(p[0],p[1],p[2])), false, t || 'centripetal');
+  function glassTube(pts, r, m){ return new THREE.Mesh(new THREE.TubeGeometry(curve(pts), pts.length*14, r, 18, false), m || KT.glass(.5)); }
+  const DOTM = c => new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:.35, roughness:.35});
+  const GLASSM = (op, c) => new THREE.MeshPhysicalMaterial({color:c || 0xBFD4DA, transparent:true, opacity:op, roughness:.05, clearcoat:1, depthWrite:false, side:THREE.DoubleSide});
+  const LIQ = (c, op) => new THREE.MeshPhysicalMaterial({color:c, transparent:true, opacity:op, roughness:.08, clearcoat:.5});
+  const turn = (pts, m, s) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0], p[1])), s || 56), m);
+  function stream(par, pts, n, col, r, sp){ const c = curve(pts), m = DOTM(col), g = new THREE.SphereGeometry(r, 14, 10), f = {c, sp:sp || .2, on:true, d:Array.from({length:n}, (_,k)=>{ const q = new THREE.Mesh(g, m); q.userData = {u:k/n, o:V(rnd(-1,1), rnd(-1,1), rnd(-1,1)).multiplyScalar(r*.8)}; par.add(q); return q; })}; P.dots.push(f); return f; }
+  function runStreams(dt){ P.dots.forEach(f=>f.d.forEach(q=>{ q.visible = f.on; if(!f.on) return; const u = q.userData; u.u = (u.u + dt*f.sp) % 1; f.c.getPoint(u.u, q.position); q.position.add(u.o); })); }
+  /* plain aluminium dynamics rail, running surface at y = +.013 */
+  function rail1(L, y, z){ const al = KT.std(0xB4BAC1, {metalness:.82, roughness:.36}), dk = KT.std(0x2A2E33, {roughness:.6}), t = new THREE.Group(); t.add(KT.box(L,.035,.42, al, 0,-.005,0)); t.add(KT.box(L,.03,.14, al, 0,-.036,0)); [-.2,.2].forEach(q=>t.add(KT.box(L,.05,.02, al, 0,.02,q))); [-.125,.125].forEach(q=>t.add(at(new THREE.Mesh(new THREE.BoxGeometry(L,.0012,.05), dk), 0,.0131,q))); KT.shadow(t); t.position.set(0, y, z); add(t); return t; }
+  /* weight hanger with n one-newton slotted masses; hook at y = 0 */
+  function hanger(){ const g = new THREE.Group(), st = KT.M.steel(); g.add(KT.cyl(.006,.006,.42, st, 0,-.21,0, 12)); g.add(KT.cyl(.062,.062,.014, st, 0,-.42,0, 30)); g.userData.m = Array.from({length:6}, (_,k)=>{ const m = KT.slotted(.072, .04, true); m.position.y = -.41 + k*.042; m.rotation.y = k*1.1; g.add(m); return m; }); g.userData.set = n=>g.userData.m.forEach((m,k)=>m.visible = k < n); return KT.shadow(g); }
+  /* force / displacement arrow with a round shaft; set(origin, vector) */
+  function arrow(col, r){ r = r || .022; const g = new THREE.Group(), m = DOTM(col), a = KT.cyl(r, r, 1, m, 0,0,0, 20), h = new THREE.Mesh(new THREE.ConeGeometry(r*2.6, r*6, 24), m); g.add(a); g.add(h); g.userData.set = (o, v) => { const L = v.length(); g.visible = L > .012; if(!g.visible) return; const hl = Math.min(r*6, L*.6); g.position.copy(o); g.quaternion.setFromUnitVectors(UP, v.clone().normalize()); a.scale.y = Math.max(.001, L - hl); a.position.y = (L - hl)/2; h.scale.setScalar(hl/(r*6)); h.position.y = L - hl/2; }; a.castShadow = h.castShadow = true; return g; }
+  /* tubular spring balance hanging or lying along its own -y axis: ring at the top (0,0,0), hook tip at (0,-LEN-ext,0) */
+  function springScale(max, o){ o = o || {}; const g = new THREE.Group(), L = .5, tr = .046, cap = KT.std(o.col || 0xC8401F, {roughness:.4}); const ring = new THREE.Mesh(new THREE.TorusGeometry(.026, .005, 10, 26), KT.M.steel()); ring.position.y = -.026; g.add(ring); g.add(KT.cyl(tr*1.12, tr*1.12, .05, cap, 0,-.075,0, 30)); g.add(KT.cyl(tr*1.1, tr*1.1, .03, cap, 0,-.1 - L,0, 30));
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(tr, tr, L, 30, 1, true), GLASSM(.32)); body.position.y = -.1 - L/2; body.renderOrder = 6; g.add(body);
+    const face = new THREE.Mesh(new THREE.CylinderGeometry(tr*1.015, tr*1.015, L*.96, 24, 1, true, -.62, 1.24), new THREE.MeshStandardMaterial({transparent:true, roughness:.6, side:THREE.DoubleSide, map:KT.cv(200, 1200, (c, w, h)=>{ c.clearRect(0,0,w,h); c.fillStyle = 'rgba(250,249,244,.93)'; c.fillRect(0,0,52,h); c.fillRect(w - 88,0,88,h); c.fillStyle = '#14171C'; const n = o.div || max, sub = 5; for(let k=0;k<=n*sub;k++){ const y = 40 + (h - 80)*k/(n*sub), M = k%sub===0; c.fillRect(0, y - 2, M ? 52 : 28, 4); c.fillRect(w - 88, y - 2, M ? 30 : 18, 4); if(M && (n <= 10 || (k/sub)%2===0)){ c.font = '700 44px sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(+(max*k/(n*sub)).toFixed(1), w - 4, y); } } c.font = '700 40px sans-serif'; c.textAlign = 'left'; c.fillText('N', 6, 22); })})); face.position.y = -.1 - L/2; face.renderOrder = 7; g.add(face);
+    const N = 220, sg = new THREE.BufferGeometry(), sp = new THREE.Mesh(sg, KT.std(0xB9C1C8, {metalness:.9, roughness:.28})); g.add(sp); const ind = KT.cyl(tr*.9, tr*.9, .012, KT.std(0xD6261A, {roughness:.35}), 0,0,0, 26); g.add(ind); const rod = KT.cyl(.006,.006,1, KT.M.steel(), 0,0,0, 12); g.add(rod); const hk = new THREE.Mesh(new THREE.TorusGeometry(.022, .005, 10, 28, Math.PI*1.45), KT.M.steel()); hk.rotation.z = Math.PI*.78; g.add(hk);
+    const y0 = -.1 - L*.02 - 40/1200*L*.96, span = L*.96*(1 - 80/1200); g.userData.max = max; g.userData.F = -1; g.userData.set = F => { F = clamp(F, 0, max*1.02); if(Math.abs(F - g.userData.F) < 1e-4) return; g.userData.F = F; const yi = y0 - span*F/max; ind.position.y = yi; const pts = [], top = -.1, len = top - yi; for(let k=0;k<=N;k++){ const a = k/N*Math.PI*2*13; pts.push(V(Math.cos(a)*tr*.52, top - len*k/N, Math.sin(a)*tr*.52)); } sp.geometry.dispose(); sp.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, .0035, 6, false); const y1 = -.1 - L - .1 - span*F/max; rod.scale.y = yi - y1; rod.position.y = (yi + y1)/2; hk.position.y = y1 - .021; g.userData.tip = y1 - .043; }; g.userData.set(0); KT.shadow(g); body.castShadow = face.castShadow = false; return g; }
+  /* top-pan electronic balance; pan centre at (0,.17,0) */
+  function balance(w, title){ w = w || .62; const g = new THREE.Group(), sh = KT.std(0xE1E3E0, {roughness:.5}); g.add(KT.extr([[-w*.5,.03],[w*.62,.03],[w*.62,.055],[w*.42,.115],[-w*.5,.115]], w*.92, sh, .012)); g.children[0].rotation.y = -Math.PI/2; [[-.4,-.36],[.4,-.36],[-.4,.44],[.4,.44]].forEach(([a,b])=>g.add(KT.cyl(.022,.026,.03, KT.std(0x24282D), a*w,.015,b*w, 18))); g.add(KT.cyl(.03,.04,.03, KT.M.steel(), 0,.13,-.04*w, 26)); g.add(at(turn([[0,0],[w*.36,0],[w*.375,.006],[w*.37,.014],[0,.014]], KT.std(0xC9CED2, {metalness:.9, roughness:.24}), 64), 0,.148,-.04*w)); const pn = new THREE.Group(); pn.position.set(0,.086,w*.528); pn.rotation.x = -1.02; const bz = KT.box(w*.8, .13, .012, KT.std(0x23272C, {roughness:.4})); pn.add(bz); const d = lcd(w*.52, .095); d.position.set(-.04*w,0,.008); pn.add(d); [.29,.36].forEach((x,k)=>pn.add(at(KT.cyl(.018,.018,.008, KT.std(k ? 0x3D7BD1 : 0xC8472F), 0,0,0, 18), x*w,0,.008))); pn.children.slice(-2).forEach(b=>b.rotation.x = Math.PI/2); g.add(pn); KT.shadow(g); g.userData.d = d; g.userData.top = .163; g.userData.pz = -.04*w; g.userData.set = (v, dp) => lcdSet(d, v==null ? '0.0' : v.toFixed(dp==null ? 1 : dp), 'g'); return g; }
+  /* spirit lamp; .userData.set(on), .userData.tick(t) */
+  function lamp(){ const g = new THREE.Group(); const gl = turn([[0,0],[.13,0],[.16,.03],[.165,.09],[.13,.15],[.06,.18],[.052,.2]], GLASSM(.34), 56); gl.renderOrder = 6; g.add(gl); g.add(turn([[0,.012],[.125,.012],[.152,.035],[.156,.085],[.15,.1],[0,.1]], LIQ(0x7FA8D8, .5), 56)); g.add(KT.cyl(.062,.062,.05, KT.M.brass(), 0,.215,0, 40)); g.add(KT.cyl(.03,.036,.05, KT.M.brass(), 0,.255,0, 30)); g.add(KT.cyl(.018,.018,.06, KT.std(0xE8E0CC, {roughness:1}), 0,.3,0, 16)); KT.shadow(g); gl.castShadow = false;
+    const f = new THREE.Group(), sh = (r, h, c, o) => { const p = []; for(let k=0;k<=16;k++){ const t = k/16; p.push([r*Math.sin(Math.PI*Math.pow(t, .62))*(1 - t*.35), h*t]); } p[16][0] = 0; const m = turn(p, new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false, blending:THREE.AdditiveBlending}), 28); m.renderOrder = 8; return m; }; f.add(sh(.058,.27,0xFF8A2A,.55)); f.add(sh(.042,.19,0xFFD25A,.7)); f.add(sh(.034,.09,0x4A8CFF,.8)); f.position.y = .3; f.visible = false; g.add(f); const li = new THREE.PointLight(0xFF9A40, 0, 1.6); li.position.y = .42; g.add(li);
+    g.userData.set = on => { f.visible = !!on; li.intensity = on ? .7 : 0; }; g.userData.tick = t => { if(!f.visible) return; const k = 1 + .07*Math.sin(t*17) + .05*Math.sin(t*29); f.scale.set(1 + .04*Math.sin(t*23), k, 1 + .04*Math.cos(t*19)); f.rotation.z = .035*Math.sin(t*7); }; return g; }
+  /* iron tripod with ceramic-centred gauze, top at y = h */
+  function tripod(h, r){ const g = new THREE.Group(), m = KT.std(0x3A3F45, {metalness:.75, roughness:.5}); const ri = new THREE.Mesh(new THREE.TorusGeometry(r, .014, 10, 56), m); ri.rotation.x = Math.PI/2; ri.position.y = h - .02; g.add(ri); [0,1,2].forEach(k=>{ const a = k*2.094 + .52, l = KT.cyl(.013,.013,h, m, 0,0,0, 12), x = Math.cos(a), z = Math.sin(a); l.position.set(x*(r + .03), (h - .02)/2, z*(r + .03)); l.rotation.set(-z*.09, 0, x*.09); g.add(l); }); const gz = new THREE.Mesh(new THREE.BoxGeometry(r*2.1, .006, r*2.1), new THREE.MeshStandardMaterial({roughness:.85, metalness:.2, map:KT.cv(256,256,(c)=>{ c.fillStyle = '#7C8287'; c.fillRect(0,0,256,256); c.strokeStyle = '#4A4F54'; c.lineWidth = 2; for(let k=0;k<256;k+=8){ c.beginPath(); c.moveTo(k,0); c.lineTo(k,256); c.moveTo(0,k); c.lineTo(256,k); c.stroke(); } c.fillStyle = '#E4DFD3'; c.beginPath(); c.arc(128,128,82,0,7); c.fill(); })})); gz.position.y = h - .003; g.add(gz); return KT.shadow(g); }
+  /* soft rising vapour made of sprites: tick(dt, on, origin, spread) */
+  function vapour(n, col){ const t = KT.cv(64,64,(c)=>{ const q = c.createRadialGradient(32,32,2,32,32,31); q.addColorStop(0,'rgba(255,255,255,.9)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.clearRect(0,0,64,64); c.fillStyle = q; c.fillRect(0,0,64,64); }); const g = new THREE.Group(), a = Array.from({length:n}, (_,k)=>{ const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, color:col || 0xffffff, transparent:true, opacity:0, depthWrite:false})); s.renderOrder = 10; s.userData = {u:k/n, a:k*2.4, live:false}; g.add(s); return s; }); add(g); g.userData.tick = (dt, on, o, w, h) => a.forEach(s=>{ const u = s.userData; u.u += dt*.42; if(u.u >= 1){ u.u -= 1; u.live = on; } if(!u.live){ s.material.opacity = 0; return; } const f = u.u; s.position.set(o.x + Math.cos(u.a)*(w || .1)*(.5 + f*1.2), o.y + f*(h || .7), o.z + Math.sin(u.a)*(w || .1)*(.5 + f*1.2)); const k = .12 + f*.3; s.scale.set(k, k, 1); s.material.opacity = .34*Math.sin(Math.PI*Math.min(1, f*1.05)); }); return g; }
+  /* rising bubbles inside a liquid: tick(dt, on) */
+  function bubbles(par, n, r, y0, y1){ const g = new THREE.SphereGeometry(.012, 12, 8), m = new THREE.MeshPhysicalMaterial({color:0xffffff, transparent:true, opacity:.6, roughness:.05}), a = Array.from({length:n}, (_,k)=>{ const q = new THREE.Mesh(g, m); q.visible = false; q.userData = {u:Math.random(), a:k*2.4, r:r*Math.sqrt((k + .5)/n)}; par.add(q); return q; }); return {y1, tick:function(dt, on){ a.forEach(q=>{ const u = q.userData; u.u += dt*(1 + (u.r*7)%1); if(u.u >= 1){ u.u = 0; q.visible = on; } if(!q.visible) return; q.position.set(Math.cos(u.a)*u.r, y0 + (this.y1 - y0)*u.u, Math.sin(u.a)*u.r); q.scale.setScalar(.5 + u.u); }); }}; }
+  /* line graph into #pc: pts [[x,y]] */
+  function graph(c, series, x1, y1, xl, yl){ plot2(c, series, 0, x1, 0, y1, xl, yl); }
+  /* conical flask / test tube outlines used by several labs */
+  function tube(h, r, col, op, lv){ const g = new THREE.Group(), gl = turn([[0,0],[r*.55,.008],[r*.9,r*.45],[r,r],[r,h],[r*1.14,h + .012]], KT.glass(.3), 44); gl.renderOrder = 6; g.add(gl); if(col!=null){ const m = LIQ(col, op); const lq = turn([[0,.008],[r*.5,.014],[r*.82,r*.48],[r*.93,r],[r*.93,h*lv],[0,h*lv]], m, 44); g.add(lq); g.userData.liq = lq; g.userData.lm = m; } return g; }
 
-  /* ----- labels ----- */
-  function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
-  const v3 = new THREE.Vector3();
-  function placeLabels(){
-    const box = $('#labels'); if(!box) return; const w = box.clientWidth, h = box.clientHeight;
-    box.querySelectorAll('[data-l]').forEach(el=>{
-      const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
-      if(!t){ el.hidden = true; return; }
-      l.obj.getWorldPosition(v3); v3.y += l.dy; v3.project(R.camera);
-      el.style.transform = `translate(${(v3.x*.5+.5)*w}px, ${(-v3.y*.5+.5)*h}px) translate(-50%,-100%)`;
-      el.hidden = v3.z > 1 || Math.abs(v3.x) > 1.1 || Math.abs(v3.y) > 1.1; if(el.textContent !== t) el.textContent = t;
-    });
-  }
+  /* ----- answers ----- */
+  const OKA = PARTS.map(()=>({})), SOLS = {};
+  Object.entries(NUM).forEach(([k,n])=>{ SOLS[k] = {id:'n_' + k, f:()=>n.when() ? 'ถูกต้องครับ ' + n.show() : null}; });
+  function answer(){}
+  function checkNum(id, v){ const s = P.s, N = NUM[id], x = num(v); if(!N.when()){ P.warn = 'ทำการทดลองให้มีข้อมูลในตารางก่อนครับ'; return; } if(x===null){ P.warn = 'พิมพ์ตัวเลขคำตอบก่อนครับ'; return; } const t = N.ans(), tol = N.tol!=null ? N.tol : Math.abs(t)*(N.rel || .03);
+    if(Math.abs(x - t) <= tol + 1e-9){ s.nok[id] = 1; P.say = `ถูกต้องครับ ${N.show()}`; toast('ถูกต้อง'); return; }
+    s.wrong += 1; s.nw[id] = (s.nw[id] || 0) + 1; if(s.nw[id] >= 3){ P.warn = `ดูวิธีทำครับ ${N.show()} พิมพ์ค่านี้แล้วกดตรวจอีกครั้ง`; return; } P.warn = (N.wrong && N.wrong(x)) || hint(N.tips); }
+  function fillCheck(id){ const s = P.s, F = FILL[id], a = s.f[id] || {}; const bl = F.rows.filter(r=>a[r[0]]==null); if(bl.length){ P.warn = `ยังไม่ได้เลือกช่อง ${bl[0][1]} ครับ`; return; } const bad = F.rows.filter(r=>a[r[0]]!==r[3]); s.fbad[id] = bad.map(r=>r[0]); if(!bad.length){ s.fok[id] = 1; P.say = F.ok || 'ถูกทุกช่องครับ'; toast('ถูกต้อง'); } else { s.wrong += 1; P.warn = `${bad[0][1]} ยังไม่ถูกครับ ${bad[0][4]}`; } }
 
+  function sync(){ if(SYNC[P.i]) SYNC[P.i](); }
   /* ----- missions ----- */
-  function check(){
-    const s = P.s, m = S.miss[P.i]; let changed = false; const set = k => { if(!m[k]){ m[k] = 1; changed = true; } };
-    if(P.i===0){
-      const el = sunPos(s.t).y/SUN_R;
-      if(s.t > 5.5 && s.t < 7.5 && el > 0) set('rise');
-      if(s.t >= 11.5 && s.t <= 12.5) set('noon');
-      if(s.t > 16.5 && s.t < 18.3 && el > 0) set('set');
-      if(el < -.15) set('night');
-      if(s.marks.length >= 3){ const ts = s.marks.map(k=>k.t).sort((a,b)=>a-b); if(ts[ts.length-1]-ts[0] >= 4) set('shadow'); }
-    } else if(P.i===1){
-      const h = earthHour();
-      if(h >= 5.5 && h < 7.5) set('morning');
-      if(h >= 11 && h <= 13) set('day');
-      if(h >= 22.5 || h <= 1.5) set('night');
-      if(s.acc >= Math.PI*2) set('spin');
-    } else {
-      const deg = facingDeg();
-      if(s.t < 12 && deg < 22) set('faceE');
-      if(s.t > 12 && deg < 22) set('faceW');
-      if(Object.keys(DIRS).every(k=>s.cardAt[k]===k)) set('cards');
-    }
-    return changed;
-  }
+  function check(){ const m = S.miss[P.i]; let ch = false; const set = (k, c) => { if(c && !m[k]){ m[k] = 1; ch = true; } }; CHECK[P.i](P.s, set); return ch; }
   function refresh(){
     check();
     const m = S.miss[P.i];
-    const all = PARTS[P.i].miss.every(x=>m[x[0]]);
-    if(all && eqDone(P.i) && !S.labDone[P.i]){ S.labDone[P.i] = true; P.celebrate = true; toast(P.i<2 ? `${PARTS[P.i].k}เสร็จแล้ว! ปลดล็อก${PARTS[P.i+1].k}` : 'ทดลองครบทุกตอนแล้ว! ปลดล็อกแบบทดสอบหลังเรียน'); renderRail(); }
+    if(PARTS[P.i].miss.every(x=>m[x[0]]) && eqDone(P.i) && !S.labDone[P.i]){ S.labDone[P.i] = true; P.celebrate = true; toast(P.i < PARTS.length - 1 ? `${PARTS[P.i].k}เสร็จแล้ว` : 'ทดลองครบทุกตอนแล้ว ปลดล็อกแบบทดสอบหลังเรียน'); renderRail(); }
     try { S.ps = S.ps || {}; S.ps[P.i] = JSON.parse(JSON.stringify(P.s)); } catch(e){}
     save(); refreshUI();
   }
   function mascotSay(){ if(P && P.mg && Date.now() - P.mg.t < 15000 && P.mg.t > (window.__mgClr || 0)) return ['think', P.mg.msg];
     const s = P.s, m = S.miss[P.i];
-    if(S.labDone[P.i] && P.celebrate) return ['yay', P.i<2 ? `ภารกิจครบแล้ว! คำทำนายของเราตรงกับผลไหม? กดปุ่ม "ไป${PARTS[P.i+1].k}" ได้เลย` : 'เก่งมาก! ทดลองครบทั้ง 3 ตอนแล้ว ไปทำแบบทดสอบหลังเรียนกัน'];
-    if(P.i===0){
-      const el = sunPos(s.t).y/SUN_R;
-      if(el < -.15) return ['wow','กลางคืนแล้ว มองไม่เห็นดวงอาทิตย์ แต่เห็นดวงจันทร์และดาวเต็มฟ้าเลย'];
-      if(el < .05) return ['think', s.t < 12 ? 'ดวงอาทิตย์กำลังจะขึ้นจากขอบฟ้า ดูสิว่าขึ้นทางทิศไหน' : 'ดวงอาทิตย์กำลังตกลับขอบฟ้า ทิศไหนนะ?'];
-      if(s.t >= 11 && s.t <= 13) return ['wow','เที่ยงวันแล้ว ดวงอาทิตย์อยู่สูงเกือบตรงหัว เงาไม้สั้นที่สุดเลย'];
-      if(!m.shadow) return ['happy', s.t < 12 ? 'ตอนเช้า เงาไม้ยาวและชี้ไปทางตรงข้ามกับดวงอาทิตย์ กด "บันทึกตำแหน่งเงา" ไว้ แล้วเลื่อนเวลาไปบันทึกอีก' : 'ตอนบ่าย เงาหันไปอีกทางแล้ว บันทึกตำแหน่งเงาไว้เทียบกันนะ'];
-      return ['happy','ลากดวงอาทิตย์หรือเลื่อนเวลา ดูดวงอาทิตย์เคลื่อนจากทิศตะวันออกไปทิศตะวันตก'];
-    }
-    if(P.i===1){
-      const h = earthHour(), ph = earthPhase(h);
-      if(!m.spin && s.acc > .2 && s.acc < Math.PI*2) return ['happy',`ตอนนี้ประเทศไทยเป็น${ph} หมุนต่อให้ครบรอบนะ ครบ 1 รอบเท่ากับ 1 วัน`];
-      if(h >= 6 && h <= 18) return ['wow',`ประเทศไทยหันเข้าหาดวงอาทิตย์ จึงเป็นกลางวัน (${ph})`];
-      return ['think',`ประเทศไทยหันออกจากดวงอาทิตย์ จึงเป็นกลางคืน (${ph}) ลากลูกโลกไปทางขวาเพื่อหมุนต่อ`];
-    }
-    const deg = facingDeg();
-    if(deg < 22) return ['wow', s.t < 12 ? 'หันหน้าไปทางดวงอาทิตย์ขึ้นแล้ว นี่คือทิศตะวันออก! ข้างหลังเป็นทิศตะวันตก มือซ้ายชี้ทิศเหนือ มือขวาชี้ทิศใต้' : 'หันหน้าไปทางดวงอาทิตย์ตกแล้ว นี่คือทิศตะวันตก!'];
-    if(!m.cards && m.faceE) return ['think','ลากป้ายทิศไปวางบนวงกลมรอบตัวเด็กให้ถูก ใช้ดวงอาทิตย์ช่วยคิด'];
-    return ['think', s.t < 12 ? 'ลากตัวเด็กไปทางซ้ายหรือขวาเพื่อหันหน้าไปทางดวงอาทิตย์ขึ้น ลูกศรสีเหลืองคือทางที่เด็กหันหน้าไป' : 'ตอนเย็นแล้ว ลองหันหน้าเด็กไปทางดวงอาทิตย์ตกดูสิ'];
+    if(P.warn) return [s.wrong >= 3 ? 'cry' : 'shock', P.warn];
+    if(S.labDone[P.i] && P.celebrate) return ['yay', P.i < PARTS.length - 1 ? `ครบทุกภารกิจแล้วครับ ไป${PARTS[P.i+1].k}กันต่อ` : 'ทำครบทุกตอนแล้วครับ ไปทำแบบทดสอบหลังเรียนได้เลย'];
+    if(P.say) return ['wow', P.say];
+    const nx = PARTS[P.i].miss.find(x=>!m[x[0]]), t = nx ? (typeof SAY[P.i][nx[0]]==='function' ? SAY[P.i][nx[0]](s) : SAY[P.i][nx[0]] || (mgGet(P.i, nx[0]) || [])[1]) : SAY[P.i].end; return [S.labDone[P.i] ? 'yay' : 'think', t || ''];
   }
+  function dock(html){ const st = $('#stage'); if(!st) return; let d = $('#dock'); if(!d){ d = document.createElement('div'); d.id = 'dock'; d.style.cssText = 'position:absolute;top:10px;left:10px;right:64px;z-index:4;display:flex;flex-wrap:wrap;gap:7px;align-items:center'; st.appendChild(d); }
+    if(d.dataset.h !== html){ d.innerHTML = html; d.dataset.h = html; } const hn = $('.hint', st); if(hn) hn.style.display = html ? 'none' : ''; }
+  const DB = (v, t, on, main) => `<button class="btn ${main ? 'ok' : on ? '' : 'ghost'} sm" style="min-height:42px;padding:0 14px;font-size:15.5px${main ? ';font-weight:600' : ''}" type="button" data-act="lab" data-v="${v}">${t}</button>`;
+  const PILL = t => `<span class="status on" style="background:#fff;color:#1E2340;font-size:14.5px">${t}</span>`;
+  /* − value + stepper */
+  const STEP2 = (v, t, val) => `<span style="display:inline-flex;align-items:center;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,30,60,.16);overflow:hidden">${`<button type="button" class="btn ghost sm" style="min-height:42px;min-width:42px;padding:0;font-size:20px;border:0;box-shadow:none;border-radius:0" data-act="lab" data-v="${v}:-1" aria-label="ลด${t}">−</button>`}<span style="padding:0 6px;font-size:15px;color:#1E2340;white-space:nowrap">${t} <b>${val}</b></span>${`<button type="button" class="btn ghost sm" style="min-height:42px;min-width:42px;padding:0;font-size:20px;border:0;box-shadow:none;border-radius:0" data-act="lab" data-v="${v}:1" aria-label="เพิ่ม${t}">+</button>`}</span>`;
+  const B = (v, t, on) => `<button class="btn ${on ? '' : 'ghost'} sm" type="button" style="font-size:15.5px;min-height:42px" data-act="lab" data-v="${v}">${t}</button>`;
+  const FORM = t => `<div style="background:#EEF3FF;border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.6">${t}</div>`;
+  /* results table; hl = index of the newest row */
+  const TBL = (cols, rows, hl) => `<div style="display:grid;grid-template-columns:repeat(${cols.length},auto);gap:6px 12px;font-size:15.5px;align-items:center">${cols.map(c=>`<b>${c}</b>`).join('')}${rows.map((r,k)=>r.map(c=>`<span${k===hl ? ' style="color:#2E6BE6;font-weight:700"' : ''}>${c}</span>`).join('')).join('')}</div>`;
+  const NUMB = id => { const s = P.s, N = NUM[id]; if(!N.when()) return ''; if(s.nok[id]) return `<div style="margin-top:10px"><h2>${typeof N.t==='function' ? N.t() : N.t}</h2><span class="status on" style="font-size:15px">✓ ${N.show()}</span></div>`; return `<div style="margin-top:10px"><h2>${typeof N.t==='function' ? N.t() : N.t}</h2>${N.f ? `<div style="font-size:15.5px;margin:4px 0 8px">${N.f}</div>` : ''}<div class="row" style="gap:6px;flex-wrap:nowrap"><input id="n_${id}" inputmode="decimal" placeholder="${N.ph}" aria-label="${N.ph}" style="flex:1;min-width:0;padding:10px 12px;border:1.5px solid #D6DCEA;border-radius:10px;font:inherit;font-size:16px">${B('n:' + id, 'ตรวจ', true)}${B('help:' + id, '💡', false)}</div></div>`; };
+  const FILLB = id => { const s = P.s, F = FILL[id], a = s.f[id] || {}, bad = s.fbad[id] || [], ok = s.fok[id]; return `<div id="${ok ? 'fd_' + id : 'fill'}" style="margin-top:10px"><h2>${F.t}</h2>${F.rows.map(r=>`<div style="padding:9px 0;border-top:1px solid #E3E8F2${bad.includes(r[0]) && !ok ? ';box-shadow:inset 4px 0 0 #E25555;padding-left:12px' : ''}"><div style="font-size:16px;font-weight:600;margin-bottom:6px">${r[1]}</div><div style="display:flex;flex-wrap:wrap;gap:7px">${r[2].map((o,k)=>ok ? (k===r[3] ? `<span class="status on" style="font-size:15px">✓ ${o}</span>` : '') : `<button type="button" class="btn ${a[r[0]]===k ? '' : 'ghost'} sm" aria-pressed="${a[r[0]]===k}" style="flex:1 1 auto;min-height:44px;font-size:15.5px" data-act="lab" data-v="f:${id}:${r[0]}:${k}">${o}</button>`).join('')}</div></div>`).join('')}${ok ? '' : `<div style="margin-top:8px">${B('fchk:' + id, 'ตรวจคำตอบ', true)}</div>`}</div>`; };
+  /* tap-to-hear English words for the primary labs: VOC[part] = [[en, th], ...] */
+  const VOCB = L => `<div style="margin-top:12px;padding-top:10px;border-top:1px solid #E3E8F2"><h2>คำศัพท์ แตะเพื่อฟังเสียง</h2><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">${L.map(([e,t])=>`<button type="button" class="btn ghost sm" style="min-height:44px;font-size:15.5px" data-act="lab" data-v="en:${e}">🔊 <b>${e}</b>&nbsp;${t}</button>`).join('')}</div></div>`;
+  function sayEn(w){ try { const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .8; const q = speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)); if(q.length) u.voice = q.find(x=>/en-US/i.test(x.lang)) || q[0]; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(_){ toast('อุปกรณ์นี้อ่านออกเสียงไม่ได้'); } }
+  const CV = (key, h) => `<canvas id="pc" width="600" height="${h || 300}" data-k="${key}" style="width:100%;height:auto;display:block;margin-bottom:8px"></canvas>`;
   function refreshUI(){
     if(!P || !$('#panel')) return;
     const s = P.s, m = S.miss[P.i], part = PARTS[P.i];
     const [mood, msg] = mascotSay();
     $('#bubbleMascot').innerHTML = mascot(moodOf(mood, msg), 80); $('#bubbleMsg').textContent = nk(msg);
-    const ov = $('#stageOverlay');
-    ov.innerHTML = S.pred[P.i] ? '' : `<div class="overlay"><div class="card">
-      <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',64)}<div><div class="note">${S.nick?esc(S.nick)+' ':''}ลองทำนายก่อนทดลองนะ</div><h2 style="font-size:20px">${part.pred.q}</h2></div></div>
+    const ov = $('#stageOverlay'), pH = S.pred[P.i] ? '' : `<div class="overlay"><div class="card">
+      <div class="row" style="gap:14px;flex-wrap:nowrap">${mascot('think',72)}<div><div class="note">${S.nick?esc(S.nick)+' ':''}ลองทำนายก่อนทดลองครับ</div><h2 style="font-size:20px">${part.pred.q}</h2></div></div>
       <div class="chips" role="radiogroup" aria-label="คำทำนาย">${part.pred.o.map(o=>`<button type="button" role="radio" class="chip" aria-checked="false" data-act="pred" data-o="${esc(o)}">${o}</button>`).join('')}</div>
-      <div class="note">ไม่มีถูกหรือผิด ตอบตามที่คิดได้เลย แล้วเข้าไปทดลองดูว่าจริงไหม</div></div></div>`;
+      <div class="note">เลือกตามที่คิด แล้วตรวจสอบด้วยการทดลอง</div></div></div>`;
+    if(ov.dataset.h !== pH){ ov.innerHTML = pH; ov.dataset.h = pH; }
     const panel = $('#panel');
-    if(!$('#pMiss', panel)) panel.innerHTML = `<div class="box" id="pMiss"></div>`;
-    let sig = '', ctrls = '';
-    if(P.i===0){
-      sig = 'p0' + s.play;
-      ctrls = `<h2>เวลา</h2><div class="ctl"><span class="n" id="clock" style="font-family:var(--f-display);font-size:24px;color:var(--ink)">${hhmm(s.t)} น.</span>
-        <button class="btn ghost sm" type="button" data-act="lab" data-v="play">${s.play?'หยุดเวลา':'ให้เวลาเดิน'}</button></div>
-        <label for="timeR" class="note">เลื่อนเพื่อเปลี่ยนเวลา (00:00 ถึง 24:00)</label>
-        <input id="timeR" type="range" min="0" max="24" step="0.25" value="${s.t}" style="width:100%;accent-color:#E08A1E">
-        <div class="row" style="gap:8px"><button class="btn ghost sm" type="button" data-act="lab" data-v="mark">บันทึกตำแหน่งเงา</button><button class="btn ghost sm" type="button" data-act="lab" data-v="clearMarks">ลบหมุด</button></div>`;
-    } else if(P.i===1){
-      sig = 'p1' + s.play;
-      ctrls = `<h2>หมุนโลก</h2><div class="note">ลากลูกโลกไปทางขวา โลกจะหมุนจากทิศตะวันตกไปทิศตะวันออก</div>
-        <div class="row" style="gap:8px"><button class="btn ghost sm" type="button" data-act="lab" data-v="spin">${s.play?'หยุดหมุน':'ให้โลกหมุนเอง'}</button><button class="btn ghost sm" type="button" data-act="lab" data-v="step">หมุนไป 3 ชั่วโมง</button></div>`;
-    } else {
-      sig = 'p2' + (s.t<12);
-      ctrls = `<h2>เวลา</h2><div class="seg" role="group" aria-label="ช่วงเวลา"><button type="button" aria-pressed="${s.t<12}" data-act="lab" data-v="t:7">ตอนเช้า 07:00</button><button type="button" aria-pressed="${s.t>12}" data-act="lab" data-v="t:17">ตอนเย็น 17:00</button></div>
-        <div class="row" style="gap:8px"><button class="btn ghost sm" type="button" data-act="lab" data-v="turnL">หันซ้าย</button><button class="btn ghost sm" type="button" data-act="lab" data-v="turnR">หันขวา</button><button class="btn ghost sm" type="button" data-act="lab" data-v="cardsHome">เก็บป้ายคืน</button></div>
-        <div class="note">ลากตัวเด็กเพื่อหันหน้า · ลากป้ายทิศไปวางบนวงกลม</div>`;
-    }
-    if(sig !== P.ctrlSig || !$('#pCtrl').innerHTML){ $('#pCtrl').innerHTML = ctrls; P.ctrlSig = sig;
-      const tr = $('#timeR'); if(tr){ tr.addEventListener('input', ()=>{ s.play = false; setTime(+tr.value); updateLive(); }); tr.addEventListener('change', ()=>refresh()); } }
-    let res = '';
-    if(P.i===0){
-      const el = sunPos(s.t).y/SUN_R, tip = shadowTip();
-      res = `<h2>ผลที่เห็น</h2><div><span class="status ${el>0?'on':'off'}" id="phase">${phase(s.t)}</span></div>
-        <div class="note" id="shadowNote">${tip ? 'ความยาวเงาไม้ ' + (tip.length()*10).toFixed(0) + ' เซนติเมตร' : 'ไม่มีเงาจากดวงอาทิตย์'}</div>
-        <div class="note">หมุดที่บันทึกไว้: ${s.marks.length ? s.marks.map(k=>hhmm(k.t)).join(', ') : 'ยังไม่มี'}</div>`;
-    } else if(P.i===1){
-      const h = earthHour();
-      res = `<h2>ประเทศไทยตอนนี้</h2><div><span class="status ${h>=6&&h<=18?'on':'off'}" id="phase">${h>=6&&h<=18?'กลางวัน':'กลางคืน'}</span></div>
-        <div class="note" id="clock">${earthPhase(h)} · ประมาณ ${hhmm(Math.round(h*2)/2)} น.</div>
-        <div class="meter"><div class="top"><span>หมุนไปแล้ว</span><b id="spinTxt">${Math.min(100, Math.round(s.acc/(Math.PI*2)*100))}% ของ 1 รอบ</b></div><div class="bar"><i id="spinBar" style="width:${Math.min(100, s.acc/(Math.PI*2)*100)}%"></i></div></div>`;
-    } else {
-      const deg = facingDeg(), placed = Object.keys(s.cardAt).length, right = Object.keys(DIRS).filter(k=>s.cardAt[k]===k).length;
-      res = `<h2>ผลที่เห็น</h2><div><span class="status ${deg<22?'on':'off'}" id="phase">${deg<22 ? (s.t<12?'หันหน้าไปทางดวงอาทิตย์ขึ้น':'หันหน้าไปทางดวงอาทิตย์ตก') : 'ยังไม่ได้หันไปทางดวงอาทิตย์'}</span></div>
-        <div class="meter"><div class="top"><span>วางป้ายแล้ว</span><b>${placed} / 4</b></div><div class="bar"><i style="width:${placed*25}%"></i></div></div>
-        ${placed===4 ? (right===4 ? '<span class="status on">วางถูกทั้ง 4 ทิศ</span>' : `<span class="status off">วางผิด ${4-right} ป้าย</span>`) : ''}`;
-    }
-    $('#pRes').innerHTML = res;
-    const doneP = S.labDone[P.i];
-    const nextBtn = doneP ? nextPartBtn(P.i) : '';
-    setHTML('#pMiss', missBox(P.i, part, k=>!!(m[k]), nextBtn));
+    if(!$('#pCtrl', panel)) panel.innerHTML = `<div class="box" id="pMiss"></div>${$('#pRes') ? '' : '<div class="box" id="pRes"></div>'}<div class="box" id="pCtrl"></div>`;
+    const u = VIEW[P.i](s, m), sig = JSON.stringify([s.f, s.fok, s.fbad, s.nok, u.sig || 0]);
+    dock((P.load > 0 ? PILL('⏳ กำลังโหลดแบบจำลอง') : '') + (u.dk || '') + (nearOf() ? DB('near', P.nr ? '↩ ภาพรวม' : '🔍 ดูใกล้ ๆ', P.nr) : ''));
+    if(u.res && typeof VOC!=='undefined' && VOC[P.i]) u.res += VOCB(VOC[P.i]);
+    if(u.res){ const r = $('#pRes'); if(r.dataset.h !== u.res){ r.innerHTML = u.res; r.dataset.h = u.res; const c = $('#pc'); if(c && u.plot) u.plot(c); } }
+    if(sig !== P.ctrlSig || !$('#pCtrl').innerHTML){ $('#pCtrl').innerHTML = u.ctrls || ''; P.ctrlSig = sig; }
+    setHTML('#pMiss', missBox(P.i, part, k=>!!(m[k]), S.labDone[P.i] ? nextPartBtn(P.i) : ''));
   }
-  function updateLive(){
-    const s = P.s;
-    if(P.i===0){
-      const c = $('#clock'); if(c) c.textContent = hhmm(s.t) + ' น.';
-      const tr = $('#timeR'); if(tr && document.activeElement !== tr) tr.value = s.t;
-      const ph = $('#phase'); if(ph){ const el = sunPos(s.t).y/SUN_R; ph.textContent = phase(s.t); ph.className = 'status ' + (el>0?'on':'off'); }
-      const sn = $('#shadowNote'); if(sn){ const tip = shadowTip(); sn.textContent = tip ? 'ความยาวเงาไม้ ' + (tip.length()*10).toFixed(0) + ' เซนติเมตร' : 'ไม่มีเงาจากดวงอาทิตย์'; }
-    } else if(P.i===1){
-      const h = earthHour(), ph = $('#phase'), c = $('#clock'), st = $('#spinTxt'), sb = $('#spinBar');
-      if(ph){ ph.textContent = h>=6&&h<=18 ? 'กลางวัน' : 'กลางคืน'; ph.className = 'status ' + (h>=6&&h<=18?'on':'off'); }
-      if(c) c.textContent = earthPhase(h) + ' · ประมาณ ' + hhmm(Math.round(h*2)/2) + ' น.';
-      if(st){ const p = Math.min(100, s.acc/(Math.PI*2)*100); st.textContent = Math.round(p) + '% ของ 1 รอบ'; sb.style.width = p + '%'; }
-    }
-    if(check()) P.dirty = true;
+  /* bar chart: items [[label, value|null, colour]] */
+  function bars(c, items, mx, yl, dp){ const x = c.getContext('2d'), w = c.width, h = c.height, L = 78, Bt = 44, T = 20, pw = w - L - 12, ph = h - T - Bt; x.fillStyle = '#fff'; x.fillRect(0,0,w,h); x.font = '600 20px Anuphan, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; for(let k=0;k<=4;k++){ const v = mx*k/4, y = T + ph - ph*k/4; x.strokeStyle = '#E3E8F2'; x.beginPath(); x.moveTo(L, y); x.lineTo(L + pw, y); x.stroke(); x.fillStyle = '#5B6280'; x.fillText(+v.toFixed(2), L - 8, y); } x.save(); x.translate(16, T + ph/2); x.rotate(-Math.PI/2); x.textAlign = 'center'; x.fillText(yl, 0, 0); x.restore(); const n = items.length, bw = Math.min(76, pw/n*.6);
+    items.forEach(([lb, v, col],k)=>{ const cx = L + pw*(k + .5)/n; x.fillStyle = '#1E2340'; x.textAlign = 'center'; x.fillText(lb, cx, h - 20, pw/n - 6); if(v==null) return; const H = ph*clamp(v/mx, 0, 1); x.fillStyle = col || '#4F86D9'; x.fillRect(cx - bw/2, T + ph - H, bw, H); x.fillStyle = '#1E2340'; x.fillText(v.toFixed(dp || 0), cx, T + ph - H - 12); }); }
+
+  /* ----- actions ----- */
+  function act(fn){ P.warn = null; P.say = null; fn(); sync(); refresh(); }
+  const val = id => { const e = $('#' + id); return e ? e.value : ''; };
+  function action(v){
+    if(typeof v==='string' && v.startsWith('mg:')){ const id = v.slice(3), g = mgGet(P.i, id), dn = !!(S.miss[P.i] && S.miss[P.i][id]); P.warn = null; P.say = dn ? 'ภารกิจนี้ทำเสร็จแล้วครับ ✓' : (g ? g[1] : null); P.mg = P.say ? {msg:P.say, t:Date.now()} : null; refresh(); if(!dn && !mgFlash(g)){ const alt = g && g[3] ? g[3] : ''; if(alt){ P.say = alt; P.mg = {msg:alt, t:Date.now()}; refresh(); } } return; }
+    if(P) P.mg = null;
+    if(typeof v==='string' && v.startsWith('help:')){ const a = v.slice(5), so = SOLS[a], d = so && so.f() ? autoHelp('ตัวช่วยคำนวณทีละขั้น', NUM[a].f || NUM[a].tips[0], so.f()) : null; P.warn = null; if(!d){ P.warn = 'ทำการทดลองให้มีข้อมูลในตารางก่อน แล้วค่อยกด 💡 ครับ'; refresh(); return; } helpOpen(d); return; }
+    if(!P) return; const s = P.s;
+    if(v.startsWith('en:')){ sayEn(v.slice(3)); return; }
+    if(v==='camL') camRotate(-Math.PI/7); else if(v==='camR') camRotate(Math.PI/7);
+    else if(v==='zin') camZoom(.82); else if(v==='zout') camZoom(1.2);
+    else if(v==='camReset'){ aim(); refreshUI(); } else if(v==='near'){ if(P.nr) aim(); else zoomIn(); refreshUI(); }
+    else if(v==='resetPart'){ if(S.ps) delete S.ps[P.i]; P = fresh(P.i); build(); }
+    else if(v.startsWith('f:')) act(()=>{ const [,id,r,k] = v.split(':'); (s.f[id] = s.f[id] || {})[r] = +k; s.fbad[id] = (s.fbad[id] || []).filter(x=>x!==r); });
+    else if(v.startsWith('fchk:')) act(()=>fillCheck(v.slice(5)));
+    else if(v.startsWith('fauto:')) act(()=>{ const id = v.slice(6); s.f[id] = {}; FILL[id].rows.forEach(r=>s.f[id][r[0]] = r[3]); fillCheck(id); });
+    else if(v.startsWith('n:')) act(()=>{ const [,id,a] = v.split(':'); checkNum(id, a==='auto' ? String(NUM[id].ans()) : a!=null ? a : val('n_' + id)); });
+    else if(v==='fast') act(()=>{ for(let k=0;k<1200;k++) if(STEP[P.i]) STEP[P.i](.05); });
+    else ACT(v, s);
   }
 
-  /* ----- pointer ----- */
-  let drag = null; const ndc = new THREE.Vector2(), hit = new THREE.Vector3();
+  /* ----- pointer: P.drags = [{o:()=>object, near:px, start(e,d), move(e,d), end(d)}] ; TAP(id) for short taps ----- */
+  let drag = null; const ndc = new THREE.Vector2(), _pl = new THREE.Plane();
   function pick(e){ const r = R.renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); R.raycaster.setFromCamera(ndc, R.camera); }
+  function planeAt(e, n, p){ pick(e); _pl.setFromNormalAndCoplanarPoint(n, p); return R.raycaster.ray.intersectPlane(_pl, new THREE.Vector3()); }
   function rootOf(o){ while(o && !o.userData.id) o = o.parent; return o; }
-  const ground = new THREE.Plane(UP, 0);
+  const shown = o => { while(o){ if(!o.visible) return false; o = o.parent; } return true; };
   function bindPointer(){
     const el = R.renderer.domElement;
-    el.addEventListener('pointerdown', e=>{
-      if(!P || drag) return; pick(e);
-      const h = R.raycaster.intersectObjects(R.world.children, true).find(x=>rootOf(x.object));
-      if(!h) return; const g = rootOf(h.object), id = g.userData.id;
-      if(!['sun','earth','child'].includes(id) && !id.startsWith('card')) return;
-      e.stopImmediatePropagation(); e.preventDefault();
-      drag = {g, id, x:e.clientX, y:e.clientY, lx:e.clientX, moved:false, pid:e.pointerId};
-      if(id==='sun' || id==='earth'){ P.s.play = false; }
-      el.classList.add('dragging'); R.controls.enabled = false; try{ el.setPointerCapture(e.pointerId); }catch(_){}
-    }, {capture:true});
-    el.addEventListener('pointermove', e=>{
-      if(!drag || e.pointerId!==drag.pid) return;
-      if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y) > 5) drag.moved = true;
-      const dx = e.clientX - drag.lx; drag.lx = e.clientX;
-      if(drag.id==='sun'){ setTime(Math.max(0, Math.min(24, P.s.t - dx*0.03))); updateLive(); }
-      else if(drag.id==='earth'){ const a = dx*0.012; P.s.ang += a; P.earth.rotation.y = P.s.ang; if(a > 0) P.s.acc += a; updateLive(); }
-      else if(drag.id==='child'){ P.s.yaw += dx*0.012; P.child.rotation.y = P.s.yaw; updateLive(); }
-      else { pick(e); if(R.raycaster.ray.intersectPlane(ground, hit)){ drag.g.position.set(Math.max(-5.5,Math.min(5.5,hit.x)), .25, Math.max(-4.5,Math.min(5,hit.z))); } }
-    });
-    const end = e=>{
-      if(!drag || e.pointerId!==drag.pid) return;
-      const d = drag; drag = null; el.classList.remove('dragging'); R.controls.enabled = true;
-      if(d.id.startsWith('card')){
-        const k = d.g.userData.dir; let snap = null;
-        Object.entries(DIRS).forEach(([pk,[,,p]])=>{ if(d.g.position.distanceTo(V(p.x,.25,p.z)) < .9) snap = pk; });
-        Object.keys(P.s.cardAt).forEach(ck=>{ if(ck!==k && P.s.cardAt[ck]===snap) { P.s.cardAt[ck] = undefined; delete P.s.cardAt[ck]; P.cards[ck].position.copy(P.cards[ck].userData.home).setY(.02); } });
-        if(snap){ P.s.cardAt[k] = snap; d.g.position.copy(DIRS[snap][2]).setY(.02); } else { delete P.s.cardAt[k]; d.g.position.setY(.02); }
-      }
-      refresh();
-    };
+    el.addEventListener('pointerdown', e=>{ if(!P) return; pick(e); let best = null, bd = 1e9;
+      (P.drags || []).forEach(g=>{ const o = g.o(); if(!o || !shown(o) || (g.on && !g.on())) return; const h = R.raycaster.intersectObject(o, true)[0]; const p = scr(o.getWorldPosition(V(0,0,0)).add(g.off || V(0,0,0))), q = Math.hypot(e.clientX - p.x, e.clientY - p.y), sc = h ? h.distance*.01 : q < (g.near || 44) ? 100 + q : 1e9; if(sc < bd){ bd = sc; best = g; } });
+      if(best){ e.stopImmediatePropagation(); R.controls.enabled = false; try{ el.setPointerCapture(e.pointerId); }catch(_){} drag = {k:'d', g:best, x:e.clientX, y:e.clientY, pid:e.pointerId, t:Date.now()}; P.warn = P.say = null; if(best.start) best.start(e, drag); return; }
+      drag = {k:'tap', x:e.clientX, y:e.clientY, pid:e.pointerId, t:Date.now()}; }, {capture:true});
+    el.addEventListener('pointermove', e=>{ if(!drag || drag.k!=='d' || e.pointerId!==drag.pid) return; if(Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.mv = 1; if(drag.mv) drag.g.move(e, drag); });
+    const end = e=>{ if(!drag || e.pointerId!==drag.pid) return; const d = drag; drag = null; R.controls.enabled = true; if(d.k==='d'){ if(!d.mv && d.g.tap){ d.g.tap(); return; } if(d.g.end) d.g.end(d); sync(); refresh(); return; } if(e.type==='pointercancel' || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || Date.now() - d.t > 700) return;
+      pick(e); const f = R.raycaster.intersectObjects(R.world.children, true).filter(x=>shown(x.object)).map(x=>rootOf(x.object)).find(Boolean); if(f && typeof TAP==='function') TAP(f.userData.id, P.s); };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
 
@@ -1705,12 +1782,26 @@ const Lab = (function(){
     const dt = Math.min(.05, (t-last)/1000 || 0); last = t;
     R.controls.update();
     if(P){
-      if(P.i===0 && P.s.play){ let nt = P.s.t + dt*1.2; if(nt >= 24) nt -= 24; setTime(nt); uiT += dt; if(uiT > .1){ uiT = 0; updateLive(); } }
-      if(P.i===1 && P.s.play){ const a = dt*.5; P.s.ang += a; P.s.acc += a; P.earth.rotation.y = P.s.ang; uiT += dt; if(uiT > .1){ uiT = 0; updateLive(); } }
+      P.tt += dt; if(STEP[P.i]) STEP[P.i](dt);
+      uiT += dt; if(uiT > .3){ uiT = 0; if(check()) refresh(); else if(!(document.activeElement && document.activeElement.tagName==='INPUT')) refreshUI(); }
       if(P.dirty){ P.dirty = false; refresh(); }
       placeLabels();
     }
     R.renderer.render(R.scene, R.camera);
+  }
+
+  /* ----- labels ----- */
+  function labelsDOM(){ const box = $('#labels'); if(box) box.innerHTML = P.labels.map((l,k)=>`<div data-l="${k}"></div>`).join(''); }
+  const v3 = new THREE.Vector3();
+  function placeLabels(){
+    const box = $('#labels'); if(!box) return; if(window.LabKit){ if(!box.hidden) LabKit.placeLabels(P.labels, R, box); return; } const w = box.clientWidth, h = box.clientHeight;
+    box.querySelectorAll('[data-l]').forEach(el=>{
+      const l = P.labels[+el.dataset.l]; if(!l) return; const t = l.text();
+      if(!t || !l.obj.visible){ el.hidden = true; return; }
+      l.obj.getWorldPosition(v3); v3.y += l.dy; v3.project(R.camera);
+      el.style.transform = `translate(${(v3.x*.5+.5)*w}px, ${(-v3.y*.5+.5)*h}px) translate(-50%,-100%)`;
+      el.hidden = v3.z > 1; if(el.textContent !== t) el.textContent = t;
+    });
   }
   function resize(){ const box = $('#stage'); if(!box || !R) return; const w = box.clientWidth, h = box.clientHeight; if(!w || !h) return; R.renderer.setSize(w, h, false); R.camera.aspect = w/h; { const f0 = R.camera.userData.f0 || (R.camera.userData.f0 = R.camera.fov), a = w/h; R.camera.fov = a < 1.25 ? Math.min(80, 2*Math.atan(Math.tan(f0*Math.PI/360)*1.25/a)*180/Math.PI) : f0; } R.camera.updateProjectionMatrix(); }
   function camRotate(a){ const off = R.camera.position.clone().sub(R.controls.target); off.applyAxisAngle(UP, a); R.camera.position.copy(R.controls.target).add(off); }
@@ -1728,24 +1819,7 @@ const Lab = (function(){
     },
     stop(){ if(R){ R.active = false; if(R.ro) R.ro.disconnect(); } },
     refreshUI(){ if(P){ P.ctrlSig = ''; refreshUI(); } },
-    action(v){
-    if(typeof v==='string' && v.startsWith('mg:')){ const id = v.slice(3), g = mgGet(P.i, id), dn = !!(S.miss[P.i] && S.miss[P.i][id]); P.warn = null; P.say = dn ? 'ภารกิจนี้ทำเสร็จแล้วครับ ✓' : (g ? g[1] : null); P.mg = P.say ? {msg:P.say, t:Date.now()} : null; refresh(); if(!dn && !mgFlash(g)){ const nx = (PARTS[P.i].miss.find(x=>!(S.miss[P.i] && S.miss[P.i][x[0]])) || [])[0]; const alt = g && g[3] ? g[3] : (g && nx && nx!==id ? g[1] + ' (ทำข้อที่มี ▶ ทำต่อ ให้เสร็จก่อนนะครับ)' : ''); if(alt){ P.say = alt; P.mg = {msg:alt, t:Date.now()}; refresh(); } } return; }
-    if(P) P.mg = null;
-      if(!P) return; const s = P.s;
-      if(v==='camL') camRotate(-Math.PI/7); else if(v==='camR') camRotate(Math.PI/7);
-      else if(v==='zin') camZoom(.82); else if(v==='zout') camZoom(1.2);
-      else if(v==='camReset'){ R.camera.position.copy(CAMS[P.i].pos); R.controls.target.copy(CAMS[P.i].tgt); }
-      else if(v==='resetPart'){ if(S.ps) delete S.ps[P.i]; P = fresh(P.i); build(); }
-      else if(v==='play' || v==='spin'){ s.play = !s.play; refresh(); }
-      else if(v==='step'){ const a = Math.PI/4; s.ang += a; s.acc += a; P.earth.rotation.y = s.ang; refresh(); }
-      else if(v==='mark'){ const tip = shadowTip(); if(!tip){ toast('ตอนนี้ไม่มีเงาจากดวงอาทิตย์ ลองเลื่อนเป็นเวลากลางวัน'); return; }
-        if(s.marks.some(k=>Math.abs(k.t - s.t) < .5)){ toast('บันทึกเวลานี้ไว้แล้ว ลองเลื่อนไปเวลาอื่น'); return; }
-        s.marks.push({t:s.t, x:tip.x, z:tip.z}); redrawMarks(); refresh(); }
-      else if(v==='clearMarks'){ s.marks = []; redrawMarks(); refresh(); }
-      else if(v.startsWith('t:')){ setTime(+v.slice(2)); P.ctrlSig = ''; refresh(); }
-      else if(v==='turnL' || v==='turnR'){ s.yaw += (v==='turnL'?1:-1)*Math.PI/8; P.child.rotation.y = s.yaw; refresh(); }
-      else if(v==='cardsHome'){ s.cardAt = {}; Object.values(P.cards).forEach(c=>c.position.copy(c.userData.home).setY(.02)); refresh(); }
-    }
+    action
   };
 })();
 

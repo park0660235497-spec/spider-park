@@ -234,5 +234,5 @@
   /* hollow square cheek plate for coils etc. */
   function cheek(s, hole, d, m){ const q = new T.Shape(); q.moveTo(-s/2,-s/2); q.lineTo(s/2,-s/2); q.lineTo(s/2,s/2); q.lineTo(-s/2,s/2); q.closePath(); const h = new T.Path(); h.absarc(0,0,hole,0,Math.PI*2,true); q.holes.push(h); const g = new T.ExtrudeGeometry(q, {depth:d, bevelEnabled:false, curveSegments:40}); g.translate(0,0,-d/2); return shadow(new T.Mesh(g, m)); }
 
-  window.LabKit = {v:1, unit, ribbon, sticks, coil, bulb, cheek, extr, cord, paint, encase, track, stopper, cart, sonar, ticker, photogate, rule, hookMass, woodM, crate, smallRoom, spread, report, panel, rope, driver, pulley, jack, glass, beaker, hotplate, thermo, std, M, cv, oak, box, boxGeo, cyl, at, lathe, plane, shadow, room, placeLabels, lcd, lcdSet, dmm, psu, lead, stand, bosshead, mount, rail, gauge, slotted, beam, laser, coarse};
+  window.LabKit = {v:1, envMap, unit, ribbon, sticks, coil, bulb, cheek, extr, cord, paint, encase, track, stopper, cart, sonar, ticker, photogate, rule, hookMass, woodM, crate, smallRoom, spread, report, panel, rope, driver, pulley, jack, glass, beaker, hotplate, thermo, std, M, cv, oak, box, boxGeo, cyl, at, lathe, plane, shadow, room, placeLabels, lcd, lcdSet, dmm, psu, lead, stand, bosshead, mount, rail, gauge, slotted, beam, laser, coarse};
 })();
